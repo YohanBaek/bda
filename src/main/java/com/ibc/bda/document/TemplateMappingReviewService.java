@@ -87,7 +87,7 @@ public class TemplateMappingReviewService {
         var marker = TemplateMarkerSyntax.parse(occurrence.raw());
         // A Korean alias marker carries no column, so only fields whose label names the same thing are suggested.
         // Repeat cells are already pinned to one column by the collection selector check in verify().
-        boolean narrow = "ALIAS".equals(marker.mappingType()) && !"REPEAT_CELL".equals(occurrence.kind());
+        boolean narrow = "ALIAS".equals(marker.mappingType()) && !"REPEAT_CELL".equals(occurrence.kind()) && TemplateSourceRules.fieldsForAlias(marker.mapping()).isEmpty();
         String alias = narrow ? labelKey(marker.mapping()) : "";
         var matches = new ArrayList<String>();
         for (var field : fields) {
@@ -195,20 +195,42 @@ public class TemplateMappingReviewService {
             case "RICH_TEXT_SNAPSHOT" -> {if(!path.equals("bda_document_field_value.value_text")||!key.equals(selector.get("field_key"))||selector.size()!=1||!"RICH_TEXT_BLOCK".equals(f.get("value_type")))bad("RICH_TEXT_SELECTOR_INVALID");actualPath="bda_study_field.resolved_text";fk("bda_study_field","document_id","bda_study_document","document_id");}
             case "COLLECTION_ITEM" -> {String role=str(selector.get("role")),output=str(selector.get("output_key"));if(!CollectionTableSpec.ROLES.contains(role)||!CollectionTableSpec.keys(role).contains(output)||selector.size()!=2||!key.equals(CollectionTableSpec.field(role,output))||!path.equals("bda_study_resource_use.content_json")||!"REPEAT_CELL".equals(occurrence.kind())||!CollectionTableSpec.collection(role).equals(occurrence.collectionKey())||occurrence.cellIndex()!=CollectionTableSpec.keys(role).indexOf(output))bad("COLLECTION_SELECTOR_INVALID");fk("bda_study_resource_use","study_id","bda_study_resource_set","study_id");}
             case "PROJECT_CODE_LABEL" -> {String group=str(selector.get("group_code")),code=str(selector.get("code_value"));var roleKeys=Map.of("role.analysis_director.label","ANALYSIS_DIRECTOR","role.operation_director.label","OPERATION_DIRECTOR","role.analyst.label","ANALYST");boolean valid=group.equals("PROJECT_PERSONNEL_ROLE")?code.equals(roleKeys.get(key)):group.equals("PROJECT_SCHEDULE_TYPE")&&Set.of("ANALYSIS_START","EXPERIMENT_START","EXPERIMENT_END","ANALYSIS_END").contains(code)&&key.equals("schedule."+code+".label");if(!path.equals("system_codes.code_name")||selector.size()!=2||!valid)bad("CODE_SELECTOR_INVALID");}
-            default -> bad("FEATURE_MISSING: 원천 어댑터 검증 기능이 필요합니다.");
+            default -> {
+                var reviewed=sourceRule(key,adapter,path,selector);
+                actualPath=reviewed.storagePath();
+            }
         }
-        String requiredType=adapter.equals("DATE_YYYY_MM_DD")?"DATE":adapter.equals("RICH_TEXT_SNAPSHOT")?"RICH_TEXT_BLOCK":"TEXT";
+        var rule=TemplateSourceRules.rule(key).filter(r->r.adapter().equals(adapter));
+        String requiredType=rule.map(TemplateSourceRules.Rule::valueType).orElse(adapter.equals("DATE_YYYY_MM_DD")?"DATE":adapter.equals("RICH_TEXT_SNAPSHOT")?"RICH_TEXT_BLOCK":"TEXT");
         if(!requiredType.equals(f.get("value_type")))bad("SOURCE_VALUE_TYPE_MISMATCH");
-        column(actualPath,adapter.equals("DATE_YYYY_MM_DD"));
+        column(actualPath,rule.map(TemplateSourceRules.Rule::storageKind).orElse(adapter.equals("DATE_YYYY_MM_DD")?"DATE":"TEXT"));
         var marker=TemplateMarkerSyntax.parse(occurrence.raw());if(!marker.valid()||!occurrence.safetyCode().isBlank())bad("TEMPLATE_MARKER_UNSAFE");
+        aliasAllowed(key,rule,marker);
         if("COLUMN".equals(marker.mappingType())&&!marker.sourceColumn().equals(path))bad("SOURCE_COLUMN_MISMATCH");
-        if("REFERENCE".equals(marker.mappingType())){if(!marker.displayColumn().equals(path))bad("DISPLAY_COLUMN_MISMATCH");column(marker.sourceColumn(),false);String[] from=marker.sourceColumn().split("\\."),to=path.split("\\.");fk(from[0],from[1],to[0],to[1]);}
+        if("REFERENCE".equals(marker.mappingType())){if(!marker.displayColumn().equals(path))bad("DISPLAY_COLUMN_MISMATCH");column(marker.sourceColumn(),"TEXT");String[] from=marker.sourceColumn().split("\\."),to=path.split("\\.");fk(from[0],from[1],to[0],to[1]);}
         if(!"REPEAT_CELL".equals(occurrence.kind())&&"COLLECTION_ITEM".equals(adapter))bad("COLLECTION_SELECTOR_INVALID");
         // A repeat table cell takes one value per collection row, so a single scalar field can never fill it.
         if("REPEAT_CELL".equals(occurrence.kind())&&!"COLLECTION_ITEM".equals(adapter))bad("COLLECTION_SELECTOR_INVALID");
         return new TreeMap<>(Map.of("verificationVersion","G12_SCHEMA_ADAPTER_1","sourceColumn",marker.sourceColumn(),"displayColumn",path,"physicalStorageColumn",actualPath,"fieldId",f.get("field_definition_id"),"fieldKey",key,"readAdapterId",adapter,"selector",new TreeMap<>(selector),"cardinalityPolicy",adapter.equals("COLLECTION_ITEM")?"ORDERED_COLLECTION":"SINGLE_REQUIRED_AT_RESOLVE","technicalOnly",true));
     }
-    private void column(String path,boolean date){String[] bits=path.split("\\.",-1);if(bits.length!=2||!bits[0].matches("[a-z][a-z0-9_]*")||!bits[1].matches("[a-z][a-z0-9_]*"))bad("SOURCE_COLUMN_INVALID");Integer type=db.execute((ConnectionCallback<Integer>)c->{try(var r=c.getMetaData().getColumns(c.getCatalog(),c.getSchema(),bits[0],bits[1])){while(r.next())if(bits[0].equalsIgnoreCase(r.getString("TABLE_NAME"))&&bits[1].equalsIgnoreCase(r.getString("COLUMN_NAME"))&&sameNamespace(c.getSchema(),r.getString("TABLE_SCHEM"))&&sameNamespace(c.getCatalog(),r.getString("TABLE_CAT")))return r.getInt("DATA_TYPE");}return null;});if(type==null)bad("SOURCE_COLUMN_NOT_FOUND");if(date?type!=Types.DATE:!Set.of(Types.CHAR,Types.VARCHAR,Types.LONGVARCHAR,Types.NCHAR,Types.NVARCHAR,Types.LONGNVARCHAR,Types.CLOB,Types.NCLOB).contains(type))bad("SOURCE_JDBC_TYPE_MISMATCH");}
+    /** Reviewed bindings for adapters beyond the generic set: metadata must equal the rule exactly. */
+    private TemplateSourceRules.Rule sourceRule(String key,String adapter,String path,Map<String,Object> selector){
+        var rule=TemplateSourceRules.rule(key).filter(r->r.adapter().equals(adapter)).orElse(null);
+        if(rule==null)bad("FEATURE_MISSING: 원천 어댑터 검증 기능이 필요합니다.");
+        if(!rule.physicalPath().equals(path)||!rule.selector().equals(selector))bad("SOURCE_RULE_MISMATCH");
+        var link=rule.link();
+        if(link!=null)fk(link.fromTable(),link.fromColumn(),link.toTable(),link.toColumn());
+        return rule;
+    }
+    /** A Korean alias marker claimed by a reviewed rule may only be bound to that rule's field. */
+    private static void aliasAllowed(String key,Optional<TemplateSourceRules.Rule> rule,TemplateMarkerSyntax.Marker marker){
+        boolean alias="ALIAS".equals(marker.mappingType());
+        if(rule.isPresent()&&rule.get().markerAliases().isEmpty()!=!alias)bad("TEMPLATE_ALIAS_MISMATCH");
+        if(rule.isPresent()&&alias&&!rule.get().markerAliases().contains(marker.mapping()))bad("TEMPLATE_ALIAS_MISMATCH");
+        var claimed=alias?TemplateSourceRules.fieldsForAlias(marker.mapping()):Set.<String>of();
+        if(!claimed.isEmpty()&&!claimed.contains(key))bad("TEMPLATE_ALIAS_MISMATCH");
+    }
+    private void column(String path,String kind){String[] bits=path.split("\\.",-1);if(bits.length!=2||!bits[0].matches("[a-z][a-z0-9_]*")||!bits[1].matches("[a-z][a-z0-9_]*"))bad("SOURCE_COLUMN_INVALID");Integer type=db.execute((ConnectionCallback<Integer>)c->{try(var r=c.getMetaData().getColumns(c.getCatalog(),c.getSchema(),bits[0],bits[1])){while(r.next())if(bits[0].equalsIgnoreCase(r.getString("TABLE_NAME"))&&bits[1].equalsIgnoreCase(r.getString("COLUMN_NAME"))&&sameNamespace(c.getSchema(),r.getString("TABLE_SCHEM"))&&sameNamespace(c.getCatalog(),r.getString("TABLE_CAT")))return r.getInt("DATA_TYPE");}return null;});if(type==null)bad("SOURCE_COLUMN_NOT_FOUND");var numbers=Set.of(Types.INTEGER,Types.BIGINT,Types.SMALLINT,Types.TINYINT,Types.DECIMAL,Types.NUMERIC);if(kind.equals("DATE")?type!=Types.DATE:kind.equals("NUMBER")?!numbers.contains(type):!Set.of(Types.CHAR,Types.VARCHAR,Types.LONGVARCHAR,Types.NCHAR,Types.NVARCHAR,Types.LONGNVARCHAR,Types.CLOB,Types.NCLOB).contains(type))bad("SOURCE_JDBC_TYPE_MISMATCH");}
     private void fk(String table,String column,String target,String targetColumn){Boolean ok=db.execute((ConnectionCallback<Boolean>)c->{try(var r=c.getMetaData().getImportedKeys(c.getCatalog(),c.getSchema(),table)){while(r.next())if(column.equalsIgnoreCase(r.getString("FKCOLUMN_NAME"))&&table.equalsIgnoreCase(r.getString("FKTABLE_NAME"))&&target.equalsIgnoreCase(r.getString("PKTABLE_NAME"))&&targetColumn.equalsIgnoreCase(r.getString("PKCOLUMN_NAME"))&&sameNamespace(c.getCatalog(),r.getString("PKTABLE_CAT"))&&sameNamespace(c.getSchema(),r.getString("PKTABLE_SCHEM")))return true;}return false;});if(!Boolean.TRUE.equals(ok))bad("SOURCE_RELATION_NOT_FOUND");}
     private static boolean sameNamespace(String expected,String actual){return expected==null||expected.equalsIgnoreCase(actual);}
     private TemplateV071Inventory.Report source(Map<String,Object> t){byte[] bytes=templates.original(str(t.get("template_id")));if(!DocxInspector.hash(bytes).equals(t.get("sha256")))bad("TEMPLATE_SOURCE_HASH_MISMATCH");return inventory.inspect(bytes);}

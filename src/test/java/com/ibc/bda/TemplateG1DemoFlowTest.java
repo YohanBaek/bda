@@ -1,6 +1,7 @@
 package com.ibc.bda;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
@@ -132,6 +133,31 @@ class TemplateG1DemoFlowTest {
         wrong.put("revision", "0");
         wrong.put("reason", "반복표 셀에 단일 값 연결 시도");
         org.junit.jupiter.api.Assertions.assertThrows(org.springframework.web.server.ResponseStatusException.class, () -> reviews.confirm("admin", id, wrong));
+    }
+
+    @Test
+    void everyLocationConfirmsWithItsSuggestionAndTheSdtWorkingCopyCompiles() throws Exception {
+        upload("BDA_MVP_Template_v0.7.docx");
+        String id = db.queryForObject("SELECT template_id FROM bda_document_template", String.class);
+        String catalog = db.queryForObject("SELECT catalog_revision_id FROM bda_field_catalog_revision ORDER BY revision_no DESC LIMIT 1", String.class);
+        var suggestions = reviews.suggestions("admin", id);
+        for (var entry : suggestions.entrySet()) {
+            assertFalse(entry.getValue().isEmpty(), "every location has a verified suggestion: " + entry.getKey());
+            var form = new java.util.HashMap<String, String>();
+            form.put("occurrenceId", entry.getKey());
+            form.put("fieldId", entry.getValue().get(0));
+            form.put("catalogRevisionId", catalog);
+            form.put("revision", "0");
+            form.put("reason", "합성 전체 확정");
+            reviews.confirm("admin", id, form);
+        }
+        Integer open = db.queryForObject("SELECT COUNT(*) FROM bda_template_marker_occurrence WHERE template_id=? AND status<>'CONFIRMED'", Integer.class, id);
+        assertEquals(0, open);
+        long revision = db.queryForObject("SELECT row_revision FROM bda_document_template WHERE template_id=?", Long.class, id);
+        var compiled = reviews.compile("admin", id, revision, "합성 SDT 작업본 확인");
+        assertEquals("TEST_ONLY", compiled.get("outputMode"));
+        Integer compiles = db.queryForObject("SELECT COUNT(*) FROM bda_word_program_compile WHERE template_id=?", Integer.class, id);
+        assertEquals(1, compiles);
     }
 
     private String upload(String filename) throws Exception {
