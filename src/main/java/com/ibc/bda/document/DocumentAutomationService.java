@@ -118,6 +118,34 @@ public class DocumentAutomationService {
             var impacted=impact.invalidate(document,template,impact.reachable(template,key));audit.record(actor,"BLOCK_FIELD_CHANGE",template,document,key,(String)b.get("section_key"),(String)b.get("block_key"),before,after,saveReason,impacted);
         }
     }
+    /**
+     * v0.7.1 templates have no legacy blocks: the caller scopes the write by a confirmed template location.
+     * Same study-field storage, revision CAS and audit as saveValue; project-owned and derived values stay read-only.
+     */
+    @Transactional public Map<String,Object> saveLocationValue(String actor,String document,String key,String sectionKey,Map<String,String> form){
+        active();
+        foundation.require(actor,"studies","WRITE");
+        var d=documents.document(actor,document);
+        String template=(String)d.get("template_id");
+        db.queryForList("SELECT study_id FROM bda_study WHERE study_id=? FOR UPDATE",d.get("study_id"));
+        d=documents.document(actor,document);
+        if(!"DRAFT".equals(d.get("status")))bad("초안 문서에서만 입력할 수 있습니다.");
+        long revision=DocumentService.revision(form);
+        if(((Number)d.get("draft_revision")).longValue()!=revision)conflict();
+        var def=definition(key);
+        if(!"STUDY_FIELD".equals(def.get("authority_type"))||!Boolean.TRUE.equals(def.get("editable")))bad("원천 화면에서 관리하는 공통 값 또는 파생 필드는 여기서 수정할 수 없습니다.");
+        if("RICH_TEXT_BLOCK".equals(def.get("value_type")))bad("목적·분석방법 문안 편집에서 변수와 출력 미리보기를 확인한 후 저장하세요.");
+        if(analysisCodes.field(document,key).isPresent())bad("이 문서는 적용한 분석 조건을 사용합니다. 과제의 분석 조건에서 선택한 후 문서에 명시적으로 적용하세요.");
+        var before=value(actor,document,def);
+        var after=parseValue(def,form);
+        if(before.equals(after))return Map.of("saved",false,"revision",revision);
+        String saveReason=FoundationService.registrationReason(firstFieldSave(document,def,before),form.get("reason"));
+        int count=db.update("UPDATE bda_study_field SET value_state=?,value_text=?,value_decimal=?,value_date=?,unit_code=?,na_reason=?,entered_by=?,row_revision=row_revision+1 WHERE document_id=? AND field_key=?",after.get("state"),blankNull(after.get("text")),blankNull(after.get("decimal")),blankNull(after.get("date")),blankNull(after.get("unitCode")),after.get("naReason"),actor,document,key);
+        if(count==0)db.update("INSERT INTO bda_study_field(document_id,field_key,value_state,value_text,value_decimal,value_date,unit_code,na_reason,entered_by) VALUES(?,?,?,?,?,?,?,?,?)",document,key,after.get("state"),blankNull(after.get("text")),blankNull(after.get("decimal")),blankNull(after.get("date")),blankNull(after.get("unitCode")),after.get("naReason"),actor);
+        changed(db.update("UPDATE bda_study_document SET draft_revision=draft_revision+1 WHERE document_id=? AND draft_revision=?",document,revision));
+        audit.record(actor,"LOCATION_FIELD_CHANGE",template,document,key,sectionKey,"",before,after,saveReason,List.of());
+        return Map.of("saved",true,"revision",revision+1);
+    }
     @Transactional public void confirmSection(String actor,String document,String section,Map<String,String> form){
         active();
         foundation.require(actor,"studies","WRITE");var d=documents.document(actor,document);String template=(String)d.get("template_id");

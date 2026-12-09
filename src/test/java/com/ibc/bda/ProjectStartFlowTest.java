@@ -76,6 +76,10 @@ class ProjectStartFlowTest {
         assertEquals(template, db.queryForObject("SELECT template_id FROM bda_study_document WHERE document_id=?", String.class, document));
         String list = mvc.perform(get("/studies/workspaces").with(user("author"))).andExpect(status().isOk()).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
         assertTrue(list.contains("/studies/documents/" + document), "list row opens the plan directly");
+        for (String page : List.of("/studies/documents/" + document, "/studies/documents/" + document + "/outline")) {
+            var opened = mvc.perform(get(page).with(user("author"))).andReturn().getResponse();
+            System.out.println("G2PAGE " + page.replace(document, "{doc}") + " -> " + opened.getStatus() + " " + opened.getRedirectedUrl());
+        }
     }
 
     @Test

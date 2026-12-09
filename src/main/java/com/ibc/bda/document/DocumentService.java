@@ -151,12 +151,23 @@ public class DocumentService {
         foundation.require(actor,"studies","WRITE");var d=document(actor,id);db.queryForList("SELECT study_id FROM bda_study WHERE study_id=? FOR UPDATE",d.get("study_id"));
         d=document(actor,id);if(((Number)d.get("draft_revision")).longValue()!=revision||!"DRAFT".equals(d.get("status")))throw new ResponseStatusException(HttpStatus.CONFLICT,"최신 초안에서 입력 스냅샷을 생성하세요.");
         String study=(String)d.get("study_id"),template=(String)d.get("template_id");db.queryForList("SELECT template_id FROM bda_document_template WHERE template_id=? FOR UPDATE",template);catalog.original(template);
+        var content=input(actor,id,d,true);int schema=((Number)content.get("schemaVersion")).intValue();boolean rich=content.containsKey("richTextParserVersion");
+        String body=json.writeValueAsString(content);if(rich){if(body.getBytes(StandardCharsets.UTF_8).length>4_000_000)bad("문안 포함 입력 기준은 UTF-8 4,000,000바이트 이하입니다.");}else bounded(body);String hash=DocxInspector.hash(body.getBytes(StandardCharsets.UTF_8));
+        // Snapshots also include shared study/master/binding inputs: same draft number alone is not enough.
+        var existing=db.queryForList("SELECT snapshot_id,sha256 FROM bda_document_snapshot WHERE document_id=? AND draft_revision=?",id,revision);
+        if(!existing.isEmpty()){if(hash.equals(existing.get(0).get("sha256")))return (String)existing.get(0).get("snapshot_id");bad("이 초안 번호의 입력 기준이 이미 고정되어 있습니다. 문서 초안을 저장해 개정을 올린 후 새 스냅샷을 만드세요.");}
+        String sid=FoundationService.id();db.update("INSERT INTO bda_document_snapshot(snapshot_id,document_id,draft_revision,payload_schema_version,content_json,sha256,created_by) VALUES(?,?,?,?,?,?,?)",sid,id,revision,schema,body,hash,actor);
+        foundation.audit(actor,"DOCUMENT_SNAPSHOT","STUDY_DOCUMENT",id,"초안 입력 스냅샷; sha256="+hash,reason);return sid;
+    }
+    /** Draft input as the snapshot would freeze it. freeze=false reads it for display without persisting a mapping snapshot. */
+    private TreeMap<String,Object> input(String actor,String id,Map<String,Object> d,boolean freeze){
+        String study=(String)d.get("study_id"),template=(String)d.get("template_id");
         var content=new TreeMap<String,Object>();var documentRecord=snapshotRow(d);if(d.get("analysis_assignment_set_id")==null)documentRecord.remove("analysis_assignment_set_id");
         var analysisCodes=new AnalysisCodeReadModel(db).document(id);int schema=analysisCodes.isEmpty()?2:3;
         content.put("schemaVersion",schema);content.put("purpose","DRAFT_INPUT_BASELINE");content.put("study",snapshotRow(study(actor,study)));content.put("document",documentRecord);
         if(!analysisCodes.isEmpty())content.put("analysisCodes",analysisCodes);
         content.put("organizations",studyOrganizations(actor,study));content.put("people",studyPeople(actor,study));content.put("template",snapshotRow(row("SELECT template_id,document_type,form_no,effective_date,template_revision,status,sha256,row_revision FROM bda_document_template WHERE template_id=?",template)));
-        content.put("mappingModel",mappings.freeze(actor,template));
+        if(freeze)content.put("mappingModel",mappings.freeze(actor,template));
         var resources=DocumentResources.freeze(db,id);if(!resources.isEmpty()){content.put("phase1Resources",resources);schema=4;content.put("schemaVersion",schema);}
         Object projectId=study(actor,study).get("project_id");if(projectId!=null){schema=5;content.put("schemaVersion",schema);content.put("workspace",snapshotRow(row("SELECT project_id,project_no,title,status,row_revision FROM bda_project WHERE project_id=?",projectId)));}
         if(study(actor,study).get("project17_id")!=null){content.put("project",ProjectRegistry.current(db,study(actor,study).get("project17_id").toString()));schema=7;content.put("schemaVersion",schema);}
@@ -165,13 +176,10 @@ public class DocumentService {
         if(rich){schema=8;content.put("schemaVersion",schema);content.put("richTextParserVersion",RichTextProgram.VERSION);}
         content.put("sectionStates",db.queryForList("SELECT section_id,state,row_revision FROM bda_section_data_state WHERE document_id=? ORDER BY section_id",id));
         content.put("releaseBlocks",List.of("템플릿 및 매핑 업무 승인 미완료","계산/단위/전처리 규칙 승인 및 검증 미완료","Word 생성·목차 갱신·페이지 비교 미완료"));
-        String body=json.writeValueAsString(content);if(rich){if(body.getBytes(StandardCharsets.UTF_8).length>4_000_000)bad("문안 포함 입력 기준은 UTF-8 4,000,000바이트 이하입니다.");}else bounded(body);String hash=DocxInspector.hash(body.getBytes(StandardCharsets.UTF_8));
-        // Snapshots also include shared study/master/binding inputs: same draft number alone is not enough.
-        var existing=db.queryForList("SELECT snapshot_id,sha256 FROM bda_document_snapshot WHERE document_id=? AND draft_revision=?",id,revision);
-        if(!existing.isEmpty()){if(hash.equals(existing.get(0).get("sha256")))return (String)existing.get(0).get("snapshot_id");bad("이 초안 번호의 입력 기준이 이미 고정되어 있습니다. 문서 초안을 저장해 개정을 올린 후 새 스냅샷을 만드세요.");}
-        String sid=FoundationService.id();db.update("INSERT INTO bda_document_snapshot(snapshot_id,document_id,draft_revision,payload_schema_version,content_json,sha256,created_by) VALUES(?,?,?,?,?,?,?)",sid,id,revision,schema,body,hash,actor);
-        foundation.audit(actor,"DOCUMENT_SNAPSHOT","STUDY_DOCUMENT",id,"초안 입력 스냅샷; sha256="+hash,reason);return sid;
+        return content;
     }
+    /** Current draft values for the writing screen; nothing is stored. */
+    public Map<String,Object> liveInput(String actor,String id){return input(actor,id,document(actor,id),false);}
     public List<Map<String,Object>> snapshots(String actor,String id){document(actor,id);return db.queryForList("SELECT snapshot_id,draft_revision,payload_schema_version,sha256,created_by,created_at FROM bda_document_snapshot WHERE document_id=? ORDER BY draft_revision DESC",id);}
     public String snapshotJson(String actor,String id,String sid){document(actor,id);var s=row("SELECT content_json,sha256 FROM bda_document_snapshot WHERE document_id=? AND snapshot_id=?",id,sid);String body=(String)s.get("content_json");if(!DocxInspector.hash(body.getBytes(StandardCharsets.UTF_8)).equals(s.get("sha256")))throw new IllegalStateException("스냅샷 무결성 검증 실패");return body;}
     public String mappingSnapshotJson(String actor,String id,String snapshot){var node=json.readTree(snapshotJson(actor,id,snapshot));if(!node.has("mappingModel"))bad("이전 입력 스냅샷에는 매핑 정의 스냅샷이 없습니다.");return mappings.content(node.path("mappingModel").path("mappingSnapshotId").asString());}
