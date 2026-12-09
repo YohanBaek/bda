@@ -61,3 +61,46 @@ G1의 핵심 기능(웹 업로드→자동 스캔, 관리자 4탭, 위치별 기
 3. 기본정보 탭에서 "표식 95위치 / 59종" 확인 → 매핑 항목 탭에서 ★ 추천 위치 확정 시연.
 
 **STOP** — 다음 작업은 사용자 확인 후 진행한다.
+
+---
+
+# G1 2차 — 57위치 원천 연결 (2026-12-09)
+
+- 승인 근거: 사용자 "다음 단계 개발 진행해줘" (2026-12-09). 업무·QA 승인이 아니다.
+- 순서 판단: 57위치의 원천이 모두 기존 테이블·입력 항목에 있어 G2 테이블 없이 연결 가능 → G1 잔여를 먼저 수행.
+
+## 변경
+
+| 변경 | 파일 |
+|---|---|
+| 검토된 원천 연결 규칙 37개(항목별 원천 경로·선택자·저장 컬럼·FK·허용 한글 별칭을 고정) | `document/TemplateSourceRules.java` (신규) |
+| 확정 검증: 규칙 항목은 메타데이터가 규칙과 정확히 같아야 하고, FK·컬럼 타입(TEXT/NUMBER)을 DB에서 확인 | `TemplateMappingReviewService.verify` |
+| 한글 별칭 표식을 규칙이 소유하면 그 항목에만 확정 가능(예: `$$표준품_CASNO$$`는 `material.analyte.cas_no`만) — 1차 보고의 별칭 약점을 규칙 대상 위치에 한해 차단 | 같은 파일 |
+| V48 migration: 누락 정의 5개 추가(없을 때만), 37개 정의에 원천 메타데이터 기록, 입력 항목 사전 새 revision 발행. 업무 데이터 변경·삭제 없음 | `db/migration/V48__template_source_rules.java` (신규) |
+| 실제 Word로 95위치 전부 확정 → SDT 작업본 컴파일(TEST_ONLY)까지 자동 테스트 | `TemplateG1DemoFlowTest` |
+
+## 연결 내역 (57위치)
+
+| 표식 | 연결 항목 | 원천 |
+|---|---|---|
+| 종 7 / 매질 10 | `project.species` / `project.matrix` | `bda_project.*_code_revision_id` → 코드 revision `output_ko` |
+| `output_en` 2 (항응고제·전처리법) | `method.anticoagulant` / `method.preparation_method` | 과제 분석조건 배정 → 코드 revision `output_en` (같은 표식이라 2개 추천, 담당자가 행 보고 선택) |
+| 문서번호 2·버전 2·상태 1 | `document.protocol_no/version_no/status` | `bda_study_document` |
+| 기관 주소·영문주소·전화·웹 | `facility.*` | 시험기관 `bda_organization` |
+| 표준품 10 / 내부표준품 10 | `material.analyte.*` / `material.istd.*` | 문서 물질 선택 `bda_document_resource` |
+| 내부표준물질 | `material.istd.display_name` | 같은 원천 |
+| 안정화제·정량·회귀선및가중치 | `phase1.stabilizer/quantification/regression` | 과제 입력값 `bda_study_field.value_text` |
+| 생체매질량 / 단위 | `phase1.assay_volume` / `phase1.assay_volume_unit` | `bda_study_field.value_decimal` / `unit_code`→`bda_unit.symbol` |
+| 농도단위 / 검량범위 / 품질관리시료 | `phase1.concentration_unit/calibration_display/qc_display` | 문서 농도 수준 `bda_document_concentration` |
+
+## 업무 확인 필요 (기술 연결만 됨)
+
+1. `$$회귀선및가중치$$` → 회귀선 항목 하나에 연결. 가중치(`phase1.weighting`)는 별도 항목이라 합쳐 출력되지 않음.
+2. `$$검량범위$$` → 검량 농도 **목록** 항목. "최저~최고" 범위 표시가 필요하면 출력 형식 추가 필요.
+3. `$$bda_study_document.status$$` → 상태 코드(DRAFT 등) 그대로. 표지 문구(Draft/Final 등) 변환 규칙 필요.
+4. `$$분석개시일$$` (1차 보고) — 답변 대기, 변경하지 않음.
+5. 위 연결은 "어디서 읽는가"의 검증이다. 실제 값 채움(G3 해석기)은 아직 아니다.
+
+## 시연 전 사용자 DB 작업 변경
+
+로컬 MariaDB를 **V48**까지 올려야 95위치 추천·컴파일이 된다(V47만이면 38위치). `scripts/Update-Database.ps1`로 적용. `TemplateReviewSetupMain`은 V47 고정이므로 사용하지 않는다.
