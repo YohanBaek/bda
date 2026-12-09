@@ -37,8 +37,77 @@ public class TemplateMappingReviewService {
         var result=new LinkedHashMap<String,Object>();result.put("template",t);result.put("summary",t.get("scan_summary_json")==null?Map.of():map(str(t.get("scan_summary_json"))));
         result.put("tab",tab);result.put("q",q);result.put("kind",kind);result.put("page",page);result.put("pages",pages);result.put("total",rows.size());result.put("rows",rows.subList(page*50,Math.min(rows.size(),page*50+50)));
         result.put("selectedOccurrence",selected);result.put("fields",fields);result.put("catalogRevisionId",catalog);
+        result.put("suggestedFieldIds",selectedSuggestions(t,template,selected,fields));
         result.put("compiles",db.queryForList("SELECT compile_id,compile_no,program_revision,compiler_version,source_hash,manifest_hash,word_hash,created_by,created_at FROM bda_word_program_compile WHERE template_id=? AND compiler_version=? ORDER BY compile_no DESC",template,TemplateV071SdtCompiler.VERSION));
         result.put("canWrite",canWrite(actor));result.put("canDownload",canDownload(actor));return result;
+    }
+
+    /**
+     * Catalog fields that pass the same server verification as {@link #confirm} for each location.
+     * This is a suggestion for the reviewer only; nothing is confirmed or stored.
+     */
+    public Map<String, List<String>> suggestions(String actor, String template) {
+        var t = template(actor, template, false, false);
+        var report = source(t);
+        var fields = catalogFields();
+        var result = new LinkedHashMap<String, List<String>>();
+        for (var occurrence : report.occurrences()) {
+            String occurrenceId = TemplateV071Inventory.digest(template + ":" + occurrence.id());
+            result.put(occurrenceId, matchingFields(fields, occurrence));
+        }
+        return result;
+    }
+
+    private List<String> selectedSuggestions(Map<String, Object> t, String template, Map<String, Object> selected,
+            List<Map<String, Object>> fields) {
+        if (selected.isEmpty() || fields.isEmpty()) {
+            return List.of();
+        }
+        try {
+            var occurrence = sourceOccurrence(source(t), template, selected);
+            return matchingFields(fields, occurrence);
+        } catch (ResponseStatusException e) {
+            return List.of();
+        }
+    }
+
+    private List<Map<String, Object>> catalogFields() {
+        var catalogs = db.queryForList("SELECT catalog_revision_id FROM bda_field_catalog_revision ORDER BY revision_no DESC LIMIT 1", String.class);
+        if (catalogs.isEmpty()) {
+            return List.of();
+        }
+        var fields = new ArrayList<Map<String, Object>>();
+        for (String raw : db.queryForList("SELECT snapshot_json FROM bda_field_catalog_entry WHERE catalog_revision_id=? ORDER BY field_key", String.class, catalogs.get(0))) {
+            fields.add(map(raw));
+        }
+        return fields;
+    }
+
+    private List<String> matchingFields(List<Map<String, Object>> fields, TemplateV071Inventory.Occurrence occurrence) {
+        var marker = TemplateMarkerSyntax.parse(occurrence.raw());
+        // A Korean alias marker carries no column, so only fields whose label names the same thing are suggested.
+        // Repeat cells are already pinned to one column by the collection selector check in verify().
+        boolean narrow = "ALIAS".equals(marker.mappingType()) && !"REPEAT_CELL".equals(occurrence.kind());
+        String alias = narrow ? labelKey(marker.mapping()) : "";
+        var matches = new ArrayList<String>();
+        for (var field : fields) {
+            String label = labelKey(str(field.get("label")));
+            if (!alias.isEmpty() && (label.isEmpty() || !(label.contains(alias) || alias.contains(label)))) {
+                continue;
+            }
+            try {
+                verify(field, occurrence);
+                matches.add(str(field.get("field_definition_id")));
+            } catch (ResponseStatusException e) {
+                // Not a verified source for this location; the reviewer can still search all fields.
+            }
+        }
+        return matches;
+    }
+
+    private static String labelKey(String text) {
+        String normalized = java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC);
+        return normalized.replaceAll("[\\s_·()\\[\\]/.-]", "").toLowerCase(Locale.ROOT);
     }
 
     @Transactional public Map<String,Object> confirm(String actor,String template,Map<String,String> form){
@@ -135,6 +204,8 @@ public class TemplateMappingReviewService {
         if("COLUMN".equals(marker.mappingType())&&!marker.sourceColumn().equals(path))bad("SOURCE_COLUMN_MISMATCH");
         if("REFERENCE".equals(marker.mappingType())){if(!marker.displayColumn().equals(path))bad("DISPLAY_COLUMN_MISMATCH");column(marker.sourceColumn(),false);String[] from=marker.sourceColumn().split("\\."),to=path.split("\\.");fk(from[0],from[1],to[0],to[1]);}
         if(!"REPEAT_CELL".equals(occurrence.kind())&&"COLLECTION_ITEM".equals(adapter))bad("COLLECTION_SELECTOR_INVALID");
+        // A repeat table cell takes one value per collection row, so a single scalar field can never fill it.
+        if("REPEAT_CELL".equals(occurrence.kind())&&!"COLLECTION_ITEM".equals(adapter))bad("COLLECTION_SELECTOR_INVALID");
         return new TreeMap<>(Map.of("verificationVersion","G12_SCHEMA_ADAPTER_1","sourceColumn",marker.sourceColumn(),"displayColumn",path,"physicalStorageColumn",actualPath,"fieldId",f.get("field_definition_id"),"fieldKey",key,"readAdapterId",adapter,"selector",new TreeMap<>(selector),"cardinalityPolicy",adapter.equals("COLLECTION_ITEM")?"ORDERED_COLLECTION":"SINGLE_REQUIRED_AT_RESOLVE","technicalOnly",true));
     }
     private void column(String path,boolean date){String[] bits=path.split("\\.",-1);if(bits.length!=2||!bits[0].matches("[a-z][a-z0-9_]*")||!bits[1].matches("[a-z][a-z0-9_]*"))bad("SOURCE_COLUMN_INVALID");Integer type=db.execute((ConnectionCallback<Integer>)c->{try(var r=c.getMetaData().getColumns(c.getCatalog(),c.getSchema(),bits[0],bits[1])){while(r.next())if(bits[0].equalsIgnoreCase(r.getString("TABLE_NAME"))&&bits[1].equalsIgnoreCase(r.getString("COLUMN_NAME"))&&sameNamespace(c.getSchema(),r.getString("TABLE_SCHEM"))&&sameNamespace(c.getCatalog(),r.getString("TABLE_CAT")))return r.getInt("DATA_TYPE");}return null;});if(type==null)bad("SOURCE_COLUMN_NOT_FOUND");if(date?type!=Types.DATE:!Set.of(Types.CHAR,Types.VARCHAR,Types.LONGVARCHAR,Types.NCHAR,Types.NVARCHAR,Types.LONGNVARCHAR,Types.CLOB,Types.NCLOB).contains(type))bad("SOURCE_JDBC_TYPE_MISMATCH");}
