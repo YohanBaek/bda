@@ -1,0 +1,212 @@
+package com.ibc.bda;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import com.ibc.bda.document.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.*;
+import org.flywaydb.core.Flyway;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.web.servlet.MockMvc;
+
+/** G3: the real baseline Word, fully confirmed and compiled, filled from one synthetic study snapshot. */
+@SpringBootTest(properties = {
+        "spring.datasource.url=jdbc:h2:mem:g3_render;MODE=MariaDB;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1",
+        "spring.datasource.username=sa",
+        "spring.datasource.password=g3-render-test",
+        "spring.datasource.driver-class-name=org.h2.Driver",
+        "spring.datasource.hikari.connection-init-sql=SET TIME ZONE 'UTC'"})
+@ActiveProfiles("test")
+@AutoConfigureMockMvc
+class TemplateG3RenderTest {
+
+    static final String URL = "jdbc:h2:mem:g3_render;MODE=MariaDB;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1";
+
+    @Autowired JdbcTemplate db;
+    @Autowired MockMvc mvc;
+    @Autowired DocumentService docs;
+    @Autowired ProjectRegistry projects;
+    @Autowired AnalysisCodeManagementService codes;
+    @Autowired StudyCollections collections;
+    @Autowired ResourceCatalog masters;
+    @Autowired TemplateMappingReviewService reviews;
+    @Autowired TemplateV071OutputService outputs;
+    @Autowired TemplateV071Inventory inventory;
+
+    String document;
+
+    @Test
+    void confirmedBaselineIsFilledFromOneSyntheticSnapshot() throws Exception {
+        String path = System.getenv("BDA_TEST_TEMPLATE");
+        assumeTrue(path != null && !path.isBlank(), "BDA_TEST_TEMPLATE is not set");
+        byte[] original = Files.readAllBytes(Path.of(path));
+        var flyway = Flyway.configure().dataSource(URL, "sa", "g3-render-test").cleanDisabled(false).load();
+        flyway.clean();
+        flyway.migrate();
+        users();
+        String template = upload(original);
+        String compileId = confirmAndCompile(template, original);
+        String study = project();
+        document = docs.saveDocument("author", study, Map.of("templateId", template, "protocolNo", "G3-SYN-P001", "versionNo", "1"));
+        reagentsAndEquipment();
+        long revision = db.queryForObject("SELECT draft_revision FROM bda_study_document WHERE document_id=?", Long.class, document);
+        String snapshot = docs.snapshot("author", document, revision, "");
+        var rendered = outputs.renderTestOnly("admin", template, compileId, document, snapshot);
+        Path out = Path.of("build", "g3");
+        Files.createDirectories(out);
+        Files.write(out.resolve("G3_render_TEST_ONLY.docx"), rendered.content());
+        Files.writeString(out.resolve("g3-cells.txt"), report(rendered), StandardCharsets.UTF_8);
+        String body = text(rendered.content());
+        assertEquals(0, count(body, "$$"), "no scalar marker remains");
+        assertEquals(0, count(body, "{%"), "no repeat marker remains");
+        assertTrue(body.contains("G3-SYN-001"), "study number is filled");
+        assertTrue(body.contains("합성 분석물질"), "analyte name is filled");
+        assertTrue(body.contains("합성시험기관"), "facility name is filled");
+        for (var table : rendered.tables()) assertEquals(table.snapshotRows(), table.renderedRows(), table.role());
+    }
+
+    private void users() {
+        for (String id : List.of("admin", "author")) {
+            db.update("INSERT INTO users(user_id,password,user_name,email,must_change_password) VALUES(?,'unused',?,?,FALSE)", id, id.equals("admin") ? "합성관리자" : "합성작성자", id + "@example.test");
+            db.update("INSERT INTO user_system_roles VALUES(?,?)", id, id.equals("admin") ? "SYSTEM_ADMIN" : "USER");
+        }
+        for (String action : List.of("VIEW", "WRITE")) db.update("INSERT INTO user_menu_action_permissions VALUES('author','studies',?)", action);
+    }
+
+    private String upload(byte[] original) throws Exception {
+        var file = new MockMultipartFile("file", "BDA_MVP_Template_v0.7.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", original);
+        mvc.perform(multipart("/admin/document-templates/register")
+                        .file(file)
+                        .param("documentType", "METHOD_VALIDATION_PROTOCOL")
+                        .param("formNo", "BPF/ANA/D/023_05")
+                        .param("effectiveDate", "2026-04-30")
+                        .param("templateRevision", "1")
+                        .with(user("admin"))
+                        .with(csrf()))
+                .andExpect(status().is3xxRedirection());
+        return db.queryForObject("SELECT template_id FROM bda_document_template", String.class);
+    }
+
+    /** Takes the first verified suggestion; the two shared output_en markers take their rows' own fields. */
+    private String confirmAndCompile(String template, byte[] original) {
+        String catalog = db.queryForObject("SELECT catalog_revision_id FROM bda_field_catalog_revision ORDER BY revision_no DESC LIMIT 1", String.class);
+        var suggestions = reviews.suggestions("admin", template);
+        int sharedIndex = 0;
+        var sharedOrder = List.of("method.anticoagulant", "method.preparation_method");
+        for (var source : inventory.inspect(original).occurrences()) {
+            String occurrence = DocxInspector.hash((template + ":" + source.id()).getBytes(StandardCharsets.UTF_8));
+            String field = suggestions.get(occurrence).get(0);
+            if (source.raw().contains("output_en")) field = StableFieldIdentity.id(sharedOrder.get(sharedIndex++));
+            var form = new HashMap<String, String>();
+            form.put("occurrenceId", occurrence);
+            form.put("fieldId", field);
+            form.put("catalogRevisionId", catalog);
+            form.put("revision", "0");
+            form.put("reason", "G3 합성 확정");
+            reviews.confirm("admin", template, form);
+        }
+        long revision = db.queryForObject("SELECT row_revision FROM bda_document_template WHERE template_id=?", Long.class, template);
+        return reviews.compile("admin", template, revision, "G3 합성 작업본").get("compile_id").toString();
+    }
+
+    private String project() {
+        String species = code("SPECIES", "랫드", "rat");
+        String matrix = code("MATRIX", "혈장", "plasma");
+        var facility = new HashMap<String, String>();
+        facility.put("organizationType", "B");
+        facility.put("codeNumber", "001");
+        facility.put("nameKo", "합성시험기관");
+        facility.put("nameEn", "Synthetic Test Facility");
+        facility.put("address", "합성시 합성로 1");
+        facility.put("addressEn", "1 Synthetic-ro, Synthetic City");
+        facility.put("phone", "000-0000-0000");
+        facility.put("website", "https://www.example.test");
+        facility.put("active", "true");
+        String facilityId = docs.saveOrganization("admin", facility);
+        var form = new HashMap<String, String>();
+        form.put("projectType", "MV");
+        form.put("studyNo", "G3-SYN-001");
+        form.put("title", "G3 합성 과제");
+        form.put("speciesRevision", species);
+        form.put("matrixRevision", matrix);
+        form.put("analyteName", "합성 분석물질");
+        form.put("facility", facilityId);
+        form.put("ANALYSIS_DIRECTOR", "admin");
+        form.put("ANALYST", "author");
+        form.put("schedule_ANALYSIS_START_plannedDate", "2026-01-05");
+        form.put("schedule_ANALYSIS_END_plannedDate", "2026-02-20");
+        String project = projects.save("author", "", form);
+        return db.queryForObject("SELECT study_id FROM bda_study WHERE project17_id=?", String.class, project);
+    }
+
+    private String code(String key, String ko, String en) {
+        String group = UUID.randomUUID().toString();
+        db.update("INSERT INTO bda_analysis_code_group(group_id,group_key,name_ko,source_hash,test_only) VALUES(?,?,?,'synthetic',FALSE)", group, key, key);
+        return codes.saveItem("admin", Map.of("groupId", group, "itemKey", "value", "labelKo", ko, "labelEn", en, "outputKo", ko, "outputEn", en));
+    }
+
+    private void reagentsAndEquipment() {
+        add("REAGENT", master("R1", "REAGENT", "합성 시약 A", "≥99.0%", "합성제조사", "", ""), 1);
+        add("REAGENT", master("R2", "REAGENT", "합성 시약 B", "HPLC grade", "합성제조사", "", ""), 2);
+        add("EQUIPMENT", master("E1", "EQUIPMENT", "합성 LC", "", "합성기기사", "SYN-LC-1", "Korea"), 1);
+    }
+
+    private String master(String key, String role, String name, String specification, String manufacturer, String model, String country) {
+        var form = new HashMap<String, String>(Map.of("key", key, "kind", role, "name_ko", name, "name_en", name, "manufacturer", manufacturer));
+        if (role.equals("REAGENT")) {
+            form.put("cas_no", "000-00-0");
+            form.put("specification", specification);
+        } else {
+            form.put("equipment_type", name);
+            form.put("model", model);
+            form.put("country", country);
+        }
+        return masters.save("admin", form);
+    }
+
+    private void add(String role, String master, int order) {
+        long revision = db.queryForObject("SELECT draft_revision FROM bda_study_document WHERE document_id=?", Long.class, document);
+        String set = collections.page("author", document, role, "", "").get("setRevision").toString();
+        var form = new HashMap<String, String>(Map.of("choice", master + ":", "displayOrder", Integer.toString(order), "include", "true", "revision", Long.toString(revision), "setRevision", set));
+        collections.save("author", document, role, form);
+    }
+
+    private static String report(TemplateV071WordRenderer.Rendered rendered) {
+        var out = new StringBuilder();
+        var counts = new TreeMap<String, Integer>();
+        for (var cell : rendered.cells()) counts.merge(cell.state(), 1, Integer::sum);
+        out.append("states=").append(counts).append('\n');
+        for (var table : rendered.tables()) out.append("table ").append(table.role()).append(" snapshot=").append(table.snapshotRows()).append(" rendered=").append(table.renderedRows()).append('\n');
+        for (var cell : rendered.cells()) out.append(cell.state()).append('\t').append(cell.fieldKey()).append('\t').append(cell.adapter()).append('\t').append(cell.text()).append('\t').append(cell.message()).append('\n');
+        return out.toString();
+    }
+
+    private static String text(byte[] docx) throws Exception {
+        var parts = AnalysisConditionTest.unzip(docx);
+        var all = new StringBuilder();
+        for (var part : parts.entrySet()) {
+            if (part.getKey().matches("word/(document|header[0-9]*|footer[0-9]*)\\.xml")) all.append(new String(part.getValue(), StandardCharsets.UTF_8).replaceAll("<[^>]+>", ""));
+        }
+        return all.toString();
+    }
+
+    private static int count(String text, String token) {
+        int n = 0;
+        for (int i = text.indexOf(token); i >= 0; i = text.indexOf(token, i + 1)) n++;
+        return n;
+    }
+}

@@ -171,6 +171,13 @@ public class TemplateMappingReviewService {
         audit.record(actor,"TEMPLATE_COMPILE_DOWNLOAD",template,null,null,null,null,Map.of(),Map.of("compileId",compileId,"manifest",manifest,"sha256",manifest?row.get("manifest_hash"):row.get("word_hash")),"시험용 작업본 다운로드",List.of());
         return Map.of("content",manifest?str(row.get("manifest_json")).getBytes(StandardCharsets.UTF_8):(byte[])row.get("content"),"filename",manifest?"sdt-manifest.json":"template-compiled-TEST_ONLY.docx","mime",manifest?"application/json":"application/vnd.openxmlformats-officedocument.wordprocessingml.document","state",data.get("outputMode"));
     }
+    /** A verified TEST_ONLY working copy and its manifest, for the test render only. */
+    public record CompiledCopy(byte[] content,Map<String,Object> manifest){}
+    public CompiledCopy compiled(String actor,String template,String compileId){
+        template(actor,template,false,false);
+        var row=verifiedCompile(template,compileId);
+        return new CompiledCopy((byte[])row.get("content"),map(str(row.get("manifest_json"))));
+    }
     private Map<String,Object> verifiedCompile(String template,String id){
         var rows=db.queryForList("SELECT c.*,s.content,s.sha256 storage_hash FROM bda_word_program_compile c JOIN bda_storage_object s ON s.object_id=c.word_object_id WHERE c.template_id=? AND c.compile_id=? AND c.compiler_version=?",template,id,TemplateV071SdtCompiler.VERSION);if(rows.size()!=1)notFound();var r=rows.get(0);
         if(!hash(str(r.get("manifest_json"))).equals(r.get("manifest_hash"))||!DocxInspector.hash((byte[])r.get("content")).equals(r.get("word_hash"))||!Objects.equals(r.get("word_hash"),r.get("storage_hash")))bad("TEMPLATE_COMPILE_HASH_MISMATCH");
