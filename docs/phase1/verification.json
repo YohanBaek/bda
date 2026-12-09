@@ -1,0 +1,32 @@
+{
+  "fullJavaTests": {
+    "tests": 161,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "finalTargetedTests": {
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "nodeTests": 8,
+  "eclipseMatchingFiles": 195,
+  "eclipseMismatches": [],
+  "schemaVersion": 20,
+  "templateRevision": 2,
+  "templateHash": "7bd6a982a9515556af0e6bfab8ab9a783ebe50fbe90dba356a14fa168dbd9a66",
+  "sourceBodyTables": 26,
+  "phaseBodyTables": 9,
+  "phaseCommentProposals": 21,
+  "phaseComments": 21,
+  "totalComments": 44,
+  "markers": 118,
+  "phaseMarkers": 113,
+  "mariadbGuards": 9,
+  "mariadbDirectSqlGuardsPassed": 7,
+  "applicationRestarted": false,
+  "liveUiChecked": false,
+  "applicationLocalChanged": false
+}

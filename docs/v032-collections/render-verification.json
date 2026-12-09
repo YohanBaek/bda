@@ -1,0 +1,42 @@
+{
+  "dateKst": "2026-12-04",
+  "renderer": "Microsoft Word, hidden/read-only, links and macros disabled",
+  "totalPages": 4,
+  "allPagesVisuallyInspected": true,
+  "tableValuesMatchFixtures": true,
+  "clippingOverlapOrMissingGlyphsObserved": false,
+  "checks": [
+    {
+      "file": "IMAGE_5_REAGENTS_2_EQUIPMENT_TEST_ONLY.docx",
+      "sha256": "88c3a8b17d668082504a88c004020c6a895910b18fd8e55a066003e63c87a059",
+      "reagentRows": 5,
+      "equipmentRows": 2,
+      "cellsMatch": true,
+      "boundaryBordersVerified": true
+    },
+    {
+      "file": "REFERENCE_4_REAGENTS_2_EQUIPMENT_TEST_ONLY.docx",
+      "sha256": "f9e1bcb5cee8b8e304920a1658e81c133e5445cb2224931ff6ee05c0640cda80",
+      "reagentRows": 4,
+      "equipmentRows": 2,
+      "cellsMatch": true,
+      "boundaryBordersVerified": true
+    },
+    {
+      "file": "EMPTY_COLLECTIONS_TEST_ONLY.docx",
+      "sha256": "5ff2f36235a0ffa3c50d51f844b3548c5e655292f894e29d89f99f264a81f48b",
+      "reagentRows": 0,
+      "equipmentRows": 0,
+      "cellsMatch": true,
+      "boundaryBordersVerified": true
+    }
+  ],
+  "pages": {
+    "BPF-ANA-D-023_05_v032_COLLECTION_TEST_ONLY.pdf": 1,
+    "EMPTY_COLLECTIONS_TEST_ONLY.pdf": 1,
+    "IMAGE_5_REAGENTS_2_EQUIPMENT_TEST_ONLY.pdf": 1,
+    "REFERENCE_4_REAGENTS_2_EQUIPMENT_TEST_ONLY.pdf": 1
+  },
+  "serverRestarted": false,
+  "browserChecked": false
+}

@@ -1,0 +1,199 @@
+{
+  "date": "2026-12-01",
+  "baseline": "v0.16",
+  "increment": "Report typed result inventory, explicit validation and TEST_ONLY confirmation/apply; actual SDT check and partial TEST_ONLY Word output",
+  "javaFullRegression": {
+    "tests": 285,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "resultTestsAfterHardening": {
+    "tests": 26,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "finalWordRecheck": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "testCountNote": "285 full regression tests included 24 result tests; the expanded 26 result tests and final 2 Word checks passed separately (287 unique tests).",
+  "javaScriptTestsPassed": 24,
+  "schemaVersion": 30,
+  "oldTablesPreserved": 110,
+  "oldRowsChecked": 3918,
+  "originalTemplatesPreserved": 5,
+  "actualReadOnlyChecks": 13,
+  "newBusinessTables": 8,
+  "immutableEvidenceTriggers": 16,
+  "reportCanonicalFields": 18,
+  "businessFileDatasetMappingOrOutputSeeded": false,
+  "oldDraftSnapshotOwnershipMasterOrCodeRowsChangedByMigration": false,
+  "eclipseAndJarMatchingFiles": 299,
+  "legacySyntheticWordBytesUnchanged": {
+    "working": "3f537cf4c742505a659b3fbeb6ee59112c6b20aaec003ab009a58672be58cd2c",
+    "FULL": "b2eeda5e5c4b685ccdd68cef050d9efb51554270edf61fc863d98f550d8dd959",
+    "PARTIAL": "4f9e0bb886a853ca2826e1a124d628210b83a2b6d79c9d9a148e19d03ee307ef"
+  },
+  "actualWorkbookInspection": {
+    "formulaCount": 1032,
+    "registeredInDatabase": false,
+    "fileHash": "95efee6fdfd77178fa656e3395d5be9721b9498184e878f9dcbc35410f707202",
+    "sheets": [
+      {
+        "name": "Study Information",
+        "cols": 3,
+        "rows": 28
+      },
+      {
+        "name": "검량선 농도",
+        "cols": 15,
+        "rows": 29
+      },
+      {
+        "name": "검량선 농도 PV",
+        "cols": 15,
+        "rows": 26
+      },
+      {
+        "name": "QC 농도",
+        "cols": 10,
+        "rows": 24
+      },
+      {
+        "name": "A&P",
+        "cols": 9,
+        "rows": 42
+      },
+      {
+        "name": "A&P PV",
+        "cols": 9,
+        "rows": 42
+      },
+      {
+        "name": "SE",
+        "cols": 6,
+        "rows": 20
+      },
+      {
+        "name": "CO",
+        "cols": 8,
+        "rows": 26
+      },
+      {
+        "name": "SP",
+        "cols": 6,
+        "rows": 14
+      },
+      {
+        "name": "ME",
+        "cols": 17,
+        "rows": 83
+      },
+      {
+        "name": "REI",
+        "cols": 13,
+        "rows": 17
+      },
+      {
+        "name": "ExREC",
+        "cols": 11,
+        "rows": 14
+      },
+      {
+        "name": "ST",
+        "cols": 8,
+        "rows": 31
+      },
+      {
+        "name": "AS",
+        "cols": 8,
+        "rows": 31
+      },
+      {
+        "name": "PS",
+        "cols": 8,
+        "rows": 31
+      },
+      {
+        "name": "DI",
+        "cols": 7,
+        "rows": 18
+      },
+      {
+        "name": "WB",
+        "cols": 13,
+        "rows": 30
+      },
+      {
+        "name": "BS",
+        "cols": 7,
+        "rows": 13
+      },
+      {
+        "name": "FT",
+        "cols": 8,
+        "rows": 30
+      },
+      {
+        "name": "CDE",
+        "cols": 13,
+        "rows": 20
+      },
+      {
+        "name": "LT",
+        "cols": 8,
+        "rows": 30
+      },
+      {
+        "name": "LT -20",
+        "cols": 8,
+        "rows": 30
+      },
+      {
+        "name": "LT -80",
+        "cols": 8,
+        "rows": 30
+      },
+      {
+        "name": "STOCK",
+        "cols": 10,
+        "rows": 30
+      },
+      {
+        "name": "WORK_LLOQ",
+        "cols": 7,
+        "rows": 30
+      },
+      {
+        "name": "WORK_ULOQ",
+        "cols": 7,
+        "rows": 30
+      }
+    ],
+    "formulasEvaluated": false,
+    "parserVersion": "RESULT_TYPED_CELLS_v1_POI6",
+    "sheetCount": 26
+  },
+  "syntheticWordStructureVerified": true,
+  "renderedPagesVerified": false,
+  "renderUnavailableReason": "BUNDLED_LIBREOFFICE_UNAVAILABLE",
+  "localConfigEdited": false,
+  "applicationRestarted": false,
+  "liveUiChecked": false,
+  "externalEmailSent": false,
+  "operationalApprovalReleaseAllowed": false,
+  "gUxP1": "NOT_PASSED",
+  "gMvDone": "NOT_PASSED",
+  "saWorkspaceDecision": "DEFERRED",
+  "limits": [
+    "Explicit observation or literal single-cell profiles only; no formula execution, rounding or automatic unit conversion",
+    "2MB source, 4MB expanded cell text, 2000 checked rows, 200 Word output rows; overflow blocks without silent truncation",
+    "Original MVR remains QUARANTINED; safe SDT template version required for output",
+    "TEST_ONLY source confirmation is not official result approval; statistical acceptance, whole-document rendering and mapping-set approval remain"
+  ],
+  "next": "Official approval evidence/legacy QA adapters, approved 26-sheet extraction and calculation profiles, safe whole MVR mapping and full document verification"
+}

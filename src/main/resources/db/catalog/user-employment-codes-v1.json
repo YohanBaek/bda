@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "groups": [
+    {"group": "USER_DEPARTMENT", "name": "사용자 부서", "items": [
+      {"value": "ANALYSIS_BUSINESS", "name": "분석사업실"}
+    ]},
+    {"group": "USER_POSITION", "name": "사용자 직책", "items": [
+      {"value": "TEAM_MEMBER", "name": "팀원"},
+      {"value": "TEAM_LEADER", "name": "팀장"},
+      {"value": "HEADQUARTERS_HEAD", "name": "본부장"},
+      {"value": "CEO", "name": "대표이사"}
+    ]},
+    {"group": "USER_GRADE", "name": "사용자 직급", "items": [
+      {"value": "STAFF", "name": "사원"},
+      {"value": "SENIOR_STAFF", "name": "주임"},
+      {"value": "ASSISTANT_MANAGER", "name": "대리"},
+      {"value": "MANAGER", "name": "과장"},
+      {"value": "DEPUTY_GENERAL_MANAGER", "name": "차장"},
+      {"value": "GENERAL_MANAGER", "name": "부장"},
+      {"value": "DIRECTOR", "name": "이사"},
+      {"value": "MANAGING_DIRECTOR", "name": "상무"},
+      {"value": "EXECUTIVE_DIRECTOR", "name": "전무"},
+      {"value": "VICE_PRESIDENT", "name": "부사장"},
+      {"value": "PRESIDENT", "name": "사장"}
+    ]}
+  ]
+}

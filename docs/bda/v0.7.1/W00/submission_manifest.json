@@ -1,0 +1,142 @@
+{
+  "baseline": "BDA v0.7.1 W00 ONLY",
+  "baseline_hash": "71e73a400a4c7620e2415393656495430617b8ff9d59d5de8ce1c9f67d510d82",
+  "template_hash": "a8e50b4596a1a42543e555a9b97c232e19d0ece273c060e7df0734b663a27473",
+  "source_revision": "SRC_SHA256:a73f854fd4fec6300894184e8c28db6f4843d6ede834b11ba02750005a30fdd5",
+  "generated_utc": "2026-12-08T01:59:39.476121+00:00",
+  "artifact_delivery_state": "REVIEW_READY",
+  "w00_gate_state": "HOLD",
+  "g1_state": "NOT_STARTED",
+  "human_approval_record": "NOT_PROVIDED",
+  "stop": true,
+  "db_connected": false,
+  "artifact_validation": "24 PASS / 0 FAIL; static artifact checks only",
+  "files": [
+    {
+      "path": "W00_report.md",
+      "sha256": "2b24b6c1c93e653535b03050ad5c7733f4f216f9dbab41d3394158482e2da252",
+      "byte_size": 17556
+    },
+    {
+      "path": "ac_gate_map_and_verification_plan.md",
+      "sha256": "7712d5d99d57eed15abbf216cc68588118a2ce43d79c4355f8ec2ae262b00367",
+      "byte_size": 302737
+    },
+    {
+      "path": "ac_plan.csv",
+      "sha256": "cedeae9d948ec158233b1fb087454583a2f0528098dbaeaf11ef925d7eac0b4e",
+      "byte_size": 224198
+    },
+    {
+      "path": "ac_results.csv",
+      "sha256": "732723d2ee3496e806be58065e7892820da1d0d544d3334f7fdd73f2939e8b61",
+      "byte_size": 73711
+    },
+    {
+      "path": "ac_summary.json",
+      "sha256": "b0951f302d1f178782eb228fca744a2dabb36e7698c6159e79f3c45c6e2b96fe",
+      "byte_size": 543
+    },
+    {
+      "path": "api_reuse_plan.md",
+      "sha256": "75c0d09ee39925159b1e703c381b26b5e16f9e5403686d5a970ab06d96d1168e",
+      "byte_size": 4388
+    },
+    {
+      "path": "approval_request.md",
+      "sha256": "d608d603a9449c9c1e891097f028b6151c1392817531c3818dc4e08d1e259b87",
+      "byte_size": 4329
+    },
+    {
+      "path": "artifact_validation.json",
+      "sha256": "07639f49d4cd419922a38b617e8ec7e67f649b0ac977699a0a64d131f27c0b0c",
+      "byte_size": 4137
+    },
+    {
+      "path": "change_targets.csv",
+      "sha256": "f1daa8e187c814dbc17bed37c309cf5197495f5ac8d8f43c074c9321a1fa7b68",
+      "byte_size": 18052
+    },
+    {
+      "path": "db_access_review.json",
+      "sha256": "701458b3d13d5700c1780ba91a63fc337d4585ea13f7a954e617485e2ef9b26c",
+      "byte_size": 458
+    },
+    {
+      "path": "db_change_proposal.md",
+      "sha256": "51b8e48923ee87e402c03a1b8e46c2f3ad29dc24084d104267c0c63970e2182d",
+      "byte_size": 14801
+    },
+    {
+      "path": "evidence_index.md",
+      "sha256": "033f019dd88509b50701d5670af36f15a7605b6541dc3bec13f7e52cd3c7f4ba",
+      "byte_size": 3716
+    },
+    {
+      "path": "handoff.md",
+      "sha256": "7e7843fbcf78cdc376b8f9378cd99083221bbc52cfa6b46d6f8d4ea5fe65949f",
+      "byte_size": 5572
+    },
+    {
+      "path": "preservation_after.json",
+      "sha256": "c86d6e659c68f07c9465aa862b6f144ef7a8c4d4abbd23a3aa5edf29d90e3581",
+      "byte_size": 1282
+    },
+    {
+      "path": "preservation_before.json",
+      "sha256": "64ce80778086699a1498a8dae738be587556138fb2a854f33a7ea2f3ae54820c",
+      "byte_size": 51050
+    },
+    {
+      "path": "requirements_index.json",
+      "sha256": "5902079eddce273478d1bb791702cc5469751907c1a70f372b0fc1cd43973396",
+      "byte_size": 62748
+    },
+    {
+      "path": "scope_reset_proposal.md",
+      "sha256": "e8b1d30adc5f958a57c87dc4c4e787c6376674b7aa51dc13eb63c0712c4db929",
+      "byte_size": 3461
+    },
+    {
+      "path": "source_schema_crosswalk.csv",
+      "sha256": "185ab22effa7dd08a4513fb7ed3d90673dc068cd2eece9be8e1d38b71507eb65",
+      "byte_size": 95244
+    },
+    {
+      "path": "technical_inventory.json",
+      "sha256": "d50c2b850eea1f8ad0211567def546aa13e5560b2cfeee0ace207c10f8a0d3e8",
+      "byte_size": 222888
+    },
+    {
+      "path": "template_findings_inventory.csv",
+      "sha256": "03a5a4ab3ce94337dcd930b8c7b0ce2c963577a69875ac5245be5865c9d9b1cd",
+      "byte_size": 333681
+    },
+    {
+      "path": "template_inventory_summary.json",
+      "sha256": "22604255e90654cf99e46a10de0f47b81ddc6bda519dce610f11c0e975eebd61",
+      "byte_size": 4311
+    },
+    {
+      "path": "template_mapping_candidates.csv",
+      "sha256": "aafd51089c7a19fbe83f20872172af2afa5d0a0691bb4ec94cc84f67b4ef9cfb",
+      "byte_size": 30326
+    },
+    {
+      "path": "template_mapping_review.md",
+      "sha256": "32267b832626842d04817ec4673abd63be2b25796f2e0c232f826bf1c2dd76eb",
+      "byte_size": 7893
+    },
+    {
+      "path": "template_sdt_metadata.json",
+      "sha256": "270617583416ef35367519a4247ff711de9f1ba5d19a684e5d840dd992e1123f",
+      "byte_size": 11655
+    },
+    {
+      "path": "ui_permission_review.md",
+      "sha256": "05c693eab465363e4e055bef14c64571ea3eefca933b05d3543e839e09ec0c16",
+      "byte_size": 5403
+    }
+  ],
+  "self_hash_note": "Manifest excludes itself. Controlled human approval must also record SHA-256 of this manifest."
+}

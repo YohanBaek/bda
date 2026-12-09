@@ -1,0 +1,8 @@
+{
+  "removedAuditEvents" : 3,
+  "backupCreated" : false,
+  "dateKst" : "2026-12-03",
+  "scope" : "ORPHANED_DOCUMENT_SCHEMA_AUDIT_FROM_PRIOR_DEVELOPMENT",
+  "removedAuditDetails" : 1,
+  "recoveryFilesCreated" : false
+}

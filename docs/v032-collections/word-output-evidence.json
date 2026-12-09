@@ -1,0 +1,414 @@
+[ {
+  "report" : {
+    "bindings" : [ {
+      "bindingId" : "5f4a829d-1c7a-4f48-b4de-b6db4382519c",
+      "bindingKey" : "BDA_5f4a829d1c7a4f48b4deb6db4382519c",
+      "collection" : {
+        "snapshotRows" : 5,
+        "renderedRows" : 5,
+        "sourceCollection" : "study.reagent_usages",
+        "rows" : [ {
+          "row_revision" : 0,
+          "cells" : [ "Acetic acid", "64-19-7", "≥99.0%", "Sigma-Aldrich" ],
+          "use_id" : "76eded39-c7d0-38ad-a325-9c3756ab9979"
+        }, {
+          "row_revision" : 0,
+          "cells" : [ "Acetonitrile", "75-05-8", "≥99.9%", "Burdick & Jackson" ],
+          "use_id" : "96cfa44f-45b6-3249-8c98-a71341e84182"
+        }, {
+          "row_revision" : 0,
+          "cells" : [ "Deionized water", "-", "-", "Merck Millipore" ],
+          "use_id" : "834c6129-0b31-3b7b-9f95-33ca705630f9"
+        }, {
+          "row_revision" : 0,
+          "cells" : [ "Formic acid", "64-18-6", "≥99.0%", "DAEJUNG" ],
+          "use_id" : "257acbff-a98b-3823-a4f3-ddeccf8dbc3b"
+        }, {
+          "row_revision" : 0,
+          "cells" : [ "Methanol", "67-56-1", "≥99.9%", "Burdick & Jackson" ],
+          "use_id" : "c7c2e5a3-4656-3be2-a4ef-04c7784f5bdf"
+        } ],
+        "mappedColumns" : 4,
+        "blockKey" : "MVP.BLK.REAGENT_TABLE"
+      },
+      "fieldKey" : "",
+      "fieldLabel" : "시약 반복 목록",
+      "message" : "출력 가능",
+      "scope" : "BODY",
+      "status" : "READY"
+    }, {
+      "bindingId" : "e99391d1-eefc-4a2f-b9a0-d66fae8baa0c",
+      "bindingKey" : "BDA_e99391d1eefc4a2fb9a0d66fae8baa0c",
+      "collection" : {
+        "snapshotRows" : 2,
+        "renderedRows" : 2,
+        "sourceCollection" : "study.equipment_usages",
+        "rows" : [ {
+          "row_revision" : 0,
+          "cells" : [ "LC", "- LC-40", "-", "Japan" ],
+          "use_id" : "ffb70e59-aa9a-33eb-be54-594098586583"
+        }, {
+          "row_revision" : 0,
+          "cells" : [ "MS/MS", "TQ5500+(2)", "-", "USA" ],
+          "use_id" : "94fd0f06-90d0-3719-8685-fbe54842dd8d"
+        } ],
+        "mappedColumns" : 4,
+        "blockKey" : "MVP.BLK.EQUIPMENT_TABLE"
+      },
+      "fieldKey" : "",
+      "fieldLabel" : "기기 반복 목록",
+      "message" : "출력 가능",
+      "scope" : "BODY",
+      "status" : "READY"
+    } ],
+    "blockIssues" : [ ],
+    "businessApproved" : false,
+    "compileId" : "992a9dd5-342d-4e35-aea6-0de5f6a97ef9",
+    "compiledHash" : "7f882e31f9bec9fe3d12e783b3d8cddaa9ca69d55b6292c895dc1a4aa61cf849",
+    "conditionErrors" : 0,
+    "conditions" : [ ],
+    "deferredDirectives" : [ ],
+    "engineVersion" : "MVP_COLLECTION_OUTPUT_V5",
+    "executionPolicy" : "MVP_COLLECTION_032",
+    "hasIssues" : true,
+    "markerIssues" : [ {
+      "kind" : "FIELD",
+      "rowIndex" : -1,
+      "inPhase" : true,
+      "source" : "word/footer1.xml#node/1",
+      "tableIndex" : -1,
+      "message" : "예시 문구·비정식 표식 · 정규화/역할 확인 필요",
+      "section" : "바닥글",
+      "raw" : "$$BPF/ANA/D/023_05$$",
+      "status" : "NORMALIZATION_REQUIRED"
+    }, {
+      "kind" : "FIELD",
+      "rowIndex" : -1,
+      "inPhase" : true,
+      "source" : "word/footer1.xml#node/1",
+      "tableIndex" : -1,
+      "message" : "예시 문구·비정식 표식 · 정규화/역할 확인 필요",
+      "section" : "바닥글",
+      "raw" : "$$INVITES BIOCORE CO., LTD$$",
+      "status" : "NORMALIZATION_REQUIRED"
+    }, {
+      "kind" : "FIELD",
+      "rowIndex" : -1,
+      "inPhase" : true,
+      "source" : "word/footer1.xml#node/2",
+      "tableIndex" : -1,
+      "message" : "예시 문구·비정식 표식 · 정규화/역할 확인 필요",
+      "section" : "바닥글",
+      "raw" : "$$2026/04/30$$",
+      "status" : "NORMALIZATION_REQUIRED"
+    }, {
+      "kind" : "FIELD",
+      "rowIndex" : -1,
+      "inPhase" : true,
+      "source" : "word/header1.xml#node/0",
+      "tableIndex" : -1,
+      "message" : "예시 문구·비정식 표식 · 정규화/역할 확인 필요",
+      "section" : "머리글",
+      "raw" : "$$DDS**-***_***_FV_P$$",
+      "status" : "NORMALIZATION_REQUIRED"
+    }, {
+      "kind" : "FIELD",
+      "rowIndex" : -1,
+      "inPhase" : true,
+      "source" : "word/header1.xml#node/0",
+      "tableIndex" : -1,
+      "message" : "예시 문구·비정식 표식 · 정규화/역할 확인 필요",
+      "section" : "머리글",
+      "raw" : "$$(Ver. 01)$$",
+      "status" : "NORMALIZATION_REQUIRED"
+    }, {
+      "kind" : "FIELD",
+      "rowIndex" : -1,
+      "inPhase" : true,
+      "source" : "word/header1.xml#node/1",
+      "tableIndex" : -1,
+      "message" : "예시 문구·비정식 표식 · 정규화/역할 확인 필요",
+      "section" : "머리글",
+      "raw" : "$$Analyte$$",
+      "status" : "NORMALIZATION_REQUIRED"
+    } ],
+    "officialEligible" : false,
+    "outputClass" : "PARTIAL_PREVIEW_TEST_ONLY",
+    "outputHash" : "88c3a8b17d668082504a88c004020c6a895910b18fd8e55a066003e63c87a059",
+    "renderVerified" : false,
+    "scope" : "MVP_COVER_TO_INSTRUMENTS",
+    "summary" : {
+      "total" : 2,
+      "excluded" : 0,
+      "written" : 2,
+      "blocked" : 0,
+      "blockIssues" : 0,
+      "ready" : 2
+    },
+    "tocUpdated" : false,
+    "unresolvedMarkerCount" : 6
+  },
+  "file" : "IMAGE_5_REAGENTS_2_EQUIPMENT_TEST_ONLY.docx",
+  "source" : "FIXTURE_ONLY (no DB project/use/document created)",
+  "sha256" : "88c3a8b17d668082504a88c004020c6a895910b18fd8e55a066003e63c87a059"
+}, {
+  "report" : {
+    "bindings" : [ {
+      "bindingId" : "5f4a829d-1c7a-4f48-b4de-b6db4382519c",
+      "bindingKey" : "BDA_5f4a829d1c7a4f48b4deb6db4382519c",
+      "collection" : {
+        "snapshotRows" : 4,
+        "renderedRows" : 4,
+        "sourceCollection" : "study.reagent_usages",
+        "rows" : [ {
+          "row_revision" : 0,
+          "cells" : [ "Acetic acid", "64-19-7", "0.995-1.005 mol/l", "-" ],
+          "use_id" : "76eded39-c7d0-38ad-a325-9c3756ab9979"
+        }, {
+          "row_revision" : 0,
+          "cells" : [ "Acetonitrile", "75-05-8", "≥99.9%", "-" ],
+          "use_id" : "96cfa44f-45b6-3249-8c98-a71341e84182"
+        }, {
+          "row_revision" : 0,
+          "cells" : [ "Deionized water", "-", "-", "-" ],
+          "use_id" : "834c6129-0b31-3b7b-9f95-33ca705630f9"
+        }, {
+          "row_revision" : 0,
+          "cells" : [ "Formic acid", "64-18-6", "≥99.0%", "-" ],
+          "use_id" : "257acbff-a98b-3823-a4f3-ddeccf8dbc3b"
+        } ],
+        "mappedColumns" : 4,
+        "blockKey" : "MVP.BLK.REAGENT_TABLE"
+      },
+      "fieldKey" : "",
+      "fieldLabel" : "시약 반복 목록",
+      "message" : "출력 가능",
+      "scope" : "BODY",
+      "status" : "READY"
+    }, {
+      "bindingId" : "e99391d1-eefc-4a2f-b9a0-d66fae8baa0c",
+      "bindingKey" : "BDA_e99391d1eefc4a2fb9a0d66fae8baa0c",
+      "collection" : {
+        "snapshotRows" : 2,
+        "renderedRows" : 2,
+        "sourceCollection" : "study.equipment_usages",
+        "rows" : [ {
+          "row_revision" : 0,
+          "cells" : [ "LC", "- LC-40", "-", "Japan" ],
+          "use_id" : "ffb70e59-aa9a-33eb-be54-594098586583"
+        }, {
+          "row_revision" : 0,
+          "cells" : [ "MS/MS", "TQ5500+(2)", "-", "USA" ],
+          "use_id" : "94fd0f06-90d0-3719-8685-fbe54842dd8d"
+        } ],
+        "mappedColumns" : 4,
+        "blockKey" : "MVP.BLK.EQUIPMENT_TABLE"
+      },
+      "fieldKey" : "",
+      "fieldLabel" : "기기 반복 목록",
+      "message" : "출력 가능",
+      "scope" : "BODY",
+      "status" : "READY"
+    } ],
+    "blockIssues" : [ ],
+    "businessApproved" : false,
+    "compileId" : "992a9dd5-342d-4e35-aea6-0de5f6a97ef9",
+    "compiledHash" : "7f882e31f9bec9fe3d12e783b3d8cddaa9ca69d55b6292c895dc1a4aa61cf849",
+    "conditionErrors" : 0,
+    "conditions" : [ ],
+    "deferredDirectives" : [ ],
+    "engineVersion" : "MVP_COLLECTION_OUTPUT_V5",
+    "executionPolicy" : "MVP_COLLECTION_032",
+    "hasIssues" : true,
+    "markerIssues" : [ {
+      "kind" : "FIELD",
+      "rowIndex" : -1,
+      "inPhase" : true,
+      "source" : "word/footer1.xml#node/1",
+      "tableIndex" : -1,
+      "message" : "예시 문구·비정식 표식 · 정규화/역할 확인 필요",
+      "section" : "바닥글",
+      "raw" : "$$BPF/ANA/D/023_05$$",
+      "status" : "NORMALIZATION_REQUIRED"
+    }, {
+      "kind" : "FIELD",
+      "rowIndex" : -1,
+      "inPhase" : true,
+      "source" : "word/footer1.xml#node/1",
+      "tableIndex" : -1,
+      "message" : "예시 문구·비정식 표식 · 정규화/역할 확인 필요",
+      "section" : "바닥글",
+      "raw" : "$$INVITES BIOCORE CO., LTD$$",
+      "status" : "NORMALIZATION_REQUIRED"
+    }, {
+      "kind" : "FIELD",
+      "rowIndex" : -1,
+      "inPhase" : true,
+      "source" : "word/footer1.xml#node/2",
+      "tableIndex" : -1,
+      "message" : "예시 문구·비정식 표식 · 정규화/역할 확인 필요",
+      "section" : "바닥글",
+      "raw" : "$$2026/04/30$$",
+      "status" : "NORMALIZATION_REQUIRED"
+    }, {
+      "kind" : "FIELD",
+      "rowIndex" : -1,
+      "inPhase" : true,
+      "source" : "word/header1.xml#node/0",
+      "tableIndex" : -1,
+      "message" : "예시 문구·비정식 표식 · 정규화/역할 확인 필요",
+      "section" : "머리글",
+      "raw" : "$$DDS**-***_***_FV_P$$",
+      "status" : "NORMALIZATION_REQUIRED"
+    }, {
+      "kind" : "FIELD",
+      "rowIndex" : -1,
+      "inPhase" : true,
+      "source" : "word/header1.xml#node/0",
+      "tableIndex" : -1,
+      "message" : "예시 문구·비정식 표식 · 정규화/역할 확인 필요",
+      "section" : "머리글",
+      "raw" : "$$(Ver. 01)$$",
+      "status" : "NORMALIZATION_REQUIRED"
+    }, {
+      "kind" : "FIELD",
+      "rowIndex" : -1,
+      "inPhase" : true,
+      "source" : "word/header1.xml#node/1",
+      "tableIndex" : -1,
+      "message" : "예시 문구·비정식 표식 · 정규화/역할 확인 필요",
+      "section" : "머리글",
+      "raw" : "$$Analyte$$",
+      "status" : "NORMALIZATION_REQUIRED"
+    } ],
+    "officialEligible" : false,
+    "outputClass" : "PARTIAL_PREVIEW_TEST_ONLY",
+    "outputHash" : "f9e1bcb5cee8b8e304920a1658e81c133e5445cb2224931ff6ee05c0640cda80",
+    "renderVerified" : false,
+    "scope" : "MVP_COVER_TO_INSTRUMENTS",
+    "summary" : {
+      "total" : 2,
+      "excluded" : 0,
+      "written" : 2,
+      "blocked" : 0,
+      "blockIssues" : 0,
+      "ready" : 2
+    },
+    "tocUpdated" : false,
+    "unresolvedMarkerCount" : 6
+  },
+  "file" : "REFERENCE_4_REAGENTS_2_EQUIPMENT_TEST_ONLY.docx",
+  "source" : "FIXTURE_ONLY (no DB project/use/document created)",
+  "sha256" : "f9e1bcb5cee8b8e304920a1658e81c133e5445cb2224931ff6ee05c0640cda80"
+}, {
+  "report" : {
+    "bindings" : [ {
+      "bindingId" : "5f4a829d-1c7a-4f48-b4de-b6db4382519c",
+      "bindingKey" : "BDA_5f4a829d1c7a4f48b4deb6db4382519c",
+      "errorCode" : "COLLECTION_NOT_READY",
+      "fieldKey" : "",
+      "fieldLabel" : "조건 영역",
+      "message" : "422 UNPROCESSABLE_CONTENT \"COLLECTION_NOT_READY: 과제에 사용할 시약을 먼저 선택해 주세요. 표시용 초안에는 머리글만 제공합니다.\"",
+      "scope" : "BODY",
+      "status" : "BLOCKED"
+    }, {
+      "bindingId" : "e99391d1-eefc-4a2f-b9a0-d66fae8baa0c",
+      "bindingKey" : "BDA_e99391d1eefc4a2fb9a0d66fae8baa0c",
+      "errorCode" : "COLLECTION_NOT_READY",
+      "fieldKey" : "",
+      "fieldLabel" : "조건 영역",
+      "message" : "422 UNPROCESSABLE_CONTENT \"COLLECTION_NOT_READY: 과제에 사용할 기기을 먼저 선택해 주세요. 표시용 초안에는 머리글만 제공합니다.\"",
+      "scope" : "BODY",
+      "status" : "BLOCKED"
+    } ],
+    "blockIssues" : [ ],
+    "businessApproved" : false,
+    "compileId" : "992a9dd5-342d-4e35-aea6-0de5f6a97ef9",
+    "compiledHash" : "7f882e31f9bec9fe3d12e783b3d8cddaa9ca69d55b6292c895dc1a4aa61cf849",
+    "conditionErrors" : 0,
+    "conditions" : [ ],
+    "deferredDirectives" : [ ],
+    "engineVersion" : "MVP_COLLECTION_OUTPUT_V5",
+    "executionPolicy" : "MVP_COLLECTION_032",
+    "hasIssues" : true,
+    "markerIssues" : [ {
+      "kind" : "FIELD",
+      "rowIndex" : -1,
+      "inPhase" : true,
+      "source" : "word/footer1.xml#node/1",
+      "tableIndex" : -1,
+      "message" : "예시 문구·비정식 표식 · 정규화/역할 확인 필요",
+      "section" : "바닥글",
+      "raw" : "$$BPF/ANA/D/023_05$$",
+      "status" : "NORMALIZATION_REQUIRED"
+    }, {
+      "kind" : "FIELD",
+      "rowIndex" : -1,
+      "inPhase" : true,
+      "source" : "word/footer1.xml#node/1",
+      "tableIndex" : -1,
+      "message" : "예시 문구·비정식 표식 · 정규화/역할 확인 필요",
+      "section" : "바닥글",
+      "raw" : "$$INVITES BIOCORE CO., LTD$$",
+      "status" : "NORMALIZATION_REQUIRED"
+    }, {
+      "kind" : "FIELD",
+      "rowIndex" : -1,
+      "inPhase" : true,
+      "source" : "word/footer1.xml#node/2",
+      "tableIndex" : -1,
+      "message" : "예시 문구·비정식 표식 · 정규화/역할 확인 필요",
+      "section" : "바닥글",
+      "raw" : "$$2026/04/30$$",
+      "status" : "NORMALIZATION_REQUIRED"
+    }, {
+      "kind" : "FIELD",
+      "rowIndex" : -1,
+      "inPhase" : true,
+      "source" : "word/header1.xml#node/0",
+      "tableIndex" : -1,
+      "message" : "예시 문구·비정식 표식 · 정규화/역할 확인 필요",
+      "section" : "머리글",
+      "raw" : "$$DDS**-***_***_FV_P$$",
+      "status" : "NORMALIZATION_REQUIRED"
+    }, {
+      "kind" : "FIELD",
+      "rowIndex" : -1,
+      "inPhase" : true,
+      "source" : "word/header1.xml#node/0",
+      "tableIndex" : -1,
+      "message" : "예시 문구·비정식 표식 · 정규화/역할 확인 필요",
+      "section" : "머리글",
+      "raw" : "$$(Ver. 01)$$",
+      "status" : "NORMALIZATION_REQUIRED"
+    }, {
+      "kind" : "FIELD",
+      "rowIndex" : -1,
+      "inPhase" : true,
+      "source" : "word/header1.xml#node/1",
+      "tableIndex" : -1,
+      "message" : "예시 문구·비정식 표식 · 정규화/역할 확인 필요",
+      "section" : "머리글",
+      "raw" : "$$Analyte$$",
+      "status" : "NORMALIZATION_REQUIRED"
+    } ],
+    "officialEligible" : false,
+    "outputClass" : "PARTIAL_PREVIEW_TEST_ONLY",
+    "outputHash" : "5ff2f36235a0ffa3c50d51f844b3548c5e655292f894e29d89f99f264a81f48b",
+    "renderVerified" : false,
+    "scope" : "MVP_COVER_TO_INSTRUMENTS",
+    "summary" : {
+      "total" : 2,
+      "excluded" : 0,
+      "written" : 0,
+      "blocked" : 2,
+      "blockIssues" : 0,
+      "ready" : 0
+    },
+    "tocUpdated" : false,
+    "unresolvedMarkerCount" : 6
+  },
+  "file" : "EMPTY_COLLECTIONS_TEST_ONLY.docx",
+  "source" : "FIXTURE_ONLY (no DB project/use/document created)",
+  "sha256" : "5ff2f36235a0ffa3c50d51f844b3548c5e655292f894e29d89f99f264a81f48b"
+} ]

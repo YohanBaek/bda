@@ -1,0 +1,92 @@
+{
+  "recorded_utc": "2026-12-08T05:54:38.864848+00:00",
+  "checks": [
+    {
+      "check": "G1 mandatory artifacts",
+      "result": "PASS",
+      "detail": "6 mandatory files"
+    },
+    {
+      "check": "Selected final tests",
+      "result": "PASS",
+      "detail": "27 PASS /0 FAIL in isolated H2/OOXML/MockMvc"
+    },
+    {
+      "check": "Eclipse outputs",
+      "result": "PASS",
+      "detail": "411 main class/resource hashes match"
+    },
+    {
+      "check": "Local DB integrity",
+      "result": "PASS",
+      "detail": "374 FK constraints checked;66 original trigger bodies equal"
+    },
+    {
+      "check": "Registration metadata",
+      "result": "PASS",
+      "detail": "form/effective date/version/uploader existence checked without values export"
+    },
+    {
+      "check": "Repeated registration",
+      "result": "PASS",
+      "detail": "same template/revision,95/362 unchanged"
+    },
+    {
+      "check": "No backup and protected masters",
+      "result": "PASS",
+      "detail": "Explicit no backup,28 preserved table checksums"
+    },
+    {
+      "check": "Root reset completed",
+      "result": "PASS",
+      "detail": "Project/Study/document0; no repeat delete in verification"
+    },
+    {
+      "check": "Config and original unchanged",
+      "result": "PASS",
+      "detail": "app/local config·launch·project/classpath·MD/Word unchanged"
+    },
+    {
+      "check": "Source fingerprint current",
+      "result": "PASS",
+      "detail": "current final code/source fingerprint"
+    },
+    {
+      "check": "Full review queue",
+      "result": "PASS",
+      "detail": "Actual DB metadata export;95 formal+362 candidates"
+    },
+    {
+      "check": "No fabricated approval/classification",
+      "result": "PASS",
+      "detail": "DRAFT, all business meaning unresolved, official release false"
+    },
+    {
+      "check": "Nonmarker source text masked",
+      "result": "PASS",
+      "detail": "No original nonmarker text exported"
+    },
+    {
+      "check": "AC traceability",
+      "result": "PASS",
+      "detail": "71 G1 primary:3 complete PASS/68 NOT_RUN; W00 historical results preserved"
+    },
+    {
+      "check": "W00 evidence immutable",
+      "result": "PASS",
+      "detail": "All25 original W00 artifacts unchanged"
+    },
+    {
+      "check": "No app launch/QA approval",
+      "result": "PASS",
+      "detail": "No web restart/manual UI/Word render/business signoff"
+    }
+  ],
+  "passed": 16,
+  "failed": 0,
+  "source_revision": "SRC_SHA256:2bcc80e531232c52c33a3aab03aaf6bad8474012cad5bb613f346425742d371f",
+  "gate": "G1-1",
+  "delivery": "REVIEW_READY",
+  "overall_G1": "HOLD_NOT_COMPLETE",
+  "next_gate_G2": "NOT_STARTED"
+}

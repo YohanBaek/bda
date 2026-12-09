@@ -1,0 +1,19 @@
+{
+  "allExistingRowsUnchanged" : true,
+  "applicationLocalUnchanged" : true,
+  "backup" : false,
+  "browserChecked" : false,
+  "counts" : [ {
+    "templates" : 1,
+    "maps" : 83,
+    "compiles" : 1,
+    "projects" : 1,
+    "documents" : 1
+  } ],
+  "dateKst" : "2026-12-04",
+  "existingRowsVerified" : 4062,
+  "existingTablesVerified" : 138,
+  "reset" : false,
+  "schemaVersion" : "43",
+  "serverRestarted" : false
+}

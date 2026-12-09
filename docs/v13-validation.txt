@@ -1,0 +1,1 @@
+V13 applied to bda. Existing tables checked=60; no count decrease=true; original hashes preserved=4; existing organization records preserved=1; existing codes/snapshots not rewritten; application-local.yaml unchanged; web application not restarted.

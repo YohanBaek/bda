@@ -1,0 +1,31 @@
+{
+  "dateKst": "2026-12-03",
+  "schemaVersion": 38,
+  "javaRegression": {
+    "tests": 359,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "newHrTestsPassed": 12,
+  "requestedCodeCounts": {
+    "departments": 1,
+    "positions": 4,
+    "grades": 11
+  },
+  "actualCodesAdded": 16,
+  "oldRowsHashVerified": 3844,
+  "linkedExistingDepartments": 1,
+  "originalWordHashesPreserved": 5,
+  "existingUserColumnsPreserved": true,
+  "eclipseJarBuildMatchingFiles": 342,
+  "backupCrcAndSha256Verified": true,
+  "backupContainsPasswords": false,
+  "departmentSelection": "REGISTERED_CODE_WITH_EXPLICIT_LEGACY_RETENTION",
+  "inactiveCodePolicy": "RETAIN_EXISTING_ONLY",
+  "serverPort": 8180,
+  "applicationLocalEdited": false,
+  "applicationRestarted": false,
+  "liveUiChecked": false,
+  "emailsSent": 0
+}

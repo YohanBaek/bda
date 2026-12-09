@@ -1,0 +1,28 @@
+{
+  "total": 221,
+  "active": 216,
+  "retired": 5,
+  "active_by_gate": {
+    "G1": 71,
+    "G3": 47,
+    "G2": 43,
+    "G4": 25,
+    "W00": 20,
+    "G5": 10
+  },
+  "result_counts": {
+    "NOT_RUN": 194,
+    "PASS": 11,
+    "BLOCKED": 16
+  },
+  "w00_result_counts": {
+    "PASS": 11,
+    "NOT_RUN": 3,
+    "BLOCKED": 6
+  },
+  "functional_tests_run": 0,
+  "human_approvals": 0,
+  "gate_state": "HOLD",
+  "next_gate_state": "NOT_STARTED",
+  "comment": "PASS is W00 static review only; runtime tests NOT_RUN/BLOCKED"
+}

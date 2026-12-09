@@ -1,0 +1,156 @@
+plugins {
+    id 'java'
+    id 'eclipse'
+    id 'org.springframework.boot' version '4.1.2'
+    id 'io.spring.dependency-management' version '1.1.6'
+}
+
+group = 'com.ibc'
+version = '0.0.1-SNAPSHOT'
+description = 'Bioanalysis document automation foundation'
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(17) }
+}
+
+repositories { mavenCentral() }
+
+dependencies {
+    implementation 'org.apache.poi:poi-ooxml:6.0.0'
+    implementation 'org.apache.pdfbox:pdfbox:3.0.8'
+    implementation 'org.springframework.boot:spring-boot-starter-mail'
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+    implementation 'org.flywaydb:flyway-core'
+    runtimeOnly 'org.flywaydb:flyway-mysql'
+    runtimeOnly 'com.h2database:h2'
+    compileOnly 'com.h2database:h2'
+    runtimeOnly 'org.mariadb.jdbc:mariadb-java-client'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-security-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-parameters']
+}
+
+eclipse {
+    jdt {
+        file {
+            withProperties { properties ->
+                properties.setProperty('org.eclipse.jdt.core.compiler.codegen.methodParameters', 'generate')
+            }
+        }
+    }
+}
+
+tasks.named('test') { useJUnitPlatform() }
+
+tasks.register('syncEclipseOutput', Copy) {
+    group = 'ide'
+    description = 'Copy current compiled main classes/resources into the Eclipse launch output.'
+    dependsOn tasks.named('classes')
+    from sourceSets.main.output
+    into layout.projectDirectory.dir('bin/main')
+}
+
+tasks.register('setupDocuments', JavaExec) {
+    group = 'database'
+    description = 'Preview/register four immutable original templates; no automatic approval.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.ibc.bda.database.DocumentSetupMain'
+    args '--root', project.projectDir.absolutePath
+    args '--template-dir', providers.gradleProperty('bdaTemplateDir').getOrElse('')
+    if (providers.gradleProperty('bdaDocumentApply').getOrElse('false') == 'true') {
+        args '--apply', '--migrate', '--actor', providers.gradleProperty('bdaDocumentActor').getOrElse('')
+    }
+}
+
+tasks.register('setupDocumentAutomation', JavaExec) {
+    group = 'database'
+    description = 'Inventory and explicit v0.7 expansion; never deletes legacy records.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.ibc.bda.database.DocumentAutomationSetupMain'
+    args '--root', project.projectDir.absolutePath
+    if (providers.gradleProperty('bdaRefreshNumbers').getOrElse('false') == 'true') args '--refresh-numbers'
+    if (providers.gradleProperty('bdaAutomationApply').getOrElse('false') == 'true') {
+        args '--apply', '--actor', providers.gradleProperty('bdaAutomationActor').getOrElse('')
+    }
+}
+
+tasks.register('importCrmAi', JavaExec) {
+    group = 'database'
+    description = 'Explicit one-way CRM AI service/model import; preview unless crmAiApply=true.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.ibc.bda.database.AiCrmImportMain'
+    args '--source-root', providers.gradleProperty('crmAiSourceRoot').getOrElse('D:/WORKSPACE/crm/crm')
+    args '--target-root', project.projectDir.absolutePath
+    if (providers.gradleProperty('crmAiApply').getOrElse('false') == 'true') args '--apply'
+    if (providers.gradleProperty('crmAiMigrate').getOrElse('false') == 'true') args '--migrate'
+    if (providers.gradleProperty('crmAiBaselineV5').getOrElse('false') == 'true') args '--baseline-verified-v5'
+}
+
+tasks.register('dbMigrate', JavaExec) {
+    group = 'database'
+    description = 'Explicit schema migration and isolated H2 runtime grants.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.ibc.bda.database.DatabaseSetup'
+    args 'migrate'
+}
+tasks.register('inspectTemplateMarkers', JavaExec) {
+    group = 'verification'
+    description = 'Read-only marker and cover-through-instruments inventory; no database connection.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.ibc.bda.database.TemplateMarkerInspectMain'
+    args providers.gradleProperty('bdaMarkerSource').getOrElse(''), providers.gradleProperty('bdaMarkerReport').getOrElse('build/marker-report.json')
+}
+
+tasks.register('setupTemplateV071', JavaExec) {
+    group = 'database'
+    description = 'Inspect v0.7.1 offline; register a DRAFT only with explicit local apply flags.'
+    dependsOn tasks.named('classes')
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.ibc.bda.database.TemplateV071SetupMain'
+    args '--root', project.projectDir.absolutePath
+    args '--template', providers.gradleProperty('bdaV071Template').getOrElse('')
+    if (providers.gradleProperty('bdaV071Apply').getOrElse('false') == 'true') args '--apply'
+    if (providers.gradleProperty('bdaConfirmLocal').getOrElse('false') == 'true') args '--confirm-local-bda'
+    args '--actor', providers.gradleProperty('bdaV071Actor').getOrElse('')
+}
+
+tasks.register('resetLocalProjectDrafts', JavaExec) {
+    group = 'database'
+    description = 'Preview local bda Project/Study draft reset; never part of build/test/startup.'
+    dependsOn tasks.named('classes')
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.ibc.bda.database.LocalG1SetupMain'
+    args '--root', project.projectDir.absolutePath, '--reset-projects'
+    if (providers.gradleProperty('bdaLocalResetApply').getOrElse('false') == 'true') args '--apply'
+    if (providers.gradleProperty('bdaConfirmLocal').getOrElse('false') == 'true') args '--confirm-local-bda'
+    if (providers.gradleProperty('bdaResetNoBackup').getOrElse('false') == 'true') args '--no-backup'
+    args '--actor', providers.gradleProperty('bdaV071Actor').getOrElse('')
+}
+tasks.register('bootstrapAdmin', JavaExec) {
+    group = 'database'
+    description = 'Create first administrator only; secrets come from environment.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.ibc.bda.database.DatabaseSetup'
+    args 'bootstrap'
+}
+
+tasks.register('setupTemplateReview', JavaExec) {
+    group = 'database'
+    description = 'Explicit local G1-2 additive schema setup; never resets data or confirms mappings.'
+    dependsOn tasks.named('classes')
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.ibc.bda.database.TemplateReviewSetupMain'
+    args '--root', project.projectDir.absolutePath
+    if (providers.gradleProperty('bdaReviewApply').getOrElse('false') == 'true') args '--apply'
+    if (providers.gradleProperty('bdaConfirmLocal').getOrElse('false') == 'true') args '--confirm-local-bda'
+    args '--actor', providers.gradleProperty('bdaReviewActor').getOrElse('')
+}

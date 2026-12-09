@@ -1,0 +1,897 @@
+{
+  "constraints" : [ {
+    "table_name" : "bda_field_definition",
+    "constraint_name" : "PRIMARY",
+    "column_name" : "field_key",
+    "referenced_table_name" : null,
+    "referenced_column_name" : null
+  }, {
+    "table_name" : "bda_project",
+    "constraint_name" : "bda_project_ibfk_1",
+    "column_name" : "status",
+    "referenced_table_name" : "bda_study_status",
+    "referenced_column_name" : "code"
+  }, {
+    "table_name" : "bda_project",
+    "constraint_name" : "bda_project_ibfk_10",
+    "column_name" : "deleted_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id"
+  }, {
+    "table_name" : "bda_project",
+    "constraint_name" : "bda_project_ibfk_2",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id"
+  }, {
+    "table_name" : "bda_project",
+    "constraint_name" : "bda_project_ibfk_3",
+    "column_name" : "project_type",
+    "referenced_table_name" : "bda_project_type",
+    "referenced_column_name" : "code"
+  }, {
+    "table_name" : "bda_project",
+    "constraint_name" : "bda_project_ibfk_4",
+    "column_name" : "species_code_revision_id",
+    "referenced_table_name" : "bda_analysis_code_item_revision",
+    "referenced_column_name" : "item_revision_id"
+  }, {
+    "table_name" : "bda_project",
+    "constraint_name" : "bda_project_ibfk_5",
+    "column_name" : "matrix_code_revision_id",
+    "referenced_table_name" : "bda_analysis_code_item_revision",
+    "referenced_column_name" : "item_revision_id"
+  }, {
+    "table_name" : "bda_project",
+    "constraint_name" : "bda_project_ibfk_6",
+    "column_name" : "test_facility_org_id",
+    "referenced_table_name" : "bda_organization",
+    "referenced_column_name" : "organization_id"
+  }, {
+    "table_name" : "bda_project",
+    "constraint_name" : "bda_project_ibfk_7",
+    "column_name" : "sponsor_org_id",
+    "referenced_table_name" : "bda_organization",
+    "referenced_column_name" : "organization_id"
+  }, {
+    "table_name" : "bda_project",
+    "constraint_name" : "bda_project_ibfk_8",
+    "column_name" : "reference_drug_manufacturer_org_id",
+    "referenced_table_name" : "bda_organization",
+    "referenced_column_name" : "organization_id"
+  }, {
+    "table_name" : "bda_project",
+    "constraint_name" : "bda_project_ibfk_9",
+    "column_name" : "updated_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id"
+  }, {
+    "table_name" : "bda_project",
+    "constraint_name" : "PRIMARY",
+    "column_name" : "project_id",
+    "referenced_table_name" : null,
+    "referenced_column_name" : null
+  }, {
+    "table_name" : "bda_project",
+    "constraint_name" : "project_no",
+    "column_name" : "project_no",
+    "referenced_table_name" : null,
+    "referenced_column_name" : null
+  }, {
+    "table_name" : "bda_project",
+    "constraint_name" : "uq_project17_type_no",
+    "column_name" : "project_type",
+    "referenced_table_name" : null,
+    "referenced_column_name" : null
+  }, {
+    "table_name" : "bda_project",
+    "constraint_name" : "uq_project17_type_no",
+    "column_name" : "study_no",
+    "referenced_table_name" : null,
+    "referenced_column_name" : null
+  }, {
+    "table_name" : "bda_study",
+    "constraint_name" : "bda_study_ibfk_1",
+    "column_name" : "status",
+    "referenced_table_name" : "bda_study_status",
+    "referenced_column_name" : "code"
+  }, {
+    "table_name" : "bda_study",
+    "constraint_name" : "bda_study_ibfk_2",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id"
+  }, {
+    "table_name" : "bda_study",
+    "constraint_name" : "bda_study_ibfk_3",
+    "column_name" : "project_id",
+    "referenced_table_name" : "bda_project",
+    "referenced_column_name" : "project_id"
+  }, {
+    "table_name" : "bda_study",
+    "constraint_name" : "bda_study_ibfk_4",
+    "column_name" : "analysis_kind",
+    "referenced_table_name" : "bda_analysis_kind",
+    "referenced_column_name" : "code"
+  }, {
+    "table_name" : "bda_study",
+    "constraint_name" : "bda_study_ibfk_5",
+    "column_name" : "deleted_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id"
+  }, {
+    "table_name" : "bda_study",
+    "constraint_name" : "bda_study_ibfk_6",
+    "column_name" : "project17_id",
+    "referenced_table_name" : "bda_project",
+    "referenced_column_name" : "project_id"
+  }, {
+    "table_name" : "bda_study",
+    "constraint_name" : "bda_study_ibfk_7",
+    "column_name" : "validation_type_code_revision_id",
+    "referenced_table_name" : "bda_analysis_code_item_revision",
+    "referenced_column_name" : "item_revision_id"
+  }, {
+    "table_name" : "bda_study",
+    "constraint_name" : "bda_study_ibfk_8",
+    "column_name" : "updated_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id"
+  }, {
+    "table_name" : "bda_study",
+    "constraint_name" : "PRIMARY",
+    "column_name" : "study_id",
+    "referenced_table_name" : null,
+    "referenced_column_name" : null
+  }, {
+    "table_name" : "bda_study",
+    "constraint_name" : "project17_id",
+    "column_name" : "project17_id",
+    "referenced_table_name" : null,
+    "referenced_column_name" : null
+  }, {
+    "table_name" : "bda_study",
+    "constraint_name" : "uq_study17_kind_no",
+    "column_name" : "analysis_kind",
+    "referenced_table_name" : null,
+    "referenced_column_name" : null
+  }, {
+    "table_name" : "bda_study",
+    "constraint_name" : "uq_study17_kind_no",
+    "column_name" : "study_no",
+    "referenced_table_name" : null,
+    "referenced_column_name" : null
+  }, {
+    "table_name" : "bda_study",
+    "constraint_name" : "uq_study_kind",
+    "column_name" : "study_id",
+    "referenced_table_name" : null,
+    "referenced_column_name" : null
+  }, {
+    "table_name" : "bda_study",
+    "constraint_name" : "uq_study_kind",
+    "column_name" : "analysis_kind",
+    "referenced_table_name" : null,
+    "referenced_column_name" : null
+  }, {
+    "table_name" : "bda_study_members",
+    "constraint_name" : "bda_study_members_ibfk_1",
+    "column_name" : "study_id",
+    "referenced_table_name" : "bda_study",
+    "referenced_column_name" : "study_id"
+  }, {
+    "table_name" : "bda_study_members",
+    "constraint_name" : "bda_study_members_ibfk_2",
+    "column_name" : "user_id",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id"
+  }, {
+    "table_name" : "bda_study_members",
+    "constraint_name" : "PRIMARY",
+    "column_name" : "study_id",
+    "referenced_table_name" : null,
+    "referenced_column_name" : null
+  }, {
+    "table_name" : "bda_study_members",
+    "constraint_name" : "PRIMARY",
+    "column_name" : "user_id",
+    "referenced_table_name" : null,
+    "referenced_column_name" : null
+  }, {
+    "table_name" : "bda_study_members",
+    "constraint_name" : "PRIMARY",
+    "column_name" : "role_code",
+    "referenced_table_name" : null,
+    "referenced_column_name" : null
+  }, {
+    "table_name" : "bda_study_user",
+    "constraint_name" : "bda_study_user_ibfk_1",
+    "column_name" : "study_id",
+    "referenced_table_name" : "bda_study",
+    "referenced_column_name" : "study_id"
+  }, {
+    "table_name" : "bda_study_user",
+    "constraint_name" : "bda_study_user_ibfk_2",
+    "column_name" : "user_id",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id"
+  }, {
+    "table_name" : "bda_study_user",
+    "constraint_name" : "PRIMARY",
+    "column_name" : "study_id",
+    "referenced_table_name" : null,
+    "referenced_column_name" : null
+  }, {
+    "table_name" : "bda_study_user",
+    "constraint_name" : "PRIMARY",
+    "column_name" : "role_code",
+    "referenced_table_name" : null,
+    "referenced_column_name" : null
+  }, {
+    "table_name" : "system_codes",
+    "constraint_name" : "group_code",
+    "column_name" : "group_code",
+    "referenced_table_name" : null,
+    "referenced_column_name" : null
+  }, {
+    "table_name" : "system_codes",
+    "constraint_name" : "group_code",
+    "column_name" : "code_value",
+    "referenced_table_name" : null,
+    "referenced_column_name" : null
+  }, {
+    "table_name" : "system_codes",
+    "constraint_name" : "PRIMARY",
+    "column_name" : "code_id",
+    "referenced_table_name" : null,
+    "referenced_column_name" : null
+  }, {
+    "table_name" : "users",
+    "constraint_name" : "PRIMARY",
+    "column_name" : "user_id",
+    "referenced_table_name" : null,
+    "referenced_column_name" : null
+  } ],
+  "counts" : {
+    "ba_ai_crm_mappings" : 58,
+    "ba_ai_generation_tests" : 0,
+    "ba_ai_import_runs" : 1,
+    "ba_ai_model_policies" : 1,
+    "ba_ai_models" : 51,
+    "ba_ai_service_job_locks" : 9,
+    "ba_ai_services" : 9,
+    "ba_ai_sync_jobs" : 3,
+    "ba_audit_events" : 151,
+    "bda_analysis_assignment_set" : 1,
+    "bda_analysis_code_assignment" : 2,
+    "bda_analysis_code_group" : 5,
+    "bda_analysis_code_item" : 15,
+    "bda_analysis_code_item_revision" : 15,
+    "bda_analysis_code_rule_ref" : 0,
+    "bda_analysis_code_trial" : 1,
+    "bda_analysis_code_trial_selection" : 4,
+    "bda_analysis_kind" : 3,
+    "bda_analysis_review_event" : 6,
+    "bda_analysis_revision_review" : 15,
+    "bda_analysis_revision_status" : 4,
+    "bda_analysis_seed_batch" : 1,
+    "bda_analysis_unit_migration" : 3,
+    "bda_analysis_word_copy" : 1,
+    "bda_audit_change" : 95,
+    "bda_audit_document_impact" : 169,
+    "bda_audit_impact" : 72,
+    "bda_binding_status" : 2,
+    "bda_block_content_policy" : 5,
+    "bda_comment_candidate_category" : 5,
+    "bda_document_concentration" : 0,
+    "bda_document_resource" : 0,
+    "bda_document_resource_history" : 0,
+    "bda_document_resource_state" : 0,
+    "bda_document_snapshot" : 3,
+    "bda_document_status" : 5,
+    "bda_document_template" : 5,
+    "bda_document_type" : 4,
+    "bda_field_definition" : 175,
+    "bda_field_dependency" : 0,
+    "bda_field_value_state" : 3,
+    "bda_mapping_batch" : 0,
+    "bda_mapping_evidence" : 0,
+    "bda_mapping_snapshot" : 2,
+    "bda_mapping_source" : 8,
+    "bda_mvr_draft" : 0,
+    "bda_mvr_draft_checkpoint" : 0,
+    "bda_mvr_report_kind" : 3,
+    "bda_organization" : 3,
+    "bda_plan_import_batch" : 0,
+    "bda_plan_import_preview" : 0,
+    "bda_plan_source" : 0,
+    "bda_plan_source_event" : 0,
+    "bda_project" : 1,
+    "bda_project_code_use" : 2,
+    "bda_project_organization_use" : 1,
+    "bda_project_revision" : 1,
+    "bda_project_type" : 2,
+    "bda_report_dataset_verification" : 0,
+    "bda_report_field" : 18,
+    "bda_report_map_revision" : 0,
+    "bda_report_mapping_layer" : 3,
+    "bda_report_result_apply" : 0,
+    "bda_report_result_dataset" : 0,
+    "bda_report_result_observation" : 0,
+    "bda_report_result_qualifier" : 3,
+    "bda_report_result_source" : 0,
+    "bda_report_result_source_event" : 0,
+    "bda_report_source_mode" : 3,
+    "bda_report_validation_state" : 2,
+    "bda_report_value_type" : 3,
+    "bda_report_word_check" : 0,
+    "bda_report_word_output" : 0,
+    "bda_reset_execution" : 1,
+    "bda_resolution_event" : 0,
+    "bda_resolution_notification" : 0,
+    "bda_resolution_request" : 0,
+    "bda_resolution_status" : 6,
+    "bda_resolution_type" : 3,
+    "bda_resource" : 0,
+    "bda_resource_lot" : 0,
+    "bda_resource_lot_revision" : 0,
+    "bda_resource_revision" : 0,
+    "bda_sample_collection_timepoint" : 0,
+    "bda_sample_logistics" : 0,
+    "bda_section_data_state" : 90,
+    "bda_section_data_status" : 4,
+    "bda_snapshot_word_output" : 1,
+    "bda_storage_object" : 20,
+    "bda_study" : 2,
+    "bda_study_clinical" : 2,
+    "bda_study_document" : 2,
+    "bda_study_field" : 0,
+    "bda_study_members" : 8,
+    "bda_study_organization" : 2,
+    "bda_study_status" : 3,
+    "bda_study_user" : 6,
+    "bda_template_asset" : 25,
+    "bda_template_binding" : 0,
+    "bda_template_block" : 713,
+    "bda_template_comment_batch" : 1,
+    "bda_template_comment_candidate" : 44,
+    "bda_template_release_test" : 0,
+    "bda_template_section" : 130,
+    "bda_template_section_field" : 0,
+    "bda_template_status" : 4,
+    "bda_unit" : 3,
+    "bda_word_program_comment" : 1,
+    "bda_word_program_compile" : 0,
+    "bda_word_program_config" : 1,
+    "bda_word_program_map" : 0,
+    "bda_word_program_rule" : 0,
+    "flyway_schema_history" : 28,
+    "management_lock" : 1,
+    "signature_state_types" : 3,
+    "system_access_logs" : 1188,
+    "system_action_types" : 5,
+    "system_codes" : 4,
+    "system_menus" : 14,
+    "system_notices" : 1,
+    "system_role_types" : 4,
+    "user_invitations" : 1,
+    "user_menu_action_permissions" : 31,
+    "user_signature_versions" : 1,
+    "user_system_roles" : 2,
+    "users" : 2
+  },
+  "legacyPersonnel" : [ {
+    "role_code" : "ANALYSIS_DIRECTOR",
+    "count" : 1
+  }, {
+    "role_code" : "ANALYST",
+    "count" : 1
+  }, {
+    "role_code" : "OPERATIONS_DIRECTOR",
+    "count" : 1
+  } ],
+  "legacySchedule" : [ {
+    "project_count" : 1,
+    "analysis_start_count" : 0,
+    "experiment_start_count" : 0,
+    "experiment_end_count" : 0,
+    "analysis_end_count" : 0
+  } ],
+  "schema" : [ {
+    "table_name" : "bda_field_definition",
+    "column_name" : "field_key",
+    "column_type" : "varchar(100)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "bda_field_definition",
+    "column_name" : "label",
+    "column_type" : "varchar(150)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "bda_field_definition",
+    "column_name" : "value_type",
+    "column_type" : "varchar(16)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "bda_field_definition",
+    "column_name" : "authority_type",
+    "column_type" : "varchar(24)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "bda_field_definition",
+    "column_name" : "authority_path",
+    "column_type" : "varchar(100)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "bda_field_definition",
+    "column_name" : "dimension_code",
+    "column_type" : "varchar(20)",
+    "is_nullable" : "NO",
+    "column_default" : "''"
+  }, {
+    "table_name" : "bda_field_definition",
+    "column_name" : "na_allowed",
+    "column_type" : "tinyint(1)",
+    "is_nullable" : "NO",
+    "column_default" : "0"
+  }, {
+    "table_name" : "bda_field_definition",
+    "column_name" : "required_value",
+    "column_type" : "tinyint(1)",
+    "is_nullable" : "NO",
+    "column_default" : "0"
+  }, {
+    "table_name" : "bda_field_definition",
+    "column_name" : "editable",
+    "column_type" : "tinyint(1)",
+    "is_nullable" : "NO",
+    "column_default" : "0"
+  }, {
+    "table_name" : "bda_field_definition",
+    "column_name" : "row_revision",
+    "column_type" : "bigint(20)",
+    "is_nullable" : "NO",
+    "column_default" : "0"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "project_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "project_no",
+    "column_type" : "varchar(80)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "title",
+    "column_type" : "varchar(250)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "status",
+    "column_type" : "varchar(16)",
+    "is_nullable" : "NO",
+    "column_default" : "'DRAFT'"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "created_by",
+    "column_type" : "varchar(50)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "created_at",
+    "column_type" : "timestamp",
+    "is_nullable" : "NO",
+    "column_default" : "current_timestamp()"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "row_revision",
+    "column_type" : "bigint(20)",
+    "is_nullable" : "NO",
+    "column_default" : "0"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "model_version",
+    "column_type" : "int(11)",
+    "is_nullable" : "NO",
+    "column_default" : "16"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "project_type",
+    "column_type" : "varchar(2)",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "study_no",
+    "column_type" : "varchar(120)",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "species_code_revision_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "matrix_code_revision_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "analyte_name",
+    "column_type" : "varchar(255)",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "test_product_name",
+    "column_type" : "varchar(500)",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "reference_product_name",
+    "column_type" : "varchar(500)",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "test_facility_org_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "sponsor_org_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "reference_drug_manufacturer_org_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "value_states_json",
+    "column_type" : "text",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "updated_by",
+    "column_type" : "varchar(50)",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "updated_at",
+    "column_type" : "timestamp",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "deleted_by",
+    "column_type" : "varchar(50)",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "deleted_at",
+    "column_type" : "timestamp",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "study_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "study_no",
+    "column_type" : "varchar(120)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "title",
+    "column_type" : "varchar(250)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "specimen_test_no",
+    "column_type" : "varchar(100)",
+    "is_nullable" : "NO",
+    "column_default" : "''"
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "service_code",
+    "column_type" : "varchar(80)",
+    "is_nullable" : "NO",
+    "column_default" : "''"
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "analysis_start",
+    "column_type" : "date",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "experiment_start",
+    "column_type" : "date",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "experiment_end",
+    "column_type" : "date",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "analysis_end",
+    "column_type" : "date",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "status",
+    "column_type" : "varchar(16)",
+    "is_nullable" : "NO",
+    "column_default" : "'DRAFT'"
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "created_by",
+    "column_type" : "varchar(50)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "row_revision",
+    "column_type" : "bigint(20)",
+    "is_nullable" : "NO",
+    "column_default" : "0"
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "created_at",
+    "column_type" : "timestamp",
+    "is_nullable" : "NO",
+    "column_default" : "current_timestamp()"
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "project_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "analysis_kind",
+    "column_type" : "varchar(24)",
+    "is_nullable" : "NO",
+    "column_default" : "'UNCLASSIFIED'"
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "deleted_at",
+    "column_type" : "timestamp",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "deleted_by",
+    "column_type" : "varchar(50)",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "project17_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "validation_type_code_revision_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "updated_by",
+    "column_type" : "varchar(50)",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "updated_at",
+    "column_type" : "timestamp",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "bda_study_members",
+    "column_name" : "study_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "bda_study_members",
+    "column_name" : "user_id",
+    "column_type" : "varchar(50)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "bda_study_members",
+    "column_name" : "role_code",
+    "column_type" : "varchar(30)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "bda_study_user",
+    "column_name" : "study_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "bda_study_user",
+    "column_name" : "role_code",
+    "column_type" : "varchar(30)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "bda_study_user",
+    "column_name" : "user_id",
+    "column_type" : "varchar(50)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "bda_study_user",
+    "column_name" : "snapshot_json",
+    "column_type" : "text",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "system_codes",
+    "column_name" : "code_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "system_codes",
+    "column_name" : "group_code",
+    "column_type" : "varchar(40)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "system_codes",
+    "column_name" : "group_name",
+    "column_type" : "varchar(80)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "system_codes",
+    "column_name" : "code_value",
+    "column_type" : "varchar(40)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "system_codes",
+    "column_name" : "code_name",
+    "column_type" : "varchar(100)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "system_codes",
+    "column_name" : "sort_order",
+    "column_type" : "int(11)",
+    "is_nullable" : "NO",
+    "column_default" : "0"
+  }, {
+    "table_name" : "system_codes",
+    "column_name" : "is_active",
+    "column_type" : "tinyint(1)",
+    "is_nullable" : "NO",
+    "column_default" : "1"
+  }, {
+    "table_name" : "system_codes",
+    "column_name" : "row_revision",
+    "column_type" : "bigint(20)",
+    "is_nullable" : "NO",
+    "column_default" : "0"
+  }, {
+    "table_name" : "users",
+    "column_name" : "user_id",
+    "column_type" : "varchar(50)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "users",
+    "column_name" : "password",
+    "column_type" : "varchar(100)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "users",
+    "column_name" : "user_name",
+    "column_type" : "varchar(80)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "users",
+    "column_name" : "email",
+    "column_type" : "varchar(150)",
+    "is_nullable" : "NO",
+    "column_default" : null
+  }, {
+    "table_name" : "users",
+    "column_name" : "is_active",
+    "column_type" : "tinyint(1)",
+    "is_nullable" : "NO",
+    "column_default" : "1"
+  }, {
+    "table_name" : "users",
+    "column_name" : "must_change_password",
+    "column_type" : "tinyint(1)",
+    "is_nullable" : "NO",
+    "column_default" : "1"
+  }, {
+    "table_name" : "users",
+    "column_name" : "row_revision",
+    "column_type" : "bigint(20)",
+    "is_nullable" : "NO",
+    "column_default" : "0"
+  }, {
+    "table_name" : "users",
+    "column_name" : "auth_epoch",
+    "column_type" : "bigint(20)",
+    "is_nullable" : "NO",
+    "column_default" : "0"
+  }, {
+    "table_name" : "users",
+    "column_name" : "signature_revision",
+    "column_type" : "bigint(20)",
+    "is_nullable" : "NO",
+    "column_default" : "0"
+  }, {
+    "table_name" : "users",
+    "column_name" : "failed_count",
+    "column_type" : "int(11)",
+    "is_nullable" : "NO",
+    "column_default" : "0"
+  }, {
+    "table_name" : "users",
+    "column_name" : "locked_until",
+    "column_type" : "timestamp",
+    "is_nullable" : "YES",
+    "column_default" : "NULL"
+  }, {
+    "table_name" : "users",
+    "column_name" : "created_at",
+    "column_type" : "timestamp",
+    "is_nullable" : "NO",
+    "column_default" : "current_timestamp()"
+  }, {
+    "table_name" : "users",
+    "column_name" : "invitation_pending",
+    "column_type" : "tinyint(1)",
+    "is_nullable" : "NO",
+    "column_default" : "0"
+  } ],
+  "server" : [ {
+    "version" : "11.4.2-MariaDB",
+    "catalog" : "bda"
+  } ]
+}

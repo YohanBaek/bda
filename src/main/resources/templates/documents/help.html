@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><body>
+<nav th:fragment="steps(current)" class="document-steps" aria-label="문서 자동화 사용 순서">
+  <a th:if="${navUrls.contains('/admin/organizations')}" th:href="@{/admin/organizations}" th:attr="aria-current=${current == 'organizations' ? 'step' : null}"><b>1</b> 기관 관리</a>
+  <a th:if="${navUrls.contains('/admin/document-templates')}" th:href="@{/admin/document-templates}" th:attr="aria-current=${current == 'templates' ? 'step' : null}"><b>2</b> 문서 템플릿</a>
+  <a th:if="${automationEnabled and navUrls.contains('/admin/document-mappings')}" th:href="@{/admin/document-mappings}" th:attr="aria-current=${current == 'mappings' ? 'step' : null}"><b>3</b> 문서 매핑</a>
+  <a th:if="${navUrls.contains('/studies')}" th:href="@{/studies}" th:attr="aria-current=${current == 'studies' ? 'step' : null}"><b>4</b> 과제·계획서</a>
+  <a class="document-guide-link" th:href="@{/help/documents}" th:attr="aria-current=${current == 'guide' ? 'page' : null}">화면별 사용 매뉴얼</a>
+</nav>
+</body></html>

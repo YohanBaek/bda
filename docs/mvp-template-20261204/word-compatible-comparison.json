@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "paragraphs": true,
+    "tables": true,
+    "markers": true,
+    "media": true
+  },
+  "before": {
+    "sha256": "9d724befb32bf3018e134caed435ea6d18ece4efc4ef6aebae78381aa7c4960d",
+    "media": [
+      "7df7511468dc959891d7cc398a083a81db179d2d7ab07c0dbd58b97502aa5524"
+    ],
+    "sdtCount": 90,
+    "tableCount": 30
+  },
+  "after": {
+    "sha256": "7a819af8ba6cc0c3532114fbb4c26875156f387177148b250dc41f2c68b6a96e",
+    "media": [
+      "7df7511468dc959891d7cc398a083a81db179d2d7ab07c0dbd58b97502aa5524"
+    ],
+    "sdtCount": 2,
+    "tableCount": 30
+  },
+  "paragraphDiff": {},
+  "removedParts": [],
+  "addedParts": []
+}

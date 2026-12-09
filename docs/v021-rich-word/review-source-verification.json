@@ -1,0 +1,13 @@
+{
+  "backupCreated" : false,
+  "compiledInMemoryOnly" : true,
+  "compiledSha256" : "4827ed5f0487b5f80f5f36a06cf5a938d16a4febd7d4b85f020c9ea4f79fc500",
+  "compilerVersion" : "MVP_MARKER_SDT_V3",
+  "databaseWritten" : false,
+  "dateKst" : "2026-12-03",
+  "docxFileCreated" : false,
+  "fields" : [ "mvp.purpose.full", "mvp.purpose.partial", "mvp.method.description.full", "mvp.method.description.partial" ],
+  "richSlots" : 4,
+  "sourceSha256" : "0cd6c5af77c6694db3756b4ace51ac6dda0ec7d14fbfdadab04271b54f9b374a",
+  "wordPagesRendered" : false
+}

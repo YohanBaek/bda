@@ -1,0 +1,30 @@
+{
+  "asOf": "2026-12-01",
+  "schemaVersion": 30,
+  "baseTables": 121,
+  "views": 1,
+  "columns": 1014,
+  "keyDefinitions": 504,
+  "indexes": 439,
+  "checkConstraints": 28,
+  "triggers": 39,
+  "logicalNamesMissing": 0,
+  "sourceRowsAndSavedRowsIdentical": true,
+  "nativeTableFilters": 6,
+  "nativeNavigationLinks": 128,
+  "formulaTotalsVerified": [
+    121,
+    1,
+    1014,
+    504
+  ],
+  "readOnlyMetadataExtraction": true,
+  "databaseChanged": false,
+  "applicationRestarted": false,
+  "businessDataExported": false,
+  "sourceMetadataSha256": "e8660f2b349a9f4fe4150e161eae341f13940c61ecefdc2b7327f7f966395cb5",
+  "xlsxSha256": "652c2510358215fa820663d0480d327b4e88a975b3520e4c0146edc8812f54ac",
+  "SavedWorkbookStyleCheckPassed": true,
+  "SavedWorkbookFormulaCheckPassed": true,
+  "WorksheetXmlOrderCheckPassed": true
+}

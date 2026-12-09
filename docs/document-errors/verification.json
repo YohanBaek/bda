@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-02",
+  "schemaVersion": 36,
+  "javaRegression": {
+    "tests": 333,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "javaScriptTestsPassed": 22,
+  "commonPopupScope": "All application screens through the shared layout; standard forms, existing fetch editors, HTML5 validation and response body failures",
+  "obsoleteDraftsDeletedFromActiveUse": 2,
+  "deletionMode": "LOGICAL_DELETION_WITH_ACTIVE_IDENTITY_RELEASE",
+  "physicallyDeletedSnapshots": 0,
+  "oldRowsHashVerified": 3369,
+  "actualMariaDbReadChecksPassed": 17,
+  "backup": "D:\\WORKSPACE\\bda\\backups\\document_identity_20261202_5d847ec3-d4e4-4f9d-8cad-e0a9140a1d28\\deleted-draft-backup.zip",
+  "backupSha256": "f33bcc891016642a07eeefe77723cd4cd88a4874c8cede3b7af3fe51daa2cd6b",
+  "backupVerified": true,
+  "restoreSqlExecuted": false,
+  "eclipseJarAndBuildMatchingFiles": 329,
+  "sourceResourcesMatchBuild": true,
+  "serverPort": 8180,
+  "applicationLocalEdited": false,
+  "applicationRestarted": false,
+  "liveUiChecked": false,
+  "formValuesPersistedToBrowserStorage": false,
+  "failedRequestsAutomaticallyRetried": false,
+  "browserUat": "User verifies after BdaApplication restart"
+}

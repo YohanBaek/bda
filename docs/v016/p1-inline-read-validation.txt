@@ -1,0 +1,1 @@
+2026-12-01 READ ONLY actual MariaDB V26: request inbox/document models, SYSTEM_ADMIN three handler permissions, technical catalogs, two event guards and UNIT policy checks=9 PASS; no request/master/code/selection data created; no app restart or browser verification.

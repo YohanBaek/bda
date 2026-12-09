@@ -1,0 +1,1 @@
+READ ONLY: actual MariaDB V21, MVP v2 marker tabs/search/page2/map editor/rule editor PASS=8; page size<=25; source phase targets=113; proposal comments=21; programme tables remain empty; no mapping/classification/business approval auto-created; no app restart.

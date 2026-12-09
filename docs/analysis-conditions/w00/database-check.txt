@@ -1,0 +1,8 @@
+{unit_rows=3, referenced_codes=3, missing_code=0}
+{group_code=BA_DOCUMENT_TYPE, items=4}
+{group_code=UNIT, items=3}
+{template_id=45f3441e-c206-4f4d-9cd5-74eb78b67758, document_type=METHOD_VALIDATION_PROTOCOL, status=DRAFT, inspection_status=CLEARED}
+{template_id=1e92b994-ff53-4e4d-915a-c35d997fa900, document_type=METHOD_VALIDATION_REPORT, status=DRAFT, inspection_status=QUARANTINED}
+{template_id=60de3b79-6bf1-4366-a8a6-d5608d76541a, document_type=SAMPLE_ANALYSIS_PROTOCOL, status=DRAFT, inspection_status=CLEARED}
+{template_id=3bbb2bf9-c414-43bd-ae1e-d4fe970e295f, document_type=SAMPLE_ANALYSIS_REPORT, status=DRAFT, inspection_status=CLEARED}
+{COUNT(*)=0}

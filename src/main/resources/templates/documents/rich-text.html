@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('목적·분석방법 문안 편집')}"></head>
+<body>
+<aside th:replace="~{fragments/layout :: sidebar}"></aside>
+<main class="main"><header th:replace="~{fragments/layout :: header('목적·분석방법 문안 편집')}"></header>
+<div class="page-content document-page rich-text-page" data-rich-editor
+     th:attr="data-url=@{/studies/documents/{id}/rich-text(id=${inputs.documentId})},data-can-write=${writeMenus.contains('studies') and inputs.status == 'DRAFT'}">
+  <div class="management-heading"><h1>목적·분석방법 문안 편집</h1><a class="secondary" th:href="@{/studies/documents/{id}/outline(id=${inputs.documentId})}">목차별 입력으로</a></div>
+  <p>문안에 사용할 과제·기관 항목을 찾아 삽입하고, 현재 입력값으로 치환한 내용을 확인합니다. 저장된 내용은 원천 정보가 바뀌어도 자동으로 다시 계산하지 않습니다.</p>
+  <p class="muted">내용 치환 미리보기입니다. 실제 Word의 페이지 배치·출력 위치 확인은 후속 출력 검증 단계에서 진행합니다.</p>
+  <p data-rich-status role="status" aria-live="polite"></p>
+  <section class="panel"><label>편집할 문안<select data-rich-target aria-label="편집할 문안"></select></label>
+    <p data-rich-empty hidden>연결된 목적·분석방법 문안이 없습니다. 문서 매핑에서 해당 목차의 문단·표에 ‘밸리데이션 목적 · 전체/부분’ 또는 ‘분석방법 설명 · 전체/부분’을 연결하세요.</p>
+  </section>
+  <div class="rich-text-columns" data-rich-work hidden>
+    <section class="panel"><h2>문안 작성</h2>
+      <div class="rich-text-toolbar" role="group" aria-label="문안 서식">
+        <button type="button" class="secondary" data-rich-mark="BOLD">굵게</button><button type="button" class="secondary" data-rich-mark="ITALIC">기울임</button><button type="button" class="secondary" data-rich-mark="UNDERLINE">밑줄</button><button type="button" class="secondary" data-rich-mark="SUPERSCRIPT">위 첨자</button><button type="button" class="secondary" data-rich-mark="SUBSCRIPT">아래 첨자</button><button type="button" class="secondary" data-rich-clear>문안 서식 지우기</button>
+      </div>
+      <div class="rich-text-input" data-rich-input role="textbox" aria-label="문안 원문" aria-multiline="true" contenteditable="false" tabindex="0"></div>
+      <small>공백 포함 20,000자·변수 100개까지. 문장 조사는 작성자가 직접 확인하세요. 외부 문서는 서식 없이 붙여넣습니다.</small>
+      <label data-rich-reason-wrap hidden>변경 사유<input data-rich-reason maxlength="300" autocomplete="off"></label>
+      <p class="muted" data-rich-initial>처음 저장할 때 사유는 ‘신규저장’으로 기록됩니다.</p>
+      <div class="rich-text-actions"><button type="button" class="secondary" data-rich-preview>내용 치환 미리보기</button><button type="button" class="primary" data-rich-save>저장</button><button type="button" class="secondary" data-rich-refresh>원천 정보 다시 확인</button></div>
+      <details><summary>저장되는 정보</summary><p>변경되지 않는 항목 ID와 필드 사전 개정, 문안 원문·치환 결과·원천 버전 및 해시를 함께 보존합니다. 재전송된 같은 저장 요청은 한 번만 적용합니다.</p></details>
+    </section>
+    <section class="panel"><h2>입력 항목 찾아 삽입</h2><label>항목명·출처 검색<input type="search" data-rich-filter placeholder="예: 과제번호, 종, 생체 매질, 기관"></label><label>참조할 입력 항목<select data-rich-source size="8"></select></label><p data-rich-source-info class="muted"></p><button type="button" class="secondary" data-rich-insert>선택 항목 삽입</button><h2>치환 결과</h2><div class="rich-text-result prewrap" data-rich-output aria-live="polite"></div><p class="muted">이 문안은 다른 문안에서 참조할 수 없습니다. 치환된 값 안의 표식은 추가 실행하지 않습니다.</p></section>
+  </div>
+</div></main>
+<link rel="stylesheet" th:href="@{/css/rich-text.css(v='20261203-1')}">
+<script defer th:src="@{/js/rich-text-model.js(v='20261203-1')}"></script><script defer th:src="@{/js/rich-text.js(v='20261203-1')}"></script>
+</body></html>

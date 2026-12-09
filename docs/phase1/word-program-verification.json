@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-30",
+  "fullJavaTests": {
+    "tests": 183,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "finalTargetedTests": {
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "eclipseMatchingFiles": 217,
+  "eclipseMismatches": [],
+  "eclipseExtraFiles": [],
+  "jarMatchingFiles": 217,
+  "schemaVersion": 21,
+  "databasePreservation": "79 existing tables / 3581 rows; 5 originals; 25 preserved hashes; 3 UNIT definitions",
+  "readOnlyModelsPassed": 8,
+  "liveApplicationRestarted": false,
+  "liveUiChecked": false,
+  "localConfigEdited": false,
+  "sourceQa": {
+    "conditions": 4,
+    "dates": 4,
+    "syntheticMaps": 22,
+    "classifiedCommentsInQaOnly": 21,
+    "originalAndLaterChaptersAndMediaPreserved": true,
+    "unsetOutputBlocked": true,
+    "originalPages": 36,
+    "fullPages": 36,
+    "partialPages": 36,
+    "residualPhaseMarkers": 90,
+    "businessApproved": false
+  },
+  "businessSettingsAutoCreated": false,
+  "nextPhase": "G2a-1c: actual data and 9 source business tables"
+}

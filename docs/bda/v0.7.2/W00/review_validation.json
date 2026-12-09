@@ -1,0 +1,55 @@
+{
+  "review_date_kst": "2026-12-08",
+  "recorded_utc": "2026-12-08T08:36:43.702721+00:00",
+  "scope": "REPORT_CONSISTENCY_CHECKS_NOT_APPLICATION_TESTS",
+  "result": "PASS_REPORT_CHECKS_ONLY",
+  "ac_ids": 230,
+  "unique_ac_ids": 230,
+  "retired_excluded": 5,
+  "executable": 225,
+  "gate_counts": {
+    "—": 5,
+    "G1": 72,
+    "G3": 48,
+    "G2": 47,
+    "G4": 26,
+    "W00": 21,
+    "G5": 11
+  },
+  "ac_status_counts": {
+    "NOT_RUN": 209,
+    "PASS": 13,
+    "BLOCKED": 8
+  },
+  "future_gate_pass_promoted": 0,
+  "screen_ids_verified": [
+    "UX-EDIT",
+    "UX-HISTORY",
+    "UX-IMPORT",
+    "UX-LIST",
+    "UX-MASTER",
+    "UX-PICK",
+    "UX-PREVIEW",
+    "UX-REG",
+    "UX-TEMPLATE"
+  ],
+  "screen_ac_references_valid": true,
+  "targets": 29,
+  "schema_reuse_candidates": 29,
+  "finding_rows": 457,
+  "formal_occurrences": 95,
+  "nonmarker_candidates": 362,
+  "all_inventory_text_masked": true,
+  "broken_markdown_links": [],
+  "three_inputs_hash_unchanged": true,
+  "source_revision_unchanged": true,
+  "human_approvals_created": false,
+  "application_tests_rerun": false,
+  "runtime_ui_db_word_verified": false,
+  "stop": true,
+  "preservation": {
+    "protected_files_compared": 404,
+    "changes": [],
+    "source_config_ddl_and_g1_evidence_unchanged": true
+  }
+}

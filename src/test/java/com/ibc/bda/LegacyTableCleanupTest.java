@@ -1,0 +1,10 @@
+package com.ibc.bda;
+import java.sql.*;import org.junit.jupiter.api.Test;import org.flywaydb.core.api.migration.Context;import org.flywaydb.core.api.configuration.Configuration;import db.migration.V35__remove_unwired_empty_legacy_tables;import static org.junit.jupiter.api.Assertions.*;
+class LegacyTableCleanupTest {
+ Connection fixture()throws Exception{var c=DriverManager.getConnection("jdbc:h2:mem:cleanup18_"+java.util.UUID.randomUUID()+";MODE=MariaDB","sa","");try(var s=c.createStatement()){for(String t:new String[]{"bda_sample_collection_timepoint","bda_sample_logistics","bda_template_release_test"})s.execute("CREATE TABLE "+t+"(id INT PRIMARY KEY)");}return c;}
+ Context context(Connection c){return new Context(){public Connection getConnection(){return c;}public Configuration getConfiguration(){return null;}};}
+ void assertAllPresent(Connection c)throws Exception{for(String t:new String[]{"bda_sample_collection_timepoint","bda_sample_logistics","bda_template_release_test"})try(var s=c.createStatement();var r=s.executeQuery("SELECT COUNT(*) FROM "+t)){assertTrue(r.next());}}
+ @Test void dataInLastTargetStopsBeforeAnyDrop()throws Exception{try(var c=fixture();var s=c.createStatement()){s.execute("INSERT INTO bda_template_release_test VALUES(1)");assertThrows(SQLException.class,()->new V35__remove_unwired_empty_legacy_tables().migrate(context(c)));assertAllPresent(c);}}
+ @Test void incomingForeignKeyStopsBeforeAnyDrop()throws Exception{try(var c=fixture();var s=c.createStatement()){s.execute("CREATE TABLE retained_child(id INT REFERENCES bda_template_release_test(id))");assertThrows(SQLException.class,()->new V35__remove_unwired_empty_legacy_tables().migrate(context(c)));assertAllPresent(c);}}
+ @Test void emptyUnreferencedTargetsAreRemoved()throws Exception{try(var c=fixture()){new V35__remove_unwired_empty_legacy_tables().migrate(context(c));try(var s=c.createStatement()){assertThrows(SQLException.class,()->s.executeQuery("SELECT COUNT(*) FROM bda_sample_logistics"));}}}
+}

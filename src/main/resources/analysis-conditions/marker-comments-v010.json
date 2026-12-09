@@ -1,0 +1,111 @@
+{
+  "templateHash": "7bd6a982a9515556af0e6bfab8ab9a783ebe50fbe90dba356a14fa168dbd9a66",
+  "status": "PROPOSED_NOT_BUSINESS_APPROVED",
+  "classifications": [
+    {
+      "id": "0",
+      "text": "Final시 삭제",
+      "category": "DELETE"
+    },
+    {
+      "id": "1",
+      "text": "Ex: 사람, 랫트, 비글견",
+      "category": "EXAMPLE"
+    },
+    {
+      "id": "2",
+      "text": "혈장, 전혈, 혈청, 뇨",
+      "category": "EXAMPLE"
+    },
+    {
+      "id": "3",
+      "text": "분석물질 영문명",
+      "category": "DEFINITION"
+    },
+    {
+      "id": "6",
+      "text": "관련법규에 따라 관련 용어를 적용한다.",
+      "category": "GUIDANCE"
+    },
+    {
+      "id": "17",
+      "text": "정규연 : 분석책임자가 검체 분석시험 계획서에 서명한 날",
+      "category": "DEFINITION"
+    },
+    {
+      "id": "18",
+      "text": "정규연 : 최초의 시험특유 자료가 수집된 날",
+      "category": "DEFINITION"
+    },
+    {
+      "id": "19",
+      "text": "정규연 : 검체분석 시험으로부터 자료가 직접 수집된 마지막 날 (마지막 시료분석 일자)",
+      "category": "DEFINITION"
+    },
+    {
+      "id": "20",
+      "text": "정규연 : 분석책임자가 최종보고서 또는 임상시험검체분석성적서에 서명한 날",
+      "category": "DEFINITION"
+    },
+    {
+      "id": "27",
+      "text": "전처리법 중 1 선택",
+      "category": "SELECT"
+    },
+    {
+      "id": "28",
+      "text": "단일제제 경우 삭제",
+      "category": "DELETE"
+    },
+    {
+      "id": "26",
+      "text": "문구 수정",
+      "category": "GUIDANCE"
+    },
+    {
+      "id": "25",
+      "text": "Ver01 내용만 쓰며 나머지 추가되는 내용은 따로 기재",
+      "category": "GUIDANCE"
+    },
+    {
+      "id": "29",
+      "text": "전처리법 중 1 선택",
+      "category": "SELECT"
+    },
+    {
+      "id": "30",
+      "text": "FV에서 변경된 사항 및 분석법 부분 밸리데이션 항목 기재",
+      "category": "GUIDANCE"
+    },
+    {
+      "id": "31",
+      "text": "항응고제 중 1 선택",
+      "category": "SELECT"
+    },
+    {
+      "id": "32",
+      "text": "처리방법 중 1 선택",
+      "category": "SELECT"
+    },
+    {
+      "id": "33",
+      "text": "/로 통일",
+      "category": "FORMAT"
+    },
+    {
+      "id": "34",
+      "text": "방법 중 1 선택",
+      "category": "SELECT"
+    },
+    {
+      "id": "35",
+      "text": "가중치 중 1 선택",
+      "category": "SELECT"
+    },
+    {
+      "id": "46",
+      "text": "항응고제 중 1 선택",
+      "category": "SELECT"
+    }
+  ]
+}

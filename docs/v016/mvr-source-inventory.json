@@ -1,0 +1,581 @@
+[ {
+  "templateId" : "1e92b994-ff53-4e4d-915a-c35d997fa900",
+  "sourceHash" : "07d7c39315dbbd1e65ae46527d6061bf3db158375abd220b20eab39461d6792a",
+  "inspectionState" : "QUARANTINED",
+  "bodyTables" : 78,
+  "allTables" : 87,
+  "unsafeHyperlinks" : 2,
+  "candidateSections" : [ {
+    "scope" : "COVER",
+    "title" : "표지 설정(매핑)",
+    "number" : "",
+    "blocks" : 8,
+    "key" : "MVR.SCOPE.COVER"
+  }, {
+    "scope" : "BODY",
+    "title" : "확인서",
+    "number" : "1",
+    "blocks" : 0,
+    "key" : "MVR.SEC.TEXT_bf2c2840caeb11b2"
+  }, {
+    "scope" : "BODY",
+    "title" : "적합성확인서 (Compliance Statement)",
+    "number" : "",
+    "blocks" : 5,
+    "key" : "MVR.SEC.TEXT_0e2cd0f1f0ea8406"
+  }, {
+    "scope" : "BODY",
+    "title" : "[Attachment. 품질관리확인서 (Quality Control Statement)]",
+    "number" : "",
+    "blocks" : 0,
+    "key" : "MVR.SEC.TEXT_6d2c85a3733cc5e4"
+  }, {
+    "scope" : "BODY",
+    "title" : "[Attachment. 신뢰성보증확인서 (Quality Assurance Statement)]",
+    "number" : "",
+    "blocks" : 0,
+    "key" : "MVR.SEC.TEXT_149c4207fa1962fd"
+  }, {
+    "scope" : "BODY",
+    "title" : "개요",
+    "number" : "2",
+    "blocks" : 0,
+    "key" : "MVR.SEC.OVERVIEW"
+  }, {
+    "scope" : "BODY",
+    "title" : "서술적인 제목",
+    "number" : "2. 1",
+    "blocks" : 1,
+    "key" : "MVR.SEC.DESCRIPTIVE_TITLE"
+  }, {
+    "scope" : "BODY",
+    "title" : "분석 관련자",
+    "number" : "2. 2",
+    "blocks" : 1,
+    "key" : "MVR.SEC.PERSONNEL"
+  }, {
+    "scope" : "BODY",
+    "title" : "분석 일정",
+    "number" : "2. 3",
+    "blocks" : 1,
+    "key" : "MVR.SEC.SCHEDULE"
+  }, {
+    "scope" : "BODY",
+    "title" : "분석 이력",
+    "number" : "2. 4",
+    "blocks" : 1,
+    "key" : "MVR.SEC.TEXT_130e5941fc65cf4a"
+  }, {
+    "scope" : "BODY",
+    "title" : "목차",
+    "number" : "3",
+    "blocks" : 0,
+    "key" : "MVR.SEC.CONTENTS"
+  }, {
+    "scope" : "BODY",
+    "title" : "분석법밸리데이션 분석방법",
+    "number" : "4",
+    "blocks" : 17,
+    "key" : "MVR.SEC.METHOD_SUMMARY"
+  }, {
+    "scope" : "BODY",
+    "title" : "분석재료",
+    "number" : "5",
+    "blocks" : 0,
+    "key" : "MVR.SEC.MATERIALS"
+  }, {
+    "scope" : "BODY",
+    "title" : "표준품",
+    "number" : "5. 1",
+    "blocks" : 5,
+    "key" : "MVR.SEC.TEXT_33c429dfd5f3e5ac"
+  }, {
+    "scope" : "BODY",
+    "title" : "시약",
+    "number" : "5. 2",
+    "blocks" : 1,
+    "key" : "MVR.SEC.TEXT_3d202439d242cfc8"
+  }, {
+    "scope" : "BODY",
+    "title" : "생체시료",
+    "number" : "5. 3",
+    "blocks" : 20,
+    "key" : "MVR.SEC.TEXT_464c4f2326a908cf"
+  }, {
+    "scope" : "BODY",
+    "title" : "기기",
+    "number" : "6",
+    "blocks" : 1,
+    "key" : "MVR.SEC.INSTRUMENTS"
+  }, {
+    "scope" : "BODY",
+    "title" : "분석방법",
+    "number" : "7",
+    "blocks" : 0,
+    "key" : "MVR.SEC.METHOD"
+  }, {
+    "scope" : "BODY",
+    "title" : "시약조제",
+    "number" : "7. 1",
+    "blocks" : 16,
+    "key" : "MVR.SEC.REAGENT_PREP"
+  }, {
+    "scope" : "BODY",
+    "title" : "표준원액 및 표준용액 조제",
+    "number" : "7. 2",
+    "blocks" : 36,
+    "key" : "MVR.SEC.SOLUTION_PREP"
+  }, {
+    "scope" : "BODY",
+    "title" : "검량표준시료 및 품질관리시료",
+    "number" : "7. 3",
+    "blocks" : 29,
+    "key" : "MVR.SEC.CALIB_QC_PREP"
+  }, {
+    "scope" : "BODY",
+    "title" : "표준원액 및 표준용액 안정성 평가시료",
+    "number" : "7. 4",
+    "blocks" : 25,
+    "key" : "MVR.SEC.STABILITY_PREP"
+  }, {
+    "scope" : "BODY",
+    "title" : "크로마토그래피 조건",
+    "number" : "7. 5",
+    "blocks" : 10,
+    "key" : "MVR.SEC.LC_MS_CONDITIONS"
+  }, {
+    "scope" : "BODY",
+    "title" : "데이터 처리 및 컴퓨터 시스템",
+    "number" : "7. 6",
+    "blocks" : 11,
+    "key" : "MVR.SEC.TEXT_51ace2d5d9d786df"
+  }, {
+    "scope" : "BODY",
+    "title" : "기록",
+    "number" : "8",
+    "blocks" : 1,
+    "key" : "MVR.SEC.RECORDS"
+  }, {
+    "scope" : "BODY",
+    "title" : "적합기준",
+    "number" : "9",
+    "blocks" : 1,
+    "key" : "MVR.SEC.ACCEPTANCE"
+  }, {
+    "scope" : "BODY",
+    "title" : "결과",
+    "number" : "10",
+    "blocks" : 0,
+    "key" : "MVR.SEC.TEXT_e31d3f190cc5c58a"
+  }, {
+    "scope" : "BODY",
+    "title" : "배치요약 (Batch Summary)",
+    "number" : "10. 1",
+    "blocks" : 1,
+    "key" : "MVR.SEC.TEXT_0ecba2fbe1a9fc85"
+  }, {
+    "scope" : "BODY",
+    "title" : "질량 스펙트럼 (Mass Spectrum)",
+    "number" : "10. 2",
+    "blocks" : 3,
+    "key" : "MVR.SEC.TEXT_a7480b0d75b0893f"
+  }, {
+    "scope" : "BODY",
+    "title" : "선택성 (Selectivity)",
+    "number" : "10. 3",
+    "blocks" : 5,
+    "key" : "MVR.SEC.TEXT_f3b2bfa064cbe955"
+  }, {
+    "scope" : "BODY",
+    "title" : "감도 (Sensitivity)",
+    "number" : "10. 4",
+    "blocks" : 2,
+    "key" : "MVR.SEC.TEXT_84516284a6426267"
+  }, {
+    "scope" : "BODY",
+    "title" : "직선성 (Linearity)",
+    "number" : "10. 5",
+    "blocks" : 6,
+    "key" : "MVR.SEC.TEXT_98558daa0dc889f0"
+  }, {
+    "scope" : "BODY",
+    "title" : "품질관리 (Quality Control)",
+    "number" : "10. 6",
+    "blocks" : 3,
+    "key" : "MVR.SEC.TEXT_a1ba170b538d8b8b"
+  }, {
+    "scope" : "BODY",
+    "title" : "정확성 (Accuracy) 및 정밀성 (Precision)",
+    "number" : "10. 7",
+    "blocks" : 4,
+    "key" : "MVR.SEC.TEXT_df08f80a645ca02d"
+  }, {
+    "scope" : "BODY",
+    "title" : "회수율 (Recovery)",
+    "number" : "10. 8",
+    "blocks" : 4,
+    "key" : "MVR.SEC.TEXT_7c569293a7b303ab"
+  }, {
+    "scope" : "BODY",
+    "title" : "캐리오버 (Carryover)",
+    "number" : "10. 9",
+    "blocks" : 3,
+    "key" : "MVR.SEC.TEXT_f136ca9bba61f9ab"
+  }, {
+    "scope" : "BODY",
+    "title" : "특이성 (Specificity)",
+    "number" : "10. 10",
+    "blocks" : 6,
+    "key" : "MVR.SEC.TEXT_970cba4b6f6612bd"
+  }, {
+    "scope" : "BODY",
+    "title" : "생체시료 효과 (Matrix Effect)",
+    "number" : "10. 11",
+    "blocks" : 4,
+    "key" : "MVR.SEC.TEXT_486d3559235d306b"
+  }, {
+    "scope" : "BODY",
+    "title" : "배치사이즈 (Batch Size)",
+    "number" : "10. 12",
+    "blocks" : 4,
+    "key" : "MVR.SEC.TEXT_d9cea4258ed89200"
+  }, {
+    "scope" : "BODY",
+    "title" : "희석의 타당성 (Dilution Integrity)",
+    "number" : "10. 13",
+    "blocks" : 3,
+    "key" : "MVR.SEC.TEXT_e8cf8b47a96fdc83"
+  }, {
+    "scope" : "BODY",
+    "title" : "병용약물효과 (Concomitant Drug Effect)",
+    "number" : "10. 14",
+    "blocks" : 4,
+    "key" : "MVR.SEC.TEXT_1874c725061365a2"
+  }, {
+    "scope" : "BODY",
+    "title" : "재주입 재현성 (Re-injection Reproducibility)",
+    "number" : "10. 15",
+    "blocks" : 4,
+    "key" : "MVR.SEC.TEXT_f26166f86fd41ddf"
+  }, {
+    "scope" : "BODY",
+    "title" : "안정성 (Stability)",
+    "number" : "10. 16",
+    "blocks" : 10,
+    "key" : "MVR.SEC.STABILITY"
+  }, {
+    "scope" : "BODY",
+    "title" : "재분석 및 재주입 (Repeat Analysis and Reinjection)",
+    "number" : "10. 17",
+    "blocks" : 4,
+    "key" : "MVR.SEC.TEXT_a826b568cd064a71"
+  }, {
+    "scope" : "BODY",
+    "title" : "재적분 (Reintegration)",
+    "number" : "10. 18",
+    "blocks" : 3,
+    "key" : "MVR.SEC.TEXT_e47dfa6bcbff44db"
+  }, {
+    "scope" : "BODY",
+    "title" : "결론",
+    "number" : "11",
+    "blocks" : 1,
+    "key" : "MVR.SEC.TEXT_251a2d4f35d08684"
+  }, {
+    "scope" : "BODY",
+    "title" : "분석보고서의 변경",
+    "number" : "12",
+    "blocks" : 1,
+    "key" : "MVR.SEC.TEXT_32f15badd2e2609d"
+  }, {
+    "scope" : "BODY",
+    "title" : "약어 및 정의 목록",
+    "number" : "13",
+    "blocks" : 2,
+    "key" : "MVR.SEC.TEXT_525b81e22a411473"
+  }, {
+    "scope" : "BODY",
+    "title" : "Figure",
+    "number" : "14",
+    "blocks" : 0,
+    "key" : "MVR.SEC.TEXT_70da3b1256e5ab55"
+  }, {
+    "scope" : "BODY",
+    "title" : "Figure 1. MS/MS Spectrum of Analyte and ISTD",
+    "number" : "",
+    "blocks" : 4,
+    "key" : "MVR.SEC.TEXT_65d50e47d87bde1f"
+  }, {
+    "scope" : "BODY",
+    "title" : "Figure 2. Representative Chromatogram of Blank Matrix",
+    "number" : "",
+    "blocks" : 2,
+    "key" : "MVR.SEC.TEXT_3bbb614f9e4b3a73"
+  }, {
+    "scope" : "BODY",
+    "title" : "Figure 3. Representative Chromatogram of LLOQ ([LLOQ] [농도단위])",
+    "number" : "",
+    "blocks" : 3,
+    "key" : "MVR.SEC.TEXT_d13e4f8c168a45da"
+  }, {
+    "scope" : "BODY",
+    "title" : "Figure 4. Signal to Noise of Analyte",
+    "number" : "",
+    "blocks" : 3,
+    "key" : "MVR.SEC.TEXT_b50f34358000c61a"
+  }, {
+    "scope" : "BODY",
+    "title" : "Figure 5. Representative Calibration Curve for Analyte in [Species] [Matrix]",
+    "number" : "",
+    "blocks" : 3,
+    "key" : "MVR.SEC.TEXT_6c09efb4b56b6407"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table",
+    "number" : "15",
+    "blocks" : 0,
+    "key" : "MVR.SEC.TEXT_3559e6d32b30bc1c"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 1. Batch Summary",
+    "number" : "",
+    "blocks" : 5,
+    "key" : "MVR.SEC.TEXT_04b783febe01fa1f"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 2. Results of Selectivity",
+    "number" : "",
+    "blocks" : 6,
+    "key" : "MVR.SEC.TEXT_326807a7a5a1b994"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 3. Results of Calibration Curve",
+    "number" : "",
+    "blocks" : 4,
+    "key" : "MVR.SEC.TEXT_567f2f5540ac079a"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 4. Results of Quality Control",
+    "number" : "",
+    "blocks" : 5,
+    "key" : "MVR.SEC.TEXT_6fc68209abde356d"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 5. Results of Accuracy and Precision",
+    "number" : "",
+    "blocks" : 11,
+    "key" : "MVR.SEC.TEXT_dd3d76e14e64e106"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 6. Results of Recovery",
+    "number" : "",
+    "blocks" : 11,
+    "key" : "MVR.SEC.TEXT_40b00a583921eef4"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 7. Results of Carryover",
+    "number" : "",
+    "blocks" : 4,
+    "key" : "MVR.SEC.TEXT_249b7a976777aa13"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 8. Results of Specificity",
+    "number" : "",
+    "blocks" : 4,
+    "key" : "MVR.SEC.TEXT_ce28ccabf4ce8118"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 8. Results of Specificity of Analyte1(동시분석일 경우)",
+    "number" : "",
+    "blocks" : 5,
+    "key" : "MVR.SEC.TEXT_40f15ac6977bd4c8"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 8. Results of Specificity of Analyte2(동시분석일 경우)",
+    "number" : "",
+    "blocks" : 5,
+    "key" : "MVR.SEC.TEXT_2e3ee64827a838d0"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 9. Results of Matrix Effect",
+    "number" : "",
+    "blocks" : 20,
+    "key" : "MVR.SEC.TEXT_69d80b7602466287"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 10. Results of Batch Size",
+    "number" : "",
+    "blocks" : 6,
+    "key" : "MVR.SEC.TEXT_87a56275949569aa"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 11. Results of Dilution Integrity (Dilution Factor : 5-fold)",
+    "number" : "",
+    "blocks" : 7,
+    "key" : "MVR.SEC.TEXT_8670f01c94331c40"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 12. Results of Concomitant Drug Effect",
+    "number" : "",
+    "blocks" : 14,
+    "key" : "MVR.SEC.TEXT_316810af7b0f3127"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 13. Results of Reinjection Reproducibility",
+    "number" : "",
+    "blocks" : 7,
+    "key" : "MVR.SEC.TEXT_c84fff1840402ad1"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 14. Results of Bench top (short-term) Stability at Room Temperature (or 4±4℃)",
+    "number" : "",
+    "blocks" : 16,
+    "key" : "MVR.SEC.TEXT_9942d1c0ab623c3c"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 15. Results of Freeze-Thaw Stability",
+    "number" : "",
+    "blocks" : 16,
+    "key" : "MVR.SEC.TEXT_066a2fefba15f0ce"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 16. Results of Autosampler Stability in **℃ Auto-sampler",
+    "number" : "",
+    "blocks" : 16,
+    "key" : "MVR.SEC.TEXT_b5cf6851b01a1cba"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 17. Results of Processed Sample Stability at Room Temperature (or 4±4℃)",
+    "number" : "",
+    "blocks" : 16,
+    "key" : "MVR.SEC.TEXT_1605cf4282399adf"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 18. Results of Stability in Whole Blood at Room Temperature (or 4±4℃)",
+    "number" : "",
+    "blocks" : 10,
+    "key" : "MVR.SEC.TEXT_3380ee956d4a8514"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 19. Results of Long-term Stability at -80±20℃",
+    "number" : "",
+    "blocks" : 16,
+    "key" : "MVR.SEC.TEXT_2e648eb469695f3e"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 20. Results of Long-term Stability at -20±10℃",
+    "number" : "",
+    "blocks" : 16,
+    "key" : "MVR.SEC.TEXT_097c5a620352093b"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 21. Results of Stock Solution Stability of Analyte at Room Temperature",
+    "number" : "",
+    "blocks" : 6,
+    "key" : "MVR.SEC.TEXT_d5826ea16a5f10ed"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 22. Results of Stock Solution Stability of ISTD at Room Temperature",
+    "number" : "",
+    "blocks" : 6,
+    "key" : "MVR.SEC.TEXT_35fad0f0af4748d5"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 23. Results of Stock Solution Stability of Analyte at 4±4℃",
+    "number" : "",
+    "blocks" : 6,
+    "key" : "MVR.SEC.TEXT_3b8b823d310eb716"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 24. Results of Stock Solution Stability of ISTD at 4±4℃",
+    "number" : "",
+    "blocks" : 6,
+    "key" : "MVR.SEC.TEXT_dd7c08b3daf1ff7d"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 25. Results of Working Solution Stability of Analyte at Room Temperature",
+    "number" : "",
+    "blocks" : 11,
+    "key" : "MVR.SEC.TEXT_8b56ed306af00d6b"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 26. Results of Working Solution Stability of ISTD at Room Temperature",
+    "number" : "",
+    "blocks" : 7,
+    "key" : "MVR.SEC.TEXT_343a0fbf2b5a8f7a"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 27. Results of Working Solution Stability of Analyte at 4±4℃",
+    "number" : "",
+    "blocks" : 11,
+    "key" : "MVR.SEC.TEXT_6bee01a2c640f417"
+  }, {
+    "scope" : "BODY",
+    "title" : "Table 28. Results of Working Solution Stability of ISTD at 4±4℃",
+    "number" : "",
+    "blocks" : 7,
+    "key" : "MVR.SEC.TEXT_870648dac100d810"
+  }, {
+    "scope" : "BODY",
+    "title" : "첨부자료",
+    "number" : "16",
+    "blocks" : 0,
+    "key" : "MVR.SEC.ATTACHMENTS"
+  }, {
+    "scope" : "BODY",
+    "title" : "[Attachment 1. Certificate of Reference Standard]",
+    "number" : "",
+    "blocks" : 0,
+    "key" : "MVR.SEC.TEXT_89cc84809033caa5"
+  }, {
+    "scope" : "BODY",
+    "title" : "[Attachment 2. Certificate of Blank Matrix]",
+    "number" : "",
+    "blocks" : 0,
+    "key" : "MVR.SEC.TEXT_1786eaaab066f4b8"
+  }, {
+    "scope" : "BODY",
+    "title" : "[Attachment 3. Audit Trail]",
+    "number" : "",
+    "blocks" : 0,
+    "key" : "MVR.SEC.TEXT_d101e7fd0c646bc1"
+  }, {
+    "scope" : "BODY",
+    "title" : "[Attachment 4. List of Analysis Study and Chromatogram Raw-data]",
+    "number" : "",
+    "blocks" : 0,
+    "key" : "MVR.SEC.TEXT_3bff6a2d1b8b02e5"
+  }, {
+    "scope" : "BODY",
+    "title" : "[Attachment 5. Method Validation Protocol and Protocol Amendment]",
+    "number" : "",
+    "blocks" : 0,
+    "key" : "MVR.SEC.TEXT_3a1d501f937ea8b2"
+  }, {
+    "scope" : "BODY",
+    "title" : "[Attachment 6. Deviation Report of Protocol or Deviation Report of SOPs]",
+    "number" : "",
+    "blocks" : 0,
+    "key" : "MVR.SEC.TEXT_2478f2126873ec01"
+  }, {
+    "scope" : "BODY",
+    "title" : "[Attachment 7. Note to Study File]",
+    "number" : "",
+    "blocks" : 0,
+    "key" : "MVR.SEC.TEXT_7382cd727cfc2ca4"
+  }, {
+    "scope" : "HEADER",
+    "title" : "머리글 공통 매핑",
+    "number" : "",
+    "blocks" : 22,
+    "key" : "MVR.SCOPE.HEADER"
+  }, {
+    "scope" : "FOOTER",
+    "title" : "바닥글 공통 매핑",
+    "number" : "",
+    "blocks" : 36,
+    "key" : "MVR.SCOPE.FOOTER"
+  } ],
+  "inventoryOnly" : true,
+  "approved" : false
+} ]

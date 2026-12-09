@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><body>
+<form th:fragment="service(row,creating)" th:action="@{/admin/ai-services/save}" method="post" class="admin-form">
+<input type="hidden" name="serviceId" th:value="${row.service_id}"><input type="hidden" name="revision" th:value="${row.row_revision}">
+<div class="field-grid">
+<label>서비스 코드<input name="serviceCode" th:value="${row.service_code}" th:readonly="${!creating}" pattern="[A-Z][A-Z0-9_]{1,39}" maxlength="40" placeholder="예: INTERNAL_LLM" required></label>
+<label>서비스명<input name="serviceName" th:value="${row.service_name}" maxlength="100" required></label>
+<label>Provider<select name="providerType"><option th:each="p:${adapters}" th:text="${p}" th:selected="${p==row.provider_type}"></option></select></label>
+<label>Adapter<select name="adapterType"><option th:each="p:${adapters}" th:text="${p}" th:selected="${p==row.adapter_type}"></option></select></label>
+<label>서비스 구분<select name="serviceKind"><option th:selected="${row.service_kind=='LOCAL'}">LOCAL</option><option th:selected="${row.service_kind=='EXTERNAL'}">EXTERNAL</option></select></label>
+<label>API Base URL<input name="baseUrl" th:value="${row.base_url}" maxlength="300" required></label>
+<label>인증 방식<select name="authType"><option th:selected="${row.auth_type=='NONE'}">NONE</option><option th:selected="${row.auth_type=='API_KEY'}">API_KEY</option></select></label>
+<label>API Key 또는 Credential 환경변수 참조<input type="password" name="credential" autocomplete="new-password" maxlength="4096" placeholder="env:BDA_AI_API_KEY 또는 직접 API Key"><small th:text="${row.credential_configured ? '기존 Credential 설정됨 · 공란은 유지' : 'Credential 미설정'}"></small></label>
+<label>연결 제한시간(ms)<input type="number" name="connectTimeoutMs" th:value="${row.connect_timeout_ms}" min="1000" max="60000" required></label>
+<label>응답 제한시간(ms)<input type="number" name="readTimeoutMs" th:value="${row.read_timeout_ms}" min="5000" max="900000" required></label>
+<label>공식 문서 URL<input type="url" name="docsUrl" th:value="${row.docs_url}" maxlength="300" placeholder="https://"></label>
+<label>요금 정책 URL<input type="url" name="pricingUrl" th:value="${row.pricing_url}" maxlength="300" placeholder="https://"></label>
+<label>정책 확인일<input type="date" name="policyVerifiedAt" th:value="${row.policy_verified_at}"></label>
+</div>
+<div class="ai-checks"><label class="check-row"><input type="checkbox" name="enabled" th:checked="${row.enabled}">서비스 활성</label><label class="check-row"><input type="checkbox" name="externalTransferAllowed" th:checked="${row.external_transfer_allowed}">외부 전송 허용</label><label class="check-row"><input type="checkbox" name="clearCredential">기존 Credential 삭제</label></div>
+<label>운영 메모<textarea name="memo" th:text="${row.memo}" maxlength="1000" rows="2"></textarea></label>
+<label class="check-row"><input type="checkbox" name="syncAfterSave" checked>연결 설정 변경 시 저장 후 연결 확인 및 모델 자동 동기화</label>
+<p class="muted">사내 Ollama는 CRM과 동일하게 활성 상태로 저장할 수 있습니다. 외부 서비스는 연결·인증 및 모델 생성 테스트 후 활성화합니다. MOCK은 LOCAL / mock://local / NONE을 사용합니다.</p>
+<th:block th:replace="~{fragments/forms :: reason(${creating})}"></th:block>
+<div class="form-actions"><button class="primary" type="submit" th:text="${creating ? '서비스 등록' : '서비스 설정 저장'}"></button></div>
+</form>
+<form th:fragment="model(row,creating,serviceId)" th:action="@{/admin/ai-services/{id}/models/save(id=${serviceId})}" method="post" class="admin-form ai-model-form">
+<input type="hidden" name="modelId" th:value="${row.model_id}"><input type="hidden" name="revision" th:value="${row.row_revision}">
+<div class="field-grid">
+<label>model ID<input name="modelCode" th:value="${row.model_code}" th:readonly="${!creating}" maxlength="200" required></label>
+<label>표시명<input name="displayName" th:value="${row.display_name}" maxlength="200" required></label>
+<label>요금 구분<select name="billingType"><option th:each="b:${ {'UNKNOWN','SELF_HOSTED','FREE_TIER','PAID'} }" th:text="${b}" th:selected="${b==row.billing_type}"></option></select></label>
+<label>최대 출력 토큰<input type="number" name="maxOutputTokens" th:value="${row.max_output_tokens}" min="1" max="1000000" required></label>
+<label>temperature<input type="number" name="temperature" th:value="${row.temperature}" step="0.01" min="0" max="2" required></label>
+<label>JSON 모드<select name="jsonMode"><option th:each="v:${ {'NONE','JSON_OBJECT','JSON_SCHEMA'} }" th:text="${v}" th:selected="${v==row.json_mode}"></option></select></label>
+<label>Thinking 제어<select name="thinkingMode"><option th:each="v:${ {'UNSUPPORTED','PROMPT','API_OPTION'} }" th:text="${v}" th:selected="${v==row.thinking_mode}"></option></select></label>
+</div>
+<div class="ai-checks"><label class="check-row"><input type="checkbox" name="enabled" th:checked="${row.enabled}">모델 활성</label><label class="check-row"><input type="checkbox" name="defaultModel" th:checked="${row.default_model}">서비스 기본 모델</label></div>
+<label>요금·quota 및 운영 메모<textarea name="quotaDescription" th:text="${row.quota_description}" maxlength="1000" rows="2"></textarea></label>
+<th:block th:replace="~{fragments/forms :: reason(${creating})}"></th:block><button class="primary" type="submit" th:text="${creating ? '모델 등록' : '모델 설정 저장'}"></button>
+</form>
+</body></html>

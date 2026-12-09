@@ -1,0 +1,1 @@
+MariaDB direct SQL guards PASS=7; all probe rows rolled back; before/after table row counts identical; web app not started.

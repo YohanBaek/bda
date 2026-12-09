@@ -1,0 +1,22 @@
+{
+  "recorded_utc": "2026-12-08T05:44:28.256766+00:00",
+  "source_revision": "SRC_SHA256:2bcc80e531232c52c33a3aab03aaf6bad8474012cad5bb613f346425742d371f",
+  "git_repository": false,
+  "protected_file_changes": 7,
+  "new_source_files": 16,
+  "configuration_and_launch_unchanged": {
+    "application-local.yaml": true,
+    "src/main/resources/application.yaml": true,
+    "bda - BdaApplication.launch": true,
+    ".project": true,
+    ".classpath": true
+  },
+  "input_hashes_unchanged": {
+    "BDA_v0.7.1_Standalone_Integrated_Final.md": true,
+    "BDA_MVP_Template_v0.7.docx": true
+  },
+  "data_backup_created": false,
+  "application_started_or_restarted": false,
+  "human_business_qa_approval_created": false,
+  "note": "Intentional G1 source/DDL/UI changes are in changed_files.csv. W00 evidence was not modified."
+}

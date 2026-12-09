@@ -1,0 +1,163 @@
+{
+  "schemaVersion" : "39",
+  "emptyDomainTables" : {
+    "bda_analysis_assignment_set" : 0,
+    "bda_analysis_code_assignment" : 0,
+    "bda_analysis_code_rule_ref" : 0,
+    "bda_analysis_code_trial" : 0,
+    "bda_analysis_code_trial_selection" : 0,
+    "bda_analysis_seed_batch" : 0,
+    "bda_analysis_word_copy" : 0,
+    "bda_document_concentration" : 0,
+    "bda_document_resource" : 0,
+    "bda_document_resource_history" : 0,
+    "bda_document_resource_state" : 0,
+    "bda_document_snapshot" : 0,
+    "bda_document_template" : 0,
+    "bda_document_text_request" : 0,
+    "bda_field_dependency" : 0,
+    "bda_mapping_batch" : 0,
+    "bda_mapping_evidence" : 0,
+    "bda_mapping_snapshot" : 0,
+    "bda_mapping_source" : 0,
+    "bda_mvr_draft" : 0,
+    "bda_mvr_draft_checkpoint" : 0,
+    "bda_plan_import_batch" : 0,
+    "bda_plan_import_preview" : 0,
+    "bda_plan_source" : 0,
+    "bda_plan_source_event" : 0,
+    "bda_project" : 0,
+    "bda_project_code_use" : 0,
+    "bda_project_organization_use" : 0,
+    "bda_project_revision" : 0,
+    "bda_project_schedule" : 0,
+    "bda_project_user_assignment" : 0,
+    "bda_report_dataset_verification" : 0,
+    "bda_report_map_revision" : 0,
+    "bda_report_result_apply" : 0,
+    "bda_report_result_dataset" : 0,
+    "bda_report_result_observation" : 0,
+    "bda_report_result_source" : 0,
+    "bda_report_result_source_event" : 0,
+    "bda_report_word_check" : 0,
+    "bda_report_word_output" : 0,
+    "bda_reset_execution" : 0,
+    "bda_resolution_event" : 0,
+    "bda_resolution_notification" : 0,
+    "bda_resolution_request" : 0,
+    "bda_section_data_state" : 0,
+    "bda_snapshot_word_output" : 0,
+    "bda_study" : 0,
+    "bda_study_clinical" : 0,
+    "bda_study_document" : 0,
+    "bda_study_field" : 0,
+    "bda_study_members" : 0,
+    "bda_study_organization" : 0,
+    "bda_study_user" : 0,
+    "bda_template_asset" : 0,
+    "bda_template_binding" : 0,
+    "bda_template_binding_group" : 0,
+    "bda_template_block" : 0,
+    "bda_template_comment_batch" : 0,
+    "bda_template_comment_candidate" : 0,
+    "bda_template_mapping_issue" : 0,
+    "bda_template_marker_occurrence" : 0,
+    "bda_template_render_occurrence" : 0,
+    "bda_template_render_page" : 0,
+    "bda_template_render_snapshot" : 0,
+    "bda_template_section" : 0,
+    "bda_template_section_field" : 0,
+    "bda_word_program_comment" : 0,
+    "bda_word_program_compile" : 0,
+    "bda_word_program_config" : 0,
+    "bda_word_program_map" : 0,
+    "bda_word_program_rule" : 0
+  },
+  "remainingAuditCategories" : [ {
+    "target_type" : "AI_IMPORT",
+    "action" : "AI_CRM_IMPORT",
+    "count" : 1
+  }, {
+    "target_type" : "AI_JOB",
+    "action" : "AI_JOB_COMPLETE",
+    "count" : 3
+  }, {
+    "target_type" : "AI_JOB",
+    "action" : "AI_JOB_START",
+    "count" : 3
+  }, {
+    "target_type" : "AI_SERVICE",
+    "action" : "AI_SERVICE_SAVE",
+    "count" : 1
+  }, {
+    "target_type" : "ANALYSIS_CODE",
+    "action" : "UNIT_CATALOG_MIGRATION",
+    "count" : 1
+  }, {
+    "target_type" : "DOCUMENT_AUTOMATION",
+    "action" : "ANALYSIS_GROUP_APPROVE",
+    "count" : 3
+  }, {
+    "target_type" : "DOCUMENT_AUTOMATION",
+    "action" : "ANALYSIS_GROUP_SUBMIT",
+    "count" : 3
+  }, {
+    "target_type" : "MENU",
+    "action" : "MENU_ACCESS_POLICY",
+    "count" : 3
+  }, {
+    "target_type" : "NOTICE",
+    "action" : "NOTICE_SAVE",
+    "count" : 4
+  }, {
+    "target_type" : "ORGANIZATION",
+    "action" : "ORGANIZATION_DELETE",
+    "count" : 1
+  }, {
+    "target_type" : "ORGANIZATION",
+    "action" : "ORGANIZATION_SAVE",
+    "count" : 4
+  }, {
+    "target_type" : "SIGNATURE",
+    "action" : "SIGNATURE_REGISTER",
+    "count" : 1
+  }, {
+    "target_type" : "SYSTEM",
+    "action" : "CODE_POLICY_MIGRATE",
+    "count" : 1
+  } ],
+  "remainingDomainAuditReferences" : [ {
+    "count" : 0
+  } ],
+  "storageObjects" : 0,
+  "protectedMasterCounts" : [ {
+    "users" : 2,
+    "organizations" : 3,
+    "system_codes" : 29,
+    "analysis_code_items" : 15,
+    "ai_services" : 9,
+    "ai_models" : 51
+  } ],
+  "maintenanceGuards" : [ {
+    "trigger_name" : "bda_project_code_use_delete",
+    "event_manipulation" : "DELETE"
+  }, {
+    "trigger_name" : "bda_project_organization_use_delete",
+    "event_manipulation" : "DELETE"
+  }, {
+    "trigger_name" : "bda_project_revision_delete",
+    "event_manipulation" : "DELETE"
+  }, {
+    "trigger_name" : "bda_reset_execution_delete",
+    "event_manipulation" : "DELETE"
+  }, {
+    "trigger_name" : "text_request_delete",
+    "event_manipulation" : "DELETE"
+  }, {
+    "trigger_name" : "text_request_update",
+    "event_manipulation" : "UPDATE"
+  } ],
+  "backupCreated" : false,
+  "serverRestarted" : false,
+  "browserChecked" : false
+}

@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-01",
+  "baseline": "v0.16",
+  "increment": "P1 immutable selected-field confirmation; independent report mapping layers; TEST_ONLY plan preview/commit into MVR preparation",
+  "javaTests": {
+    "tests": 261,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "newPlanReportTests": 23,
+  "javaScriptTestsPassed": 20,
+  "schemaVersion": 28,
+  "oldTablesPreserved": 101,
+  "oldRowsChecked": 3893,
+  "originalTemplatesPreserved": 5,
+  "actualReadOnlyChecks": 12,
+  "businessSourcesMappingsOrImportsSeeded": false,
+  "oldDraftSnapshotOwnershipMasterOrCodeRowsChangedByMigration": false,
+  "immutableEvidenceTriggers": 10,
+  "reportCanonicalFieldDefinitions": 17,
+  "mappingLayers": 3,
+  "eclipseAndJarMatchingFiles": 282,
+  "legacySyntheticWordBytesUnchanged": {
+    "working": "3f537cf4c742505a659b3fbeb6ee59112c6b20aaec003ab009a58672be58cd2c",
+    "FULL": "b2eeda5e5c4b685ccdd68cef050d9efb51554270edf61fc863d98f550d8dd959",
+    "PARTIAL": "4f9e0bb886a853ca2826e1a124d628210b83a2b6d79c9d9a148e19d03ee307ef"
+  },
+  "localConfigEdited": false,
+  "applicationRestarted": false,
+  "liveUiChecked": false,
+  "externalEmailSent": false,
+  "operationalPlanImportAllowed": false,
+  "legacyQaPolicy": "PENDING_QA_POLICY",
+  "gUxP1": "NOT_PASSED",
+  "gMvDone": "NOT_PASSED",
+  "saWorkspaceDecision": "DEFERRED",
+  "limits": [
+    "P1 selected confirmed TEXT/DATE fields only; internal confirmation is not official document approval",
+    "SOURCE_FILE_TO_REPORT and REPORT_TO_WORD are independently versioned unverified candidates only",
+    "Official approval evidence adapters, mapping set approval, verified result collections and report Word output remain",
+    "Browser accessibility/performance/UAT are not measured"
+  ],
+  "next": "official plan approval evidence adapters; verified report result datasets/collections; actual report Word mapping and mapping set validation"
+}

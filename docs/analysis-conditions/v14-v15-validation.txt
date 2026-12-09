@@ -1,0 +1,1 @@
+V14/V15 applied to bda. Generic UNIT rows moved/deleted=3; UNIT codes/factors/flags preserved=3; immutable objects/snapshots and document payloads preserved=16; originals=4; no other table count decrease; DRAFT revisions advanced for new definition baseline; prior approved/frozen records unchanged; application-local.yaml unchanged; web app not restarted.

@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)"><meta charset="UTF-8"><meta name="bda-context-path" th:content="@{/}"><meta th:if="${_csrf!=null}" name="_csrf" th:content="${_csrf.token}"><meta th:if="${_csrf!=null}" name="_csrf_header" th:content="${_csrf.headerName}"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="${title + ' · bda.'}">bda.</title><link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg(v='brand2')}"><link rel="stylesheet" th:href="@{/css/app.css(v='20261202-errors')}"><link rel="stylesheet" th:href="@{/css/admin.css(v='20261120-crm1')}"><link rel="stylesheet" th:href="@{/css/shell.css(v='20261120-crm1')}"><link rel="stylesheet" th:href="@{/css/documents.css(v='20261204-word-preview')}"><script defer th:src="@{/js/common-errors.js(v='20261202-1')}"></script><script defer th:src="@{/js/common.js(v='20261120-crm1')}"></script></head>
+<a th:fragment="brand" class="brand" th:href="@{/}" aria-label="bda. 홈"><span th:replace="~{fragments/brand :: lockup}"></span></a>
+<div th:fragment="sidebar" class="workspace-shell">
+  <button type="button" id="sidebar-backdrop" class="sidebar-backdrop" aria-label="메뉴 닫기" tabindex="-1" hidden></button>
+  <aside id="workspace-sidebar" class="sidebar" aria-label="워크스페이스 메뉴">
+    <div class="sidebar-brand-row"><a th:replace="~{fragments/layout :: brand}"></a><button type="button" class="sidebar-close icon-control" aria-label="메뉴 닫기"><svg th:replace="~{fragments/icons :: icon('close')}"></svg></button></div>
+    <nav class="workspace-nav" aria-label="주 메뉴">
+      <div class="nav-label">워크스페이스</div>
+      <a class="nav-item" th:href="@{/}"><svg th:replace="~{fragments/icons :: icon('home')}"></svg><span>대시보드</span></a>
+      <a class="nav-item" th:each="menu:${workMenus}" th:href="@{${menu.menu_url}}"><svg th:replace="~{fragments/icons :: icon(${menu.icon_name})}"></svg><span th:text="${menu.menu_name}"></span></a>
+      <a class="nav-item" th:href="@{/notices}" data-notice-nav><svg th:replace="~{fragments/icons :: icon('notice')}"></svg><span>공지사항</span></a>
+      <div class="nav-label" th:if="${!#lists.isEmpty(automationMenus)}">문서 자동화 관리</div>
+      <a class="nav-item" th:each="menu:${automationMenus}" th:href="@{${menu.menu_url}}"><svg th:replace="~{fragments/icons :: icon(${menu.icon_name})}"></svg><span th:text="${menu.menu_name}"></span></a>
+      <div class="nav-label" th:if="${!#lists.isEmpty(primaryMenus)}">시스템 관리</div>
+      <a class="nav-item" th:each="menu:${primaryMenus}" th:href="@{${menu.menu_url}}"><svg th:replace="~{fragments/icons :: icon(${menu.icon_name})}"></svg><span th:text="${menu.menu_name}"></span></a>
+    </nav>
+    <div class="profile sidebar-account">
+      <details id="account-menu" class="account-menu">
+        <summary class="account-trigger" aria-label="사용자 계정 메뉴"><span class="account-avatar" aria-hidden="true" th:text="${#strings.substring(currentUser.user_name,0,1)}"></span><span class="account-identity"><strong th:text="${currentUser.user_name}"></strong><small th:text="${currentUser.user_id}"></small></span><svg th:replace="~{fragments/icons :: icon('chevron-up')}"></svg></summary>
+        <div class="account-panel"><p class="account-panel-title">내 계정</p>
+          <a class="account-link" th:href="@{/account/profile}"><svg th:replace="~{fragments/icons :: icon('users')}"></svg><span>내 정보</span></a>
+          <a class="account-link" th:href="@{/account/signature}"><svg th:replace="~{fragments/icons :: icon('signature')}"></svg><span>내 서명 관리</span></a>
+          <a class="account-link" th:href="@{/account/password}"><svg th:replace="~{fragments/icons :: icon('lock')}"></svg><span>비밀번호 변경</span></a>
+          <form th:action="@{/logout}" method="post"><button class="account-link account-logout" type="submit"><svg th:replace="~{fragments/icons :: icon('logout')}"></svg><span>로그아웃</span></button></form>
+        </div>
+      </details>
+    </div>
+  </aside>
+</div>
+<header th:fragment="header(title)" class="topbar"><button type="button" id="sidebar-toggle" class="icon-control" aria-controls="workspace-sidebar" aria-expanded="true" aria-label="메뉴 숨기기" title="메뉴 숨기기"><svg th:replace="~{fragments/icons :: icon('menu')}"></svg></button><span class="header-wordmark">bda<span>.</span></span><span class="breadcrumb">/</span><strong th:text="${title}"></strong><a class="resolution-inbox-link" th:if="${navUrls.contains('/studies') or writeMenus.contains('analysis-codes') or writeMenus.contains('document-mappings') or writeMenus.contains('document-resources')}" th:href="@{/studies/resolution-requests}" th:text="${'작성 요청 '+resolutionUnread+'건'}" aria-label="작성 확인 요청함"></a><button type="button" class="icon-control account-shortcut" data-open-account-menu aria-label="계정 메뉴 열기" title="계정 설정"><svg th:replace="~{fragments/icons :: icon('users')}"></svg></button></header>
+<div th:fragment="feedback"><div class="success-banner" role="status" th:if="${param.saved != null}">저장했습니다.</div><div class="success-banner" role="status" th:if="${param.revoked != null}">서명을 철회했습니다.</div></div>
+</html>
+
+

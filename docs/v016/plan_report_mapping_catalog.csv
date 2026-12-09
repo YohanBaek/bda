@@ -1,0 +1,10 @@
+layer,source_doc_type,source_field_key,target_doc_type,target_field_key,value_type,direction,transform,actual_pair,purpose,state
+PLAN_TO_REPORT,MVP,study.study_no,MVR,planned.study_no,TEXT,COPY_AS_PLANNED,IDENTITY,,TEST_ONLY,NOT_REGISTERED_CANDIDATE
+PLAN_TO_REPORT,MVP,method.analyte_display_name,MVR,planned.analyte,TEXT,COPY_AS_PLANNED,IDENTITY,,TEST_ONLY,NOT_REGISTERED_CANDIDATE
+PLAN_TO_REPORT,MVP,facility.name_ko,MVR,planned.facility,TEXT,COPY_AS_PLANNED,IDENTITY,,TEST_ONLY,NOT_REGISTERED_CANDIDATE
+PLAN_TO_REPORT,MVP,sponsor.name_ko,MVR,planned.sponsor,TEXT,COPY_AS_PLANNED,IDENTITY,,TEST_ONLY,NOT_REGISTERED_CANDIDATE
+PLAN_TO_REPORT,MVP,person.analysis_lead,MVR,planned.analysis_lead,TEXT,COPY_AS_PLANNED,IDENTITY,,TEST_ONLY,NOT_REGISTERED_CANDIDATE
+PLAN_TO_REPORT,MVP,study.analysis_start,MVR,planned.analysis_start,DATE,COPY_AS_PLANNED,IDENTITY,analysis_start_actual,TEST_ONLY,NOT_REGISTERED_CANDIDATE
+PLAN_TO_REPORT,MVP,study.experiment_start,MVR,planned.experiment_start,DATE,COPY_AS_PLANNED,IDENTITY,experiment_start_actual,TEST_ONLY,NOT_REGISTERED_CANDIDATE
+PLAN_TO_REPORT,MVP,study.experiment_end,MVR,planned.experiment_end,DATE,COPY_AS_PLANNED,IDENTITY,experiment_end_actual,TEST_ONLY,NOT_REGISTERED_CANDIDATE
+PLAN_TO_REPORT,MVP,study.analysis_end,MVR,planned.analysis_end,DATE,COPY_AS_PLANNED,IDENTITY,analysis_end_actual,TEST_ONLY,NOT_REGISTERED_CANDIDATE

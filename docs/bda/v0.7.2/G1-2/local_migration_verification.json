@@ -1,0 +1,13 @@
+{
+  "environment" : "LOCAL_BDA",
+  "recorded_utc" : "2026-12-09T05:20:42.017045500Z",
+  "latest_migration" : "47",
+  "protected_tables" : [ "users", "user_system_roles", "user_menu_action_permissions", "system_menus", "system_codes", "system_notices", "system_access_logs", "ba_audit_events", "bda_organization", "bda_analysis_code_group", "bda_analysis_code_item", "bda_analysis_code_item_revision", "bda_resource", "bda_resource_revision", "bda_resource_lot", "bda_resource_lot_revision", "ba_ai_services", "ba_ai_models", "bda_project", "bda_study", "bda_study_document", "bda_document_template", "bda_template_marker_occurrence", "bda_template_mapping_issue", "bda_storage_object", "bda_word_program_compile", "bda_field_catalog_revision" ],
+  "protected_checksums_equal" : true,
+  "review_schema_columns_verified" : 9,
+  "mapping_auto_confirmed" : false,
+  "project_reset_repeated" : false,
+  "application_started" : false,
+  "original_rows_exported" : false,
+  "result" : "APPLIED_AND_METADATA_VERIFIED"
+}

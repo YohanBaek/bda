@@ -1,0 +1,25 @@
+{
+  "dateKst" : "2026-12-03",
+  "schemaVersion" : "39",
+  "previousTableRowsPreserved" : true,
+  "backupCreated" : false,
+  "templatesOrProjectsImported" : false,
+  "applicationLocalUnchanged" : true,
+  "counts" : [ {
+    "projects" : 0,
+    "studies" : 0,
+    "documents" : 0,
+    "templates" : 0,
+    "document_storage_objects" : 0,
+    "bindings" : 0,
+    "field_definitions" : 189,
+    "rich_field_definitions" : 4,
+    "catalogs" : 2,
+    "text_requests" : 0
+  } ],
+  "remainingDomainAuditReferences" : [ {
+    "count" : 0
+  } ],
+  "serverRestarted" : false,
+  "browserChecked" : false
+}

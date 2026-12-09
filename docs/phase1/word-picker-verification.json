@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-30",
+  "fullRegression": {
+    "tests": 208,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "finalWorkflowAndSaveChecks": {
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "distinctJavaTestsPassed": 209,
+  "searchJavaScriptTestsPassed": 4,
+  "actualCatalog": {
+    "fields": 164,
+    "stages": 20,
+    "allFieldsPreserved": true,
+    "transactionMode": "START TRANSACTION READ ONLY"
+  },
+  "sourceInspectionBenchmark": {
+    "scope": "original Word source inspection only; not end-to-end HTTP save",
+    "sourceHash": "7bd6a982a9515556af0e6bfab8ab9a783ebe50fbe90dba356a14fa168dbd9a66",
+    "targets": 254,
+    "beforeMs": [
+      2956.7847,
+      1906.9474,
+      1436.7671,
+      2018.1681
+    ],
+    "afterMs": [
+      2674.3789,
+      12.5508,
+      17.0471,
+      24.0905
+    ],
+    "repeatBeforeMeanMs": 1787.294,
+    "repeatAfterMeanMs": 17.896,
+    "firstReadStillRequiresInspection": true
+  },
+  "sourceCache": {
+    "entriesLimit": 8,
+    "aggregateBytesLimit": 16777216,
+    "entryBytesLimit": 4194304,
+    "sameHashSingleFlight": true,
+    "callerCopiesIndependent": true,
+    "permissionsMappingsAndDefinitionsCached": false
+  },
+  "wordOutputCompatibility": {
+    "unchangedByteHashes": {
+      "working": "3f537cf4c742505a659b3fbeb6ee59112c6b20aaec003ab009a58672be58cd2c",
+      "FULL": "b2eeda5e5c4b685ccdd68cef050d9efb51554270edf61fc863d98f550d8dd959",
+      "PARTIAL": "4f9e0bb886a853ca2826e1a124d628210b83a2b6d79c9d9a148e19d03ee307ef"
+    },
+    "legacyV1WorkingBytesReproduced": true
+  },
+  "eclipseMatchingFiles": 239,
+  "eclipseMismatches": [],
+  "eclipseExtraFiles": [],
+  "jarMatchingFiles": 239,
+  "jar": "D:\\WORKSPACE\\bda\\build\\libs\\bda-0.0.1-SNAPSHOT.jar",
+  "schemaMigrationRequired": false,
+  "productionDatabaseWrites": false,
+  "businessMappingsAutoCreated": false,
+  "applicationRestarted": false,
+  "liveUiChecked": false,
+  "localConfigEdited": false,
+  "artifacts": "build/analysis/conditions/word-picker-*.json and *.log",
+  "limits": "First request after server restart or cache eviction still inspects source; benchmark is a local developer measurement."
+}

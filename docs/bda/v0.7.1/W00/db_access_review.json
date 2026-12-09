@@ -1,0 +1,11 @@
+{
+  "configuration_path": "application-local.yaml",
+  "environment_requested_by_user": "local DB",
+  "account_classification": "PRIVILEGED_ACCOUNT_CONFIGURED",
+  "approved_readonly_grants_confirmed": false,
+  "database_connection_attempted": false,
+  "business_query_count": 0,
+  "disposition": "UNVERIFIABLE/BLOCKED",
+  "reason": "Baseline section 2.3 prohibits administrative/write accounts for W00 inspection.",
+  "credentials_recorded": false
+}

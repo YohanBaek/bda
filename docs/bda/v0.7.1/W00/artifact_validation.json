@@ -1,0 +1,130 @@
+{
+  "recorded_utc": "2026-12-08T01:58:49.520295+00:00",
+  "method": "Python stdlib artifact/schema-contract/hash assertions; not an application test run",
+  "checks": [
+    {
+      "check": "Mandatory W00 artifacts",
+      "result": "PASS",
+      "detail": "8 required files present"
+    },
+    {
+      "check": "AC results unique/full IDs",
+      "result": "PASS",
+      "detail": "221 unique baseline IDs, no extra/missing"
+    },
+    {
+      "check": "AC plan unique/full IDs",
+      "result": "PASS",
+      "detail": "221 unique baseline IDs, no extra/missing"
+    },
+    {
+      "check": "Gate allocation",
+      "result": "PASS",
+      "detail": "216 active +5RETIRE, original primary/followup preserved"
+    },
+    {
+      "check": "Plan preserves baseline clauses",
+      "result": "PASS",
+      "detail": "No clause rewriting or old baseline substituted"
+    },
+    {
+      "check": "Retired excluded",
+      "result": "PASS",
+      "detail": "5 RETIRE tracked, no PASS/N/A"
+    },
+    {
+      "check": "No future functional PASS",
+      "result": "PASS",
+      "detail": "11 PASS only W00 static investigation scope"
+    },
+    {
+      "check": "Human review not impersonated",
+      "result": "PASS",
+      "detail": "All active criteria pending human review"
+    },
+    {
+      "check": "AC result CSV contract",
+      "result": "PASS",
+      "detail": "Required10 columns"
+    },
+    {
+      "check": "Change target CSV contract",
+      "result": "PASS",
+      "detail": "Required10 columns;44 targets"
+    },
+    {
+      "check": "Change target statuses/actions",
+      "result": "PASS",
+      "detail": "Controlled state/action vocabulary"
+    },
+    {
+      "check": "Source paths exist",
+      "result": "PASS",
+      "detail": "Every source/dir target exists; proposed logical entities only in proposal"
+    },
+    {
+      "check": "Formal/candidate counts",
+      "result": "PASS",
+      "detail": "95 formal +362 separate nonmarker positions"
+    },
+    {
+      "check": "59 token plan totals",
+      "result": "PASS",
+      "detail": "59 types,95 original occurrences"
+    },
+    {
+      "check": "SDT and split run metadata",
+      "result": "PASS",
+      "detail": "48 unique existing tags/ids,47missing,70split"
+    },
+    {
+      "check": "Spec inventory independently matches",
+      "result": "PASS",
+      "detail": "95 location tuples and48tag set match §11"
+    },
+    {
+      "check": "Repeat contract inventory",
+      "result": "PASS",
+      "detail": "2tables/header1+prototype1/8cell tokens/no extra rows"
+    },
+    {
+      "check": "No fabricated classifications",
+      "result": "PASS",
+      "detail": "No automatic STATIC_APPROVED/RESOLVED/confirmed binding"
+    },
+    {
+      "check": "Nonmarker raw values masked",
+      "result": "PASS",
+      "detail": "362 nonmarker raw values replaced; only position/type/hash metadata retained"
+    },
+    {
+      "check": "Protected files/references",
+      "result": "PASS",
+      "detail": "383 unchanged and2 input hash unchanged; no added source files"
+    },
+    {
+      "check": "Source revision reproducible",
+      "result": "PASS",
+      "detail": "Sorted src+build.gradle path/hash canonical JSON reproduces source fingerprint"
+    },
+    {
+      "check": "Safe output file types",
+      "result": "PASS",
+      "detail": "No code/DDL/config/Word/template executable file produced"
+    },
+    {
+      "check": "No functional execution",
+      "result": "PASS",
+      "detail": "No DB/application/Gradle/Word/render tests launched"
+    },
+    {
+      "check": "Configured secret values absent",
+      "result": "PASS",
+      "detail": "No configured secret values detected in report artifacts; values not printed"
+    }
+  ],
+  "passed": 24,
+  "failed": 0,
+  "environment": "ENV-W00-FS-20261208",
+  "note": "One optional PyYAML import was unavailable during config inspection; stdlib-only metadata parsing used without installing dependencies. This is not a product test failure. No live DB/Word proof claimed."
+}

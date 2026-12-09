@@ -1,0 +1,1 @@
+READ ONLY post-validation: existingTables=45; noCountDecrease=true; originalsHashVerified=4; foreignKeyGroups=87; orphanRows=0; retiredObjects=0

@@ -1,0 +1,96 @@
+{
+  "review_date_kst": "2026-12-08",
+  "recorded_utc": "2026-12-08T08:37:14.322056+00:00",
+  "baseline_sha256": "6b85228962232a96e13f1cf6491614999fc96f40ef51b21034f58248d20723ae",
+  "ui_reference_sha256": "44cf4da57a893d9a64fe191ad4f818f8c345ad469418cdb61ddf0b8b96dcc2a4",
+  "template_sha256": "a8e50b4596a1a42543e555a9b97c232e19d0ece273c060e7df0734b663a27473",
+  "source_revision": "SRC_SHA256:2bcc80e531232c52c33a3aab03aaf6bad8474012cad5bb613f346425742d371f",
+  "scope": "READ_ONLY_G1_AS_IS_AND_UIUX_GAP_REVIEW",
+  "delivery_state": "REVIEW_READY_LIMITED",
+  "overall_W00_and_G1_state": "HOLD_NOT_FULLY_VERIFIED",
+  "code_ddl_config_data_permission_template_changes": false,
+  "live_database_requeried": false,
+  "live_ui_observed": false,
+  "reference_html_browser_status": "BLOCKED_FILE_URL_POLICY_STATIC_REVIEW_ONLY",
+  "next_development_started": false,
+  "human_approval": "NOT_PROVIDED",
+  "stop": true,
+  "files": [
+    {
+      "path": "ac_gate_map_and_verification_plan.md",
+      "sha256": "8ccf9ce13fbb0284388d059c7e07ee6a8ca86382d61ec7126a9e24f334ab3afe",
+      "byte_size": 59365
+    },
+    {
+      "path": "ac_plan.csv",
+      "sha256": "4d60f4ab3b4d014ad6e3e2cf9ef14a8619836b4042ab6adb1e0e0391e5edd6f1",
+      "byte_size": 159980
+    },
+    {
+      "path": "ac_results.csv",
+      "sha256": "25dab10addedf31ac5f7bc19b8e8477bc7d93395f8652298b3ca6b5627cd00f0",
+      "byte_size": 75384
+    },
+    {
+      "path": "approval_request.md",
+      "sha256": "05aca9814310774f0c12edfb84c11d894b51489ced5a4f75cceed65e8e0fd0ef",
+      "byte_size": 2121
+    },
+    {
+      "path": "change_targets.csv",
+      "sha256": "dc23af6bbc9321e25c512b7a68f0aceee5eb74be0a6efe17e8c733a7fb4ca16b",
+      "byte_size": 9015
+    },
+    {
+      "path": "db_change_proposal.md",
+      "sha256": "695bf48b1b1801e5d48f968f066e94a1f6b6ff857403b3b674967fc63f9bcd9d",
+      "byte_size": 7770
+    },
+    {
+      "path": "handoff.md",
+      "sha256": "678de09caf68536d79886c40c75b51774dd07f0a1d44f93966c4367f25558a45",
+      "byte_size": 2650
+    },
+    {
+      "path": "next_development_plan.md",
+      "sha256": "63e7572e0fdfcc88388d6a13b02df1854ab5edc1ffebebce9ff64c7638647c5a",
+      "byte_size": 6171
+    },
+    {
+      "path": "review_evidence.json",
+      "sha256": "e6fb9ed196a710a613e103c87f1b65eb24d0e67075b7af075da2dcdffede44d0",
+      "byte_size": 4273
+    },
+    {
+      "path": "review_validation.json",
+      "sha256": "2159a975f83f5424d1c17ca1a53fac1cde9503642cef9361f6b2e0ebb7451c81",
+      "byte_size": 1276
+    },
+    {
+      "path": "schema_reuse_crosswalk.csv",
+      "sha256": "16c2ae5c1454621c446a75d976b8ad1f6d0fe323e5e56a828d4628b8aa366651",
+      "byte_size": 16244
+    },
+    {
+      "path": "screen_route_inventory.csv",
+      "sha256": "e5462b5481b0b1901f9d7a2b3278b7a08298ca48164ae9ef43d608ea5c319dbc",
+      "byte_size": 5194
+    },
+    {
+      "path": "template_findings_inventory.csv",
+      "sha256": "9f29903e035b98da6b6a5d9e1a0685915ad2861e4b718d20198635d8e88c2e8a",
+      "byte_size": 263764
+    },
+    {
+      "path": "uiux_gap_analysis.md",
+      "sha256": "0ea78513d93067918c934fcd623535808f3363db3298a228e6ec5f925e668d30",
+      "byte_size": 21803
+    },
+    {
+      "path": "W00_report.md",
+      "sha256": "13665065552fae72b301bc505311ca2f3cca9ad26713b2197f20a703eb9e0770",
+      "byte_size": 6923
+    }
+  ],
+  "self_hash_note": "Manifest excludes its own file; all other artifacts are hashed."
+}

@@ -1,0 +1,19 @@
+package com.ibc.bda;
+
+import com.ibc.bda.document.*;
+import java.util.*;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class RichTextProgramTest {
+    RichTextProgram.Source source(String value){return new RichTextProgram.Source("stable-id","project.analyte_name","bda_project.analyte_name","cat-1",value,Map.of("source_revision_ref","r1"));}
+    Map<String,Object> ast(Object... nodes){return Map.of("format",RichTextProgram.FORMAT,"nodes",List.of(nodes));}
+    void error(String code,Runnable action){assertEquals(code,assertThrows(FieldCatalogError.class,action::run).code());}
+    @Test void performsOnePassAndKeepsPlainSourceTokensLiteral(){var raw=RichTextProgram.parseDisplay("분석물질: $$bda_project.analyte_name$$",a->source("$$bda_project.study_no$$"));var result=RichTextProgram.evaluate(raw,n->source("$$bda_project.study_no$$"),"source-hash");assertEquals("분석물질: $$bda_project.study_no$$",result.resolvedText());assertTrue(result.rawAst().contains("stable-id"));assertFalse(result.resolvedAst().contains("FIELD_REF"));}
+    @Test void keepsAllowedFormattingAndExplicitLiteralMarker(){var raw=ast(Map.of("type","TEXT","text","한글","marks",List.of("BOLD","SUPERSCRIPT")),Map.of("type","LINE_BREAK"),Map.of("type","LITERAL_MARKER","text","$$table.column$$"));var result=RichTextProgram.evaluate(raw,n->source("unused"),"hash");assertEquals("한글\n$$table.column$$",result.resolvedText());assertTrue(result.resolvedAst().contains("SUPERSCRIPT"));}
+    @Test void rejectsExpressionsAndWordStructureSyntax(){for(String text:List.of("{{if x}}","{$table.column$}"))error("UNSUPPORTED_TEXT_SYNTAX",()->RichTextProgram.evaluate(ast(Map.of("type","TEXT","text",text)),n->source("x"),"hash"));error("INVALID_TEXT_TOKEN",()->RichTextProgram.parseDisplay("$$T(sql)$$",a->source("x")));error("INVALID_TEXT_TOKEN",()->RichTextProgram.parseDisplay("미완성 $$project.name",a->source("x")));}
+    @Test void rejectsHiddenNodesAttributesAndUnsupportedMarks(){error("UNSUPPORTED_TEXT_NODE",()->RichTextProgram.evaluate(ast(Map.of("type","HTML","text","<script>")),n->source("x"),"hash"));error("UNSUPPORTED_TEXT_ATTRIBUTE",()->RichTextProgram.evaluate(ast(Map.of("type","TEXT","text","x","onclick","evil()")),n->source("x"),"hash"));error("UNSUPPORTED_TEXT_FORMAT",()->RichTextProgram.evaluate(ast(Map.of("type","TEXT","text","x","marks",List.of("COLOR_RED"))),n->source("x"),"hash"));error("UNSUPPORTED_TEXT_FORMAT",()->RichTextProgram.evaluate(ast(Map.of("type","TEXT","text","x","marks",List.of("SUPERSCRIPT","SUBSCRIPT"))),n->source("x"),"hash"));}
+    @Test void limitsCharactersAndCountsRepeatedReferences(){String token="$$project.analyte_name$$";var raw=RichTextProgram.parseDisplay(token.repeat(101),a->source("x"));error("TOKEN_LIMIT_EXCEEDED",()->RichTextProgram.evaluate(raw,n->source("x"),"hash"));error("TEXT_LENGTH_EXCEEDED",()->RichTextProgram.parseDisplay("한".repeat(20001),a->source("x")));var result=RichTextProgram.evaluate(ast(Map.of("type","TEXT","text","🙂".repeat(20000))),n->source("x"),"hash");assertEquals(20000,result.resolvedText().codePointCount(0,result.resolvedText().length()));}
+    @Test void rejectsInvalidXmlControlsAndUnpairedSurrogates(){for(String value:List.of("x\u0001",new String(new char[]{0xD800}),"\uFFFE"))error("INVALID_XML_CHARACTER",()->RichTextProgram.parseDisplay(value,a->source("x")));}
+    @Test void deduplicatesDependenciesWithoutLosingOccurrenceCount(){var raw=RichTextProgram.parseDisplay("$$project.analyte_name$$ + $$project.analyte_name$$",a->source("A"));var result=RichTextProgram.evaluate(raw,n->source("A"),"hash");assertEquals("A + A",result.resolvedText());assertTrue(result.dependencies().contains("\"occurrences\":2"));assertEquals(result.dependencies().indexOf("stable-id"),result.dependencies().lastIndexOf("stable-id"));}
+}

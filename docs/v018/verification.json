@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-02",
+  "baseline": "v0.18",
+  "schemaVersion": 35,
+  "javaFullRegression": {
+    "tests": 320,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "finalTargetedRegression": {
+    "tests": 33,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "uniqueJavaTestsPassed": 323,
+  "javaTestCountNote": "320 full tests passed; 30 existing Project tests reran with final mapping audit hardening, plus 3 new cleanup safety tests.",
+  "javaScriptUnitTestsPassed": 8,
+  "newJavaScriptFilesSyntaxChecked": 3,
+  "eclipseAndJarMatchingFiles": 322,
+  "sourceResourcesMatchBuild": true,
+  "actualMariaDbReadChecksPassed": 68,
+  "oldRowsHashVerified": 3307,
+  "deletedEmptyTables": [
+    "bda_sample_collection_timepoint",
+    "bda_sample_logistics",
+    "bda_template_release_test"
+  ],
+  "deletedMigratedDuplicatePersonnel": 3,
+  "expiredConsumedTokensDeleted": 0,
+  "originalTemplatesPreserved": 5,
+  "inputSnapshotsPreserved": 3,
+  "mappingSnapshotsPreserved": 2,
+  "signatureHistoryPreserved": 1,
+  "backup": "D:\\WORKSPACE\\bda\\backups\\v018_20261202_a4b4c030-272b-4553-ae5c-a5c6169f57e4\\cleanup-backup.zip",
+  "backupSha256": "ff9ebe8e17accc186fca608f9cbde73fabfa9990c583e0931b637466a306c0a2",
+  "backupVerified": true,
+  "restoreSqlIncluded": true,
+  "restoreSqlExecuted": false,
+  "serverPort": 8180,
+  "applicationLocalEdited": false,
+  "applicationRestarted": false,
+  "liveUiChecked": false,
+  "emailsSent": false,
+  "renderVerified": false,
+  "wordPageMappingState": "PREPARATION_PENDING_RENDERER_AND_COMPILER",
+  "mappingSourceEvidence": "7bd6a982a9515556af0e6bfab8ab9a783ebe50fbe90dba356a14fa168dbd9a66",
+  "operationalApprovalReleaseEnabled": false,
+  "remainingGates": [
+    "DOCX renderer and real page/coordinate verification",
+    "Same-screen rendered-page click UAT",
+    "Binding groups to validated SDT compiler integration",
+    "Official complete-document approval, signatures, releases and CSV/OQ/PQ"
+  ]
+}

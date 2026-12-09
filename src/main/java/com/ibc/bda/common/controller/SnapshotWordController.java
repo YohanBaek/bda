@@ -1,0 +1,12 @@
+package com.ibc.bda.common.controller;
+import com.ibc.bda.document.*;import java.util.*;import org.springframework.security.core.Authentication;import org.springframework.stereotype.Controller;import org.springframework.ui.Model;import org.springframework.web.bind.annotation.*;import org.springframework.http.*;
+@Controller
+public class SnapshotWordController {
+    private final SnapshotWordService service;private final DocumentService documents;
+    public SnapshotWordController(SnapshotWordService service,DocumentService documents){this.service=service;this.documents=documents;}
+    @GetMapping("/studies/documents/{id}/word-output") public String page(Authentication a,@PathVariable String id,@RequestParam(defaultValue="")String snapshotId,Model m){var doc=documents.document(a.getName(),id);var snapshots=documents.snapshots(a.getName(),id);if(snapshotId.isBlank()&&!snapshots.isEmpty())snapshotId=snapshots.get(0).get("snapshot_id").toString();m.addAttribute("document",doc);m.addAttribute("snapshots",snapshots);m.addAttribute("snapshotId",snapshotId);m.addAttribute("report",snapshotId.isBlank()?Map.of():service.preflight(a.getName(),id,snapshotId));m.addAttribute("outputs",service.history(a.getName(),id));return "documents/word-output";}
+    @PostMapping("/studies/documents/{id}/word-output") public String generate(Authentication a,@PathVariable String id,@RequestParam Map<String,String> form){service.generate(a.getName(),id,form);return "redirect:/studies/documents/"+id+"/word-output?snapshotId="+form.get("snapshotId")+"&saved";}
+    @GetMapping("/studies/documents/{id}/word-output/{output}.docx") public ResponseEntity<byte[]> word(Authentication a,@PathVariable String id,@PathVariable String output){return file((byte[])service.record(a.getName(),id,output).get("word_content"),"BDA_DRAFT_"+output+".docx","application/vnd.openxmlformats-officedocument.wordprocessingml.document");}
+    @GetMapping("/studies/documents/{id}/word-output/{output}.json") public ResponseEntity<byte[]> report(Authentication a,@PathVariable String id,@PathVariable String output){return file((byte[])service.record(a.getName(),id,output).get("report_content"),"BDA_DRAFT_"+output+".json","application/json");}
+    private ResponseEntity<byte[]> file(byte[] body,String name,String type){return ResponseEntity.ok().header(HttpHeaders.CACHE_CONTROL,"no-store").header(HttpHeaders.CONTENT_DISPOSITION,"attachment; filename="+name).contentType(MediaType.parseMediaType(type)).body(body);}
+}

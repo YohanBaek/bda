@@ -1,0 +1,37 @@
+package com.ibc.bda.document;
+import java.sql.*;import java.util.*;import org.springframework.jdbc.core.JdbcTemplate;import org.springframework.stereotype.Component;
+
+/** Direct authoritative references, never a mutable usage counter. Historical selections remain uses. */
+@Component
+public class AnalysisCodeUsage {
+    private final JdbcTemplate db;public AnalysisCodeUsage(JdbcTemplate db){this.db=db;}
+    public static boolean used(Connection c,String item)throws SQLException{
+        for(String sql:queries())try(var p=c.prepareStatement(sql)){p.setString(1,item);try(var r=p.executeQuery()){if(r.next())return true;}}try(var tables=c.getMetaData().getTables(c.getCatalog(),null,"bda_project_code_use",null)){if(tables.next())try(var p=c.prepareStatement("SELECT 1 FROM bda_project_code_use WHERE item_id=?")){p.setString(1,item);try(var r=p.executeQuery()){if(r.next())return true;}}}return false;
+    }
+    private static List<String> queries(){return List.of(
+        "SELECT 1 FROM bda_analysis_code_assignment WHERE item_id=?",
+        "SELECT 1 FROM bda_analysis_code_trial_selection s JOIN bda_analysis_code_item_revision r ON r.item_revision_id=s.item_revision_id WHERE r.item_id=?",
+        "SELECT 1 FROM bda_analysis_code_rule_ref WHERE item_id=?",
+        "SELECT 1 FROM bda_study_field f JOIN bda_unit u ON u.unit_code=f.unit_code JOIN bda_analysis_code_item_revision r ON r.item_revision_id=u.analysis_item_revision_id WHERE r.item_id=?");}
+    public List<Map<String,Object>> item(String item){
+        var result=new ArrayList<Map<String,Object>>();
+        result.addAll(db.queryForList("SELECT 'PROJECT17' usage_kind,p.project_id reference_id,p.study_no label FROM bda_project_code_use u JOIN bda_project p ON p.project_id=u.project_id WHERE u.item_id=? GROUP BY p.project_id,p.study_no",item));
+        result.addAll(db.queryForList("SELECT 'PROJECT' usage_kind,a.study_id reference_id,s.study_no label FROM bda_analysis_code_assignment v JOIN bda_analysis_assignment_set a ON a.assignment_set_id=v.assignment_set_id JOIN bda_study s ON s.study_id=a.study_id WHERE v.item_id=? GROUP BY a.study_id,s.study_no",item));
+        result.addAll(db.queryForList("SELECT 'TRIAL' usage_kind,t.study_id reference_id,s.study_no label FROM bda_analysis_code_trial_selection v JOIN bda_analysis_code_item_revision r ON r.item_revision_id=v.item_revision_id JOIN bda_analysis_code_trial t ON t.trial_id=v.trial_id JOIN bda_study s ON s.study_id=t.study_id WHERE r.item_id=? GROUP BY t.study_id,s.study_no",item));
+        result.addAll(db.queryForList("SELECT 'RULE' usage_kind,reference_id,rule_key label FROM bda_analysis_code_rule_ref WHERE item_id=?",item));
+        result.addAll(db.queryForList("SELECT 'UNIT_INPUT' usage_kind,f.document_id reference_id,d.study_id,f.field_key label FROM bda_study_field f JOIN bda_study_document d ON d.document_id=f.document_id JOIN bda_unit u ON u.unit_code=f.unit_code JOIN bda_analysis_code_item_revision r ON r.item_revision_id=u.analysis_item_revision_id WHERE r.item_id=?",item));return result;
+    }
+    public long studies(String item){var studies=new HashSet<Object>();for(var x:item(item))if(Set.of("PROJECT","PROJECT17","TRIAL","UNIT_INPUT").contains(x.get("usage_kind")))studies.add(x.get(x.get("usage_kind").equals("UNIT_INPUT")?"study_id":"reference_id"));studies.addAll(db.queryForList("SELECT DISTINCT d.study_id FROM bda_analysis_code_rule_ref r JOIN bda_study_document d ON d.template_id=r.template_id AND r.rule_key LIKE CONCAT('concentration.',d.document_id,'.%') WHERE r.item_id=?",String.class,item));studies.addAll(db.queryForList("SELECT DISTINCT s.study_id FROM bda_analysis_code_rule_ref r JOIN bda_study s ON r.rule_key LIKE CONCAT('report_result.',s.study_id,'.%') WHERE r.item_id=?",String.class,item));return studies.size();}
+    public boolean groupUsed(String group){return db.queryForObject("SELECT CASE WHEN EXISTS(SELECT 1 FROM bda_template_binding b JOIN bda_analysis_code_group g ON g.field_key=b.field_key WHERE g.group_id=?) OR EXISTS(SELECT 1 FROM bda_template_section_field f JOIN bda_analysis_code_group g ON g.field_key=f.field_key WHERE g.group_id=?) OR EXISTS(SELECT 1 FROM bda_analysis_code_assignment WHERE group_id=?) OR EXISTS(SELECT 1 FROM bda_analysis_code_trial_selection WHERE group_id=?) OR EXISTS(SELECT 1 FROM bda_analysis_code_rule_ref WHERE group_id=?) OR EXISTS(SELECT 1 FROM bda_study_field f JOIN bda_unit u ON u.unit_code=f.unit_code JOIN bda_analysis_code_item_revision r ON r.item_revision_id=u.analysis_item_revision_id JOIN bda_analysis_code_item i ON i.item_id=r.item_id WHERE i.group_id=?) THEN 1 ELSE 0 END",Integer.class,group,group,group,group,group,group)>0||db.queryForObject("SELECT COUNT(*) FROM bda_project_code_use WHERE group_id=?",Integer.class,group)>0;}
+    public Map<String,Object> summary(String item){
+        long projects=db.queryForObject("SELECT COUNT(DISTINCT s.study_id) FROM bda_analysis_code_assignment a JOIN bda_analysis_assignment_set s ON s.assignment_set_id=a.assignment_set_id WHERE a.item_id=?",Long.class,item);
+        long trials=db.queryForObject("SELECT COUNT(DISTINCT t.study_id) FROM bda_analysis_code_trial_selection s JOIN bda_analysis_code_item_revision r ON r.item_revision_id=s.item_revision_id JOIN bda_analysis_code_trial t ON t.trial_id=s.trial_id WHERE r.item_id=?",Long.class,item);
+        long rules=db.queryForObject("SELECT COUNT(*) FROM bda_analysis_code_rule_ref WHERE item_id=?",Long.class,item);
+        long inputs=db.queryForObject("SELECT COUNT(*) FROM bda_study_field f JOIN bda_unit u ON u.unit_code=f.unit_code JOIN bda_analysis_code_item_revision r ON r.item_revision_id=u.analysis_item_revision_id WHERE r.item_id=?",Long.class,item);
+        projects+=db.queryForObject("SELECT COUNT(DISTINCT project_id) FROM bda_project_code_use WHERE item_id=?",Long.class,item);long studies=studies(item);
+        return Map.of("usage_count",projects+trials+rules+inputs,"affected_studies",studies);
+    }
+    public List<Map<String,Object>> itemPage(String item,int offset,int limit){
+        return db.queryForList("SELECT * FROM (SELECT 'PROJECT17' usage_kind,p.project_id reference_id,p.study_no label FROM bda_project_code_use u JOIN bda_project p ON p.project_id=u.project_id WHERE u.item_id=? GROUP BY p.project_id,p.study_no UNION ALL SELECT 'PROJECT' usage_kind,a.study_id reference_id,s.study_no label FROM bda_analysis_code_assignment v JOIN bda_analysis_assignment_set a ON a.assignment_set_id=v.assignment_set_id JOIN bda_study s ON s.study_id=a.study_id WHERE v.item_id=? GROUP BY a.study_id,s.study_no UNION ALL SELECT 'TRIAL' usage_kind,t.study_id reference_id,s.study_no label FROM bda_analysis_code_trial_selection v JOIN bda_analysis_code_item_revision r ON r.item_revision_id=v.item_revision_id JOIN bda_analysis_code_trial t ON t.trial_id=v.trial_id JOIN bda_study s ON s.study_id=t.study_id WHERE r.item_id=? GROUP BY t.study_id,s.study_no UNION ALL SELECT 'RULE' usage_kind,reference_id,rule_key label FROM bda_analysis_code_rule_ref WHERE item_id=? UNION ALL SELECT 'UNIT_INPUT' usage_kind,f.document_id reference_id,f.field_key label FROM bda_study_field f JOIN bda_unit u ON u.unit_code=f.unit_code JOIN bda_analysis_code_item_revision r ON r.item_revision_id=u.analysis_item_revision_id WHERE r.item_id=?) uses_page ORDER BY usage_kind,label,reference_id LIMIT ? OFFSET ?",item,item,item,item,item,limit,offset);
+    }
+}

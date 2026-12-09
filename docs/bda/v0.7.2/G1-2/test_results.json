@@ -1,0 +1,67 @@
+{
+  "recorded_utc": "2026-12-09T05:23:53.839845+00:00",
+  "source_revision": "SRC_SHA256:8738f7ec02968fdd4355de8ac4a40c545158fc795d3086761c9939c8c8c3ed6e",
+  "total": 54,
+  "passed": 54,
+  "failed": 0,
+  "skipped": 0,
+  "suites": [
+    {
+      "suite": "com.ibc.bda.database.TemplateV071MigrationTest",
+      "tests": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.ibc.bda.document.RichWordProgramTest",
+      "tests": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.ibc.bda.document.TemplateG12SourceContractTest",
+      "tests": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.ibc.bda.document.TemplateReviewAccessTest",
+      "tests": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.ibc.bda.document.TemplateV071InventoryTest",
+      "tests": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.ibc.bda.StableFieldCatalogTest",
+      "tests": 13,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.ibc.bda.TemplateMappingReviewServiceTest",
+      "tests": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.ibc.bda.TemplateV071ServiceTest",
+      "tests": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.ibc.bda.WordProgramTest",
+      "tests": 12,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "scope": "H2/MockMvc/synthetic data and actual Word geometry with synthetic field IDs; no live UI/real business mapping approval",
+  "command": "test --tests *TemplateMappingReview* --tests *TemplateV071* --tests *TemplateG12* --tests *TemplateReviewAccess* --tests *WordProgramTest --tests *StableFieldCatalogTest",
+  "app_restarted": false
+}

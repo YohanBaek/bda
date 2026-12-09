@@ -1,0 +1,29 @@
+{
+  "javaFullSuite": {
+    "tests": 441,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "dateKst": "2026-12-04",
+  "javascriptTests": 52,
+  "eclipseAndJarMatchingFiles": 388,
+  "pdfboxDependency": "3.0.8",
+  "jarSha256": "04c67b32f3037bd03ac42b1f5c344e00b010495c857c1f300b1a424a1ce99686",
+  "applicationLocalSha256": "4c3a1d00046083ad9d9d70dbb77db8eb0c09bd1f4519a5ab9ed06f4761654ff8",
+  "applicationLocalUnchanged": true,
+  "sourcePagesVisuallyInspected": 37,
+  "workingPagesVisuallyInspected": 36,
+  "sourceMappedTargetsLocated": 83,
+  "workingMappedTargetsLocated": 83,
+  "serverRestarted": false,
+  "browserChecked": false,
+  "noBackupCreated": true,
+  "noBusinessDataReset": true,
+  "javaFinalGeometryCheck": {
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

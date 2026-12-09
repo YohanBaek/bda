@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-01",
+  "baseline": "v0.16",
+  "implementedIncrement": "W00 technical survey; Project/MV common foundation; isolated MVR authoring preparation",
+  "javaTests": {
+    "tests": 222,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "name": "com.ibc.bda.AiCrmImportTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.ibc.bda.AiManagementTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.ibc.bda.AiProviderClientTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.ibc.bda.AnalysisCodeWorkflowTest",
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.ibc.bda.AnalysisConditionTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.ibc.bda.document.AnalysisWordCopyEngineTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.ibc.bda.document.ResourceDataTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.ibc.bda.document.SnapshotWordEngineTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.ibc.bda.document.WordFieldCatalogTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.ibc.bda.document.WordProgramEngineTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.ibc.bda.document.WordSourceCacheTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.ibc.bda.document.WordTableProgramTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.ibc.bda.DocumentAutomationTest",
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.ibc.bda.DocumentFoundationTest",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.ibc.bda.DocumentResourceTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.ibc.bda.DocxMarkerInventoryTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.ibc.bda.MvWorkspaceTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.ibc.bda.OrganizationTypeTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.ibc.bda.ScaffoldApplicationTest",
+      "tests": 41,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.ibc.bda.SnapshotWordTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.ibc.bda.UnitCatalogMigrationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.ibc.bda.WordProgramTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "javaScriptTestsPassed": 8,
+  "databaseSchema": 24,
+  "oldTablesPreserved": 91,
+  "oldRowsChecked": 3846,
+  "originalTemplatesPreserved": 5,
+  "readOnlyActualDbChecks": 10,
+  "existingOwnershipAutoInferred": false,
+  "newBusinessTablesSeeded": false,
+  "operationalMvrEnabled": false,
+  "legacyPlanPolicy": "PENDING_QA_POLICY",
+  "uxAcceptance": "PENDING_ACCEPTANCE_TARGET_APPROVAL",
+  "gUxP1": "NOT_PASSED",
+  "gMvDone": "NOT_PASSED",
+  "saWorkspaceDecision": "DEFERRED",
+  "eclipseMatchingFiles": 252,
+  "jarMatchingFiles": 252,
+  "eclipseMismatches": [],
+  "eclipseExtraFiles": [],
+  "previousSyntheticWordBytesUnchanged": {
+    "working": "3f537cf4c742505a659b3fbeb6ee59112c6b20aaec003ab009a58672be58cd2c",
+    "FULL": "b2eeda5e5c4b685ccdd68cef050d9efb51554270edf61fc863d98f550d8dd959",
+    "PARTIAL": "4f9e0bb886a853ca2826e1a124d628210b83a2b6d79c9d9a148e19d03ee307ef"
+  },
+  "legacyWordV1Reproduced": true,
+  "localConfigEdited": false,
+  "applicationRestarted": false,
+  "liveUiChecked": false,
+  "sourceSpecSha256": "72cf5f8f91ee6429edabc19fb79ddaf0a71b21e198196d0432fc1b014eb6f47d",
+  "nextIncrement": [
+    "MVP P1 scope guards and inline master/code selection/resolution requests",
+    "approved source evidence and three-layer plan/report/result/Word mapping",
+    "MVR verified result datasets, repeated collections and Word generation",
+    "autosave, full audit/review/signature/release and UX/UAT/CSV gates"
+  ]
+}

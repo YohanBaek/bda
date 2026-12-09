@@ -1,0 +1,31 @@
+{
+  "sha256": "7bd6a982a9515556af0e6bfab8ab9a783ebe50fbe90dba356a14fa168dbd9a66",
+  "bytes": 151289,
+  "renderVerified": false,
+  "renderState": "PENDING_ENGINE",
+  "rendererLimitation": "Current bundled runtime has no LibreOffice DOCX renderer. No inferred pages/coordinates are generated.",
+  "parts": [
+    {
+      "storyPart": "word/document.xml",
+      "paragraphs": 1134,
+      "tablesIncludingNested": 30,
+      "dollarOccurrences": 100
+    },
+    {
+      "storyPart": "word/header1.xml",
+      "paragraphs": 2,
+      "tablesIncludingNested": 0,
+      "dollarOccurrences": 3
+    },
+    {
+      "storyPart": "word/footer1.xml",
+      "paragraphs": 3,
+      "tablesIncludingNested": 0,
+      "dollarOccurrences": 3
+    }
+  ],
+  "dollarOccurrencesWithinParagraphs": 106,
+  "distinctDollarTokens": 58,
+  "comments": 44,
+  "physicalHeaderFooterDeduplicated": true
+}

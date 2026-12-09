@@ -1,0 +1,1 @@
+2026-12-01 READ ONLY actual MariaDB V24: workspace list, legacy unclassified ownership, SYSTEM_ADMIN implicit access, two checkpoint immutability triggers, technical kind catalogs, three empty business tables, UNIT project-code policy checks=10 PASS; no app restart, UI verification, ownership assignment or report creation.

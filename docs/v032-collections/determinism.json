@@ -1,0 +1,18 @@
+{
+  "dateKst": "2026-12-04",
+  "freshJvmProcesses": 3,
+  "allTemplateHashesIdentical": true,
+  "templates": {
+    "91e9899a-b1e2-418b-b380-d8ebf033e595": {
+      "definitionSha256": "574a4f5422fe055e682f71709a0163fba8f09e8adb90f8ef791d821c0146dcc2",
+      "compiler": "MVP_COLLECTION_SDT_V5",
+      "compiledSha256": "7f882e31f9bec9fe3d12e783b3d8cddaa9ca69d55b6292c895dc1a4aa61cf849"
+    },
+    "95bc66a2-1969-4c38-9969-b7ecc910b025": {
+      "definitionSha256": "183dee1434147e68d2d24b2c4209167c2ca33552c1d6b4be6d0919ca6680fc23",
+      "compiler": "MVP_COLLECTION_SDT_V5",
+      "compiledSha256": "0588c7c6d79d129c18ec2f6d4af080ea9be4c4b4c019226a040eb9d8c24c076f"
+    }
+  },
+  "databaseWritten": false
+}

@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "namespace": "52d5aaac-0034-520b-aa4e-f5a81013ed44",
+  "source_docx_sha256": "7bd6a982a9515556af0e6bfab8ab9a783ebe50fbe90dba356a14fa168dbd9a66",
+  "source_specification_sha256": "4d1d916871d8805cdf69281dc6c30b95daf9f426f2c6f56c991c87d6eb3ba5a6",
+  "scope": "EXISTING_IDENTITIES_ONLY_NO_ADAPTER_ACTIVATION",
+  "fields": [
+    {
+      "field_key": "document.protocol_no",
+      "field_definition_id": "8fb73aa5-7d45-59cc-b7b9-8441d16db0c1",
+      "immutable_allocation_key": "semantic:document.protocol_no"
+    },
+    {
+      "field_key": "document.version_no",
+      "field_definition_id": "934f3741-c603-5ed1-8185-6070b945aeae",
+      "immutable_allocation_key": "semantic:document.version_no"
+    },
+    {
+      "field_key": "facility.address",
+      "field_definition_id": "3931fe5b-dbd6-5611-9cca-55d76574a99d",
+      "immutable_allocation_key": "semantic:facility.address"
+    },
+    {
+      "field_key": "facility.address_en",
+      "field_definition_id": "c4c3cf32-1f60-5dd4-9439-296334619ffa",
+      "immutable_allocation_key": "semantic:facility.address_en"
+    },
+    {
+      "field_key": "facility.name_en",
+      "field_definition_id": "f0a25822-bbfe-51ac-aa55-a75466e83aac",
+      "immutable_allocation_key": "semantic:facility.name_en"
+    },
+    {
+      "field_key": "facility.name_ko",
+      "field_definition_id": "8d750053-ea3d-5e9f-a909-c8fe5ff4c4ca",
+      "immutable_allocation_key": "semantic:facility.name_ko"
+    },
+    {
+      "field_key": "facility.phone",
+      "field_definition_id": "dec3b0ef-7221-50c6-8228-5b2e6b90c6a1",
+      "immutable_allocation_key": "semantic:facility.phone"
+    },
+    {
+      "field_key": "facility.website",
+      "field_definition_id": "d770d0dd-b08d-518d-bb5f-6a4d3c1b7744",
+      "immutable_allocation_key": "semantic:facility.website"
+    },
+    {
+      "field_key": "material.analyte.cas_no",
+      "field_definition_id": "eea4daa0-d020-57fc-ba10-007044e6441e",
+      "immutable_allocation_key": "semantic:material.analyte.cas_no"
+    },
+    {
+      "field_key": "material.analyte.coa_issuer",
+      "field_definition_id": "44451b12-4201-5aa4-b157-434c767cd5c0",
+      "immutable_allocation_key": "semantic:material.analyte.coa_issuer"
+    },
+    {
+      "field_key": "material.analyte.expiry_display",
+      "field_definition_id": "100f2255-926a-5557-9a27-0d0096d0d326",
+      "immutable_allocation_key": "semantic:material.analyte.expiry_display"
+    },
+    {
+      "field_key": "material.analyte.formula",
+      "field_definition_id": "28778c70-9659-5969-b070-f248482c9cd3",
+      "immutable_allocation_key": "semantic:material.analyte.formula"
+    },
+    {
+      "field_key": "material.analyte.lot_label",
+      "field_definition_id": "feed634c-c0a5-52b4-8b75-9eca4ea96f37",
+      "immutable_allocation_key": "semantic:material.analyte.lot_label"
+    },
+    {
+      "field_key": "material.analyte.lot_number",
+      "field_definition_id": "e212c3f3-1705-5c15-bc07-fdea0d1bf39a",
+      "immutable_allocation_key": "semantic:material.analyte.lot_number"
+    },
+    {
+      "field_key": "material.analyte.manufacturer",
+      "field_definition_id": "88de6398-122f-5c28-987a-dd3c523cb290",
+      "immutable_allocation_key": "semantic:material.analyte.manufacturer"
+    },
+    {
+      "field_key": "material.analyte.molecular_weight_display",
+      "field_definition_id": "1af94d2f-bb31-5157-9509-36a4cb9a3d56",
+      "immutable_allocation_key": "semantic:material.analyte.molecular_weight_display"
+    },
+    {
+      "field_key": "material.analyte.name_en",
+      "field_definition_id": "12de1742-9960-5172-86fa-014e14ff9393",
+      "immutable_allocation_key": "semantic:material.analyte.name_en"
+    },
+    {
+      "field_key": "material.analyte.quality_display",
+      "field_definition_id": "37cfd89d-740b-5af1-b7d9-ff334454eb28",
+      "immutable_allocation_key": "semantic:material.analyte.quality_display"
+    },
+    {
+      "field_key": "material.analyte.quality_label",
+      "field_definition_id": "92ec2693-6f5e-5a4f-8121-17fc2c82d7b0",
+      "immutable_allocation_key": "semantic:material.analyte.quality_label"
+    },
+    {
+      "field_key": "material.analyte.storage_display",
+      "field_definition_id": "93d8fb10-969f-5a17-9275-e8fc682e6a7d",
+      "immutable_allocation_key": "semantic:material.analyte.storage_display"
+    },
+    {
+      "field_key": "material.istd.cas_no",
+      "field_definition_id": "797e8e34-563a-5568-b420-4f404e0040d5",
+      "immutable_allocation_key": "semantic:material.istd.cas_no"
+    },
+    {
+      "field_key": "material.istd.coa_issuer",
+      "field_definition_id": "3da2dd2a-c4fb-5331-bc3d-b135bf4f94cb",
+      "immutable_allocation_key": "semantic:material.istd.coa_issuer"
+    },
+    {
+      "field_key": "material.istd.display_name",
+      "field_definition_id": "8802b0cc-b9f2-5f51-b9b4-bb2dcae36fc1",
+      "immutable_allocation_key": "semantic:material.istd.display_name"
+    },
+    {
+      "field_key": "material.istd.expiry_display",
+      "field_definition_id": "40a9df08-bca0-5720-b2e4-1237a2293235",
+      "immutable_allocation_key": "semantic:material.istd.expiry_display"
+    },
+    {
+      "field_key": "material.istd.formula",
+      "field_definition_id": "118f27db-3877-548b-b95b-6608d0bc017a",
+      "immutable_allocation_key": "semantic:material.istd.formula"
+    },
+    {
+      "field_key": "material.istd.lot_label",
+      "field_definition_id": "a1e27e84-5c23-5a1c-9d6f-f88260796264",
+      "immutable_allocation_key": "semantic:material.istd.lot_label"
+    },
+    {
+      "field_key": "material.istd.lot_number",
+      "field_definition_id": "64514d20-cc49-59d2-8961-449037589155",
+      "immutable_allocation_key": "semantic:material.istd.lot_number"
+    },
+    {
+      "field_key": "material.istd.manufacturer",
+      "field_definition_id": "141dcdb3-d194-5e7c-9235-d65103e8be20",
+      "immutable_allocation_key": "semantic:material.istd.manufacturer"
+    },
+    {
+      "field_key": "material.istd.molecular_weight_display",
+      "field_definition_id": "22e31652-5714-528b-80e2-67853d220456",
+      "immutable_allocation_key": "semantic:material.istd.molecular_weight_display"
+    },
+    {
+      "field_key": "material.istd.name_en",
+      "field_definition_id": "9ade3485-0e5f-5156-a9dd-24ea1742b011",
+      "immutable_allocation_key": "semantic:material.istd.name_en"
+    },
+    {
+      "field_key": "material.istd.quality_display",
+      "field_definition_id": "4dcb509a-70b1-5d51-ade9-ae585362df44",
+      "immutable_allocation_key": "semantic:material.istd.quality_display"
+    },
+    {
+      "field_key": "material.istd.quality_label",
+      "field_definition_id": "9086f64b-411a-54bd-bdc4-61f1a40bcce5",
+      "immutable_allocation_key": "semantic:material.istd.quality_label"
+    },
+    {
+      "field_key": "material.istd.storage_display",
+      "field_definition_id": "4aa0f7b4-e92a-5a3e-8b12-045f546eb681",
+      "immutable_allocation_key": "semantic:material.istd.storage_display"
+    },
+    {
+      "field_key": "method.anticoagulant",
+      "field_definition_id": "1048a0d5-89ba-5e8e-ae38-9073718ef64b",
+      "immutable_allocation_key": "semantic:method.anticoagulant"
+    },
+    {
+      "field_key": "method.preparation_method",
+      "field_definition_id": "9ee8ba38-83e0-5c6e-bd65-6e038a247c4d",
+      "immutable_allocation_key": "semantic:method.preparation_method"
+    },
+    {
+      "field_key": "person.analysis_lead",
+      "field_definition_id": "53ebf1ca-4129-5f66-906f-2bb1f4346b7e",
+      "immutable_allocation_key": "semantic:person.analysis_lead"
+    },
+    {
+      "field_key": "person.analyst",
+      "field_definition_id": "8f8aae7b-d052-500d-8ccc-3c49a904ce7d",
+      "immutable_allocation_key": "semantic:person.analyst"
+    },
+    {
+      "field_key": "phase1.assay_volume",
+      "field_definition_id": "96aff5b1-81f8-5681-a668-15bdb5f3b052",
+      "immutable_allocation_key": "semantic:phase1.assay_volume"
+    },
+    {
+      "field_key": "phase1.calibration_display",
+      "field_definition_id": "2396e62e-bf96-5fdd-b4b1-95d3aefff45f",
+      "immutable_allocation_key": "semantic:phase1.calibration_display"
+    },
+    {
+      "field_key": "phase1.concentration_unit",
+      "field_definition_id": "92fba47c-0f49-5309-8d01-383e246f80e1",
+      "immutable_allocation_key": "semantic:phase1.concentration_unit"
+    },
+    {
+      "field_key": "phase1.detection",
+      "field_definition_id": "fb54da07-829e-5eac-af74-adf36c929871",
+      "immutable_allocation_key": "semantic:phase1.detection"
+    },
+    {
+      "field_key": "phase1.previous_protocol_no",
+      "field_definition_id": "8759a7a8-c438-50d9-9aa3-9f88935d1f56",
+      "immutable_allocation_key": "semantic:phase1.previous_protocol_no"
+    },
+    {
+      "field_key": "phase1.qc_display",
+      "field_definition_id": "caede73e-a378-5bf5-9691-94187ffc7c63",
+      "immutable_allocation_key": "semantic:phase1.qc_display"
+    },
+    {
+      "field_key": "phase1.quantification",
+      "field_definition_id": "63be361b-e5c6-56e5-8f9d-1ad1019f2a34",
+      "immutable_allocation_key": "semantic:phase1.quantification"
+    },
+    {
+      "field_key": "phase1.regression",
+      "field_definition_id": "7e4eccf2-fc18-519c-b60f-0f5d62d0e192",
+      "immutable_allocation_key": "semantic:phase1.regression"
+    },
+    {
+      "field_key": "phase1.stabilizer",
+      "field_definition_id": "e1fef397-72f2-53c3-a70e-230eaba3c0fa",
+      "immutable_allocation_key": "semantic:phase1.stabilizer"
+    },
+    {
+      "field_key": "phase1.weighting",
+      "field_definition_id": "1149bfa9-6834-54bc-84cd-fa7edb04ec3c",
+      "immutable_allocation_key": "semantic:phase1.weighting"
+    },
+    {
+      "field_key": "project.analyte_name",
+      "field_definition_id": "725162b1-69f4-52ac-aaa2-a7dc496186da",
+      "immutable_allocation_key": "semantic:project.analyte_name"
+    },
+    {
+      "field_key": "project.matrix",
+      "field_definition_id": "fd0f7fd2-0e33-5289-bb22-7a2bce0ea55e",
+      "immutable_allocation_key": "semantic:project.matrix"
+    },
+    {
+      "field_key": "project.species",
+      "field_definition_id": "51b9d6c4-ac36-5504-aa15-5dfe0d026044",
+      "immutable_allocation_key": "semantic:project.species"
+    },
+    {
+      "field_key": "project.study_no",
+      "field_definition_id": "f374a9a6-bf5a-57a9-9c48-294b26b7fa06",
+      "immutable_allocation_key": "semantic:project.study_no"
+    },
+    {
+      "field_key": "solutions.standard_stock_solvent",
+      "field_definition_id": "4b5bd66b-9a75-5f15-a5de-49edbab590ee",
+      "immutable_allocation_key": "semantic:solutions.standard_stock_solvent"
+    },
+    {
+      "field_key": "template.effective_date",
+      "field_definition_id": "f90207d7-6d25-56a1-b08f-f1ff5fe91506",
+      "immutable_allocation_key": "semantic:template.effective_date"
+    },
+    {
+      "field_key": "template.form_no",
+      "field_definition_id": "d4bf0dc4-fca0-573a-8710-a009048635b5",
+      "immutable_allocation_key": "semantic:template.form_no"
+    }
+  ]
+}

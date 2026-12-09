@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "templateHash": "e39b881b6d4d22057bf5658fc35a51478b2be1297cc78a2909c5183e81e95c1b",
+  "sourceSpecHash": "ab717601fdadff62a38b0e6693af8f5b657ff1e40d9cf99c87e8367ee7a8fb7d",
+  "classifications": [
+    {
+      "commentId": "0",
+      "text": "Final시 삭제",
+      "category": "COMMENT_EDIT",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "1",
+      "text": "Ex: 사람, 랫트, 비글견",
+      "category": "COMMENT_CODE_CANDIDATE",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "2",
+      "text": "혈장, 전혈, 혈청, 뇨",
+      "category": "COMMENT_CODE_CANDIDATE",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "3",
+      "text": "분석물질 영문명",
+      "category": "COMMENT_BUSINESS_NOTE",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "6",
+      "text": "관련법규에 따라 관련 용어를 적용한다.",
+      "category": "COMMENT_BUSINESS_NOTE",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "17",
+      "text": "정규연 : 분석책임자가 검체 분석시험 계획서에 서명한 날",
+      "category": "COMMENT_BUSINESS_NOTE",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "18",
+      "text": "정규연 : 최초의 시험특유 자료가 수집된 날",
+      "category": "COMMENT_BUSINESS_NOTE",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "19",
+      "text": "정규연 : 검체분석 시험으로부터 자료가 직접 수집된 마지막 날 (마지막 시료분석 일자)",
+      "category": "COMMENT_BUSINESS_NOTE",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "20",
+      "text": "정규연 : 분석책임자가 최종보고서 또는 임상시험검체분석성적서에 서명한 날",
+      "category": "COMMENT_BUSINESS_NOTE",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "25",
+      "text": "Ver01 내용만 쓰며 나머지 추가되는 내용은 따로 기재",
+      "category": "COMMENT_EDIT",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "26",
+      "text": "문구 수정",
+      "category": "COMMENT_EDIT",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "27",
+      "text": "전처리법 중 1 선택",
+      "category": "COMMENT_CODE_CANDIDATE",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "28",
+      "text": "단일제제 경우 삭제",
+      "category": "COMMENT_CONDITION",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "29",
+      "text": "전처리법 중 1 선택",
+      "category": "COMMENT_CODE_CANDIDATE",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "30",
+      "text": "FV에서 변경된 사항 및 분석법 부분 밸리데이션 항목 기재",
+      "category": "COMMENT_CONDITION",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "31",
+      "text": "항응고제 중 1 선택",
+      "category": "COMMENT_CODE_CANDIDATE",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "32",
+      "text": "처리방법 중 1 선택",
+      "category": "COMMENT_CODE_CANDIDATE",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "33",
+      "text": "/로 통일",
+      "category": "COMMENT_EDIT",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "34",
+      "text": "방법 중 1 선택",
+      "category": "COMMENT_CODE_CANDIDATE",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "35",
+      "text": "가중치 중 1 선택",
+      "category": "COMMENT_CODE_CANDIDATE",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "46",
+      "text": "항응고제 중 1 선택",
+      "category": "COMMENT_CODE_CANDIDATE",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "53",
+      "text": "Waters 기기이면서 세척액이 다를 경우 (자동시료주입기 세척액 (Weak wash or Strong wash)) 구분하여 작성함",
+      "category": "COMMENT_CONDITION",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "58",
+      "text": "여과액(필터 사용시) 외에는 전부 상층액",
+      "category": "COMMENT_CONDITION",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "61",
+      "text": "내부표준물질이 분석물질의 동위원소 치환체가 아닌 경우 작성",
+      "category": "COMMENT_CONDITION",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "62",
+      "text": "내부표준물질이 분석물질의 동위원소 치환체가 아닌 경우 작성",
+      "category": "COMMENT_CONDITION",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "65",
+      "text": "Weak Wash SolventStrong Wash Solvent",
+      "category": "COMMENT_CONDITION",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "66",
+      "text": "SCIEX일 경우 작성법 (Waters의 경우 삭제)",
+      "category": "COMMENT_CONDITION",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "67",
+      "text": "Waters일 경우 작성법 (SCIEX 의 경우 삭제)",
+      "category": "COMMENT_CONDITION",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "70",
+      "text": "중 1 선택",
+      "category": "COMMENT_CODE_CANDIDATE",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "71",
+      "text": "중 1 선택",
+      "category": "COMMENT_CODE_CANDIDATE",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "72",
+      "text": "중 1 선택",
+      "category": "COMMENT_CODE_CANDIDATE",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "73",
+      "text": "중 1 선택",
+      "category": "COMMENT_CODE_CANDIDATE",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "74",
+      "text": "확인 후 삭제",
+      "category": "COMMENT_EDIT",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "82",
+      "text": "생체시료가 전혈일 경우 문구 삭제함",
+      "category": "COMMENT_CONDITION",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "87",
+      "text": "중 1 선택",
+      "category": "COMMENT_CODE_CANDIDATE",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "94",
+      "text": "내부표준물질이 동위원소 치환체가 아닐 경우 삭제",
+      "category": "COMMENT_CONDITION",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "95",
+      "text": "QA의견 반영",
+      "category": "COMMENT_EDIT",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "110",
+      "text": "단일제제 경우 삭제",
+      "category": "COMMENT_CONDITION",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "111",
+      "text": "분석물질 외 성분이 두 종류일 경우 추가 행에 작성",
+      "category": "COMMENT_CONDITION",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "116",
+      "text": "중 1개 작성",
+      "category": "COMMENT_CODE_CANDIDATE",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "117",
+      "text": "복합제제일 경우 삭제",
+      "category": "COMMENT_CONDITION",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "118",
+      "text": "해동 조건에 따라 택 1",
+      "category": "COMMENT_CODE_CANDIDATE",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "119",
+      "text": "전혈일 경우 삭제",
+      "category": "COMMENT_CONDITION",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    },
+    {
+      "commentId": "120",
+      "text": "중 1개 작성",
+      "category": "COMMENT_CODE_CANDIDATE",
+      "basis": "추가 명세 v0.2 부록 A의 예비 분류; 업무 승인 전"
+    }
+  ]
+}

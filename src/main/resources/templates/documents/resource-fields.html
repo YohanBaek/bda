@@ -1,0 +1,3 @@
+<!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><body>
+<div th:fragment="fields(fields)" class="field-grid"><label th:each="f:${fields}"><span th:text="${f.label}"></span><select th:if="${!#maps.isEmpty(f.choices)}" th:name="${f.key}"><option value="">미입력 · 선택하세요</option><option th:each="c:${f.choices}" th:value="${c.key}" th:selected="${c.key == f.value}" th:text="${c.value}"></option></select><input th:unless="${!#maps.isEmpty(f.choices)}" th:name="${f.key}" th:value="${f.value}" th:type="${f.type == 'date' ? 'date' : 'text'}" th:maxlength="${f.max}" th:attr="inputmode=${f.type == 'decimal' or f.type == 'percent' ? 'decimal' : null}"></label></div>
+</body></html>

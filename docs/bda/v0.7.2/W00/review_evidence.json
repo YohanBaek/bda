@@ -1,0 +1,131 @@
+{
+  "review_date_kst": "2026-12-08",
+  "recorded_utc": "2026-12-08T08:32:13.033303+00:00",
+  "scope": "G1 first slice/historical local DB and v0.7.2 UX gap;read-only proposals",
+  "baseline": {
+    "path": "D:\\00. DCT-DTx\\0-0. BDA 시스템\\BDA_v0.7.2_Standalone_Integrated_Final.md",
+    "sha256": "6b85228962232a96e13f1cf6491614999fc96f40ef51b21034f58248d20723ae",
+    "authority": "SOLE_NORMATIVE_MD"
+  },
+  "ui_reference": {
+    "path": "D:\\00. DCT-DTx\\0-0. BDA 시스템\\BDA_UIUX_Offline_Preview_v0.7.2.html",
+    "sha256": "44cf4da57a893d9a64fe191ad4f818f8c345ad469418cdb61ddf0b8b96dcc2a4",
+    "matches_md_section_0": true,
+    "external_resource_count": 0,
+    "demo_data_role_approval_memory_storage": "NOT_PRODUCTION"
+  },
+  "word": {
+    "path": "D:\\00. DCT-DTx\\0-0. BDA 시스템\\BDA_MVP_Template_v0.7.docx",
+    "sha256": "a8e50b4596a1a42543e555a9b97c232e19d0ece273c060e7df0734b663a27473",
+    "same_as_G1": true,
+    "changed": false
+  },
+  "source": {
+    "revision": "SRC_SHA256:2bcc80e531232c52c33a3aab03aaf6bad8474012cad5bb613f346425742d371f",
+    "files": 375,
+    "same_as_G1_handoff": true,
+    "git_repository": false,
+    "g1_manifest_files_verified": 21,
+    "g1_manifest_mismatches": []
+  },
+  "historical_g1": {
+    "evidence": "docs/bda/v0.7.1/G1/local_verification.json",
+    "recorded_utc": "2026-12-08T05:47:07.388605900Z",
+    "latest_migration": 46,
+    "reset_root_counts": {
+      "bda_project": 0,
+      "bda_study": 0,
+      "bda_study_document": 0
+    },
+    "foreign_key_constraints_checked": 374,
+    "orphan_constraints": 0,
+    "trigger_count": 66,
+    "original_trigger_bodies_equal": true,
+    "protected_table_checksum_equal_count": 28,
+    "template": {
+      "templateId": "86cb7db4-8fc0-43c8-a94b-eeb4e2acd6df",
+      "source_hash_matches": true,
+      "scan_revision": 1,
+      "approval_state": "DRAFT",
+      "official_release_allowed": false,
+      "occurrences": 95,
+      "existing_sdt": 48,
+      "semantic_confirmed": 0,
+      "findings": 362,
+      "confirmed_or_resolved_findings": 0
+    },
+    "template_inventory": {
+      "formalOccurrences": 95,
+      "uniqueTokens": 59,
+      "existingSdtOccurrences": 48,
+      "missingSdtOccurrences": 47,
+      "splitRunOccurrences": 70,
+      "invalidGrammar": 0,
+      "unsafeOccurrences": 0,
+      "repeatCells": 8,
+      "compoundOccurrences": 0,
+      "nonmarkerCandidates": 362,
+      "findingTypeCounts": {
+        "ASTERISK": 197,
+        "BRACKET": 64,
+        "DATE_EXAMPLE": 2,
+        "DATE_LITERAL": 1,
+        "ORGANIZATION_LITERAL": 1,
+        "OR_CHOICE": 26,
+        "SLASH_CONTEXT": 71
+      },
+      "findingScopeCounts": {
+        "FOLLOWUP_TOC_ONLY": 315,
+        "P1": 47
+      },
+      "formalPartCounts": {
+        "word/document.xml": 91,
+        "word/footer1.xml": 1,
+        "word/header1.xml": 3
+      }
+    },
+    "historical_tests": {
+      "total": 27,
+      "passed": 27,
+      "failed": 0,
+      "rerun_this_review": false
+    },
+    "eclipse_files_compared": 411,
+    "application_restart_observed": false
+  },
+  "access_limitations": {
+    "current_live_db": "UNVERIFIABLE_NO_APPROVED_RO_OR_MASKED_SCHEMA_CONFIRMED",
+    "current_live_ui": "UNVERIFIABLE_USER_MANUAL_VALIDATION_PREFERENCE",
+    "reference_html_browser": "BLOCKED_FILE_URL_BROWSER_SECURITY_POLICY",
+    "reference_html_static_source": "REVIEWED",
+    "policy_bypass_attempted": false,
+    "authenticated_http_requested": false,
+    "local_admin_db_used": false,
+    "raw_rows_in_reports": false
+  },
+  "actions": {
+    "source_ddl_config_permission_data_template_changed": false,
+    "application_started_or_restarted": false,
+    "gradle_flyway_tests_executed": false,
+    "reset_repeated": false,
+    "backup_created": false,
+    "human_approval_or_signature_created": false
+  },
+  "ac_counts": {
+    "total": 230,
+    "retired": 5,
+    "executable": 225,
+    "primary_gates": {
+      "W00": 21,
+      "G1": 72,
+      "G2": 47,
+      "G3": 48,
+      "G4": 26,
+      "G5": 11
+    }
+  },
+  "delivery_state": "REVIEW_READY_LIMITED",
+  "overall_W00_G1": "HOLD_NOT_FULLY_VERIFIED",
+  "next_development_started": false,
+  "stop": true
+}

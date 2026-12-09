@@ -1,0 +1,11 @@
+.rich-text-page .rich-text-columns{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,1fr);gap:20px;align-items:start}
+.rich-text-page [hidden]{display:none!important}
+.rich-text-toolbar,.rich-text-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.rich-text-toolbar button{min-height:36px;padding:7px 11px;font-size:.875rem}
+.rich-text-input{min-height:300px;max-height:55vh;overflow:auto;padding:18px;border:1px solid var(--border,#dedcea);border-radius:9px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff}
+.rich-text-input:focus{outline:2px solid var(--primary,#7562d5);outline-offset:2px}
+.rich-field-chip{color:#5941ba;background:#f0ebfd;border-radius:4px;padding:1px 3px;white-space:normal}
+.rich-text-result{min-height:120px;max-height:45vh;overflow:auto;padding:16px;background:#f8f7fc;border:1px solid #e6e2f2;border-radius:9px;line-height:1.9;overflow-wrap:anywhere}
+.rich-text-page select[data-rich-source]{height:260px;font-size:.875rem;padding:6px}
+.rich-text-page [data-rich-mark=BOLD]{font-weight:700}.rich-text-page [data-rich-mark=ITALIC]{font-style:italic}.rich-text-page [data-rich-mark=UNDERLINE]{text-decoration:underline}
+@media(max-width:1000px){.rich-text-page .rich-text-columns{grid-template-columns:1fr}}

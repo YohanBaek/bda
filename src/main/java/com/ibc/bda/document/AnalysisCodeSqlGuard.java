@@ -1,0 +1,21 @@
+package com.ibc.bda.document;
+import java.sql.*;import java.util.*;import org.h2.api.Trigger;
+/** H2 equivalent of the MariaDB reference guards. */
+public class AnalysisCodeSqlGuard implements Trigger {
+ private String table;private final Map<String,Integer> cols=new HashMap<>();
+ @Override public void init(Connection c,String schema,String trigger,String table,boolean before,int type)throws SQLException{this.table=table.toLowerCase(Locale.ROOT);try(var s=c.createStatement();var r=s.executeQuery("SELECT * FROM "+table+" WHERE 1=0")){var m=r.getMetaData();for(int i=1;i<=m.getColumnCount();i++)cols.put(m.getColumnName(i).toLowerCase(Locale.ROOT),i-1);}}
+ private Object at(Object[] row,String col){return row[cols.get(col)];}
+ @Override public void fire(Connection c,Object[] old,Object[] row)throws SQLException{
+  if(table.equals("bda_analysis_code_item_revision"))fail("CODE_REVISION_IMMUTABLE");
+  if(table.equals("bda_analysis_code_group")){if(row==null)fail("CODE_PHYSICAL_DELETE_FORBIDDEN");if(!Objects.equals(at(old,"group_key"),at(row,"group_key"))||!Objects.equals(at(old,"field_key"),at(row,"field_key"))||"DELETED".equals(at(old,"state"))&&!"DELETED".equals(at(row,"state")))fail("CODE_KEY_OR_DELETED_IMMUTABLE");if("DELETED".equals(at(row,"state"))&&!"DELETED".equals(at(old,"state"))){if("UNIT".equals(at(old,"group_key")))fail("CODE_IN_USE");String id=at(old,"group_id").toString();for(String sql:List.of("SELECT 1 FROM bda_analysis_code_item WHERE group_id=? AND state<>'DELETED'","SELECT 1 FROM bda_analysis_code_assignment WHERE group_id=?","SELECT 1 FROM bda_analysis_code_trial_selection WHERE group_id=?","SELECT 1 FROM bda_analysis_code_rule_ref WHERE group_id=?","SELECT 1 FROM bda_template_binding f JOIN bda_analysis_code_group g ON g.field_key=f.field_key WHERE g.group_id=?","SELECT 1 FROM bda_template_section_field f JOIN bda_analysis_code_group g ON g.field_key=f.field_key WHERE g.group_id=?"))try(var p=c.prepareStatement(sql)){p.setString(1,id);try(var r=p.executeQuery()){if(r.next())fail("CODE_IN_USE");}}}return;}
+  if(table.equals("bda_analysis_code_item")){if(row==null)fail("CODE_PHYSICAL_DELETE_FORBIDDEN");if(!Objects.equals(at(old,"item_key"),at(row,"item_key"))||!Objects.equals(at(old,"group_id"),at(row,"group_id"))||"DELETED".equals(at(old,"state"))&&(!"DELETED".equals(at(row,"state"))||!Objects.equals(at(old,"current_revision_id"),at(row,"current_revision_id"))))fail("CODE_KEY_OR_DELETED_IMMUTABLE");if("DELETED".equals(at(row,"state"))&&AnalysisCodeUsage.used(c,at(old,"item_id").toString()))fail("CODE_IN_USE");return;}
+  String group=at(row,"group_id").toString(),gstate=state(c,"bda_analysis_code_group","group_id",group);String item=null,istate=null;
+  if(table.equals("bda_analysis_code_trial_selection")){if(at(row,"item_revision_id")!=null)try(var p=c.prepareStatement("SELECT item_id FROM bda_analysis_code_item_revision WHERE item_revision_id=?")){p.setObject(1,at(row,"item_revision_id"));try(var r=p.executeQuery()){if(r.next())item=r.getString(1);}}}
+  else if(at(row,"item_id")!=null)item=at(row,"item_id").toString();if(item!=null)istate=state(c,"bda_analysis_code_item","item_id",item);
+  if("DELETED".equals(gstate)||"DELETED".equals(istate))fail("CODE_DELETED");
+  if(table.equals("bda_analysis_code_rule_ref")&&(!"ACTIVE".equals(gstate)||item!=null&&!"ACTIVE".equals(istate)))fail("CODE_INACTIVE");
+  if(table.equals("bda_analysis_code_assignment")&&item!=null&&(!"ACTIVE".equals(gstate)||!"ACTIVE".equals(istate))){try(var p=c.prepareStatement("SELECT 1 FROM bda_analysis_code_assignment a JOIN bda_analysis_assignment_set o ON o.assignment_set_id=a.assignment_set_id JOIN bda_analysis_assignment_set n ON n.assignment_set_id=? WHERE o.study_id=n.study_id AND a.item_id=? AND a.item_revision_id=?")){p.setObject(1,at(row,"assignment_set_id"));p.setString(2,item);p.setObject(3,at(row,"item_revision_id"));try(var r=p.executeQuery()){if(!r.next())fail("CODE_INACTIVE");}}}
+ }
+ private String state(Connection c,String table,String key,String id)throws SQLException{try(var p=c.prepareStatement("SELECT state FROM "+table+" WHERE "+key+"=? FOR UPDATE")){p.setString(1,id);try(var r=p.executeQuery()){if(!r.next())fail("CODE_NOT_FOUND");return r.getString(1);}}}
+ private void fail(String m)throws SQLException{throw new SQLException(m,"45000");}
+}

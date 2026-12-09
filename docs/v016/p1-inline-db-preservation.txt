@@ -1,0 +1,1 @@
+2026-12-01: V25/V26 applied; old tables=96; old rows checked=3852; originals preserved=5; all old column-value hashes preserved; no draft/snapshot/mapping/ownership/master/code data changed; three new workflow tables empty; status/type catalogs only; two immutable event triggers; UNIT project-code policy retained; local config unchanged; no app restart or UI verification.

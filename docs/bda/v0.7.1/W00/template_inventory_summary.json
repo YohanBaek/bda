@@ -1,0 +1,150 @@
+{
+  "template_sha256": "a8e50b4596a1a42543e555a9b97c232e19d0ece273c060e7df0734b663a27473",
+  "detector_version": "W00_TOKEN_PLACEHOLDER_SCAN_1.0_20261208",
+  "formal_occurrences": 95,
+  "unique_tokens": 59,
+  "formal_part_counts": {
+    "word/document.xml": 91,
+    "word/header1.xml": 3,
+    "word/footer1.xml": 1
+  },
+  "existing_sdt_occurrences": 48,
+  "missing_sdt_occurrences": 47,
+  "sdt_count": 48,
+  "unique_tags": 48,
+  "unique_w_ids": 48,
+  "sdt_alias_matches_text": 48,
+  "sdt_tag_duplicates": 0,
+  "sdt_id_duplicates": 0,
+  "split_run_occurrences": 70,
+  "grammar_invalid": 0,
+  "comment_parts": 0,
+  "repeat_tables": [
+    {
+      "table_index": 7,
+      "rows": 2,
+      "cells_per_row": [
+        4,
+        4
+      ],
+      "formal_repeat_cells": 4,
+      "header_fingerprint": "9c11d6a3e44cfa66698e281290145bbd8a4be0844af6de02f0ecfb15945b880d",
+      "sample_extra_rows": 0
+    },
+    {
+      "table_index": 8,
+      "rows": 2,
+      "cells_per_row": [
+        4,
+        4
+      ],
+      "formal_repeat_cells": 4,
+      "header_fingerprint": "f92135e2d93903650d969ffd547dc505d604998bb22d9f957bfd7395b9175b2d",
+      "sample_extra_rows": 0
+    }
+  ],
+  "nonmarker_candidates": 362,
+  "nonmarker_distinct_positions": 362,
+  "nonmarker_type_counts": {
+    "NONMARKER_SLASH_CONTEXT_REVIEW": 71,
+    "NONMARKER_DATE_EXAMPLE": 2,
+    "NONMARKER_BRACKET_CANDIDATE": 64,
+    "NONMARKER_OR_CHOICE": 26,
+    "NONMARKER_ASTERISK_CANDIDATE": 197,
+    "NONMARKER_ORGANIZATION_LITERAL_REVIEW": 1,
+    "NONMARKER_DATE_LITERAL_REVIEW": 1
+  },
+  "candidate_scope_counts": {
+    "P1": 47,
+    "FOLLOWUP_TOC_ONLY": 315
+  },
+  "stories": [
+    {
+      "part": "word/document.xml",
+      "paragraph_count": 1110,
+      "text_node_count": 4253,
+      "textboxes": 0,
+      "field_instruction_count": 43,
+      "word_field_char_count": 129,
+      "tracked_insertions": 0,
+      "tracked_deletions": 0,
+      "supported_by_current_source_scanner": true,
+      "formal_count": 91,
+      "nonmarker_candidate_count": 356
+    },
+    {
+      "part": "word/header1.xml",
+      "paragraph_count": 2,
+      "text_node_count": 26,
+      "textboxes": 0,
+      "field_instruction_count": 0,
+      "word_field_char_count": 0,
+      "tracked_insertions": 0,
+      "tracked_deletions": 0,
+      "supported_by_current_source_scanner": true,
+      "formal_count": 3,
+      "nonmarker_candidate_count": 0
+    },
+    {
+      "part": "word/endnotes.xml",
+      "paragraph_count": 3,
+      "text_node_count": 0,
+      "textboxes": 0,
+      "field_instruction_count": 0,
+      "word_field_char_count": 0,
+      "tracked_insertions": 0,
+      "tracked_deletions": 0,
+      "supported_by_current_source_scanner": false,
+      "formal_count": 0,
+      "nonmarker_candidate_count": 0
+    },
+    {
+      "part": "word/footnotes.xml",
+      "paragraph_count": 3,
+      "text_node_count": 0,
+      "textboxes": 0,
+      "field_instruction_count": 0,
+      "word_field_char_count": 0,
+      "tracked_insertions": 0,
+      "tracked_deletions": 0,
+      "supported_by_current_source_scanner": false,
+      "formal_count": 0,
+      "nonmarker_candidate_count": 0
+    },
+    {
+      "part": "word/footer1.xml",
+      "paragraph_count": 3,
+      "text_node_count": 17,
+      "textboxes": 0,
+      "field_instruction_count": 1,
+      "word_field_char_count": 3,
+      "tracked_insertions": 0,
+      "tracked_deletions": 0,
+      "supported_by_current_source_scanner": true,
+      "formal_count": 1,
+      "nonmarker_candidate_count": 6
+    }
+  ],
+  "field_instruction_kinds": {
+    "TOC": 1,
+    "PAGEREF": 42,
+    "PAGE": 1
+  },
+  "declared_fonts": [
+    "Arial",
+    "Cambria Math",
+    "HY견고딕",
+    "Times New Roman",
+    "굴림",
+    "맑은 고딕",
+    "바탕"
+  ],
+  "external_relationship_count": 0,
+  "original_values_exported": false,
+  "live_database_verified": false,
+  "word_render_executed": false,
+  "page_count_status": "NOT_RUN_G3",
+  "comment": "후보 수는 탐지 규칙 기준이며 오류 확정 수가 아님. 중첩된 유형은 동일 위치 1행으로 합침. 정상 문구도 수동 검토.",
+  "spec_inventory_rows_equal": true,
+  "spec_existing_tags_equal": true
+}

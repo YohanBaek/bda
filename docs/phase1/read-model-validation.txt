@@ -1,0 +1,1 @@
+READ ONLY: actual MariaDB code catalogue, units, assignment model and snapshot-output history PASS; groups=5; UNIT=3; output records=0; no app start.

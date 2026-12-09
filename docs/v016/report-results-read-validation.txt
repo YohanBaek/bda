@@ -1,0 +1,1 @@
+2026-12-01 READ ONLY actual MariaDB V30: collection dictionary, eight empty result/Word tables, sixteen immutable guards, validation/ND/BLQ catalogs, UNIT project policy, original MVR quarantine and available report models; checks=13 PASS; no raw file/dataset/observation/mapping/check/output fixture registered; no application restart or browser verification.

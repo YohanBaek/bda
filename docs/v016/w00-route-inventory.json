@@ -1,0 +1,803 @@
+[
+  {
+    "controller": "AnalysisCodeController",
+    "method": "POST",
+    "paths": [
+      "/admin/analysis-workbench/groups/save"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "AnalysisCodeController",
+    "method": "POST",
+    "paths": [
+      "/admin/analysis-workbench/items/save"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "AnalysisCodeController",
+    "method": "POST",
+    "paths": [
+      "/admin/analysis-workbench/groups/{id}/review"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "AnalysisCodeController",
+    "method": "POST",
+    "paths": [
+      "/admin/analysis-workbench/revisions/{id}/review"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "AnalysisCodeController",
+    "method": "GET",
+    "paths": [
+      "/analysis-workbench/studies/{id}/conditions"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "AnalysisCodeController",
+    "method": "POST",
+    "paths": [
+      "/analysis-workbench/studies/{id}/conditions"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "AnalysisCodeController",
+    "method": "GET",
+    "paths": [
+      "/analysis-workbench/studies/{id}/conditions/{set}.json"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "AnalysisCodeController",
+    "method": "POST",
+    "paths": [
+      "/analysis-workbench/documents/{id}/conditions"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "AnalysisCodeController",
+    "method": "POST",
+    "paths": [
+      "/admin/analysis-workbench/items/{id}/state"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "AnalysisCodeController",
+    "method": "POST",
+    "paths": [
+      "/admin/analysis-workbench/groups/{id}/state"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "AnalysisCodeController",
+    "method": "GET",
+    "paths": [
+      "/admin/analysis-workbench/items/{id}/usage"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "AnalysisCodeController",
+    "method": "GET",
+    "paths": [
+      "/admin/analysis-workbench/{kind:items|groups}/new"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "AnalysisCodeController",
+    "method": "GET",
+    "paths": [
+      "/admin/analysis-workbench/{kind:items|groups}/{id}/edit"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "AnalysisCodeController",
+    "method": "GET",
+    "paths": [
+      "/admin/analysis-workbench/{kind:items|groups}/{id}/action"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "AnalysisCodeController",
+    "method": "GET",
+    "paths": [
+      "/admin/analysis-workbench/{kind:items|groups}/{id}"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "AnalysisConditionController",
+    "method": "GET",
+    "paths": [
+      "/admin/analysis-workbench/codes"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "AnalysisConditionController",
+    "method": "POST",
+    "paths": [
+      "/admin/analysis-workbench/units/save"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "AnalysisConditionController",
+    "method": "GET",
+    "paths": [
+      "/admin/analysis-workbench/templates/{id}/comments"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "AnalysisConditionController",
+    "method": "GET",
+    "paths": [
+      "/analysis-workbench/studies/{id}"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "AnalysisConditionController",
+    "method": "POST",
+    "paths": [
+      "/analysis-workbench/studies/{id}/trial"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "AnalysisConditionController",
+    "method": "GET",
+    "paths": [
+      "/analysis-workbench/studies/{id}/trials/{trial}.json"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "AnalysisConditionController",
+    "method": "GET",
+    "paths": [
+      "/analysis-workbench/studies/{id}/probe/{template}.json"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentAutomationController",
+    "method": "GET",
+    "paths": [
+      "/admin/document-mappings"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentAutomationController",
+    "method": "GET",
+    "paths": [
+      "/studies/documents/{id}/outline"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentAutomationController",
+    "method": "GET",
+    "paths": [
+      "/admin/document-mappings/{template}/sections/{section}/audit"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentAutomationController",
+    "method": "POST",
+    "paths": [
+      "/admin/document-mappings/{template}/extract"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentAutomationController",
+    "method": "POST",
+    "paths": [
+      "/admin/document-mappings/{template}/sections/{section}"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentAutomationController",
+    "method": "POST",
+    "paths": [
+      "/admin/document-mappings/{template}/blocks/{block}/fields"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentAutomationController",
+    "method": "POST",
+    "paths": [
+      "/admin/document-mappings/{template}/blocks/{block}/bindings"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentAutomationController",
+    "method": "POST",
+    "paths": [
+      "/admin/document-mappings/{template}/blocks/{block}/content-policy"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentAutomationController",
+    "method": "POST",
+    "paths": [
+      "/admin/document-mappings/{template}/dependencies"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentAutomationController",
+    "method": "POST",
+    "paths": [
+      "/studies/documents/{id}/blocks/{block}/value"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentAutomationController",
+    "method": "POST",
+    "paths": [
+      "/studies/documents/{id}/sections/{section}/confirm"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentController",
+    "method": "GET",
+    "paths": [
+      "/help/documents"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentController",
+    "method": "GET",
+    "paths": [
+      "/admin/document-templates"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentController",
+    "method": "POST",
+    "paths": [
+      "/admin/document-templates/register"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentController",
+    "method": "GET",
+    "paths": [
+      "/admin/document-templates/{id}/original"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentController",
+    "method": "POST",
+    "paths": [
+      "/admin/document-templates/{id}/bindings"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentController",
+    "method": "GET",
+    "paths": [
+      "/admin/organizations"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentController",
+    "method": "POST",
+    "paths": [
+      "/admin/organizations/save"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentController",
+    "method": "POST",
+    "paths": [
+      "/admin/organizations/{id}/delete"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentController",
+    "method": "GET",
+    "paths": [
+      "/studies"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentController",
+    "method": "GET",
+    "paths": [
+      "/studies/new"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentController",
+    "method": "GET",
+    "paths": [
+      "/studies/{id}"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentController",
+    "method": "POST",
+    "paths": [
+      "/studies/save"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentController",
+    "method": "POST",
+    "paths": [
+      "/studies/{id}/documents/save"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentController",
+    "method": "GET",
+    "paths": [
+      "/studies/documents/{id}"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentController",
+    "method": "POST",
+    "paths": [
+      "/studies/documents/{id}/snapshots"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentController",
+    "method": "GET",
+    "paths": [
+      "/studies/documents/{id}/snapshots/{sid}"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentController",
+    "method": "GET",
+    "paths": [
+      "/studies/documents/{id}/snapshots/{sid}/mapping"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentResourceController",
+    "method": "GET",
+    "paths": [
+      "/edit"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentResourceController",
+    "method": "POST",
+    "paths": [
+      "/save"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentResourceController",
+    "method": "POST",
+    "paths": [
+      "/{selection}/remove"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentResourceController",
+    "method": "POST",
+    "paths": [
+      "/state"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentResourceController",
+    "method": "GET",
+    "paths": [
+      "/levels/edit"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentResourceController",
+    "method": "POST",
+    "paths": [
+      "/levels/save"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "DocumentResourceController",
+    "method": "POST",
+    "paths": [
+      "/levels/{level}/remove"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "MvWorkspaceController",
+    "method": "GET",
+    "paths": [
+      "/studies/workspaces"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "v0.16 added"
+  },
+  {
+    "controller": "MvWorkspaceController",
+    "method": "GET",
+    "paths": [
+      "/studies/workspaces/new"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "v0.16 added"
+  },
+  {
+    "controller": "MvWorkspaceController",
+    "method": "POST",
+    "paths": [
+      "/studies/workspaces"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "v0.16 added"
+  },
+  {
+    "controller": "MvWorkspaceController",
+    "method": "GET",
+    "paths": [
+      "/studies/workspaces/{project}"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "v0.16 added"
+  },
+  {
+    "controller": "MvWorkspaceController",
+    "method": "GET",
+    "paths": [
+      "/studies/workspaces/{project}/mv/new"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "v0.16 added"
+  },
+  {
+    "controller": "MvWorkspaceController",
+    "method": "POST",
+    "paths": [
+      "/studies/workspaces/{project}/mv"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "v0.16 added"
+  },
+  {
+    "controller": "MvWorkspaceController",
+    "method": "POST",
+    "paths": [
+      "/studies/workspaces/{project}/link"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "v0.16 added"
+  },
+  {
+    "controller": "MvWorkspaceController",
+    "method": "GET",
+    "paths": [
+      "/studies/{study}/mvr"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "v0.16 added"
+  },
+  {
+    "controller": "MvWorkspaceController",
+    "method": "POST",
+    "paths": [
+      "/studies/{study}/mvr/checkpoints"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "v0.16 added"
+  },
+  {
+    "controller": "MvWorkspaceController",
+    "method": "POST",
+    "paths": [
+      "/studies/{study}/mvr/plan-import"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "v0.16 added"
+  },
+  {
+    "controller": "MvWorkspaceController",
+    "method": "GET",
+    "paths": [
+      "/studies/{study}/mvr/checkpoints/{id}"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "v0.16 added"
+  },
+  {
+    "controller": "ResourceController",
+    "method": "GET",
+    "paths": [
+      "/edit"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "ResourceController",
+    "method": "POST",
+    "paths": [
+      "/save"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "ResourceController",
+    "method": "GET",
+    "paths": [
+      "/{id}/lots"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "ResourceController",
+    "method": "GET",
+    "paths": [
+      "/{id}/lots/edit"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "ResourceController",
+    "method": "POST",
+    "paths": [
+      "/{id}/lots/save"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "ResourceController",
+    "method": "GET",
+    "paths": [
+      "/{id}/state"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "ResourceController",
+    "method": "POST",
+    "paths": [
+      "/{id}/state"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "SnapshotWordController",
+    "method": "GET",
+    "paths": [
+      "/studies/documents/{id}/word-output"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "SnapshotWordController",
+    "method": "POST",
+    "paths": [
+      "/studies/documents/{id}/word-output"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "SnapshotWordController",
+    "method": "GET",
+    "paths": [
+      "/studies/documents/{id}/word-output/{output}.docx"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "SnapshotWordController",
+    "method": "GET",
+    "paths": [
+      "/studies/documents/{id}/word-output/{output}.json"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "WordProgramController",
+    "method": "GET",
+    "paths": [
+      "/map"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "WordProgramController",
+    "method": "POST",
+    "paths": [
+      "/map"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "WordProgramController",
+    "method": "POST",
+    "paths": [
+      "/maps/{map}/remove"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "WordProgramController",
+    "method": "GET",
+    "paths": [
+      "/rule"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "WordProgramController",
+    "method": "POST",
+    "paths": [
+      "/rule"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "WordProgramController",
+    "method": "POST",
+    "paths": [
+      "/comments"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "WordProgramController",
+    "method": "POST",
+    "paths": [
+      "/comments/proposals"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "WordProgramController",
+    "method": "POST",
+    "paths": [
+      "/compile"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "WordProgramController",
+    "method": "GET",
+    "paths": [
+      "/compiled/{compile}.docx"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  },
+  {
+    "controller": "WordProgramController",
+    "method": "GET",
+    "paths": [
+      "/compiled/{compile}.json"
+    ],
+    "evidence": "static source mapping; live browser not measured",
+    "phase": "existing route retained"
+  }
+]

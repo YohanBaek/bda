@@ -1,0 +1,1226 @@
+{
+  "basis": "2026-12-01 actual schema V30; source and screen terminology; document labels, not DB comments",
+  "tables": {
+    "ba_ai_crm_mappings": {
+      "logical": "CRM AI 데이터 가져오기 연결",
+      "area": "AI 서비스",
+      "description": "CRM 원천 식별자와 BDA 대상 식별자의 연결 및 가져온 시각"
+    },
+    "ba_ai_generation_tests": {
+      "logical": "AI 모델 생성 시험",
+      "area": "AI 서비스",
+      "description": "설정 및 자격증명 개정에 고정된 모델 생성 시험 결과"
+    },
+    "ba_ai_import_runs": {
+      "logical": "CRM AI 데이터 가져오기 실행 이력",
+      "area": "AI 서비스",
+      "description": "CRM 서비스와 모델 가져오기 실행별 추가 및 제외 건수"
+    },
+    "ba_ai_models": {
+      "logical": "AI 모델",
+      "area": "AI 서비스",
+      "description": "서비스별 모델 식별자, 제공자 정보, 사용 설정 및 시험 상태"
+    },
+    "ba_ai_model_policies": {
+      "logical": "업무별 AI 모델 사용 정책",
+      "area": "AI 서비스",
+      "description": "업무별 모델 지정과 유료 사용 및 출력 토큰 제한"
+    },
+    "ba_ai_services": {
+      "logical": "AI 서비스",
+      "area": "AI 서비스",
+      "description": "제공자, 연결 주소, 인증 참조, 연결 및 모델 동기화 설정"
+    },
+    "ba_ai_service_job_locks": {
+      "logical": "AI 서비스 작업 잠금",
+      "area": "AI 서비스",
+      "description": "서비스별 활성 비동기 작업과 임대 만료 시각"
+    },
+    "ba_ai_sync_jobs": {
+      "logical": "AI 연결 및 동기화 작업",
+      "area": "AI 서비스",
+      "description": "연결 확인, 모델 동기화 및 시험 작업의 상태와 처리 건수"
+    },
+    "ba_audit_events": {
+      "logical": "시스템 감사 사건",
+      "area": "감사 및 이력",
+      "description": "사용자 행위, 대상, 요약 및 사유를 기록하는 기본 감사 사건"
+    },
+    "bda_analysis_assignment_set": {
+      "logical": "분석 조건 코드 적용 묶음",
+      "area": "분석 조건 코드",
+      "description": "분석과제에 고정한 코드 선택 묶음의 개정 및 내용 해시"
+    },
+    "bda_analysis_code_assignment": {
+      "logical": "분석 조건 코드 적용 항목",
+      "area": "분석 조건 코드",
+      "description": "적용 묶음별 코드 그룹 선택, 코드 개정 및 출력 값"
+    },
+    "bda_analysis_code_group": {
+      "logical": "분석 조건 코드 그룹",
+      "area": "분석 조건 코드",
+      "description": "입력 항목과 연결되는 코드 그룹 및 운영 상태"
+    },
+    "bda_analysis_code_item": {
+      "logical": "분석 조건 코드 항목",
+      "area": "분석 조건 코드",
+      "description": "그룹별 코드 식별자와 현재 개정 및 운영 상태"
+    },
+    "bda_analysis_code_item_revision": {
+      "logical": "분석 조건 코드 항목 개정",
+      "area": "분석 조건 코드",
+      "description": "코드의 국영문 명칭, 출력 값, 속성 및 변경 사유를 보존한 개정"
+    },
+    "bda_analysis_code_rule_ref": {
+      "logical": "분석 조건 코드 사용 참조",
+      "area": "분석 조건 코드",
+      "description": "양식 규칙과 결과자료 등에서 참조한 코드의 삭제 보호 연결"
+    },
+    "bda_analysis_code_trial": {
+      "logical": "분석 조건 코드 시험 선택 묶음",
+      "area": "분석 조건 코드",
+      "description": "과거 시험용 코드 선택 묶음의 개정과 해시를 보존"
+    },
+    "bda_analysis_code_trial_selection": {
+      "logical": "분석 조건 코드 시험 선택 항목",
+      "area": "분석 조건 코드",
+      "description": "시험 선택 묶음별 코드 그룹과 선택 개정"
+    },
+    "bda_analysis_kind": {
+      "logical": "분석 업무 유형",
+      "area": "기준 코드",
+      "description": "분석과제의 업무 구분 코드 사전"
+    },
+    "bda_analysis_review_event": {
+      "logical": "분석 조건 코드 검토 사건",
+      "area": "분석 조건 코드",
+      "description": "이전 검토 및 승인 절차의 상태 전환 증적 보존"
+    },
+    "bda_analysis_revision_review": {
+      "logical": "분석 조건 코드 개정 검토",
+      "area": "분석 조건 코드",
+      "description": "이전 개정 검토 절차의 제출 및 승인 정보 보존"
+    },
+    "bda_analysis_revision_status": {
+      "logical": "분석 조건 코드 개정 상태",
+      "area": "기준 코드",
+      "description": "코드 개정의 이전 검토 상태 코드 사전"
+    },
+    "bda_analysis_seed_batch": {
+      "logical": "분석 조건 코드 초기 적재 묶음",
+      "area": "분석 조건 코드",
+      "description": "초기 코드 적재 프로필과 원천 및 명세 해시"
+    },
+    "bda_analysis_unit_migration": {
+      "logical": "단위 코드 이전 이력",
+      "area": "분석 조건 코드",
+      "description": "기존 공통 UNIT 코드를 과제 코드로 이전한 연결과 원래 내용"
+    },
+    "bda_analysis_word_copy": {
+      "logical": "분석 조건 시험용 Word 출력",
+      "area": "Word 출력",
+      "description": "시험 코드 선택과 양식 해시에 고정한 Word 출력 이력"
+    },
+    "bda_audit_change": {
+      "logical": "문서 자동화 변경 감사",
+      "area": "감사 및 이력",
+      "description": "기본 감사 사건에 연결된 변경 전후 값과 해시 및 영향 대상"
+    },
+    "bda_audit_document_impact": {
+      "logical": "감사 변경의 문서 영향",
+      "area": "감사 및 이력",
+      "description": "변경으로 영향을 받는 문서와 목차 연결"
+    },
+    "bda_audit_impact": {
+      "logical": "감사 변경의 항목 영향",
+      "area": "감사 및 이력",
+      "description": "변경으로 영향을 받는 입력 항목, 목차 및 문단 연결"
+    },
+    "bda_binding_status": {
+      "logical": "Word 연결 검토 상태",
+      "area": "기준 코드",
+      "description": "출력 위치 연결 후보와 확인 상태 코드 사전"
+    },
+    "bda_block_content_policy": {
+      "logical": "문단 및 표 내용 처리 정책",
+      "area": "기준 코드",
+      "description": "고정 내용, 선택 및 입력 등 문단 처리 방식 코드 사전"
+    },
+    "bda_comment_candidate_category": {
+      "logical": "Word 메모 후보 분류",
+      "area": "기준 코드",
+      "description": "양식 메모에서 조사한 코드, 조건 및 수정 후보 분류"
+    },
+    "bda_document_concentration": {
+      "logical": "문서 농도 수준",
+      "area": "자재 및 농도",
+      "description": "검량 및 QC 농도 수준과 단위 기준의 문서별 보존"
+    },
+    "bda_document_resource": {
+      "logical": "문서 자재 및 기기 선택",
+      "area": "자재 및 농도",
+      "description": "문서에서 선택한 자재, 기기 및 로트의 고정 개정"
+    },
+    "bda_document_resource_history": {
+      "logical": "문서 자재 및 기기 선택 이력",
+      "area": "자재 및 농도",
+      "description": "선택 또는 교체한 자재와 로트 개정 및 원래 내용"
+    },
+    "bda_document_resource_state": {
+      "logical": "문서 자재 선택 상태",
+      "area": "자재 및 농도",
+      "description": "문서별 자재 역할의 값 상태 및 해당 없음 사유"
+    },
+    "bda_document_snapshot": {
+      "logical": "문서 입력 스냅샷",
+      "area": "문서 작성",
+      "description": "특정 문서 초안 개정의 입력 내용과 해시를 고정한 기록"
+    },
+    "bda_document_status": {
+      "logical": "문서 상태",
+      "area": "기준 코드",
+      "description": "초안, 검토, 승인 및 대체 등의 문서 상태 코드 사전"
+    },
+    "bda_document_template": {
+      "logical": "문서 템플릿",
+      "area": "양식 및 매핑",
+      "description": "문서 유형별 원본 양식, 버전, 검사 상태 및 목차 개정"
+    },
+    "bda_document_type": {
+      "logical": "문서 유형",
+      "area": "기준 코드",
+      "description": "MVP, MVR, BAP 및 BAR에 대응하는 문서 유형 사전"
+    },
+    "bda_field_definition": {
+      "logical": "공통 입력 항목 정의",
+      "area": "양식 및 매핑",
+      "description": "입력 항목의 논리 키, 명칭, 유형, 값 출처 및 입력 정책"
+    },
+    "bda_field_dependency": {
+      "logical": "입력 항목 의존 관계",
+      "area": "양식 및 매핑",
+      "description": "원천 항목과 파생 항목의 계산 및 활성화 의존 관계"
+    },
+    "bda_field_value_state": {
+      "logical": "입력 값 상태",
+      "area": "기준 코드",
+      "description": "미입력, 해당 없음 및 값 있음 구분 코드 사전"
+    },
+    "bda_mapping_batch": {
+      "logical": "문서 매핑 조사 묶음",
+      "area": "양식 및 매핑",
+      "description": "매핑 조사 프로필의 범위, 문제 및 적용 상태"
+    },
+    "bda_mapping_evidence": {
+      "logical": "문서 매핑 원천 근거",
+      "area": "양식 및 매핑",
+      "description": "출력 연결 후보와 첨부 원천 위치 및 관찰 내용"
+    },
+    "bda_mapping_snapshot": {
+      "logical": "문서 매핑 스냅샷",
+      "area": "양식 및 매핑",
+      "description": "양식 목차 개정 및 매핑 정의 해시를 고정한 기록"
+    },
+    "bda_mapping_source": {
+      "logical": "문서 매핑 참고 원천",
+      "area": "양식 및 매핑",
+      "description": "매핑 설계에 사용한 참고 파일과 해시 및 메타데이터"
+    },
+    "bda_mvr_draft": {
+      "logical": "밸리데이션 보고서 작성 준비",
+      "area": "보고서 준비 및 승계",
+      "description": "MV별 보고서 작성 준비의 현재 입력과 개정. 공식 승인 문서가 아님"
+    },
+    "bda_mvr_draft_checkpoint": {
+      "logical": "밸리데이션 보고서 작성 보존 기록",
+      "area": "보고서 준비 및 승계",
+      "description": "보고서 작성 준비 개정별 불변 입력 기록"
+    },
+    "bda_mvr_report_kind": {
+      "logical": "밸리데이션 보고서 구분",
+      "area": "기준 코드",
+      "description": "미지정, 중간 및 최종 보고서 구분 코드 사전"
+    },
+    "bda_organization": {
+      "logical": "기관",
+      "area": "과제 및 기관",
+      "description": "기관 유형, 코드, 국영문 명칭 및 연락처"
+    },
+    "bda_plan_import_batch": {
+      "logical": "계획서 정보 가져오기 적용 이력",
+      "area": "보고서 준비 및 승계",
+      "description": "선택한 계획서 원천을 보고서 준비에 적용한 불변 묶음"
+    },
+    "bda_plan_import_preview": {
+      "logical": "계획서 정보 가져오기 미리보기",
+      "area": "보고서 준비 및 승계",
+      "description": "보고서 개정과 원천에 고정한 항목 차이 및 만료 시각"
+    },
+    "bda_plan_source": {
+      "logical": "계획서 확인 원천",
+      "area": "보고서 준비 및 승계",
+      "description": "확인된 계획서 입력 범위, 스냅샷 및 매핑 해시의 불변 증적"
+    },
+    "bda_plan_source_event": {
+      "logical": "계획서 원천 상태 사건",
+      "area": "보고서 준비 및 승계",
+      "description": "계획서 원천 무효화 등 원천 상태 사건"
+    },
+    "bda_project": {
+      "logical": "상위 과제",
+      "area": "과제 및 기관",
+      "description": "MV 작업공간을 묶는 상위 과제 번호와 명칭"
+    },
+    "bda_report_dataset_verification": {
+      "logical": "보고서 결과자료 시험용 확인",
+      "area": "보고서 결과자료",
+      "description": "오류 없는 데이터셋의 시스템 관리자 원본 대조 확인 증적"
+    },
+    "bda_report_field": {
+      "logical": "보고서 입력 항목 정의",
+      "area": "보고서 준비 및 승계",
+      "description": "보고서 항목의 유형, 값 출처 및 실제값 연결 정의"
+    },
+    "bda_report_mapping_layer": {
+      "logical": "보고서 매핑 계층",
+      "area": "기준 코드",
+      "description": "계획서에서 보고서, 결과자료에서 보고서, 보고서에서 Word 구분"
+    },
+    "bda_report_map_revision": {
+      "logical": "보고서 매핑 개정",
+      "area": "보고서 준비 및 승계",
+      "description": "3개 계층별 양식 및 매핑 내용을 독립 개정으로 보존"
+    },
+    "bda_report_result_apply": {
+      "logical": "보고서 결과자료 적용 이력",
+      "area": "보고서 결과자료",
+      "description": "확인된 데이터셋을 보고서 개정에 연결한 요청 및 출처 증적"
+    },
+    "bda_report_result_dataset": {
+      "logical": "보고서 결과자료 검사 기록",
+      "area": "보고서 결과자료",
+      "description": "명시적 셀 및 열 프로필로 검사한 데이터셋과 오류 및 해시"
+    },
+    "bda_report_result_observation": {
+      "logical": "보고서 결과자료 측정 행",
+      "area": "보고서 결과자료",
+      "description": "배치, 시료, 검증 항목 및 반복별 원본 결과와 단위 개정"
+    },
+    "bda_report_result_qualifier": {
+      "logical": "보고서 측정 결과 구분",
+      "area": "기준 코드",
+      "description": "수치, ND 및 BLQ를 구분하는 코드 사전"
+    },
+    "bda_report_result_source": {
+      "logical": "보고서 결과자료 원본",
+      "area": "보고서 결과자료",
+      "description": "등록 원본 파일과 유형별 셀 목록 및 각각의 해시"
+    },
+    "bda_report_result_source_event": {
+      "logical": "보고서 결과자료 원천 무효화 사건",
+      "area": "보고서 결과자료",
+      "description": "원본을 삭제하지 않고 신규 확인과 적용을 차단하는 사건"
+    },
+    "bda_report_source_mode": {
+      "logical": "보고서 값 출처 구분",
+      "area": "기준 코드",
+      "description": "직접 입력, 계획서 승계 및 결과자료 출처 코드 사전"
+    },
+    "bda_report_validation_state": {
+      "logical": "보고서 자료 검사 상태",
+      "area": "기준 코드",
+      "description": "자료 검사 통과 및 오류 구분 코드 사전"
+    },
+    "bda_report_value_type": {
+      "logical": "보고서 값 자료형",
+      "area": "기준 코드",
+      "description": "문자, 날짜 및 결과 행 목록 등의 논리 자료형 사전"
+    },
+    "bda_report_word_check": {
+      "logical": "보고서 실제 Word 위치 검사",
+      "area": "보고서 Word 출력",
+      "description": "원본 및 매핑 개정의 실제 SDT 태그와 표 구조 검사 증적"
+    },
+    "bda_report_word_output": {
+      "logical": "보고서 시험용 Word 출력",
+      "area": "보고서 Word 출력",
+      "description": "작성 보존 기록 및 검사에 고정한 부분 시험 출력과 출처 명세"
+    },
+    "bda_resolution_event": {
+      "logical": "문서 확인 요청 처리 사건",
+      "area": "확인 요청",
+      "description": "확인 요청 개정별 처리 행위와 의견 및 감사 연결"
+    },
+    "bda_resolution_notification": {
+      "logical": "문서 확인 요청 알림",
+      "area": "확인 요청",
+      "description": "처리 사건별 수신자와 읽은 시각"
+    },
+    "bda_resolution_request": {
+      "logical": "문서 확인 요청",
+      "area": "확인 요청",
+      "description": "미연결 항목과 확인이 필요한 원문 위치의 담당자 처리 요청"
+    },
+    "bda_resolution_status": {
+      "logical": "문서 확인 요청 상태",
+      "area": "기준 코드",
+      "description": "문서 확인 요청의 처리 상태 코드 사전"
+    },
+    "bda_resolution_type": {
+      "logical": "문서 확인 요청 유형",
+      "area": "기준 코드",
+      "description": "확인이 필요한 항목 유형과 관련 관리 메뉴"
+    },
+    "bda_resource": {
+      "logical": "물질 및 기기",
+      "area": "자재 및 농도",
+      "description": "표준물질, 시약 및 기기 등의 식별자와 현재 개정"
+    },
+    "bda_resource_lot": {
+      "logical": "물질 및 기기 로트",
+      "area": "자재 및 농도",
+      "description": "자재별 로트 식별자와 현재 개정"
+    },
+    "bda_resource_lot_revision": {
+      "logical": "물질 및 기기 로트 개정",
+      "area": "자재 및 농도",
+      "description": "로트별 속성과 변경 사유를 보존한 개정"
+    },
+    "bda_resource_revision": {
+      "logical": "물질 및 기기 개정",
+      "area": "자재 및 농도",
+      "description": "자재 및 기기의 속성과 변경 사유를 보존한 개정"
+    },
+    "bda_sample_collection_timepoint": {
+      "logical": "검체 채취 시점",
+      "area": "과제 및 기관",
+      "description": "분석과제의 기간별 채취 순서, 시간 값 및 단위"
+    },
+    "bda_sample_logistics": {
+      "logical": "검체 수집 및 운송",
+      "area": "과제 및 기관",
+      "description": "검체 수집 기간, 인계 예정 및 실제 날짜와 검체 수"
+    },
+    "bda_section_data_state": {
+      "logical": "문서 목차별 입력 확인 상태",
+      "area": "문서 작성",
+      "description": "문서별 목차 입력 상태와 확인자 및 확인 시각"
+    },
+    "bda_section_data_status": {
+      "logical": "문서 목차 입력 상태",
+      "area": "기준 코드",
+      "description": "작성 중, 확인 필요, 확인됨 및 재확인 구분"
+    },
+    "bda_snapshot_word_output": {
+      "logical": "입력 스냅샷 Word 출력",
+      "area": "Word 출력",
+      "description": "입력과 매핑 스냅샷에 고정한 계획서 Word 및 검사 보고서"
+    },
+    "bda_storage_object": {
+      "logical": "파일 및 내용 저장 객체",
+      "area": "파일 저장",
+      "description": "원본, 구조화 내용 및 출력 바이너리와 해시를 보관"
+    },
+    "bda_study": {
+      "logical": "분석과제",
+      "area": "과제 및 기관",
+      "description": "상위 과제에 연결되는 MV 또는 검체분석 실행 단위와 일정"
+    },
+    "bda_study_clinical": {
+      "logical": "분석과제 임상시험 정보",
+      "area": "과제 및 기관",
+      "description": "분석과제에 연결되는 임상시험 번호, 제목 및 설계"
+    },
+    "bda_study_document": {
+      "logical": "분석과제 문서",
+      "area": "문서 작성",
+      "description": "분석과제별 문서 번호, 버전, 입력 내용 및 참조 양식"
+    },
+    "bda_study_field": {
+      "logical": "문서 입력 항목 값",
+      "area": "문서 작성",
+      "description": "문서별 입력 항목의 문자, 수치, 날짜, 단위 및 값 출처"
+    },
+    "bda_study_members": {
+      "logical": "분석과제 접근 구성원",
+      "area": "과제 및 기관",
+      "description": "분석과제별 사용자 접근 역할. 문서 담당자 지정과 구분"
+    },
+    "bda_study_organization": {
+      "logical": "분석과제 참여 기관",
+      "area": "과제 및 기관",
+      "description": "의뢰사 및 분석기관 역할과 해당 시점 기관 정보"
+    },
+    "bda_study_status": {
+      "logical": "분석과제 상태",
+      "area": "기준 코드",
+      "description": "작성 중, 종료 및 철회 구분 코드 사전"
+    },
+    "bda_study_user": {
+      "logical": "분석과제 업무 담당자",
+      "area": "과제 및 기관",
+      "description": "분석책임자 등 업무 역할별 사용자와 지정 시점 정보"
+    },
+    "bda_template_asset": {
+      "logical": "문서 템플릿 부품",
+      "area": "양식 및 매핑",
+      "description": "양식 안의 자산 역할, OOXML 부품 경로 및 해시"
+    },
+    "bda_template_binding": {
+      "logical": "문서 출력 위치 연결",
+      "area": "양식 및 매핑",
+      "description": "입력 항목과 Word 대상 위치, 서식 및 검토 상태 연결"
+    },
+    "bda_template_block": {
+      "logical": "문서 템플릿 문단 및 표",
+      "area": "양식 및 매핑",
+      "description": "목차 아래 문단 및 표의 원문 위치, 미리보기 및 내용 정책"
+    },
+    "bda_template_comment_batch": {
+      "logical": "Word 메모 조사 묶음",
+      "area": "양식 및 매핑",
+      "description": "양식 메모 추출 원본, 분류 결과 및 증적 해시"
+    },
+    "bda_template_comment_candidate": {
+      "logical": "Word 메모 조사 후보",
+      "area": "양식 및 매핑",
+      "description": "메모별 분류, 원문 위치, 판단 근거 및 담당자"
+    },
+    "bda_template_release_test": {
+      "logical": "문서 템플릿 출력 검증",
+      "area": "양식 및 매핑",
+      "description": "양식별 시험 사례의 결과와 검증 근거 및 확인자"
+    },
+    "bda_template_section": {
+      "logical": "문서 템플릿 표지 및 목차",
+      "area": "양식 및 매핑",
+      "description": "양식별 표지와 목차 계층, 원문 범위 및 검토 상태"
+    },
+    "bda_template_section_field": {
+      "logical": "목차 및 문단 입력 항목 연결",
+      "area": "양식 및 매핑",
+      "description": "목차 또는 문단에 연결한 공통 입력 항목과 입력 형식"
+    },
+    "bda_template_status": {
+      "logical": "문서 템플릿 상태",
+      "area": "기준 코드",
+      "description": "양식 초안, 검토, 승인 및 사용 중지 상태 코드 사전"
+    },
+    "bda_unit": {
+      "logical": "과제 단위 정의",
+      "area": "분석 조건 코드",
+      "description": "단위 차원, 기호 및 계수와 과제 코드 개정 연결"
+    },
+    "bda_word_program_comment": {
+      "logical": "Word 작업본 메모 처리",
+      "area": "Word 출력",
+      "description": "메모 분류와 시험 작업본의 메모 제외 설정"
+    },
+    "bda_word_program_compile": {
+      "logical": "Word 작업본 구성 이력",
+      "area": "Word 출력",
+      "description": "출력 프로그램 개정, 규칙 명세 및 구성한 작업본의 해시"
+    },
+    "bda_word_program_config": {
+      "logical": "Word 출력 프로그램 설정",
+      "area": "Word 출력",
+      "description": "양식별 현재 출력 프로그램 개정과 구성 결과"
+    },
+    "bda_word_program_map": {
+      "logical": "Word 출력 프로그램 항목 연결",
+      "area": "Word 출력",
+      "description": "출력 대상 위치와 입력 항목, 조건 및 고정 내용 연결"
+    },
+    "bda_word_program_rule": {
+      "logical": "Word 출력 프로그램 조건",
+      "area": "Word 출력",
+      "description": "필드값 또는 코드 선택에 따른 출력 조건 규칙"
+    },
+    "flyway_schema_history": {
+      "logical": "DB 스키마 변경 이력",
+      "area": "시스템 운영",
+      "description": "Flyway가 적용한 마이그레이션 순서와 버전 및 성공 여부"
+    },
+    "management_lock": {
+      "logical": "시스템 관리 작업 잠금",
+      "area": "시스템 운영",
+      "description": "권한 등 관리 변경의 동시 처리를 직렬화하는 잠금 행"
+    },
+    "signature_state_types": {
+      "logical": "사용자 서명 상태",
+      "area": "기준 코드",
+      "description": "등록 서명 자산의 상태 코드 사전"
+    },
+    "system_access_logs": {
+      "logical": "사용자 접속 이력",
+      "area": "시스템 운영",
+      "description": "로그인 및 메뉴 접근의 요청, 결과와 접속 환경"
+    },
+    "system_action_types": {
+      "logical": "메뉴 작업 유형",
+      "area": "기준 코드",
+      "description": "조회, 등록수정, 삭제, 업로드 및 다운로드 권한 구분"
+    },
+    "system_codes": {
+      "logical": "공통 코드",
+      "area": "시스템 운영",
+      "description": "운영 공통 코드의 그룹과 항목. UNIT는 과제 코드로 이전됨"
+    },
+    "system_menus": {
+      "logical": "시스템 메뉴",
+      "area": "시스템 운영",
+      "description": "대메뉴 분류, 경로, 요구 역할 및 표시 설정"
+    },
+    "system_notices": {
+      "logical": "공지사항",
+      "area": "시스템 운영",
+      "description": "공지 제목과 본문, 게시 기간, 상단 고정 및 팝업 설정"
+    },
+    "system_role_types": {
+      "logical": "시스템 역할",
+      "area": "기준 코드",
+      "description": "SYSTEM_ADMIN, ADMIN, AUDITOR 및 USER 등의 역할 코드 사전"
+    },
+    "users": {
+      "logical": "사용자",
+      "area": "사용자 및 권한",
+      "description": "로그인 계정, 성명, 이메일 및 인증과 잠금 상태"
+    },
+    "user_invitations": {
+      "logical": "사용자 비밀번호 설정 요청",
+      "area": "사용자 및 권한",
+      "description": "가입 또는 초기화 링크의 해시, 용도, 만료 및 발송 상태"
+    },
+    "user_menu_action_permissions": {
+      "logical": "사용자별 메뉴 작업 권한",
+      "area": "사용자 및 권한",
+      "description": "사용자와 메뉴 및 작업 유형별 명시적 권한"
+    },
+    "user_signature_versions": {
+      "logical": "사용자 서명 이미지 버전",
+      "area": "사용자 및 권한",
+      "description": "서명 이미지와 크기, 상태 및 등록 사유를 버전별 보존"
+    },
+    "user_system_roles": {
+      "logical": "사용자 시스템 역할 연결",
+      "area": "사용자 및 권한",
+      "description": "사용자에 부여한 시스템 역할"
+    },
+    "vw_bda_analysis_code_usage": {
+      "logical": "분석 조건 코드 매핑 사용처 조회",
+      "area": "분석 조건 코드",
+      "description": "코드가 필드 및 Word 연결에 사용되는 위치의 조회 뷰"
+    }
+  },
+  "columns": {
+    "action": "행위",
+    "action_code": "작업 유형 코드",
+    "activation_condition": "활성화 조건",
+    "active_job_id": "활성 작업 ID",
+    "actor_id": "행위자 ID",
+    "actor_roles": "행위자 역할 정보",
+    "actual_field_key": "실제값 입력 항목 키",
+    "adapter_type": "연동 어댑터 유형",
+    "address": "국문 주소",
+    "address_en": "영문 주소",
+    "after_hash": "변경 후 해시",
+    "after_json": "변경 후 내용 JSON",
+    "allow_not_applicable": "해당 없음 허용 여부",
+    "allow_paid": "유료 모델 사용 허용 여부",
+    "allow_partial": "부분 출력 허용 여부",
+    "allowed_options_json": "사용 가능 옵션 JSON",
+    "analysis_assignment_set_id": "분석 조건 적용 묶음 ID",
+    "analysis_end": "분석 종료일",
+    "analysis_item_revision_id": "분석 조건 코드 항목 개정 ID",
+    "analysis_kind": "분석 업무 유형 코드",
+    "analysis_start": "분석 개시일",
+    "anchor_end": "원문 범위 끝 위치",
+    "anchor_id": "Word 위치 고유 이름",
+    "anchor_kind": "Word 위치 지정 방식",
+    "anchor_start": "원문 범위 시작 위치",
+    "apply_id": "결과자료 적용 ID",
+    "approval_policy": "승인 정책",
+    "approval_status": "승인 상태",
+    "approved_at": "승인 일시",
+    "approved_by": "승인자 ID",
+    "approved_content_profile": "승인 내용 프로필",
+    "approved_revision_id": "승인된 항목 개정 ID",
+    "asset_id": "양식 부품 ID",
+    "asset_role": "양식 부품 역할",
+    "assigned_to": "담당자 ID",
+    "assignment_revision": "적용 묶음 개정 번호",
+    "assignment_set_id": "분석 조건 적용 묶음 ID",
+    "attributes_json": "속성 JSON",
+    "auth_epoch": "인증 기준 개정 번호",
+    "auth_status": "인증 확인 상태",
+    "auth_type": "인증 방식",
+    "author_id": "작성자 ID",
+    "authority_path": "값 원천 속성 경로",
+    "authority_type": "값 원천 유형",
+    "base_factor": "기준 단위 환산 계수",
+    "base_url": "API 기본 주소",
+    "basis": "판단 근거",
+    "batch_id": "묶음 ID",
+    "before_hash": "변경 전 해시",
+    "before_json": "변경 전 내용 JSON",
+    "billing_type": "과금 유형",
+    "binding_id": "출력 위치 연결 ID",
+    "binding_key": "출력 위치 연결 키",
+    "binding_type": "출력 연결 유형",
+    "block_id": "문단 및 표 ID",
+    "block_key": "문단 및 표 키",
+    "block_type": "문단 및 표 유형",
+    "byte_size": "바이트 크기",
+    "candidate_id": "조사 후보 ID",
+    "category": "분류 코드",
+    "change_id": "변경 감사 ID",
+    "change_reason": "변경 사유",
+    "check_id": "Word 위치 검사 ID",
+    "checkpoint_id": "작성 보존 기록 ID",
+    "checkpoint_revision": "작성 보존 기록 개정 번호",
+    "checksum": "검증 합계",
+    "classification_sha256": "분류 결과 SHA-256",
+    "classified_at": "분류 일시",
+    "classified_by": "분류자 ID",
+    "client_ip": "접속 IP 주소",
+    "clinical_study_no": "임상시험 번호",
+    "clinical_study_title": "임상시험 제목",
+    "code": "코드",
+    "code_id": "공통 코드 ID",
+    "code_name": "코드명",
+    "code_value": "코드값",
+    "collection_end": "검체 수집 종료일",
+    "collection_start": "검체 수집 시작일",
+    "comment_id": "Word 메모 ID",
+    "comment_text": "메모 내용",
+    "comment_xml_hash": "메모 XML 해시",
+    "comment_xml_object_id": "메모 XML 저장 객체 ID",
+    "common_code_id": "기존 공통 코드 ID",
+    "compile_id": "Word 작업본 구성 ID",
+    "compile_no": "Word 작업본 구성 차수",
+    "compiled_id": "현재 Word 작업본 구성 ID",
+    "compiler_version": "작업본 구성 엔진 버전",
+    "concentration": "농도 값",
+    "condition_expression_id": "조건식 ID",
+    "confirmed_at": "확인 일시",
+    "confirmed_by": "확인자 ID",
+    "connect_timeout_ms": "연결 제한 시간 밀리초",
+    "connection_status": "연결 확인 상태",
+    "consumed_at": "링크 사용 일시",
+    "content": "내용",
+    "content_hash": "내용 해시",
+    "content_json": "내용 JSON",
+    "content_object_id": "내용 저장 객체 ID",
+    "content_policy": "내용 처리 정책 코드",
+    "content_sha256": "내용 SHA-256",
+    "context_hash": "원문 문맥 해시",
+    "context_window_tokens": "문맥 토큰 한도",
+    "copy_id": "시험용 Word 출력 ID",
+    "coverage_json": "매핑 범위 현황 JSON",
+    "created_at": "등록 일시",
+    "created_by": "등록자 ID",
+    "credential_ref": "인증 자격증명 참조",
+    "credential_revision": "자격증명 개정 번호",
+    "current_content_hash": "현재 내용 해시",
+    "current_revision_id": "현재 개정 ID",
+    "dataset_id": "결과자료 데이터셋 ID",
+    "default_model": "기본 모델 여부",
+    "definition_hash": "정의 해시",
+    "deleted_at": "삭제 처리 일시",
+    "deleted_by": "삭제 처리자 ID",
+    "delivery_status": "이메일 발송 상태",
+    "dependency_id": "항목 의존 관계 ID",
+    "dependency_type": "의존 관계 유형",
+    "derived_field_key": "파생 입력 항목 키",
+    "description": "설명",
+    "design_summary": "임상시험 설계 요약",
+    "dimension_code": "단위 차원 코드",
+    "discovered_count": "발견 건수",
+    "display_name": "표시명",
+    "display_name_en": "영문 표시명",
+    "display_name_ko": "국문 표시명",
+    "display_number": "목차 표시 번호",
+    "docs_url": "서비스 문서 주소",
+    "document_id": "문서 ID",
+    "document_type": "문서 유형 코드",
+    "draft_id": "보고서 작성 준비 ID",
+    "draft_revision": "초안 개정 번호",
+    "editable": "직접 입력 가능 여부",
+    "edited_at": "최종 편집 일시",
+    "edited_by": "최종 편집자 ID",
+    "effective_date": "양식 시행일",
+    "email": "이메일 주소",
+    "enabled": "사용 가능 여부",
+    "end_date": "게시 종료일",
+    "engine_version": "출력 엔진 버전",
+    "entered_by": "입력자 ID",
+    "entity_path": "연결할 값의 속성 경로",
+    "event_id": "사건 ID",
+    "event_type": "사건 유형",
+    "evidence_id": "원천 근거 ID",
+    "evidence_object_id": "근거 저장 객체 ID",
+    "execution_time": "실행 소요 시간 밀리초",
+    "expected_value": "조건 비교 기준값",
+    "experiment_end": "실험 종료일",
+    "experiment_start": "실험 개시일",
+    "expires_at": "만료 일시",
+    "external_transfer_allowed": "외부 전송 허용 여부",
+    "extractor_version": "추출기 버전",
+    "failed_count": "로그인 실패 횟수",
+    "field_key": "입력 항목 키",
+    "fields_json": "보고서 입력 항목 JSON",
+    "file_kind": "원본 파일 형식",
+    "file_name": "파일명",
+    "finished_at": "작업 종료 일시",
+    "fixed_text": "고정 출력 문구",
+    "form_no": "양식번호",
+    "format_code": "출력 서식 코드",
+    "formula_version": "계산 규칙 버전",
+    "from_status": "변경 전 상태",
+    "generation_test_status": "생성 시험 상태",
+    "generation_tested_at": "생성 시험 일시",
+    "group_code": "공통 코드 그룹 코드",
+    "group_id": "분석 조건 코드 그룹 ID",
+    "group_key": "분석 조건 코드 그룹 키",
+    "group_name": "공통 코드 그룹명",
+    "height_px": "이미지 높이 픽셀",
+    "history_id": "선택 이력 ID",
+    "http_status": "HTTP 응답 상태 코드",
+    "icon": "메뉴 아이콘 키",
+    "image_data": "서명 이미지 바이너리",
+    "imported_at": "가져온 일시",
+    "imported_by": "가져오기 처리자 ID",
+    "input_hash": "입력 내용 해시",
+    "inserted_count": "신규 등록 건수",
+    "inspection_json": "양식 검사 결과 JSON",
+    "inspection_status": "양식 안전성 검사 상태",
+    "installed_by": "마이그레이션 실행 계정",
+    "installed_on": "마이그레이션 적용 일시",
+    "installed_rank": "마이그레이션 적용 순번",
+    "inventory_object_id": "셀 목록 저장 객체 ID",
+    "inventory_sha256": "셀 목록 SHA-256",
+    "invitation_pending": "최초 비밀번호 설정 대기 여부",
+    "is_active": "활성 여부",
+    "is_pinned": "공지 상단 고정 여부",
+    "is_popup": "대시보드 팝업 여부",
+    "issued_at": "링크 발급 일시",
+    "issues_json": "검사 문제 목록 JSON",
+    "item_id": "분석 조건 코드 항목 ID",
+    "item_key": "분석 조건 코드 항목 키",
+    "item_revision_id": "분석 조건 코드 항목 개정 ID",
+    "job_id": "AI 작업 ID",
+    "job_kind": "AI 작업 유형",
+    "json_mode": "JSON 응답 방식",
+    "label": "표시 명칭",
+    "label_en": "영문 항목명",
+    "label_ko": "국문 항목명",
+    "last_checked_at": "마지막 연결 확인 일시",
+    "last_discovered_at": "마지막 모델 발견 일시",
+    "last_edited_by": "마지막 수정자 ID",
+    "last_sync_at": "마지막 동기화 일시",
+    "last_sync_job_id": "마지막 동기화 작업 ID",
+    "last_sync_status": "마지막 동기화 상태",
+    "last_sync_summary": "마지막 동기화 요약",
+    "layer": "보고서 매핑 계층 코드",
+    "lease_until": "잠금 임대 만료 일시",
+    "legacy_code": "기존 문서 약어",
+    "legacy_json": "이전 코드 내용 JSON",
+    "legacy_sha256": "이전 코드 내용 SHA-256",
+    "level_id": "농도 수준 ID",
+    "level_key": "농도 수준 키",
+    "level_kind": "농도 수준 구분",
+    "link_id": "목차 입력 항목 연결 ID",
+    "locations_json": "원문 위치 목록 JSON",
+    "locator_json": "출력 위치 정보 JSON",
+    "lock_id": "관리 잠금 ID",
+    "locked_until": "계정 잠금 해제 일시",
+    "log_id": "접속 이력 ID",
+    "lot_id": "자재 로트 ID",
+    "lot_key": "자재 로트 키",
+    "lot_revision_id": "자재 로트 개정 ID",
+    "manifest_hash": "명세 내용 해시",
+    "manifest_json": "출처 및 구성 명세 JSON",
+    "manifest_object_id": "명세 저장 객체 ID",
+    "manifest_sha256": "명세 SHA-256",
+    "map_id": "출력 프로그램 항목 연결 ID",
+    "mapping_hash": "매핑 내용 해시",
+    "mapping_id": "보고서 매핑 개정 ID",
+    "mapping_sha256": "매핑 SHA-256",
+    "mapping_snapshot_id": "매핑 스냅샷 ID",
+    "max_output_tokens": "최대 출력 토큰 수",
+    "measured_value": "측정값 원문",
+    "memo": "관리 메모",
+    "menu_group": "대메뉴 분류",
+    "menu_id": "메뉴 ID",
+    "menu_name": "메뉴명",
+    "menu_url": "메뉴 경로",
+    "message": "처리 메시지",
+    "metadata_json": "메타데이터 JSON",
+    "model_code": "AI 모델 코드",
+    "model_id": "AI 모델 ID",
+    "model_revision": "AI 모델 개정 번호",
+    "models_added": "추가 모델 수",
+    "models_skipped": "제외 모델 수",
+    "must_change_password": "비밀번호 변경 필요 여부",
+    "na_allowed": "해당 없음 입력 허용 여부",
+    "na_reason": "해당 없음 사유",
+    "name_en": "영문명",
+    "name_ko": "국문명",
+    "newsletter_enabled": "모델 정보 알림 사용 여부",
+    "nominal_value": "명목 농도 원문",
+    "not_listed_count": "동기화 목록에 없는 건수",
+    "note": "검토 메모",
+    "notice_id": "공지사항 ID",
+    "notification_id": "알림 ID",
+    "object_id": "저장 객체 ID",
+    "observation_key": "결과 행 식별 해시",
+    "observed_json": "원천 관찰 내용 JSON",
+    "occurred_at": "변경 발생 일시",
+    "old_code_id": "이전 공통 코드 ID",
+    "open_key": "미처리 요청 중복 방지 키",
+    "organization_code": "기관 코드",
+    "organization_id": "기관 ID",
+    "organization_number": "기관 숫자 코드",
+    "organization_type": "기관 유형",
+    "outline_level": "목차 계층 수준",
+    "outline_revision": "목차 구조 개정 번호",
+    "output_en": "영문 출력 값",
+    "output_id": "Word 출력 ID",
+    "output_ko": "국문 출력 값",
+    "output_snapshot_json": "선택 시점 출력 값 JSON",
+    "page_count": "조회 페이지 수",
+    "parent_block_id": "상위 문단 및 표 ID",
+    "parent_id": "상위 목차 ID",
+    "parser_version": "파일 파서 버전",
+    "part_name": "OOXML 부품 경로",
+    "password": "비밀번호 해시",
+    "path": "요청 경로",
+    "payload_json": "문서 입력 내용 JSON",
+    "payload_schema_version": "문서 입력 스키마 버전",
+    "period_no": "채취 기간 번호",
+    "phone": "전화번호",
+    "policy_revision": "정책 개정 번호",
+    "policy_verified_at": "외부 전송 정책 확인일",
+    "preview_id": "가져오기 미리보기 ID",
+    "preview_json": "원문 미리보기 JSON",
+    "previous_document_id": "이전 버전 문서 ID",
+    "previous_set_id": "이전 코드 적용 묶음 ID",
+    "previous_snapshot_hash": "이전 스냅샷 해시",
+    "previous_trial_id": "이전 시험 선택 묶음 ID",
+    "price_verified_at": "가격 정보 확인일",
+    "pricing_url": "요금 안내 주소",
+    "profile_code": "처리 프로필 코드",
+    "profile_json": "결과 추출 프로필 JSON",
+    "profile_sha256": "결과 추출 프로필 SHA-256",
+    "program_revision": "출력 프로그램 개정 번호",
+    "project_id": "상위 과제 ID",
+    "project_no": "상위 과제번호",
+    "protocol_no": "계획서 번호",
+    "provider_availability": "제공자의 모델 제공 상태",
+    "provider_display_name": "제공자 표시 모델명",
+    "provider_input_limit": "제공자 입력 한도",
+    "provider_metadata_json": "제공자 메타데이터 JSON",
+    "provider_output_limit": "제공자 출력 한도",
+    "provider_type": "AI 제공자 유형",
+    "purpose": "사용 목적",
+    "qc_level": "QC 수준",
+    "qualifier": "측정 결과 구분 코드",
+    "quota_description": "사용 한도 설명",
+    "read_timeout_ms": "응답 제한 시간 밀리초",
+    "reason": "등록 및 변경 사유",
+    "recipient_id": "알림 수신자 ID",
+    "recorded_at": "기록 일시",
+    "reference_id": "코드 사용 참조 ID",
+    "registration_origin": "등록 출처",
+    "remove_from_working": "Word 작업본에서 메모 제외 여부",
+    "repeat_no": "반복 차수",
+    "repeat_source": "반복 출력 값 원천",
+    "report_kind": "보고서 구분 코드",
+    "report_no": "보고서 번호",
+    "report_object_id": "출력 검사 보고서 저장 객체 ID",
+    "report_revision": "보고서 버전 표시",
+    "request_id": "요청 ID",
+    "request_key": "적용 요청 멱등 키",
+    "request_method": "HTTP 요청 방식",
+    "request_revision": "확인 요청 개정 번호",
+    "request_type": "확인 요청 유형 코드",
+    "requested_by": "요청자 ID",
+    "required_role": "기본 요구 역할",
+    "required_value": "필수 값 여부",
+    "required_when": "필수 적용 조건",
+    "resolution_ref": "확인 요청 처리 근거",
+    "resource_id": "자재 및 기기 ID",
+    "resource_key": "자재 및 기기 키",
+    "resource_kind": "자재 및 기기 유형",
+    "resource_revision_id": "자재 및 기기 개정 ID",
+    "response_hash": "응답 내용 해시",
+    "result": "처리 결과",
+    "review_event_id": "코드 검토 사건 ID",
+    "review_hash": "검토 대상 내용 해시",
+    "review_state": "검토 상태",
+    "revision": "개정 번호",
+    "revision_no": "개정 번호",
+    "role_code": "역할 코드",
+    "row_count": "결과 행 수",
+    "row_no": "결과 행 순번",
+    "row_revision": "행 변경 비교 개정 번호",
+    "rule_id": "출력 조건 규칙 ID",
+    "rule_key": "규칙 키",
+    "rule_kind": "출력 조건 규칙 유형",
+    "run_id": "가져오기 실행 ID",
+    "sample_count_actual": "실제 검체 수",
+    "sample_count_expected": "예상 검체 수",
+    "sample_id": "시료 식별자",
+    "scope": "문서 영역 구분",
+    "scope_key": "적용 범위 키",
+    "scope_policy": "코드 적용 범위 정책",
+    "scope_ref_id": "적용 범위 참조 ID",
+    "scope_type": "적용 범위 유형",
+    "script": "마이그레이션 파일명",
+    "section_count": "목차 수",
+    "section_id": "표지 및 목차 ID",
+    "section_key": "표지 및 목차 키",
+    "seed_id": "초기 적재 묶음 ID",
+    "seen_at": "알림 읽은 일시",
+    "selection_id": "자재 선택 ID",
+    "selection_mode": "단일 및 복수 선택 방식",
+    "selection_state": "코드 선택 값 상태",
+    "sequence_no": "채취 순번",
+    "service_code": "서비스 코드",
+    "service_id": "AI 서비스 ID",
+    "service_kind": "AI 서비스 구분",
+    "service_name": "AI 서비스명",
+    "service_revision": "AI 서비스 행 개정 번호",
+    "services_added": "추가 서비스 수",
+    "services_skipped": "제외 서비스 수",
+    "settings_revision": "서비스 설정 개정 번호",
+    "sha256": "SHA-256 해시",
+    "ship_actual_analysis_date": "분석기관 실제 인계일",
+    "ship_actual_storage_date": "보관기관 실제 인계일",
+    "ship_expected_date": "검체 인계 예정일",
+    "signature_id": "서명 ID",
+    "signature_revision": "서명 변경 개정 번호",
+    "signature_version": "서명 버전 번호",
+    "slot_key": "자재 선택 슬롯 키",
+    "snapshot_id": "문서 입력 스냅샷 ID",
+    "snapshot_json": "지정 시점 정보 JSON",
+    "snapshot_sha256": "입력 스냅샷 SHA-256",
+    "sort_order": "표시 순서",
+    "source_context": "원문 문맥",
+    "source_field_key": "원천 입력 항목 키",
+    "source_hash": "원천 내용 해시",
+    "source_id": "원천 ID",
+    "source_key": "원천 식별 키",
+    "source_kind": "원천 종류",
+    "source_label": "원천 표시명",
+    "source_locator": "원천 위치",
+    "source_mode": "보고서 값 출처 코드",
+    "source_role": "원천 자료 역할",
+    "source_row": "원본 행 번호",
+    "source_template_id": "원천 문서 양식 ID",
+    "source_type": "값 또는 자료 원천 유형",
+    "specimen_test_no": "검체 시험번호",
+    "start_date": "게시 시작일",
+    "started_at": "작업 시작 일시",
+    "state": "운영 상태",
+    "status": "처리 상태",
+    "storage_object_id": "저장 객체 ID",
+    "study_id": "분석과제 ID",
+    "study_no": "분석과제번호",
+    "submitted_at": "검토 요청 일시",
+    "submitted_by": "검토 요청자 ID",
+    "success": "마이그레이션 성공 여부",
+    "summary": "요약",
+    "summary_json": "처리 요약 JSON",
+    "symbol": "단위 기호",
+    "target_field": "연결 대상 보고서 항목 키",
+    "target_id": "대상 ID",
+    "target_key": "출력 대상 키",
+    "target_locator": "출력 대상 위치",
+    "target_locator_type": "출력 대상 위치 방식",
+    "target_scope": "출력 대상 문서 영역",
+    "target_template_id": "대상 문서 양식 ID",
+    "target_type": "감사 대상 유형",
+    "task_code": "AI 업무 코드",
+    "temperature": "생성 무작위성 값",
+    "template_hash": "양식 내용 해시",
+    "template_id": "문서 양식 ID",
+    "template_revision": "양식 버전 번호",
+    "template_sha256": "양식 SHA-256",
+    "test_case_id": "시험 사례 ID",
+    "test_id": "시험 ID",
+    "test_only": "시험 전용 여부",
+    "tested_at": "시험 일시",
+    "text_generation_supported": "문자 생성 지원 여부",
+    "text_hash": "문구 해시",
+    "thinking_mode": "추론 옵션 방식",
+    "time_unit_code": "시간 단위 코드",
+    "time_value": "채취 시간 값",
+    "timepoint_id": "검체 채취 시점 ID",
+    "title": "제목",
+    "to_status": "변경 후 상태",
+    "token_hash": "설정 링크 토큰 해시",
+    "trial_hash": "시험 선택 내용 해시",
+    "trial_id": "코드 시험 선택 묶음 ID",
+    "trial_revision": "시험 선택 개정 번호",
+    "trigger_type": "작업 요청 경로 구분",
+    "type": "마이그레이션 유형",
+    "ui_type": "화면 입력 형식",
+    "unit_code": "단위 코드",
+    "unit_hash": "단위 정의 해시",
+    "unit_json": "단위 정의 JSON",
+    "unit_revision_id": "단위 코드 개정 ID",
+    "updated_at": "수정 일시",
+    "updated_by": "수정자 ID",
+    "updated_count": "갱신 건수",
+    "usage_kind": "매핑 사용처 구분",
+    "user_agent": "브라우저 식별 정보",
+    "user_id": "사용자 ID",
+    "user_name": "성명",
+    "valid_from": "유효 시작일",
+    "valid_to": "유효 종료일",
+    "validation_item": "검증 항목",
+    "validation_rule": "값 검증 규칙",
+    "validation_state": "결과자료 검사 상태 코드",
+    "value_date": "날짜 입력 값",
+    "value_decimal": "수치 입력 값",
+    "value_state": "입력 값 상태 코드",
+    "value_text": "문자 입력 값",
+    "value_type": "논리 값 자료형",
+    "verification_id": "결과자료 확인 ID",
+    "verified_at": "검증 확인 일시",
+    "verified_by": "검증 확인자 ID",
+    "version": "스키마 버전",
+    "version_no": "문서 버전 번호",
+    "view_count": "조회 수",
+    "website": "웹사이트 주소",
+    "width_px": "이미지 너비 픽셀",
+    "word_hash": "Word 파일 해시",
+    "word_object_id": "Word 파일 저장 객체 ID"
+  },
+  "overrides": {
+    "users": {
+      "user_id": "로그인 아이디",
+      "password": "로그인 비밀번호 해시"
+    },
+    "bda_study": {
+      "title": "분석과제명",
+      "service_code": "용역 코드",
+      "status": "분석과제 상태 코드"
+    },
+    "bda_project": {
+      "title": "상위 과제명",
+      "status": "상위 과제 상태 코드"
+    },
+    "bda_organization": {
+      "name_ko": "기관 국문명",
+      "name_en": "기관 영문명"
+    },
+    "bda_analysis_code_group": {
+      "name_ko": "코드 그룹 국문명",
+      "status": "이전 코드 검토 상태",
+      "state": "코드 그룹 운영 상태"
+    },
+    "bda_analysis_code_item": {
+      "status": "이전 코드 검토 상태",
+      "state": "코드 항목 운영 상태"
+    },
+    "bda_analysis_code_item_revision": {
+      "status": "코드 개정 기록 상태"
+    },
+    "bda_template_section": {
+      "title": "목차 제목",
+      "parent_id": "상위 표지 및 목차 ID",
+      "scope": "표지 및 본문 영역"
+    },
+    "bda_template_block": {
+      "label": "문단 및 표 표시명"
+    },
+    "bda_document_resource": {
+      "role_code": "자재 사용 역할 코드"
+    },
+    "bda_document_resource_history": {
+      "role_code": "자재 사용 역할 코드"
+    },
+    "bda_document_resource_state": {
+      "role_code": "자재 사용 역할 코드"
+    },
+    "bda_study_members": {
+      "role_code": "분석과제 접근 역할 코드"
+    },
+    "bda_study_user": {
+      "role_code": "업무 담당 역할 코드"
+    },
+    "bda_study_organization": {
+      "role_code": "참여 기관 역할 코드"
+    },
+    "bda_resource": {
+      "state": "자재 및 기기 운영 상태",
+      "current_revision_id": "현재 자재 및 기기 개정 ID"
+    },
+    "bda_resource_lot": {
+      "state": "로트 운영 상태",
+      "current_revision_id": "현재 로트 개정 ID"
+    },
+    "bda_document_template": {
+      "status": "양식 검토 상태 코드"
+    },
+    "bda_study_document": {
+      "status": "문서 상태 코드"
+    },
+    "bda_storage_object": {
+      "content": "저장 내용 바이너리"
+    },
+    "system_notices": {
+      "title": "공지 제목",
+      "content": "공지 본문"
+    },
+    "bda_report_result_observation": {
+      "batch_id": "분석 배치 식별자",
+      "row_no": "데이터셋 내 결과 행 순번"
+    },
+    "bda_plan_import_batch": {
+      "batch_id": "계획서 정보 적용 묶음 ID"
+    },
+    "bda_mapping_batch": {
+      "batch_id": "매핑 조사 묶음 ID"
+    },
+    "bda_template_comment_batch": {
+      "batch_id": "Word 메모 조사 묶음 ID"
+    },
+    "bda_resolution_event": {
+      "comment_text": "요청 처리 의견"
+    },
+    "bda_audit_change": {
+      "request_id": "HTTP 요청 추적 ID"
+    },
+    "ba_ai_crm_mappings": {
+      "source_type": "CRM 원천 개체 유형",
+      "source_key": "CRM 원천 식별 키",
+      "target_id": "BDA 대상 ID"
+    },
+    "signature_state_types": {
+      "state": "서명 상태 코드"
+    },
+    "user_signature_versions": {
+      "state": "서명 상태 코드",
+      "reason": "서명 등록 및 교체 사유"
+    },
+    "ba_ai_generation_tests": {
+      "state": "생성 시험 처리 상태"
+    },
+    "ba_ai_sync_jobs": {
+      "state": "비동기 작업 상태"
+    },
+    "bda_resolution_request": {
+      "status": "확인 요청 상태 코드"
+    },
+    "bda_section_data_state": {
+      "state": "목차 입력 확인 상태 코드"
+    },
+    "bda_unit": {
+      "approval_status": "이전 단위 승인 상태",
+      "common_code_id": "이전 공통 코드 참조 ID"
+    }
+  }
+}

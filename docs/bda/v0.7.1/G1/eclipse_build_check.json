@@ -1,0 +1,10 @@
+{
+  "recorded_utc": "2026-12-08T05:49:11.079867+00:00",
+  "task": "syncEclipseOutput",
+  "result": "PASS",
+  "files_compared": 411,
+  "missing": [],
+  "different": [],
+  "application_restarted": false,
+  "user_next_step": "Eclipse bda - BdaApplication 재시작 후 문서 템플릿의 구조·검토 목록 확인"
+}

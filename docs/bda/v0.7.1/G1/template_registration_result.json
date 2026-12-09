@@ -1,0 +1,91 @@
+{
+  "recorded_utc" : "2026-12-08T05:40:44.054605400Z",
+  "sourceHash" : "a8e50b4596a1a42543e555a9b97c232e19d0ece273c060e7df0734b663a27473",
+  "detectorVersion" : "BDA_V071_INVENTORY_1",
+  "sourceSummary" : {
+    "formalOccurrences" : 95,
+    "uniqueTokens" : 59,
+    "existingSdtOccurrences" : 48,
+    "missingSdtOccurrences" : 47,
+    "splitRunOccurrences" : 70,
+    "invalidGrammar" : 0,
+    "unsafeOccurrences" : 0,
+    "sdtTotal" : 48,
+    "duplicateSdtTags" : 0,
+    "duplicateSdtIds" : 0,
+    "aliasMismatches" : 0,
+    "repeatCells" : 8,
+    "compoundOccurrences" : 0,
+    "nonmarkerCandidates" : 362,
+    "comments" : 0,
+    "findingTypeCounts" : {
+      "ASTERISK" : 197,
+      "BRACKET" : 64,
+      "DATE_EXAMPLE" : 2,
+      "DATE_LITERAL" : 1,
+      "ORGANIZATION_LITERAL" : 1,
+      "OR_CHOICE" : 26,
+      "SLASH_CONTEXT" : 71
+    },
+    "findingScopeCounts" : {
+      "FOLLOWUP_TOC_ONLY" : 315,
+      "P1" : 47
+    },
+    "formalPartCounts" : {
+      "word/document.xml" : 91,
+      "word/footer1.xml" : 1,
+      "word/header1.xml" : 3
+    },
+    "phaseScopeLocated" : true,
+    "stories" : [ {
+      "part" : "word/document.xml",
+      "rendererSupported" : true,
+      "paragraphCount" : 1110,
+      "findingCount" : 356,
+      "formalCount" : 91
+    }, {
+      "part" : "word/endnotes.xml",
+      "rendererSupported" : false,
+      "paragraphCount" : 3,
+      "findingCount" : 0,
+      "formalCount" : 0
+    }, {
+      "part" : "word/footer1.xml",
+      "rendererSupported" : true,
+      "paragraphCount" : 3,
+      "findingCount" : 6,
+      "formalCount" : 1
+    }, {
+      "part" : "word/footnotes.xml",
+      "rendererSupported" : false,
+      "paragraphCount" : 3,
+      "findingCount" : 0,
+      "formalCount" : 0
+    }, {
+      "part" : "word/header1.xml",
+      "rendererSupported" : true,
+      "paragraphCount" : 2,
+      "findingCount" : 0,
+      "formalCount" : 3
+    } ],
+    "mappingState" : "REVIEW_REQUIRED",
+    "officialReleaseAllowed" : false,
+    "wordRenderExecuted" : false,
+    "visualReviewRequired" : true,
+    "notVerifiedByXmlScan" : [ "INHERITED_GRAY_STYLE_APPEARANCE", "BITMAP_TEXT", "PAGINATION" ],
+    "offsetUnit" : "UTF16_TEXT_NODE_OFFSETS"
+  },
+  "registered" : true,
+  "business_approval" : "NOT_PERFORMED",
+  "templateId" : "86cb7db4-8fc0-43c8-a94b-eeb4e2acd6df",
+  "templateState" : {
+    "template_revision" : 2,
+    "scan_revision" : 1,
+    "mapping_approval_state" : "DRAFT",
+    "official_release_allowed" : false
+  },
+  "storedOccurrences" : 95,
+  "storedFindings" : 362,
+  "outlineSections" : 45,
+  "outlineBlocks" : 248
+}

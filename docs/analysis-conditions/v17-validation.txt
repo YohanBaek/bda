@@ -1,0 +1,1 @@
+2026-11-26: V16 -> V17 applied to bda. Existing tables=76; old rows preserved=3130; original DOCX hashes=4; immutable object/snapshot/payload hashes=19; UNIT metadata preserved=3; automatic Word copy/trial/study generation=0; application-local.yaml unchanged; web application not restarted.

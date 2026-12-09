@@ -1,0 +1,6 @@
+package com.ibc.bda.document;
+import java.nio.charset.StandardCharsets;import org.junit.jupiter.api.Test;import static org.junit.jupiter.api.Assertions.*;
+class AnalysisWordCopyEngineTest {
+ @Test void splitRunReplacementPreservesUnrelatedTextAndFormatting(){var dom=new DocxInspector().parse(("<w:p xmlns:w='"+DocxOutlineExtractor.W+"'><w:r><w:rPr><w:b/></w:rPr><w:t>앞 [</w:t></w:r><w:r><w:t>생체 </w:t></w:r><w:r><w:t>매질] 뒤</w:t></w:r></w:p>").getBytes(StandardCharsets.UTF_8));var p=dom.getDocumentElement();AnalysisWordCopyEngine.replace(p,"[생체 매질]","혈장 & 검증");assertEquals("앞 혈장 & 검증 뒤",DocxOutlineExtractor.text(p));assertEquals(1,p.getElementsByTagNameNS(DocxOutlineExtractor.W,"b").getLength());}
+ @Test void duplicateMissingAndIllegalXmlValuesFailClosed(){var dom=new DocxInspector().parse(("<w:p xmlns:w='"+DocxOutlineExtractor.W+"'><w:r><w:t>[종] [종]</w:t></w:r></w:p>").getBytes(StandardCharsets.UTF_8));var p=dom.getDocumentElement();assertThrows(IllegalArgumentException.class,()->AnalysisWordCopyEngine.replace(p,"[종]","사람"));assertThrows(IllegalArgumentException.class,()->AnalysisWordCopyEngine.replace(p,"missing","사람"));assertThrows(IllegalArgumentException.class,()->AnalysisWordCopyEngine.replace(p,"[종]","bad\u0001"));assertEquals("[종] [종]",DocxOutlineExtractor.text(p));}
+}

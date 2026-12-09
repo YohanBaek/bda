@@ -1,0 +1,1136 @@
+[
+  {
+    "table": "ba_ai_crm_mappings",
+    "rows": 58,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\ai\\AiCrmImporter.java",
+      "src\\main\\java\\com\\ibc\\bda\\ai\\AiManagementService.java"
+    ]
+  },
+  {
+    "table": "ba_ai_generation_tests",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\ai\\AiManagementService.java"
+    ]
+  },
+  {
+    "table": "ba_ai_import_runs",
+    "rows": 1,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\ai\\AiCrmImporter.java"
+    ]
+  },
+  {
+    "table": "ba_ai_model_policies",
+    "rows": 1,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\ai\\AiCrmImporter.java",
+      "src\\main\\java\\com\\ibc\\bda\\ai\\AiManagementService.java"
+    ]
+  },
+  {
+    "table": "ba_ai_models",
+    "rows": 51,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\ai\\AiCrmImporter.java",
+      "src\\main\\java\\com\\ibc\\bda\\ai\\AiManagementService.java"
+    ]
+  },
+  {
+    "table": "ba_ai_service_job_locks",
+    "rows": 9,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\ai\\AiCrmImporter.java",
+      "src\\main\\java\\com\\ibc\\bda\\ai\\AiManagementService.java"
+    ]
+  },
+  {
+    "table": "ba_ai_services",
+    "rows": 9,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\ai\\AiCrmImporter.java",
+      "src\\main\\java\\com\\ibc\\bda\\ai\\AiManagementService.java"
+    ]
+  },
+  {
+    "table": "ba_ai_sync_jobs",
+    "rows": 3,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\ai\\AiManagementService.java"
+    ]
+  },
+  {
+    "table": "ba_audit_events",
+    "rows": 151,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\ai\\AiCrmImporter.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeAssignmentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeManagementService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AutomationAudit.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentAutomationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\PlanSourceService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportResultService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ResolutionRequests.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\TemplateCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\FoundationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\InvitationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\UserEmploymentService.java"
+    ]
+  },
+  {
+    "table": "bda_analysis_assignment_set",
+    "rows": 1,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeAssignmentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeReadModel.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeSqlGuard.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeUsage.java"
+    ]
+  },
+  {
+    "table": "bda_analysis_code_assignment",
+    "rows": 2,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeAssignmentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeSqlGuard.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeUsage.java"
+    ]
+  },
+  {
+    "table": "bda_analysis_code_group",
+    "rows": 5,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeAssignmentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeManagementService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeSqlGuard.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeUsage.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisConditionBootstrap.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisConditionService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisUnitService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentAutomationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentInline.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentResources.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\MappingSnapshotCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\Project17SqlGuard.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ProjectRegistry.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportResultService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramService.java",
+      "src\\main\\java\\com\\ibc\\bda\\common\\controller\\ProjectRegistryController.java"
+    ]
+  },
+  {
+    "table": "bda_analysis_code_item",
+    "rows": 15,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeAssignmentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeManagementService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeSqlGuard.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeUsage.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisConditionBootstrap.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisConditionService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisUnitService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentAutomationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentResources.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\MappingSnapshotCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\Project17SqlGuard.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ProjectRegistry.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportResultService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramService.java"
+    ]
+  },
+  {
+    "table": "bda_analysis_code_item_revision",
+    "rows": 15,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeAssignmentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeManagementService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeSqlGuard.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeUsage.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisConditionBootstrap.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisConditionService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisUnitService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentAutomationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentResources.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\MappingSnapshotCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\Project17SqlGuard.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ProjectRegistry.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportResultService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramService.java"
+    ]
+  },
+  {
+    "table": "bda_analysis_code_rule_ref",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeSqlGuard.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeUsage.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentResources.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportResultService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramService.java"
+    ]
+  },
+  {
+    "table": "bda_analysis_code_trial",
+    "rows": 1,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeUsage.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisConditionService.java"
+    ]
+  },
+  {
+    "table": "bda_analysis_code_trial_selection",
+    "rows": 4,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeSqlGuard.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeUsage.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisConditionService.java"
+    ]
+  },
+  {
+    "table": "bda_analysis_kind",
+    "rows": 3,
+    "runtimeReferences": []
+  },
+  {
+    "table": "bda_analysis_review_event",
+    "rows": 6,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeManagementService.java"
+    ]
+  },
+  {
+    "table": "bda_analysis_revision_review",
+    "rows": 15,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeManagementService.java"
+    ]
+  },
+  {
+    "table": "bda_analysis_revision_status",
+    "rows": 4,
+    "runtimeReferences": []
+  },
+  {
+    "table": "bda_analysis_seed_batch",
+    "rows": 1,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisConditionBootstrap.java"
+    ]
+  },
+  {
+    "table": "bda_analysis_unit_migration",
+    "rows": 3,
+    "runtimeReferences": []
+  },
+  {
+    "table": "bda_analysis_word_copy",
+    "rows": 1,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisWordCopyService.java"
+    ]
+  },
+  {
+    "table": "bda_audit_change",
+    "rows": 95,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeAssignmentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeManagementService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AutomationAudit.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentAutomationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\PlanSourceService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportResultService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ResolutionRequests.java",
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\UserEmploymentService.java"
+    ]
+  },
+  {
+    "table": "bda_audit_document_impact",
+    "rows": 169,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AutomationAudit.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentAutomationService.java"
+    ]
+  },
+  {
+    "table": "bda_audit_impact",
+    "rows": 72,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AutomationAudit.java"
+    ]
+  },
+  {
+    "table": "bda_binding_status",
+    "rows": 2,
+    "runtimeReferences": []
+  },
+  {
+    "table": "bda_block_content_policy",
+    "rows": 5,
+    "runtimeReferences": []
+  },
+  {
+    "table": "bda_comment_candidate_category",
+    "rows": 5,
+    "runtimeReferences": []
+  },
+  {
+    "table": "bda_document_concentration",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentResources.java"
+    ]
+  },
+  {
+    "table": "bda_document_resource",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentInline.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentResources.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ResolutionRequests.java"
+    ]
+  },
+  {
+    "table": "bda_document_resource_history",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentResources.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ResourceCatalog.java"
+    ]
+  },
+  {
+    "table": "bda_document_resource_state",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentResources.java"
+    ]
+  },
+  {
+    "table": "bda_document_snapshot",
+    "rows": 3,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\PlanSourceService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\SnapshotWordService.java"
+    ]
+  },
+  {
+    "table": "bda_document_status",
+    "rows": 5,
+    "runtimeReferences": []
+  },
+  {
+    "table": "bda_document_template",
+    "rows": 5,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeAssignmentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeManagementService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisConditionBootstrap.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisConditionService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisProbeService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisWordCopyService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentAutomationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\FieldImpactService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\MappingSnapshotCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\MvpP1Scope.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\OutlineCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\PlanSourceService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReferenceMappingImporter.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportMappingService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportPreparationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportWordService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ResolutionRequests.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\TemplateCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordPageMappingService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramStore.java"
+    ]
+  },
+  {
+    "table": "bda_document_type",
+    "rows": 4,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentAutomationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentService.java"
+    ]
+  },
+  {
+    "table": "bda_field_definition",
+    "rows": 175,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeManagementService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisConditionBootstrap.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentAutomationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\MappingSnapshotCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReferenceMappingImporter.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportMappingService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordPageMappingService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramStore.java"
+    ]
+  },
+  {
+    "table": "bda_field_dependency",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentAutomationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\FieldImpactService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\MappingSnapshotCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\OutlineCatalog.java"
+    ]
+  },
+  {
+    "table": "bda_field_value_state",
+    "rows": 3,
+    "runtimeReferences": []
+  },
+  {
+    "table": "bda_mapping_batch",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\MappingSnapshotCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReferenceMappingImporter.java"
+    ]
+  },
+  {
+    "table": "bda_mapping_evidence",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\MappingSnapshotCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReferenceMappingImporter.java"
+    ]
+  },
+  {
+    "table": "bda_mapping_snapshot",
+    "rows": 2,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\MappingSnapshotCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordPageMappingService.java"
+    ]
+  },
+  {
+    "table": "bda_mapping_source",
+    "rows": 8,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\MappingSnapshotCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReferenceMappingImporter.java"
+    ]
+  },
+  {
+    "table": "bda_mvr_draft",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\PlanReportImportService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\Project17SqlGuard.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ProjectRegistry.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportPreparationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportResultService.java"
+    ]
+  },
+  {
+    "table": "bda_mvr_draft_checkpoint",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\PlanReportImportService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportPreparationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportResultService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportWordService.java"
+    ]
+  },
+  {
+    "table": "bda_mvr_report_kind",
+    "rows": 3,
+    "runtimeReferences": []
+  },
+  {
+    "table": "bda_organization",
+    "rows": 3,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\Project17SqlGuard.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ProjectRegistry.java"
+    ]
+  },
+  {
+    "table": "bda_plan_import_batch",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\PlanReportImportService.java"
+    ]
+  },
+  {
+    "table": "bda_plan_import_preview",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\PlanReportImportService.java"
+    ]
+  },
+  {
+    "table": "bda_plan_source",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\PlanSourceService.java"
+    ]
+  },
+  {
+    "table": "bda_plan_source_event",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\PlanSourceService.java"
+    ]
+  },
+  {
+    "table": "bda_project",
+    "rows": 1,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeUsage.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\MvWorkspaceService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\Project17SqlGuard.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ProjectRegistry.java",
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\UserEmploymentService.java"
+    ]
+  },
+  {
+    "table": "bda_project_code_use",
+    "rows": 2,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeUsage.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ProjectRegistry.java"
+    ]
+  },
+  {
+    "table": "bda_project_organization_use",
+    "rows": 1,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ProjectRegistry.java"
+    ]
+  },
+  {
+    "table": "bda_project_revision",
+    "rows": 1,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\ProjectRegistry.java"
+    ]
+  },
+  {
+    "table": "bda_project_type",
+    "rows": 2,
+    "runtimeReferences": []
+  },
+  {
+    "table": "bda_report_dataset_verification",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportResultService.java"
+    ]
+  },
+  {
+    "table": "bda_report_field",
+    "rows": 18,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportMappingService.java"
+    ]
+  },
+  {
+    "table": "bda_report_map_revision",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportMappingService.java"
+    ]
+  },
+  {
+    "table": "bda_report_mapping_layer",
+    "rows": 3,
+    "runtimeReferences": []
+  },
+  {
+    "table": "bda_report_result_apply",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportResultService.java"
+    ]
+  },
+  {
+    "table": "bda_report_result_dataset",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportResultService.java"
+    ]
+  },
+  {
+    "table": "bda_report_result_observation",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportResultService.java"
+    ]
+  },
+  {
+    "table": "bda_report_result_qualifier",
+    "rows": 3,
+    "runtimeReferences": []
+  },
+  {
+    "table": "bda_report_result_source",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportResultService.java"
+    ]
+  },
+  {
+    "table": "bda_report_result_source_event",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportResultService.java"
+    ]
+  },
+  {
+    "table": "bda_report_source_mode",
+    "rows": 3,
+    "runtimeReferences": []
+  },
+  {
+    "table": "bda_report_validation_state",
+    "rows": 2,
+    "runtimeReferences": []
+  },
+  {
+    "table": "bda_report_value_type",
+    "rows": 3,
+    "runtimeReferences": []
+  },
+  {
+    "table": "bda_report_word_check",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportWordService.java"
+    ]
+  },
+  {
+    "table": "bda_report_word_output",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportWordService.java"
+    ]
+  },
+  {
+    "table": "bda_reset_execution",
+    "rows": 1,
+    "runtimeReferences": []
+  },
+  {
+    "table": "bda_resolution_event",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\ResolutionRequests.java"
+    ]
+  },
+  {
+    "table": "bda_resolution_notification",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\ResolutionRequests.java",
+      "src\\main\\java\\com\\ibc\\bda\\common\\controller\\PageAdvice.java"
+    ]
+  },
+  {
+    "table": "bda_resolution_request",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\ResolutionRequests.java"
+    ]
+  },
+  {
+    "table": "bda_resolution_status",
+    "rows": 6,
+    "runtimeReferences": []
+  },
+  {
+    "table": "bda_resolution_type",
+    "rows": 3,
+    "runtimeReferences": []
+  },
+  {
+    "table": "bda_resource",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentResources.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ResourceCatalog.java"
+    ]
+  },
+  {
+    "table": "bda_resource_lot",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentResources.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ResourceCatalog.java"
+    ]
+  },
+  {
+    "table": "bda_resource_lot_revision",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentResources.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ResourceCatalog.java"
+    ]
+  },
+  {
+    "table": "bda_resource_revision",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentResources.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ResourceCatalog.java"
+    ]
+  },
+  {
+    "table": "bda_sample_collection_timepoint",
+    "rows": 0,
+    "runtimeReferences": []
+  },
+  {
+    "table": "bda_sample_logistics",
+    "rows": 0,
+    "runtimeReferences": []
+  },
+  {
+    "table": "bda_section_data_state",
+    "rows": 90,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentAutomationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentResources.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\FieldImpactService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\MvWorkspaceService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\OutlineCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ProjectRegistry.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReferenceMappingImporter.java"
+    ]
+  },
+  {
+    "table": "bda_section_data_status",
+    "rows": 4,
+    "runtimeReferences": []
+  },
+  {
+    "table": "bda_snapshot_word_output",
+    "rows": 1,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\SnapshotWordService.java"
+    ]
+  },
+  {
+    "table": "bda_storage_object",
+    "rows": 20,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisConditionBootstrap.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisWordCopyService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\MappingSnapshotCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\MvpP1Scope.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReferenceMappingImporter.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportResultService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\SnapshotWordService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\TemplateCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordPageMappingService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramStore.java"
+    ]
+  },
+  {
+    "table": "bda_study",
+    "rows": 2,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeAssignmentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeUsage.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisConditionService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisWordCopyService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentAutomationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentResources.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\FieldImpactService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\MvpP1Scope.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\MvWorkspaceService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\PlanSourceService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\Project17SqlGuard.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ProjectOperations.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ProjectRegistry.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportPreparationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ResolutionRequests.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\SnapshotWordService.java",
+      "src\\main\\java\\com\\ibc\\bda\\common\\controller\\ProjectRegistryController.java"
+    ]
+  },
+  {
+    "table": "bda_study_clinical",
+    "rows": 2,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ProjectRegistry.java"
+    ]
+  },
+  {
+    "table": "bda_study_document",
+    "rows": 2,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeAssignmentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeReadModel.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeUsage.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisConditionService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisProbeService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentAutomationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentResources.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\FieldImpactService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\MvpP1Scope.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\MvWorkspaceService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\OutlineCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\PlanSourceService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\Project17SqlGuard.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ProjectRegistry.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReferenceMappingImporter.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramService.java"
+    ]
+  },
+  {
+    "table": "bda_study_field",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeUsage.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentAutomationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\FieldImpactService.java"
+    ]
+  },
+  {
+    "table": "bda_study_members",
+    "rows": 8,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\MvWorkspaceService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ProjectRegistry.java"
+    ]
+  },
+  {
+    "table": "bda_study_organization",
+    "rows": 2,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ResolutionRequests.java"
+    ]
+  },
+  {
+    "table": "bda_study_status",
+    "rows": 3,
+    "runtimeReferences": []
+  },
+  {
+    "table": "bda_study_user",
+    "rows": 6,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ResolutionRequests.java"
+    ]
+  },
+  {
+    "table": "bda_template_asset",
+    "rows": 25,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\TemplateCatalog.java"
+    ]
+  },
+  {
+    "table": "bda_template_binding",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeSqlGuard.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeUsage.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentAutomationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\MappingSnapshotCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReferenceMappingImporter.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ResolutionRequests.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramStore.java"
+    ]
+  },
+  {
+    "table": "bda_template_block",
+    "rows": 713,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisConditionService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisProbeService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentAutomationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\FieldImpactService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\MappingSnapshotCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\OutlineCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReferenceMappingImporter.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ResolutionRequests.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramService.java"
+    ]
+  },
+  {
+    "table": "bda_template_comment_batch",
+    "rows": 1,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisConditionBootstrap.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisConditionService.java"
+    ]
+  },
+  {
+    "table": "bda_template_comment_candidate",
+    "rows": 44,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisConditionBootstrap.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisConditionService.java"
+    ]
+  },
+  {
+    "table": "bda_template_release_test",
+    "rows": 0,
+    "runtimeReferences": []
+  },
+  {
+    "table": "bda_template_section",
+    "rows": 130,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeManagementService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisConditionService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisProbeService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentAutomationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\FieldImpactService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\MappingSnapshotCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\MvpP1Scope.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\OutlineCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReferenceMappingImporter.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportMappingService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ResolutionRequests.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramService.java"
+    ]
+  },
+  {
+    "table": "bda_template_section_field",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeSqlGuard.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeUsage.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentAutomationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\FieldImpactService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\MappingSnapshotCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\OutlineCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReferenceMappingImporter.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportMappingService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ResolutionRequests.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramService.java"
+    ]
+  },
+  {
+    "table": "bda_template_status",
+    "rows": 4,
+    "runtimeReferences": []
+  },
+  {
+    "table": "bda_unit",
+    "rows": 3,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeManagementService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisCodeUsage.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisUnitService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentAutomationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentResources.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\FieldImpactService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\MappingSnapshotCatalog.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReportResultService.java"
+    ]
+  },
+  {
+    "table": "bda_word_program_comment",
+    "rows": 1,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramStore.java"
+    ]
+  },
+  {
+    "table": "bda_word_program_compile",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramStore.java"
+    ]
+  },
+  {
+    "table": "bda_word_program_config",
+    "rows": 1,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentAutomationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramStore.java"
+    ]
+  },
+  {
+    "table": "bda_word_program_map",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramStore.java"
+    ]
+  },
+  {
+    "table": "bda_word_program_rule",
+    "rows": 0,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\WordProgramStore.java"
+    ]
+  },
+  {
+    "table": "flyway_schema_history",
+    "rows": 28,
+    "runtimeReferences": []
+  },
+  {
+    "table": "management_lock",
+    "rows": 1,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\ai\\AiCrmImporter.java",
+      "src\\main\\java\\com\\ibc\\bda\\ai\\AiManagementService.java",
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\FoundationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\InvitationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\ManagementService.java",
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\UserEmploymentService.java"
+    ]
+  },
+  {
+    "table": "signature_state_types",
+    "rows": 3,
+    "runtimeReferences": []
+  },
+  {
+    "table": "system_access_logs",
+    "rows": 1188,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\config\\AccessRecording.java",
+      "src\\main\\java\\com\\ibc\\bda\\config\\AccountSecurity.java",
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\FoundationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\ManagementService.java"
+    ]
+  },
+  {
+    "table": "system_action_types",
+    "rows": 5,
+    "runtimeReferences": []
+  },
+  {
+    "table": "system_codes",
+    "rows": 4,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\document\\ProjectOperations.java",
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\FoundationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\ManagementService.java",
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\UserEmploymentService.java"
+    ]
+  },
+  {
+    "table": "system_menus",
+    "rows": 14,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\config\\AccessRecording.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReferenceMappingImporter.java",
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\FoundationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\ManagementService.java"
+    ]
+  },
+  {
+    "table": "system_notices",
+    "rows": 1,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\FoundationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\ManagementService.java"
+    ]
+  },
+  {
+    "table": "system_role_types",
+    "rows": 4,
+    "runtimeReferences": []
+  },
+  {
+    "table": "user_invitations",
+    "rows": 1,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\FoundationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\InvitationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\UserEmploymentService.java"
+    ]
+  },
+  {
+    "table": "user_menu_action_permissions",
+    "rows": 31,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\FoundationService.java"
+    ]
+  },
+  {
+    "table": "user_signature_versions",
+    "rows": 1,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\signature\\SignatureService.java"
+    ]
+  },
+  {
+    "table": "user_system_roles",
+    "rows": 2,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\config\\AccountSecurity.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisConditionBootstrap.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AutomationAudit.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\MvWorkspaceService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ProjectRegistry.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReferenceMappingImporter.java",
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\FoundationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\UserEmploymentService.java"
+    ]
+  },
+  {
+    "table": "users",
+    "rows": 2,
+    "runtimeReferences": [
+      "src\\main\\java\\com\\ibc\\bda\\common\\UiIcons.java",
+      "src\\main\\java\\com\\ibc\\bda\\config\\AccountSecurity.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\AnalysisConditionBootstrap.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentAutomationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\DocumentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ProjectOperations.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ReferenceMappingImporter.java",
+      "src\\main\\java\\com\\ibc\\bda\\document\\ResolutionRequests.java",
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\FoundationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\InvitationService.java",
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\ManagementService.java",
+      "src\\main\\java\\com\\ibc\\bda\\foundation\\UserEmploymentService.java",
+      "src\\main\\java\\com\\ibc\\bda\\signature\\SignatureService.java",
+      "src\\main\\java\\com\\ibc\\bda\\common\\controller\\AdminController.java",
+      "src\\main\\java\\com\\ibc\\bda\\common\\controller\\ProjectOperationsController.java",
+      "src\\main\\resources\\templates\\admin\\permissions.html",
+      "src\\main\\resources\\templates\\admin\\resource-form.html",
+      "src\\main\\resources\\templates\\admin\\resource-list.html",
+      "src\\main\\resources\\templates\\admin\\users.html",
+      "src\\main\\resources\\templates\\fragments\\icons.html",
+      "src\\main\\resources\\templates\\fragments\\invitation.html",
+      "src\\main\\resources\\templates\\fragments\\layout.html",
+      "src\\main\\resources\\static\\js\\project-operations.js"
+    ]
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "dateKst" : "2026-12-03",
+  "schemaVersion" : "40",
+  "existingTablesVerified" : 136,
+  "existingRowsVerified" : 2549,
+  "allExistingRowsPreserved" : true,
+  "backupCreated" : false,
+  "dataReset" : false,
+  "templatesImported" : false,
+  "serverRestarted" : false,
+  "browserChecked" : false,
+  "counts" : [ {
+    "projects" : 0,
+    "studies" : 0,
+    "documents" : 0,
+    "templates" : 0,
+    "document_storage_objects" : 0,
+    "word_maps" : 0,
+    "word_compiles" : 0
+  } ],
+  "guards" : [ {
+    "trigger_name" : "word_compile_delete",
+    "event_manipulation" : "DELETE"
+  }, {
+    "trigger_name" : "word_compile_update",
+    "event_manipulation" : "UPDATE"
+  } ],
+  "applicationLocalUnchanged" : true
+}

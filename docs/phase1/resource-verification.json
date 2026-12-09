@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-30",
+  "schemaVersion": 22,
+  "fullJavaTests": {
+    "tests": 200,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "finalPrecisionTest": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "eclipseMatchingFiles": 235,
+  "eclipseMismatches": [],
+  "eclipseExtraFiles": [],
+  "jarMatchingFiles": 235,
+  "existingTablesPreserved": 84,
+  "existingRowsChecked": 3584,
+  "originalDocxPreserved": 5,
+  "preservedObjectSnapshotPayloadHashes": 25,
+  "unitDefinitionsPreserved": 3,
+  "newBusinessTables": 8,
+  "businessDataAutoCreated": false,
+  "readOnlyModelsPassed": 22,
+  "qa": {
+    "fixture": "explicit synthetic data, not approved business data",
+    "mappings": 118,
+    "businessTables": 9,
+    "reagentRows": 4,
+    "equipmentRows": 2,
+    "residualPhaseMarkers": 0,
+    "originalPages": 36,
+    "fullPages": 35,
+    "partialPages": 35,
+    "legacyV1WorkingBytesReproduced": true,
+    "laterBodyPreserved": true,
+    "visualInspection": "all output page contact sheets and changed pages checked",
+    "productionRenderVerified": false
+  },
+  "localConfigEdited": false,
+  "applicationRestarted": false,
+  "liveUiChecked": false,
+  "nextPhase": "business data verification; specimen/7+ conditions, repeat tables, calculations and whole Word validation"
+}

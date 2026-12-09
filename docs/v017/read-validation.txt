@@ -1,0 +1,1 @@
+2026-12-02 READ ONLY actual MariaDB V32: checks=25 PASS; deleted study/workspace invisible, current mappings empty, no sample defaults, B/S organization and code filters correct; historical snapshots preserved; UNIT retained in project codes; no app restart, browser check, email, operational approval or seed.

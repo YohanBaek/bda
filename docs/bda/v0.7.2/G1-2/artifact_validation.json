@@ -1,0 +1,15 @@
+{
+  "date_kst": "2026-12-09",
+  "result": "PASS_TECHNICAL_DELIVERY_CHECKS",
+  "tests": 54,
+  "eclipse_files": 420,
+  "latest_migration": "47",
+  "protected_tables_unchanged": 27,
+  "source_revision": "SRC_SHA256:8738f7ec02968fdd4355de8ac4a40c545158fc795d3086761c9939c8c8c3ed6e",
+  "broken_links": [],
+  "actual95_business_mappings_auto_confirmed": false,
+  "human_qa_approval_created": false,
+  "browser_word_render_verified": false,
+  "whole_G1": "HOLD",
+  "stop": true
+}

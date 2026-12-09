@@ -1,0 +1,29 @@
+{
+  "environment" : "LOCAL_BDA",
+  "recorded_utc" : "2026-12-08T05:47:07.388605900Z",
+  "reset_root_counts" : {
+    "bda_project" : 0,
+    "bda_study" : 0,
+    "bda_study_document" : 0
+  },
+  "foreign_key_constraints_checked" : 374,
+  "orphan_constraints" : 0,
+  "foreign_key_checks" : 1,
+  "trigger_count" : 66,
+  "original_trigger_bodies_equal" : true,
+  "latest_migration" : 46,
+  "template" : {
+    "templateId" : "86cb7db4-8fc0-43c8-a94b-eeb4e2acd6df",
+    "source_hash_matches" : true,
+    "scan_revision" : 1,
+    "approval_state" : "DRAFT",
+    "official_release_allowed" : false,
+    "occurrences" : 95,
+    "existing_sdt" : 48,
+    "semantic_confirmed" : 0,
+    "findings" : 362,
+    "confirmed_or_resolved_findings" : 0
+  },
+  "registration_metadata_complete" : true,
+  "result" : "PASS"
+}

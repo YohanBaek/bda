@@ -1,0 +1,108 @@
+{
+  "applicationLocalUnchanged" : true,
+  "backupCreated" : false,
+  "browserChecked" : false,
+  "dateKst" : "2026-12-04",
+  "deletedTemplateIds" : [ "91e9899a-b1e2-418b-b380-d8ebf033e595", "95bc66a2-1969-4c38-9969-b7ecc910b025" ],
+  "foreignKeyChecksEnabled" : true,
+  "mailSent" : false,
+  "protectedExistingRows" : 3176,
+  "protectedTables" : 139,
+  "registered" : {
+    "catalogRevisionId" : "1cd3db50-8e6f-4ebc-a378-c0cef61d1322",
+    "compileId" : "ba532200-74a3-4609-b488-eb9dc1484d8d",
+    "compiledSha256" : "2b6d1ec1011b23c6694f84579b3be5e5c233ddc1458d181ec9aab57fdca0ce43",
+    "compilerVersion" : "MVP_COLLECTION_SDT_V5",
+    "counts" : {
+      "word_maps" : 83,
+      "repeat_tables" : 2,
+      "sections" : 45,
+      "blocks" : 249
+    },
+    "deferred" : [ {
+      "targetKey" : "c0e0122c9dad89f9cef6eba797a7e4f26e96f6e660b5d2df2fa846a6f5626af8",
+      "source" : "word/document.xml#body/1",
+      "raw" : "$$bda_document_field_value.value_text$$",
+      "reason" : "초안 표시 mvp.draft_label: 저장 횟수·문서 버전과 별개이며 표시 규칙 미확정"
+    }, {
+      "targetKey" : "85fdae1fbdaae238589b4c53bd19102f0d93175f8c03fa09632bb6abc864d87e",
+      "source" : "word/document.xml#body/111",
+      "raw" : "$$bda_study_field.value_text$$",
+      "reason" : "5.3 생체시료: 현 정책 TOC_ONLY, 입력 모델·조건 실행 후속 단계"
+    }, {
+      "targetKey" : "73a52584bcf034a33d7e192dea8ec14d53d137ef890c05ad6691446402b220b0",
+      "source" : "word/document.xml#body/112",
+      "raw" : "$$bda_study_field.value_text$$",
+      "reason" : "5.3 생체시료: 현 정책 TOC_ONLY, 입력 모델·조건 실행 후속 단계"
+    }, {
+      "targetKey" : "ee210dcd41bc9b86c39904833efeffb83c69f9fa6c4ed183706b3d5dc6d454f4",
+      "source" : "word/document.xml#body/113",
+      "raw" : "$$bda_study_field.value_text$$",
+      "reason" : "5.3 생체시료: 현 정책 TOC_ONLY, 입력 모델·조건 실행 후속 단계"
+    }, {
+      "targetKey" : "e59cc60c8c0c4f2b5da3d2e6c6f949985a96c53cb594c86eb9f97fb811b85230",
+      "source" : "word/document.xml#body/114",
+      "raw" : "$$bda_study_field.value_text$$",
+      "reason" : "5.3 생체시료: 현 정책 TOC_ONLY, 입력 모델·조건 실행 후속 단계"
+    }, {
+      "targetKey" : "d62f30ffceb502c8a50550bedde1b2d4c708368f4edc43c5e7c5504d8bbe1742",
+      "source" : "word/document.xml#body/115",
+      "raw" : "$$bda_study_field.value_text$$",
+      "reason" : "5.3 생체시료: 현 정책 TOC_ONLY, 입력 모델·조건 실행 후속 단계"
+    }, {
+      "targetKey" : "253f165a0b2e65a033e791cbbcf6cb7c34534564c18471c18e4ece9726f62e0f",
+      "source" : "word/document.xml#body/116",
+      "raw" : "$$bda_study_field.value_text$$",
+      "reason" : "5.3 생체시료: 현 정책 TOC_ONLY, 입력 모델·조건 실행 후속 단계"
+    }, {
+      "targetKey" : "c745396d3b3feb2b27f9b7da92914712a99245f4de8ffe05101cf81ef132c6e1",
+      "source" : "word/document.xml#body/117",
+      "raw" : "{%if 해당사항 있을 경우= $$bda_analysis_code_item_revision.output_en$$%}",
+      "reason" : "범용 조건 실행 보류 / 생체시료 범위 미포함"
+    }, {
+      "targetKey" : "0173dced4d1e77cf5078a1d12f93d72527cd04bb254ab9f31f6673960cda1b2a",
+      "source" : "word/document.xml#body/117",
+      "raw" : "$$bda_analysis_code_item_revision.output_en$$",
+      "reason" : "5.3 생체시료: 현 정책 TOC_ONLY, 입력 모델·조건 실행 후속 단계"
+    }, {
+      "targetKey" : "6fe2dc25b53b087a6ef0d82de0ac5e297d34d93fd96e6f3e1732d8b8ceb50134",
+      "source" : "word/document.xml#body/117",
+      "raw" : "{%if 해당사항 없을 경우= Not applicable) %}",
+      "reason" : "범용 조건 실행 보류 / 생체시료 범위 미포함"
+    } ],
+    "effectiveDate" : "2026-04-30",
+    "fileName" : "BPF-ANA-D-023_05_Template.docx",
+    "formNo" : "BPF/ANA/D/023_05",
+    "mappedPositions" : 83,
+    "originalBytesUnchanged" : true,
+    "repairTextTablesMarkersImagesIdentical" : true,
+    "sourceSha256" : "7a819af8ba6cc0c3532114fbb4c26875156f387177148b250dc41f2c68b6a96e",
+    "status" : "DRAFT",
+    "templateId" : "96fd7c72-179c-4217-94cc-a8c91de160e7",
+    "templateRevision" : 1,
+    "testEnabled" : true,
+    "uniqueFields" : 67,
+    "userOriginalSha256" : "9d724befb32bf3018e134caed435ea6d18ece4efc4ef6aebae78381aa7c4960d",
+    "wordNormalized" : true
+  },
+  "removed" : {
+    "ba_audit_events" : 18,
+    "bda_audit_change" : 16,
+    "bda_document_template" : 2,
+    "bda_field_dependency" : 2,
+    "bda_storage_object" : 6,
+    "bda_template_asset" : 2,
+    "bda_template_block" : 265,
+    "bda_template_marker_occurrence" : 6,
+    "bda_template_render_snapshot" : 1,
+    "bda_template_section" : 52,
+    "bda_template_section_field" : 44,
+    "bda_word_program_compile" : 4,
+    "bda_word_program_config" : 2,
+    "bda_word_program_map" : 4
+  },
+  "restoredGuardCount" : 2,
+  "scope" : "MVP_TEMPLATES_AND_ID_SCOPED_DEPENDENCIES_ONLY",
+  "serverRestarted" : false,
+  "unrelatedExistingRowsPreserved" : true
+}

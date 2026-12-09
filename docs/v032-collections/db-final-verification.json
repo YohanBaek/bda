@@ -1,0 +1,154 @@
+{
+  "dateKst" : "2026-12-04",
+  "schemaVersion" : [ {
+    "version" : "41"
+  } ],
+  "counts" : [ {
+    "image_reagents" : 5,
+    "image_equipment" : 2,
+    "test_templates" : 2,
+    "collection_maps" : 4,
+    "word_compiles" : 4,
+    "projects" : 0,
+    "documents" : 0,
+    "study_resource_uses" : 0
+  } ],
+  "masters" : [ {
+    "content_hash" : "6352eb1297317f78984fe70925bde3f11353493133daecab0ea25c7ace6e6a54",
+    "currentEqualsRegistered" : true,
+    "data" : {
+      "cas_no" : "64-19-7",
+      "manufacturer" : "Sigma-Aldrich",
+      "name_en" : "Acetic acid",
+      "name_ko" : "Acetic acid",
+      "source_reference" : "사용자 제공 이미지 2026-12-03: codex-clipboard-fe4e1c8b-aa25-4414-9e1e-3382d0ca6abf.png; '-'는 원문 문자값",
+      "specification" : "≥99.0%"
+    },
+    "resource_key" : "IMG032_R001",
+    "resource_kind" : "REAGENT",
+    "resource_revision_id" : "77e6034b-8588-4d77-9ae8-63fdbc5b870c",
+    "revision_no" : 1,
+    "state" : "ACTIVE"
+  }, {
+    "content_hash" : "fca2e8cbc7e9c75bfaa72f88b496489ae99e7bfcf47bf0ebafae8d531b307af0",
+    "currentEqualsRegistered" : true,
+    "data" : {
+      "cas_no" : "75-05-8",
+      "manufacturer" : "Burdick & Jackson",
+      "name_en" : "Acetonitrile",
+      "name_ko" : "Acetonitrile",
+      "source_reference" : "사용자 제공 이미지 2026-12-03: codex-clipboard-fe4e1c8b-aa25-4414-9e1e-3382d0ca6abf.png; '-'는 원문 문자값",
+      "specification" : "≥99.9%"
+    },
+    "resource_key" : "IMG032_R002",
+    "resource_kind" : "REAGENT",
+    "resource_revision_id" : "f486c1f6-b98a-4585-9a8a-6c5e50b63afa",
+    "revision_no" : 1,
+    "state" : "ACTIVE"
+  }, {
+    "content_hash" : "aca1c919abe178d440e5f395525492d16bfa47f4d0b928b31f9c1da918428c1f",
+    "currentEqualsRegistered" : true,
+    "data" : {
+      "cas_no" : "-",
+      "manufacturer" : "Merck Millipore",
+      "name_en" : "Deionized water",
+      "name_ko" : "Deionized water",
+      "source_reference" : "사용자 제공 이미지 2026-12-03: codex-clipboard-fe4e1c8b-aa25-4414-9e1e-3382d0ca6abf.png; '-'는 원문 문자값",
+      "specification" : "-"
+    },
+    "resource_key" : "IMG032_R003",
+    "resource_kind" : "REAGENT",
+    "resource_revision_id" : "ed689a2b-7fea-4575-a543-cf98c9e98db7",
+    "revision_no" : 1,
+    "state" : "ACTIVE"
+  }, {
+    "content_hash" : "a16119040f64eda9c4bf563114a03d8dfde327f9672a06219927bfe1dee2212f",
+    "currentEqualsRegistered" : true,
+    "data" : {
+      "cas_no" : "64-18-6",
+      "manufacturer" : "DAEJUNG",
+      "name_en" : "Formic acid",
+      "name_ko" : "Formic acid",
+      "source_reference" : "사용자 제공 이미지 2026-12-03: codex-clipboard-fe4e1c8b-aa25-4414-9e1e-3382d0ca6abf.png; '-'는 원문 문자값",
+      "specification" : "≥99.0%"
+    },
+    "resource_key" : "IMG032_R004",
+    "resource_kind" : "REAGENT",
+    "resource_revision_id" : "d06e0980-6087-4611-b2dc-d7436b06b734",
+    "revision_no" : 1,
+    "state" : "ACTIVE"
+  }, {
+    "content_hash" : "eeea614f9a9673d8825566d39ce8675e112d51bc2b81baa0483ff4625f29c775",
+    "currentEqualsRegistered" : true,
+    "data" : {
+      "cas_no" : "67-56-1",
+      "manufacturer" : "Burdick & Jackson",
+      "name_en" : "Methanol",
+      "name_ko" : "Methanol",
+      "source_reference" : "사용자 제공 이미지 2026-12-03: codex-clipboard-fe4e1c8b-aa25-4414-9e1e-3382d0ca6abf.png; '-'는 원문 문자값",
+      "specification" : "≥99.9%"
+    },
+    "resource_key" : "IMG032_R005",
+    "resource_kind" : "REAGENT",
+    "resource_revision_id" : "6ca8c2c6-3147-4826-abc8-51aa48c24d61",
+    "revision_no" : 1,
+    "state" : "ACTIVE"
+  }, {
+    "content_hash" : "7866d7eeed321c48b0f083dd8dfac06ce8a34779f6aacc180b1846e4a0e9c4c0",
+    "currentEqualsRegistered" : true,
+    "data" : {
+      "country" : "Japan",
+      "equipment_type" : "LC",
+      "manufacturer" : "-",
+      "model" : "- LC-40",
+      "name_en" : "LC",
+      "name_ko" : "LC",
+      "source_reference" : "사용자 제공 이미지 2026-12-03: codex-clipboard-4264fcbe-aa81-4931-89b8-6221c763fae9.png; '-'는 원문 문자값"
+    },
+    "resource_key" : "IMG032_E001",
+    "resource_kind" : "EQUIPMENT",
+    "resource_revision_id" : "f8963cb0-e8a8-4923-9949-f9e5d05d8572",
+    "revision_no" : 1,
+    "state" : "ACTIVE"
+  }, {
+    "content_hash" : "b0101cc8cc5f04c03822521062c78e7c53f69db0137616f8b794b6fa81fe5c8c",
+    "currentEqualsRegistered" : true,
+    "data" : {
+      "country" : "USA",
+      "equipment_type" : "MS/MS",
+      "manufacturer" : "-",
+      "model" : "TQ5500+(2)",
+      "name_en" : "MS/MS",
+      "name_ko" : "MS/MS",
+      "source_reference" : "사용자 제공 이미지 2026-12-03: codex-clipboard-4264fcbe-aa81-4931-89b8-6221c763fae9.png; '-'는 원문 문자값"
+    },
+    "resource_key" : "IMG032_E002",
+    "resource_kind" : "EQUIPMENT",
+    "resource_revision_id" : "adeacb85-9766-4bf4-9972-588c25fcc495",
+    "revision_no" : 1,
+    "state" : "ACTIVE"
+  } ],
+  "templates" : [ {
+    "file_name" : "TEST_ONLY_BPF-ANA-D-023_05 분석법밸리데이션 계획서_발효일 2026.04.30_byh.docx",
+    "originalHashVerified" : true,
+    "sha256" : "7bd6a982a9515556af0e6bfab8ab9a783ebe50fbe90dba356a14fa168dbd9a66",
+    "status" : "DRAFT",
+    "template_id" : "95bc66a2-1969-4c38-9969-b7ecc910b025",
+    "template_revision" : 1,
+    "test_enabled" : true
+  }, {
+    "file_name" : "TEST_ONLY_BPF-ANA-D-023_05_v032_COLLECTION_TEST_ONLY.docx",
+    "originalHashVerified" : true,
+    "sha256" : "b6aa161089c5f780d4888575c6ce43a145df53d57e918b217402e600d346d84c",
+    "status" : "DRAFT",
+    "template_id" : "91e9899a-b1e2-418b-b380-d8ebf033e595",
+    "template_revision" : 2,
+    "test_enabled" : true
+  } ],
+  "readOnly" : true,
+  "dataReset" : false,
+  "backupCreated" : false,
+  "serverRestarted" : false,
+  "browserChecked" : false,
+  "applicationLocalSha256" : "4c3a1d00046083ad9d9d70dbb77db8eb0c09bd1f4519a5ab9ed06f4761654ff8"
+}

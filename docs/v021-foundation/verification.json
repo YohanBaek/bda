@@ -1,0 +1,58 @@
+{
+  "dateKst": "2026-12-03",
+  "stage": "P1_FOUNDATION_1_STABLE_FIELD_CATALOG",
+  "schemaVersion": 37,
+  "javaRegression": {
+    "effectiveVerifiedTests": 347,
+    "effectiveFailures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "method": "Full suite plus targeted rerun after correcting the new test fixture; production code unchanged between runs.",
+    "initialFullSuite": {
+      "tests": 347,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "targetedRerun": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "fixtureCorrection": "New page binding test now selects project.study_no, the marker actually present in its synthetic Word."
+  },
+  "javaScriptTestsPassed": 22,
+  "wordPageJavaScriptSyntaxChecked": true,
+  "stableFields": 185,
+  "reviewedWordIdsAdopted": 54,
+  "proposedDefinitionsAutomaticallyRegistered": 0,
+  "catalogBaselineAliases": 190,
+  "actualDbChecksPassed": 900,
+  "actualDbMetadataNoOpVerified": true,
+  "oldTablesHashVerified": 133,
+  "oldRowsHashVerified": 3467,
+  "originalWordHashesPreserved": 5,
+  "backup": "D:\\WORKSPACE\\bda\\backups\\stable_catalog_20261203_0c0e748b-171b-404c-b2d1-3346eb48e33e\\before-v37.zip",
+  "backupSha256": "652e07bf9755741f780966f9a3fe87020eb49a52556abebdd486a479838516aa",
+  "backupCrcVerified": true,
+  "restoreSqlExecuted": false,
+  "eclipseJarAndBuildMatchingFiles": 339,
+  "sourceResourcesMatchBuild": true,
+  "jarSha256": "d9fddfcf556cd9434dd9b140013b04c253720f0fd10f033029f6c3d6b7259644",
+  "mainFilesCanonicalSha256": "54ddcf6340c1befef0da1f07e36a28ceda99464954a6f5d8c1c8ffc3f7dbf9ed",
+  "applicationLocalEdited": false,
+  "serverPort": 8180,
+  "applicationRestarted": false,
+  "liveUiChecked": false,
+  "officialWordCompilation": false,
+  "richTextAstEngineImplemented": false,
+  "fieldLevelAuditImplemented": false,
+  "currentPolicy": {
+    "unit": "ANALYSIS_PROJECT_CODES",
+    "codeRegistration": "IMMEDIATE_ACTIVE",
+    "initialReason": "신규저장",
+    "ordinaryDocumentReasonPolicyChanged": false
+  },
+  "nextStage": "P1_FOUNDATION_2_RAW_RESOLVED_DEPENDENCY_SNAPSHOTS_AND_FIELD_AUDIT"
+}

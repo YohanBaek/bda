@@ -1,0 +1,178 @@
+{
+  "recorded_utc": "2026-12-08T05:49:11.079867+00:00",
+  "environment": "ISOLATED_H2 + SYNTHETIC_OOXML + MOCK_MVC",
+  "source_revision": "SRC_SHA256:2bcc80e531232c52c33a3aab03aaf6bad8474012cad5bb613f346425742d371f",
+  "total": 27,
+  "passed": 27,
+  "failed": 0,
+  "suites": [
+    {
+      "suite": "com.ibc.bda.database.LocalProjectDataResetTest",
+      "evidence_path": "build/test-results/test/TEST-com.ibc.bda.database.LocalProjectDataResetTest.xml",
+      "cases": [
+        {
+          "name": "failureAfterChildDeletionRollsBackAllRowsAndBlobs()",
+          "result": "PASS",
+          "seconds": 0.119
+        },
+        {
+          "name": "uncheckedVerificationFailureAlsoRollsBackAndCodeReviewEventsAreProtected()",
+          "result": "PASS",
+          "seconds": 0.099
+        },
+        {
+          "name": "approvedDocumentAndUnreviewedDependentTableAbortBeforeDeletion()",
+          "result": "PASS",
+          "seconds": 0.113
+        },
+        {
+          "name": "previewDoesNotDeleteAndApplyHandlesSelfReferencesAndSharedStorage()",
+          "result": "PASS",
+          "seconds": 0.076
+        },
+        {
+          "name": "targetGuardRejectsRemoteOtherSchemaAndEmbeddedCredentials()",
+          "result": "PASS",
+          "seconds": 0.006
+        }
+      ]
+    },
+    {
+      "suite": "com.ibc.bda.database.TemplateV071MigrationTest",
+      "evidence_path": "build/test-results/test/TEST-com.ibc.bda.database.TemplateV071MigrationTest.xml",
+      "cases": [
+        {
+          "name": "additiveMigrationPreservesBackupEvidenceAndAllowsExplicitNoBackup()",
+          "result": "PASS",
+          "seconds": 1.19
+        }
+      ]
+    },
+    {
+      "suite": "com.ibc.bda.document.TemplateV071InventoryTest",
+      "evidence_path": "build/test-results/test/TEST-com.ibc.bda.document.TemplateV071InventoryTest.xml",
+      "cases": [
+        {
+          "name": "fieldBoundaryDuplicateTagAndUnverifiedAdapterBlockCompilation()",
+          "result": "PASS",
+          "seconds": 0.067
+        },
+        {
+          "name": "compilationRetainsVerifiedExistingControlAndCreatesNoNestedControls()",
+          "result": "PASS",
+          "seconds": 0.063
+        },
+        {
+          "name": "splitRunsExistingSdtAndHeaderFooterAreCountedWithoutDuplicatingOccurrences()",
+          "result": "PASS",
+          "seconds": 0.016
+        },
+        {
+          "name": "grammarIsExactNormalizedAndNeverChoosesAmbiguousAlias()",
+          "result": "PASS",
+          "seconds": 0.01
+        },
+        {
+          "name": "fullStoryFindingsRemainUnapprovedAndRawNonmarkerValuesAreNotExported()",
+          "result": "PASS",
+          "seconds": 0.011
+        },
+        {
+          "name": "repeatCellsShareRowIdentityAndOnlyTwoApprovedTableRolesAreCandidates()",
+          "result": "PASS",
+          "seconds": 0.032
+        }
+      ]
+    },
+    {
+      "suite": "com.ibc.bda.TemplateV071ServiceTest",
+      "evidence_path": "build/test-results/test/TEST-com.ibc.bda.TemplateV071ServiceTest.xml",
+      "cases": [
+        {
+          "name": "permissionsCsrfFilterAndLegacyMutationBarrierAreEnforced()",
+          "result": "PASS",
+          "seconds": 10.078
+        },
+        {
+          "name": "scanPersistsReviewQueueOnceAndKeepsOriginalAndApprovalUntouched()",
+          "result": "PASS",
+          "seconds": 3.316
+        },
+        {
+          "name": "auditFailureRollsBackOccurrencesOutlineFindingsAndRevision()",
+          "result": "PASS",
+          "seconds": 2.686
+        }
+      ]
+    },
+    {
+      "suite": "com.ibc.bda.WordProgramTest",
+      "evidence_path": "build/test-results/test/TEST-com.ibc.bda.WordProgramTest.xml",
+      "cases": [
+        {
+          "name": "mappingModesCannotMixAndRuleChangesAttachNewInputField()",
+          "result": "PASS",
+          "seconds": 2.661
+        },
+        {
+          "name": "unselectedModeBlocksEmissionAndManualInputRejectsOtherValues()",
+          "result": "PASS",
+          "seconds": 2.925
+        },
+        {
+          "name": "conditionOutputPageRendersFrozenDecisions()",
+          "result": "PASS",
+          "seconds": 2.086
+        },
+        {
+          "name": "mixedLegacyBindingsRequireSeparateTemplateAndTamperedManifestIsRejected()",
+          "result": "PASS",
+          "seconds": 1.279
+        },
+        {
+          "name": "codePredicatesRetainUsageReferencesAndCannotDeleteTheirCode()",
+          "result": "PASS",
+          "seconds": 1.074
+        },
+        {
+          "name": "auditFailureRollsBackMapsFieldsAndCompileObjects()",
+          "result": "PASS",
+          "seconds": 1.17
+        },
+        {
+          "name": "approvedTemplateAndUnsupportedRulesAndOutOfScopeAreRejected()",
+          "result": "PASS",
+          "seconds": 0.998
+        },
+        {
+          "name": "cachedOriginalKeepsFieldChoicesPermissionsAndSavedMappingsLive()",
+          "result": "PASS",
+          "seconds": 1.256
+        },
+        {
+          "name": "explicitMappingsCompileAndFrozenOutputIgnoresLaterConfigChanges()",
+          "result": "PASS",
+          "seconds": 1.518
+        },
+        {
+          "name": "newPagesEnforcePermissionsCsrfAndDoNotCompileOnGet()",
+          "result": "PASS",
+          "seconds": 1.706
+        },
+        {
+          "name": "configurationVersionsRejectConcurrentWrites()",
+          "result": "PASS",
+          "seconds": 0.963
+        },
+        {
+          "name": "authoredMetadataMarkersAreRegisteredWithoutChangingOriginalBytes()",
+          "result": "PASS",
+          "seconds": 0.949
+        }
+      ]
+    }
+  ],
+  "command": "gradlew.bat --offline --no-daemon --console=plain test --tests com.ibc.bda.database.LocalProjectDataResetTest --tests com.ibc.bda.database.TemplateV071MigrationTest --tests com.ibc.bda.document.TemplateV071InventoryTest --tests com.ibc.bda.TemplateV071ServiceTest --tests com.ibc.bda.WordProgramTest syncEclipseOutput",
+  "application_started_or_restarted": false,
+  "local_database_initialization_repeated_for_tests": false
+}

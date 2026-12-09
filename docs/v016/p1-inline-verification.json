@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-01",
+  "baseline": "v0.16",
+  "increment": "MVP P1 scope; inline code/master selection/registration; resolution requests and internal inbox",
+  "fullJavaTests": {
+    "tests": 238,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "finalPanelRenderingTestsPassed": 1,
+  "javaScriptTestsPassed": 10,
+  "databaseSchema": 26,
+  "oldTablesPreserved": 96,
+  "oldRowsChecked": 3852,
+  "originalTemplatesPreserved": 5,
+  "actualReadOnlyChecks": 9,
+  "newWorkflowBusinessRowsSeeded": false,
+  "existingOwnershipOrDraftsChangedByMigration": false,
+  "unitPolicy": "project analysis codes retained",
+  "eclipseMatchingFiles": 265,
+  "jarMatchingFiles": 265,
+  "eclipseMismatches": [],
+  "eclipseExtraFiles": [],
+  "legacySyntheticWordBytesUnchanged": {
+    "working": "3f537cf4c742505a659b3fbeb6ee59112c6b20aaec003ab009a58672be58cd2c",
+    "FULL": "b2eeda5e5c4b685ccdd68cef050d9efb51554270edf61fc863d98f550d8dd959",
+    "PARTIAL": "4f9e0bb886a853ca2826e1a124d628210b83a2b6d79c9d9a148e19d03ee307ef"
+  },
+  "legacyWordV1Reproduced": true,
+  "liveUiChecked": false,
+  "applicationRestarted": false,
+  "localConfigEdited": false,
+  "externalEmailSent": false,
+  "gUxP1": "NOT_PASSED",
+  "gMvDone": "NOT_PASSED",
+  "legacyPlanQaPolicy": "PENDING_QA_POLICY",
+  "saWorkspaceDecision": "DEFERRED",
+  "limits": [
+    "P1 scope applies after explicit MV workspace linkage; legacy unclassified drafts remain compatible",
+    "MVR preparation requests cannot be resolved as operational mappings before the report mapping module",
+    "Code group/UNIT and full concentration UX remain for integration",
+    "Browser return-state/accessibility/UAT/performance not measured"
+  ],
+  "next": "approved plan evidence and eligibility; three-layer report mappings and verified result sources"
+}

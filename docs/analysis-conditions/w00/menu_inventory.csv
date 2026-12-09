@@ -1,0 +1,13 @@
+menu_id,url,group_name,required_role,explicit_grants
+"access-logs","/admin/access-logs","시스템 관리","AUDITOR",1
+"ai-services","/admin/ai-services","시스템 관리","ADMIN",1
+"audit-events","/admin/audit-events","시스템 관리","AUDITOR",1
+"codes","/admin/codes","시스템 관리","AUTHENTICATED",3
+"document-mappings","/admin/document-mappings","문서 자동화 관리","AUTHENTICATED",2
+"document-templates","/admin/document-templates","문서 자동화 관리","AUTHENTICATED",2
+"menus","/admin/menus","시스템 관리","SYSTEM_ADMIN",3
+"notices","/admin/notices","시스템 관리","AUTHENTICATED",4
+"organizations","/admin/organizations","문서 자동화 관리","AUTHENTICATED",5
+"permissions","/admin/permissions","시스템 관리","SYSTEM_ADMIN",2
+"studies","/studies","시스템 관리","AUTHENTICATED",1
+"users","/admin/users","시스템 관리","SYSTEM_ADMIN",3

@@ -1,0 +1,13 @@
+{
+  "observed_utc": "2026-12-08T03:22:46.787964+00:00",
+  "request_text": [
+    "단계별 개발 진행해줘",
+    "실 DB 변경·초기화도 진행해줘",
+    "local DB"
+  ],
+  "environment": "LOCAL_BDA_ONLY",
+  "human_business_qa_approval": "NOT_PROVIDED",
+  "scope_document": "execution_scope.md",
+  "source_before": "SRC_SHA256:a73f854fd4fec6300894184e8c28db6f4843d6ede834b11ba02750005a30fdd5",
+  "baseline_hash": "71e73a400a4c7620e2415393656495430617b8ff9d59d5de8ce1c9f67d510d82"
+}

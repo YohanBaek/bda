@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-12-08T01:58:49.520295+00:00",
+  "gate": "W00",
+  "protected_file_count": 383,
+  "unchanged_count": 383,
+  "changed_protected_files": [],
+  "missing_protected_files": [],
+  "new_files_in_protected_directories": [],
+  "references": {
+    "BDA_v0.7.1_Standalone_Integrated_Final.md": {
+      "sha256": "71e73a400a4c7620e2415393656495430617b8ff9d59d5de8ce1c9f67d510d82",
+      "matches_before": true,
+      "byte_size": 149749
+    },
+    "BDA_MVP_Template_v0.7.docx": {
+      "sha256": "a8e50b4596a1a42543e555a9b97c232e19d0ece273c060e7df0734b663a27473",
+      "matches_before": true,
+      "byte_size": 125313
+    }
+  },
+  "source_revision": "SRC_SHA256:a73f854fd4fec6300894184e8c28db6f4843d6ede834b11ba02750005a30fdd5",
+  "source_revision_reproduced": true,
+  "git_directory_present": false,
+  "code_ddl_config_data_permission_template_mutations": 0,
+  "db_connections": 0,
+  "business_queries": 0,
+  "application_tests_or_startups": 0,
+  "only_author_created_files": "docs/bda/v0.7.1/W00/ report artifacts",
+  "application_local_unchanged": true,
+  "result": "PASS",
+  "limitation": "No Git status available. SHA comparison covers enumerated383 files and new files under protected directories, not an external actor audit."
+}

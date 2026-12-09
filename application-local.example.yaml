@@ -1,0 +1,6 @@
+# Example only. Never overwrite an existing application-local.yaml.
+spring:
+  datasource:
+    url: jdbc:mariadb://localhost:3306/bda
+    username: bda_app
+    password: "CHANGE_ME_LOCALLY"

@@ -1,0 +1,408 @@
+{
+  "gitCommit": "UNAVAILABLE: workspace is not a Git repository",
+  "files": [
+    {
+      "path": "src/main/java/com/ibc/bda/document/ResourceCatalog.java",
+      "sha256": "ede6b695606d9ed3cf06bd5fdc9f69ac67f6a44e07f7e6d23ac4e7a6f611abea",
+      "entryLines": [
+        {
+          "line": 16,
+          "text": " public ResourceCatalog(JdbcTemplate db,FoundationService f,AutomationAudit audit){this.db=db;this.f=f;this.audit=audit;}"
+        },
+        {
+          "line": 17,
+          "text": " public Map<String,Object> list(String actor,String kind,String q,int page){f.require(actor,\"document-resources\",\"VIEW\");if(!Set.of(\"STANDARD\",\"REAGENT\",\"EQUIPMENT\").contains(kind))kind=\"STANDARD\";q=q"
+        },
+        {
+          "line": 18,
+          "text": " public List<Map<String,Object>> usage(String actor,String id,java.util.function.Predicate<String> permitted){f.require(actor,\"document-resources\",\"VIEW\");read(id,false);return db.queryForList(\"SELECT"
+        },
+        {
+          "line": 19,
+          "text": " public Map<String,Object> resource(String actor,String id){f.require(actor,\"document-resources\",\"VIEW\");return read(id,false);}"
+        },
+        {
+          "line": 21,
+          "text": " public Map<String,Object> editor(String actor,String id,String kind){f.require(actor,\"document-resources\",\"WRITE\");var row=id.isBlank()?new HashMap<String,Object>(Map.of(\"resource_id\",\"\",\"resource_ki"
+        },
+        {
+          "line": 22,
+          "text": " public Map<String,Object> lots(String actor,String resource){return lots(actor,resource,1);}"
+        },
+        {
+          "line": 23,
+          "text": " public Map<String,Object> lots(String actor,String resource,int page){f.require(actor,\"document-resources\",\"VIEW\");var m=read(resource,false);int count=db.queryForObject(\"SELECT COUNT(*) FROM bda_res"
+        },
+        {
+          "line": 24,
+          "text": " public Map<String,Object> lotEditor(String actor,String resource,String lot){f.require(actor,\"document-resources\",\"WRITE\");var master=read(resource,false);if(master.get(\"resource_kind\").equals(\"EQUIP"
+        },
+        {
+          "line": 26,
+          "text": " @Transactional(isolation=Isolation.READ_COMMITTED) public String save(String actor,Map<String,String> form){f.require(actor,\"document-resources\",\"WRITE\");String id=form.getOrDefault(\"id\",\"\"),kind=Doc"
+        },
+        {
+          "line": 27,
+          "text": " @Transactional(isolation=Isolation.READ_COMMITTED) public String saveLot(String actor,String resource,Map<String,String> form){f.require(actor,\"document-resources\",\"WRITE\");var master=read(resource,t"
+        },
+        {
+          "line": 28,
+          "text": " @Transactional(isolation=Isolation.READ_COMMITTED) public void state(String actor,String resource,String lot,Map<String,String> form){f.require(actor,\"document-resources\",\"DELETE\");var master=read(re"
+        },
+        {
+          "line": 30,
+          "text": " public long stateRevision(String actor,String resource,String lot){f.require(actor,\"document-resources\",\"DELETE\");var m=read(resource,false);return ((Number)(lot.isBlank()?m:lot(resource,lot,false))."
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/ibc/bda/document/DocumentResources.java",
+      "sha256": "dff32e0d99234f8807f2db00ad8f8bd01d7e58eb7e9c088300e22c126de12035",
+      "entryLines": [
+        {
+          "line": 12,
+          "text": " public static final Set<String> ROLES=Set.of(\"ANALYTE_STANDARD\",\"INTERNAL_STANDARD\",\"REAGENT\",\"EQUIPMENT\");"
+        },
+        {
+          "line": 14,
+          "text": " public DocumentResources(JdbcTemplate db,FoundationService f,DocumentService d,ResourceCatalog c,AutomationAudit a){this.db=db;foundation=f;docs=d;catalog=c;audit=a;}"
+        },
+        {
+          "line": 15,
+          "text": " public boolean usesStudyCollections(String actor,String document,String role){docs.document(actor,document);return CollectionTableSpec.ROLES.contains(role)&&db.queryForObject(\"SELECT COUNT(*) FROM bd"
+        },
+        {
+          "line": 16,
+          "text": " public static String label(String role){return switch(role){case \"ANALYTE_STANDARD\"->\"분석물질 표준품\";case \"INTERNAL_STANDARD\"->\"내부표준물질\";case \"REAGENT\"->\"시약\";case \"EQUIPMENT\"->\"기기\";case \"CALIBRATION\"->\"검량 "
+        },
+        {
+          "line": 18,
+          "text": " public Map<String,Object> page(String actor,String document,String role,int page){var d=docs.document(actor,document);if(!ROLES.contains(role))role=\"ANALYTE_STANDARD\";var all=rowsFor(db,document);var"
+        },
+        {
+          "line": 19,
+          "text": " public Map<String,Object> editor(String actor,String document,String role,String selection,String q){foundation.require(actor,\"studies\",\"WRITE\");var d=docs.document(actor,document);if(!ROLES.contains"
+        },
+        {
+          "line": 23,
+          "text": " @Transactional(isolation=Isolation.READ_COMMITTED) public String save(String actor,String document,String role,Map<String,String> form){var d=lock(actor,document,form);if(usesStudyCollections(actor,d"
+        },
+        {
+          "line": 28,
+          "text": " @Transactional(isolation=Isolation.READ_COMMITTED) public void remove(String actor,String document,String id,Map<String,String> form){var d=lock(actor,document,form);var before=selection(document,id)"
+        },
+        {
+          "line": 29,
+          "text": " @Transactional(isolation=Isolation.READ_COMMITTED) public void datasetState(String actor,String document,String role,Map<String,String> form){var d=lock(actor,document,form);if(!Set.of(\"REAGENT\",\"EQU"
+        },
+        {
+          "line": 34,
+          "text": " public List<Map<String,Object>> units(String actor,String document){docs.document(actor,document);return db.queryForList(\"SELECT u.unit_code,u.symbol,u.dimension_code,u.base_factor,u.analysis_item_re"
+        },
+        {
+          "line": 35,
+          "text": " public Map<String,Object> levelEditor(String actor,String document,String id){foundation.require(actor,\"studies\",\"WRITE\");var d=docs.document(actor,document);var row=id.isBlank()?Map.<String,Object>o"
+        },
+        {
+          "line": 36,
+          "text": " @Transactional(isolation=Isolation.READ_COMMITTED) public String saveLevel(String actor,String document,Map<String,String> f){var d=lock(actor,document,f);String id=f.getOrDefault(\"levelId\",\"\"),kind="
+        },
+        {
+          "line": 37,
+          "text": " @Transactional(isolation=Isolation.READ_COMMITTED) public void removeLevel(String actor,String document,String id,Map<String,String> f){var d=lock(actor,document,f);var before=db.queryForList(\"SELECT"
+        },
+        {
+          "line": 40,
+          "text": " public static Map<String,Object> freeze(JdbcTemplate db,String document){var selected=rowsFor(db,document);var levels=levelsFor(db,document);var states=db.queryForList(\"SELECT role_code,value_state,n"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/ibc/bda/document/StudyCollections.java",
+      "sha256": "8b5fadf7989b7bd43cdf27e7da58a0e865e2fcb6107a34573027691d8931d011",
+      "entryLines": [
+        {
+          "line": 16,
+          "text": " public StudyCollections(JdbcTemplate db,FoundationService f,DocumentService docs,ResourceCatalog catalog,AutomationAudit audit){this.db=db;this.f=f;this.docs=docs;this.catalog=catalog;this.audit=audi"
+        },
+        {
+          "line": 36,
+          "text": " public Map<String,Object> page(String actor,String document,String role,String q,String selected){"
+        },
+        {
+          "line": 41,
+          "text": " public List<Map<String,Object>> options(String role,String query){"
+        },
+        {
+          "line": 50,
+          "text": " public String save(String actor,String document,String role,Map<String,String> form){"
+        },
+        {
+          "line": 74,
+          "text": " public void exclude(String actor,String document,String role,String id,Map<String,String> form){var d=locked(actor,document,role,form);String study=str(d.get(\"study_id\"));var before=use(study,role,id"
+        },
+        {
+          "line": 76,
+          "text": " public void reorder(String actor,String document,String role,List<String> ids,Map<String,String> form){var d=locked(actor,document,role,form);String study=str(d.get(\"study_id\"));var current=uses(db,s"
+        },
+        {
+          "line": 78,
+          "text": " public void move(String actor,String document,String role,String id,Map<String,String> form){var d=locked(actor,document,role,form);var row=use(str(d.get(\"study_id\")),role,id);if(((Number)row.get(\"ro"
+        },
+        {
+          "line": 86,
+          "text": " public static Map<String,Object> freeze(JdbcTemplate db,String document){"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/ibc/bda/document/CollectionTableSpec.java",
+      "sha256": "290d4d39e3a09850227384e309d781a379884cfe78439044793a8abfc8cadadf",
+      "entryLines": [
+        {
+          "line": 11,
+          "text": " public static final List<String> ROLES=List.of(\"REAGENT\",\"EQUIPMENT\");"
+        },
+        {
+          "line": 13,
+          "text": " public static List<String> keys(String role){return switch(role){case \"REAGENT\"->List.of(\"name\",\"cas_no\",\"specification\",\"manufacturer\");case \"EQUIPMENT\"->List.of(\"name\",\"model\",\"manufacturer\",\"count"
+        },
+        {
+          "line": 14,
+          "text": " public static List<String> headers(String role){return role.equals(\"REAGENT\")?List.of(\"Name\",\"CAS No.\",\"Specification\",\"Manufacturer\"):role.equals(\"EQUIPMENT\")?List.of(\"Name\",\"Model\",\"Manufacturer\",\""
+        },
+        {
+          "line": 15,
+          "text": " public static List<String> labels(String role){return role.equals(\"REAGENT\")?List.of(\"시약명\",\"CAS 번호\",\"규격\",\"제조사\"):List.of(\"기기명\",\"모델\",\"제조사\",\"제조국\");}"
+        },
+        {
+          "line": 16,
+          "text": " public static String block(String role){keys(role);return \"MVP.BLK.\"+role+\"_TABLE\";}"
+        },
+        {
+          "line": 17,
+          "text": " public static String section(String role){keys(role);return \"MVP.SEC.\"+(role.equals(\"REAGENT\")?\"REAGENTS\":\"EQUIPMENT\");}"
+        },
+        {
+          "line": 18,
+          "text": " public static String collection(String role){keys(role);return \"study.\"+(role.equals(\"REAGENT\")?\"reagent\":\"equipment\")+\"_usages\";}"
+        },
+        {
+          "line": 19,
+          "text": " public static String field(String role,String key){if(!keys(role).contains(key))throw error(\"COLLECTION_BINDING_UNSUPPORTED\",\"등록된 출력 열을 선택하세요.\");return \"collection.\"+role.toLowerCase(Locale.ROOT)+\".\""
+        },
+        {
+          "line": 21,
+          "text": " public static String fingerprint(List<String> headers){return DocxInspector.hash(String.join(\"\\n\",headers.stream().map(CollectionTableSpec::normalize).toList()).getBytes(StandardCharsets.UTF_8));}"
+        },
+        {
+          "line": 22,
+          "text": " public static Map<String,Object> describe(byte[] original,Map<String,Object> target,DocxInspector inspector){"
+        },
+        {
+          "line": 30,
+          "text": " public static CollectionError error(String code,String message){return new CollectionError(code,message);}"
+        },
+        {
+          "line": 32,
+          "text": "  private final String code;public CollectionError(String code,String message){super(org.springframework.http.HttpStatus.UNPROCESSABLE_CONTENT,code+\": \"+message);this.code=code;}public String code(){r"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/ibc/bda/document/CollectionWordProgram.java",
+      "sha256": "a7dc3e10bce89f0c2d09fa6ea42002e059eab4f0241b68b3b32bdbb35d744974",
+      "entryLines": []
+    },
+    {
+      "path": "src/main/java/com/ibc/bda/document/WordProgramService.java",
+      "sha256": "69865cd01c5724a08f149b3bf40ccb8f63a33bb46fa6f8f92d4366b26b28a9fa",
+      "entryLines": [
+        {
+          "line": 10,
+          "text": " public WordProgramService(JdbcTemplate db,FoundationService f,TemplateCatalog t,WordProgramSource s,WordProgramCompiler c,WordProgramStore st,AutomationAudit a,FieldImpactService i){this.db=db;founda"
+        },
+        {
+          "line": 12,
+          "text": " public Map<String,Object> model(String actor,String id,String tab,String q,int page){var t=template(actor,id,false);var report=source.inspect(templates.original(id));var maps=db.queryForList(\"SELECT "
+        },
+        {
+          "line": 15,
+          "text": " public Map<String,Object> mapEditor(String actor,String id,String key){var t=template(actor,id,false);foundation.require(actor,\"document-mappings\",\"WRITE\");var target=target(id,key);var saved=db.quer"
+        },
+        {
+          "line": 20,
+          "text": " @Transactional(isolation=org.springframework.transaction.annotation.Isolation.READ_COMMITTED) public void saveMap(String actor,String id,Map<String,String> f){"
+        },
+        {
+          "line": 46,
+          "text": " @Transactional(isolation=org.springframework.transaction.annotation.Isolation.READ_COMMITTED) public void removeMap(String actor,String id,String mapId,Map<String,String> f){template(actor,id,true);l"
+        },
+        {
+          "line": 48,
+          "text": " public Map<String,Object> ruleEditor(String actor,String id,String ruleId){var t=template(actor,id,false);foundation.require(actor,\"document-mappings\",\"WRITE\");var out=new LinkedHashMap<String,Object"
+        },
+        {
+          "line": 50,
+          "text": " @Transactional(isolation=org.springframework.transaction.annotation.Isolation.READ_COMMITTED) public String saveRule(String actor,String id,Map<String,String> f){template(actor,id,true);if(limited(id"
+        },
+        {
+          "line": 57,
+          "text": " @Transactional(isolation=org.springframework.transaction.annotation.Isolation.READ_COMMITTED) public void classify(String actor,String id,Map<String,String> f){template(actor,id,true);lockConfig(id,f"
+        },
+        {
+          "line": 59,
+          "text": " @Transactional(isolation=org.springframework.transaction.annotation.Isolation.READ_COMMITTED) public void classifyProposals(String actor,String id,Map<String,String> f){template(actor,id,true);lockCo"
+        },
+        {
+          "line": 60,
+          "text": " @Transactional(isolation=org.springframework.transaction.annotation.Isolation.READ_COMMITTED) public String compile(String actor,String id,Map<String,String> f){template(actor,id,true);lockConfig(id,"
+        },
+        {
+          "line": 63,
+          "text": " public Map<String,Object> download(String actor,String template,String id){template(actor,template,false);return store.compile(template,id);}"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/ibc/bda/document/WordProgramStore.java",
+      "sha256": "0a4745569715036df7a085d05b6caaee670af0f66001b4d84653b13994c718a9",
+      "entryLines": [
+        {
+          "line": 8,
+          "text": " private final JdbcTemplate db;private final JsonMapper json=JsonMapper.builder().build();public WordProgramStore(JdbcTemplate db){this.db=db;}"
+        },
+        {
+          "line": 9,
+          "text": " public Map<String,Object> config(String template){return db.queryForList(\"SELECT * FROM bda_word_program_config WHERE template_id=?\",template).stream().findFirst().orElse(Map.of(\"template_id\",templat"
+        },
+        {
+          "line": 10,
+          "text": " public Map<String,Object> definition(String template){"
+        },
+        {
+          "line": 29,
+          "text": " public String hash(Map<String,Object> data){return AnalysisCodeIntegrity.hash(json.writeValueAsString(data));}"
+        },
+        {
+          "line": 30,
+          "text": " public Map<String,Object> compile(String template,String id){var row=db.queryForList(\"SELECT c.*,s.content,s.sha256 storage_hash FROM bda_word_program_compile c JOIN bda_storage_object s ON s.object_"
+        },
+        {
+          "line": 31,
+          "text": " public Map<String,Object> frozen(String template){var c=config(template);if(!c.containsKey(\"compiled_id\"))return db.queryForObject(\"SELECT COUNT(*) FROM bda_word_program_config WHERE template_id=?\",I"
+        },
+        {
+          "line": 32,
+          "text": " public String stringify(Object value){return json.writeValueAsString(value);}"
+        },
+        {
+          "line": 33,
+          "text": " public Map<String,Object> parse(String value){return json.readValue(value,new tools.jackson.core.type.TypeReference<Map<String,Object>>(){});}"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/db/migration/V41__limited_collection_tables.java",
+      "sha256": "1ad615cacc1ea420ef64cb0c97c43f7a002c0c1acfc79ddfcdd97ad5cee98dbc",
+      "entryLines": [
+        {
+          "line": 13,
+          "text": " @Override public void migrate(Context context)throws Exception {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/ibc/bda/common/controller/ResourceController.java",
+      "sha256": "b6434f60b83780252f2e595ad501c4921ec456922b4c823707f68f3a4e0eb298",
+      "entryLines": [
+        {
+          "line": 7,
+          "text": " private final ResourceCatalog catalog;private final DocumentService documents;public ResourceController(ResourceCatalog c,DocumentService documents){catalog=c;this.documents=documents;}"
+        },
+        {
+          "line": 8,
+          "text": " @GetMapping public String list(Authentication a,@RequestParam(defaultValue=\"STANDARD\")String kind,@RequestParam(defaultValue=\"\")String q,@RequestParam(defaultValue=\"1\")int page,Model m){m.addAttribut"
+        },
+        {
+          "line": 9,
+          "text": " @GetMapping(\"/{id}/usage\") public String usage(Authentication a,@PathVariable String id,Model m){m.addAttribute(\"resource\",catalog.resource(a.getName(),id));m.addAttribute(\"uses\",catalog.usage(a.getN"
+        },
+        {
+          "line": 10,
+          "text": " @GetMapping(\"/edit\") public String edit(Authentication a,@RequestParam(defaultValue=\"\")String id,@RequestParam(defaultValue=\"STANDARD\")String kind,Model m){m.addAttribute(\"editor\",catalog.editor(a.ge"
+        },
+        {
+          "line": 11,
+          "text": " @PostMapping(\"/save\") public String save(Authentication a,@RequestParam Map<String,String> f){String id=catalog.save(a.getName(),f);return \"redirect:/admin/document-resources/\"+id+\"/lots?saved\";}"
+        },
+        {
+          "line": 12,
+          "text": " @GetMapping(\"/{id}/lots\") public String lots(Authentication a,@PathVariable String id,@RequestParam(defaultValue=\"1\")int page,Model m){m.addAttribute(\"catalog\",catalog.lots(a.getName(),id,page));retu"
+        },
+        {
+          "line": 13,
+          "text": " @GetMapping(\"/{id}/lots/edit\") public String lot(Authentication a,@PathVariable String id,@RequestParam(defaultValue=\"\")String lotId,Model m){m.addAttribute(\"editor\",catalog.lotEditor(a.getName(),id,"
+        },
+        {
+          "line": 14,
+          "text": " @PostMapping(\"/{id}/lots/save\") public String saveLot(Authentication a,@PathVariable String id,@RequestParam Map<String,String> f){catalog.saveLot(a.getName(),id,f);return \"redirect:/admin/document-r"
+        },
+        {
+          "line": 15,
+          "text": " @GetMapping(\"/{id}/state\") public String state(Authentication a,@PathVariable String id,@RequestParam(defaultValue=\"\")String lotId,@RequestParam String state,Model m){m.addAttribute(\"catalog\",catalog"
+        },
+        {
+          "line": 16,
+          "text": " @PostMapping(\"/{id}/state\") public String stateSave(Authentication a,@PathVariable String id,@RequestParam(defaultValue=\"\")String lotId,@RequestParam Map<String,String> f){catalog.state(a.getName(),i"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/ibc/bda/common/controller/StudyCollectionController.java",
+      "sha256": "12d30ad65200af9906b7973228f5bd8955d5ed4d8606818ad7a29e7a3cf27ff7",
+      "entryLines": [
+        {
+          "line": 7,
+          "text": " private final StudyCollections service;public StudyCollectionController(StudyCollections service){this.service=service;}"
+        },
+        {
+          "line": 8,
+          "text": " @GetMapping public String page(Authentication a,@PathVariable String document,@PathVariable String role,@RequestParam(defaultValue=\"\")String q,@RequestParam(defaultValue=\"\")String selected,Model m){m"
+        },
+        {
+          "line": 9,
+          "text": " @PostMapping(\"/save\") public String save(Authentication a,@PathVariable String document,@PathVariable String role,@RequestParam Map<String,String> form){String id=service.save(a.getName(),document,ro"
+        },
+        {
+          "line": 10,
+          "text": " @PostMapping(\"/{use}/exclude\") public String exclude(Authentication a,@PathVariable String document,@PathVariable String role,@PathVariable String use,@RequestParam Map<String,String> form){service.e"
+        },
+        {
+          "line": 11,
+          "text": " @PostMapping(\"/order\") public String reorder(Authentication a,@PathVariable String document,@PathVariable String role,@RequestParam String order,@RequestParam Map<String,String> form){service.reorder"
+        },
+        {
+          "line": 12,
+          "text": " @PostMapping(\"/{use}/move\") public String move(Authentication a,@PathVariable String document,@PathVariable String role,@PathVariable String use,@RequestParam Map<String,String> form){service.move(a."
+        }
+      ]
+    },
+    {
+      "path": "src/main/resources/templates/documents/study-collections.html",
+      "sha256": "84bf765f166257070bc0dba649c22bce55cd5635fa74d7c0f012936891d28011",
+      "entryLines": []
+    },
+    {
+      "path": "src/main/resources/templates/documents/word-program-map.html",
+      "sha256": "614854148c8496c28e5066aa2a10983220cdcb81012346ea40638c3b04431e36",
+      "entryLines": []
+    },
+    {
+      "path": "src/main/resources/static/js/study-collections.js",
+      "sha256": "5188c267f895f2d39a767ed8ed96e9838fb462026f7f8e26e69a331bcbe67f45",
+      "entryLines": []
+    }
+  ],
+  "verifiedDateKst": "2026-12-04"
+}

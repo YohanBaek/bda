@@ -1,0 +1,1 @@
+READ ONLY: MariaDB list/filter, UNIT editor/detail, group mapping usage and action preview PASS=8; page size<=25; no database/schema changes; no application restart.

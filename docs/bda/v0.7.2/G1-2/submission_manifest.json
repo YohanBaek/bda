@@ -1,0 +1,102 @@
+{
+  "date_kst": "2026-12-09",
+  "recorded_utc": "2026-12-09T05:24:46.112997+00:00",
+  "baseline_hash": {
+    "BDA_v0.7.2_Standalone_Integrated_Final.md": "6b85228962232a96e13f1cf6491614999fc96f40ef51b21034f58248d20723ae",
+    "BDA_UIUX_Offline_Preview_v0.7.2.html": "44cf4da57a893d9a64fe191ad4f818f8c345ad469418cdb61ddf0b8b96dcc2a4",
+    "BDA_MVP_Template_v0.7.docx": "a8e50b4596a1a42543e555a9b97c232e19d0ece273c060e7df0734b663a27473"
+  },
+  "source_revision": "SRC_SHA256:8738f7ec02968fdd4355de8ac4a40c545158fc795d3086761c9939c8c8c3ed6e",
+  "scope": "G1-2 technical template review/manifest workflow;local V47;no reset/approval/app restart",
+  "delivery": "REVIEW_READY",
+  "whole_G1": "HOLD",
+  "stop": true,
+  "files": [
+    {
+      "path": "ac_results.csv",
+      "sha256": "a91f4d3cdfb68fa1697652234f1ffb11286c43365a61630263741f6f5b98ab54",
+      "byte_size": 67693
+    },
+    {
+      "path": "approval_request.md",
+      "sha256": "c53a23da1cc33fa0dd3d6c0b6ad371306888e64000943de1639fda2f8086bf45",
+      "byte_size": 700
+    },
+    {
+      "path": "artifact_validation.json",
+      "sha256": "9667c143f59cedf93197e9806d04c7967769cfc3a995fa48be6fc530af3f8868",
+      "byte_size": 488
+    },
+    {
+      "path": "catalog_review.md",
+      "sha256": "77dd345f2bad202a6f05c2b2d86a835397e19901e2bbfa0b1a29ebed4efc1b36",
+      "byte_size": 4776
+    },
+    {
+      "path": "changed_files.csv",
+      "sha256": "324b6d5f61bddabaa36483ba6b0161f191b4a353dace797d1802330bb191df22",
+      "byte_size": 4473
+    },
+    {
+      "path": "eclipse_build_check.json",
+      "sha256": "8142d6ea246473c80bbaffba3d00507c49e35d17c8cc1b6c8e5a9b30c60f122f",
+      "byte_size": 118
+    },
+    {
+      "path": "execution_scope.md",
+      "sha256": "01bd42ac704aac09c3a707b1e5541abc178128cb77983a71c13891a5a90e2d00",
+      "byte_size": 2349
+    },
+    {
+      "path": "G1_report.md",
+      "sha256": "842e36cb66b215232b5fb309f1657acab0cf91b70d976f511cc935c3fbb497dd",
+      "byte_size": 4612
+    },
+    {
+      "path": "handoff.md",
+      "sha256": "8eddec5dd1addd145a9b376538ce02c9a37e524e3679e0f3d3365d22dcdd8f44",
+      "byte_size": 1338
+    },
+    {
+      "path": "local_migration_verification.json",
+      "sha256": "6915efd12bed9e2a7f71abf6352226a622b38074421a06e0e932a69a4547c2e6",
+      "byte_size": 1023
+    },
+    {
+      "path": "mapping_manifest_review.md",
+      "sha256": "c5dc672e70f24c6f8dfb0063bd6622c52430087fb4dc3b4c72a56c9e262bce57",
+      "byte_size": 1727
+    },
+    {
+      "path": "preservation_after.json",
+      "sha256": "8d9c560fad0f803b9988ed8f627481a7b28bf334edb1997935b68617e0e6a7e5",
+      "byte_size": 52189
+    },
+    {
+      "path": "preservation_before.json",
+      "sha256": "e16400d648458e068eec9b0655872ab46441d98afdad7853d874ff69de383330",
+      "byte_size": 51723
+    },
+    {
+      "path": "template_findings_review.csv",
+      "sha256": "8065cb2085848037a97875a589feb030d2ea33c054fff5ffb1b64e96ecb1536d",
+      "byte_size": 270619
+    },
+    {
+      "path": "test_results.json",
+      "sha256": "2ae4adad9a9b8dd6d9baec8024d1ba38c04dbe39e14d02cc3bc1b293ae4c885e",
+      "byte_size": 1811
+    },
+    {
+      "path": "uiux_verification.md",
+      "sha256": "c9806b9ca69653404fc19a887c1d090b04d157ecf6bb9ec8bda95fe1cf0bc9f2",
+      "byte_size": 1402
+    },
+    {
+      "path": "user_guide.md",
+      "sha256": "88edb3798c1c86a08949836cebaf77e05a3ab0907e80f460522996db47c48ea9",
+      "byte_size": 2897
+    }
+  ],
+  "self_excluded": true
+}

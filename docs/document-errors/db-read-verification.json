@@ -1,0 +1,16 @@
+{
+  "activeRequestedIdentityCount" : 0,
+  "allSnapshotsHashValid" : true,
+  "applicationRestarted" : false,
+  "readOnlyChecksPassed" : 17,
+  "requestedDocumentIdentity" : [ {
+    "document_type" : "METHOD_VALIDATION_PROTOCOL",
+    "protocol_no" : "DDS26-482_TAM_FV_P",
+    "version_no" : 1,
+    "status" : "WITHDRAWN",
+    "deleted_at" : "2026-12-02T06:27:19.000Z",
+    "active_protocol_no" : null,
+    "retained_snapshots" : 2
+  } ],
+  "schemaVersion" : 36
+}

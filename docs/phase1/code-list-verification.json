@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-30",
+  "fullJavaTests": {
+    "tests": 165,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "finalDetailTests": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "eclipseMatchingFiles": 202,
+  "eclipseMismatches": [],
+  "pageSize": 25,
+  "schemaChanges": false,
+  "liveApplicationRestarted": false,
+  "liveUiChecked": false
+}

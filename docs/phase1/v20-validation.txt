@@ -1,0 +1,1 @@
+2026-11-30: bda V17 -> V20; existing tables=77; old rows checked=3185; immutable object/snapshot/payload hashes=20; DRAFT baselines advanced once=2; original DOCX=4; UNIT metadata=3 preserved; old unconfirmed seeds inactive; code approvals retained as history; MariaDB code guards=9; no output/study/assignment auto-created; application-local.yaml unchanged; web app not restarted.

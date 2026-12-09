@@ -1,0 +1,40 @@
+{
+  "schema" : 22,
+  "templates" : [ {
+    "document_type" : "METHOD_VALIDATION_PROTOCOL",
+    "status" : "DRAFT",
+    "inspection_status" : "CLEARED",
+    "total" : 2
+  }, {
+    "document_type" : "METHOD_VALIDATION_REPORT",
+    "status" : "DRAFT",
+    "inspection_status" : "QUARANTINED",
+    "total" : 1
+  }, {
+    "document_type" : "SAMPLE_ANALYSIS_PROTOCOL",
+    "status" : "DRAFT",
+    "inspection_status" : "CLEARED",
+    "total" : 1
+  }, {
+    "document_type" : "SAMPLE_ANALYSIS_REPORT",
+    "status" : "DRAFT",
+    "inspection_status" : "CLEARED",
+    "total" : 1
+  } ],
+  "documents" : [ {
+    "document_type" : "METHOD_VALIDATION_PROTOCOL",
+    "status" : "DRAFT",
+    "total" : 2
+  } ],
+  "studies" : 1,
+  "mvrSections" : 0,
+  "sourcePlanApprovalEvents" : 0,
+  "unitCommonRows" : 0,
+  "unitProjectRows" : 3,
+  "date" : "2026-12-01",
+  "tables" : 91,
+  "rows" : 3846,
+  "originals" : 5,
+  "databaseWrites" : false,
+  "liveUiChecked" : false
+}

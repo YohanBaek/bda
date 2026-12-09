@@ -1,0 +1,1 @@
+READ ONLY: actual MariaDB V22 resource lists/editors, document input roles/units/level editor, SYSTEM_ADMIN implicit menu/actions and two source repeat candidates PASS=22; eight new input tables remain empty; application not restarted; no business mapping/selection created.

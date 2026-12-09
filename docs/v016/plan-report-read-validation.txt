@@ -1,0 +1,1 @@
+2026-12-01 READ ONLY actual MariaDB V28: report dictionary/three mapping layer models, SYSTEM_ADMIN internal confirmation permission, five empty business tables, ten immutable evidence guards, UNIT policy, JDBC UTC/KST conversion and available MV models; checks=12 PASS; no source/mapping/import fixture data created; no app restart or browser verification.

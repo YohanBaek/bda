@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "profile": "G2A1_ANALYSIS_CODE_TEST_V02_20261125",
+  "templateHash": "e39b881b6d4d22057bf5658fc35a51478b2be1297cc78a2909c5183e81e95c1b",
+  "businessApproved": false,
+  "groups": [
+    {
+      "key": "SPECIES",
+      "name": "종",
+      "fieldKey": "method.species",
+      "allowNotApplicable": false,
+      "items": [
+        {
+          "key": "HUMAN",
+          "ko": "사람",
+          "en": "human"
+        },
+        {
+          "key": "RAT",
+          "ko": "랫트",
+          "en": "rat"
+        },
+        {
+          "key": "BEAGLE",
+          "ko": "비글견",
+          "en": "beagle dog"
+        }
+      ]
+    },
+    {
+      "key": "MATRIX",
+      "name": "생체 매질",
+      "fieldKey": "method.matrix",
+      "allowNotApplicable": false,
+      "items": [
+        {
+          "key": "PLASMA",
+          "ko": "혈장",
+          "en": "plasma"
+        },
+        {
+          "key": "WHOLE_BLOOD",
+          "ko": "전혈",
+          "en": "whole blood"
+        },
+        {
+          "key": "SERUM",
+          "ko": "혈청",
+          "en": "serum"
+        },
+        {
+          "key": "URINE",
+          "ko": "뇨",
+          "en": "urine"
+        }
+      ]
+    },
+    {
+      "key": "ANTICOAGULANT",
+      "name": "항응고제",
+      "fieldKey": "method.anticoagulant",
+      "allowNotApplicable": true,
+      "items": [
+        {
+          "key": "EDTA_K2",
+          "ko": "EDTA-K2",
+          "en": "EDTA-K2"
+        },
+        {
+          "key": "SODIUM_HEPARIN",
+          "ko": "Sodium heparin",
+          "en": "Sodium heparin"
+        }
+      ]
+    },
+    {
+      "key": "PREPARATION_METHOD",
+      "name": "전처리법",
+      "fieldKey": "method.preparation_method",
+      "allowNotApplicable": false,
+      "items": [
+        {
+          "key": "PPT",
+          "ko": "단백질 침전법",
+          "en": "Protein precipitation"
+        },
+        {
+          "key": "LLE",
+          "ko": "액체-액체 추출법",
+          "en": "Liquid-liquid extraction"
+        },
+        {
+          "key": "SPE",
+          "ko": "고체상 추출법",
+          "en": "Solid phase extraction"
+        }
+      ]
+    }
+  ]
+}

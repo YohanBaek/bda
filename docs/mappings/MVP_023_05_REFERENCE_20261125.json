@@ -1,0 +1,4676 @@
+{
+  "schemaVersion": 1,
+  "profile": "MVP_023_05_TAMSULOSIN_REFERENCE_20261125",
+  "templateHash": "e39b881b6d4d22057bf5658fc35a51478b2be1297cc78a2909c5183e81e95c1b",
+  "sources": [
+    {
+      "key": "template",
+      "path": "D:\\00. DCT-DTx\\0-0. BDA 시스템\\Template\\Template\\BPF-ANA-D-023_05 분석법밸리데이션 계획서_발효일 2026.04.30.docx",
+      "name": "BPF-ANA-D-023_05 분석법밸리데이션 계획서_발효일 2026.04.30.docx",
+      "sha256": "e39b881b6d4d22057bf5658fc35a51478b2be1297cc78a2909c5183e81e95c1b",
+      "bytes": 150668,
+      "role": "TEMPLATE"
+    },
+    {
+      "key": "example",
+      "path": "D:\\00. DCT-DTx\\0-0. BDA 시스템\\민감정보 제거_메일송부용\\민감정보 제거_메일송부용\\1. [분석법밸리데이션 계획서]_Tamsulosin_DDS26-482_TAM_FV_Final_260728.docx",
+      "name": "1. [분석법밸리데이션 계획서]_Tamsulosin_DDS26-482_TAM_FV_Final_260728.docx",
+      "sha256": "0b5329aa7d9ae09cf5afe868f70e72d6e404cc1d39c44c4ba2a65f9ad7faee45",
+      "bytes": 141924,
+      "role": "COMPLETED_EXAMPLE"
+    },
+    {
+      "key": "workbook",
+      "path": "D:\\00. DCT-DTx\\0-0. BDA 시스템\\민감정보 제거_메일송부용\\민감정보 제거_메일송부용\\1. For 밸리 계획\\분석법 검증시험 계획서_DDS25-558-TAM_FV_!!!분석담당자이름!!!.xls",
+      "name": "분석법 검증시험 계획서_DDS25-558-TAM_FV_!!!분석담당자이름!!!.xls",
+      "sha256": "dcf63956639ee55965068c808ca3bcb406b2537a50fcb3c606da8e4d518d9e46",
+      "bytes": 76800,
+      "role": "RELATED_STUDY_WORKBOOK"
+    },
+    {
+      "key": "quant",
+      "path": "D:\\00. DCT-DTx\\0-0. BDA 시스템\\민감정보 제거_메일송부용\\민감정보 제거_메일송부용\\1. For 밸리 계획\\QUANT_01.pdf",
+      "name": "QUANT_01.pdf",
+      "sha256": "91907a312ac0b23de8693e50529a42798cf775de275df6fbc0c76580aa9b1a50",
+      "bytes": 164862,
+      "role": "QUANT_METHOD"
+    },
+    {
+      "key": "lcms",
+      "path": "D:\\00. DCT-DTx\\0-0. BDA 시스템\\민감정보 제거_메일송부용\\민감정보 제거_메일송부용\\1. For 밸리 계획\\LCMS_01.pdf",
+      "name": "LCMS_01.pdf",
+      "sha256": "e2fdffca9bb345d03695a5edc5617e7d7714907fdb412445cb77e037c5509bad",
+      "bytes": 166013,
+      "role": "ACQUISITION_METHOD"
+    },
+    {
+      "key": "coa",
+      "path": "D:\\00. DCT-DTx\\0-0. BDA 시스템\\민감정보 제거_메일송부용\\민감정보 제거_메일송부용\\1. For 밸리 계획\\시약 coa\\acetic acid COA.pdf",
+      "name": "acetic acid COA.pdf",
+      "sha256": "af20295c75efea1b4589f7f6d364b665b44084d1a2e170828cf89b5948cec907",
+      "bytes": 553932,
+      "role": "REAGENT_COA"
+    },
+    {
+      "key": "standard_record_1",
+      "path": "C:\\Users\\100yo\\AppData\\Local\\Temp\\codex-clipboard-aeae8c65-ef2c-4f35-abb1-013111be98d5.png",
+      "name": "codex-clipboard-aeae8c65-ef2c-4f35-abb1-013111be98d5.png",
+      "sha256": "0851ba4458981ee76979a7f57fe491bfedcbf7d3c3872e4a19243324aefc29d7",
+      "bytes": 651351,
+      "role": "STANDARD_USE_RECORD"
+    },
+    {
+      "key": "standard_record_2",
+      "path": "C:\\Users\\100yo\\AppData\\Local\\Temp\\codex-clipboard-5d20a24b-eeca-4cde-99a0-7ec3552facb4.png",
+      "name": "codex-clipboard-5d20a24b-eeca-4cde-99a0-7ec3552facb4.png",
+      "sha256": "0851ba4458981ee76979a7f57fe491bfedcbf7d3c3872e4a19243324aefc29d7",
+      "bytes": 651351,
+      "role": "STANDARD_USE_RECORD"
+    },
+    {
+      "key": "standard_record_3",
+      "path": "C:\\Users\\100yo\\AppData\\Local\\Temp\\codex-clipboard-bb84716a-b747-4b1b-b2bd-b69bff68de56.png",
+      "name": "codex-clipboard-bb84716a-b747-4b1b-b2bd-b69bff68de56.png",
+      "sha256": "eeed775d37b6711a07866b47df919e7073147be5042cfd53303c85b8afa740b2",
+      "bytes": 672605,
+      "role": "STANDARD_USE_RECORD"
+    }
+  ],
+  "fields": [
+    {
+      "key": "method.descriptive_title",
+      "label": "서술적인 제목",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "study.study_no",
+      "label": "과제번호",
+      "authority": "STUDY",
+      "path": "study_no",
+      "type": "TEXT"
+    },
+    {
+      "key": "document.protocol_no",
+      "label": "계획서 번호",
+      "authority": "DOCUMENT",
+      "path": "protocol_no",
+      "type": "TEXT"
+    },
+    {
+      "key": "document.version_no",
+      "label": "문서 버전",
+      "authority": "DOCUMENT",
+      "path": "version_no",
+      "type": "TEXT"
+    },
+    {
+      "key": "facility.name_ko",
+      "label": "시험기관 국문명",
+      "authority": "ORGANIZATION_SNAPSHOT",
+      "path": "TEST_FACILITY.name_ko",
+      "type": "TEXT"
+    },
+    {
+      "key": "facility.name_en",
+      "label": "시험기관 영문명",
+      "authority": "ORGANIZATION_SNAPSHOT",
+      "path": "TEST_FACILITY.name_en",
+      "type": "TEXT"
+    },
+    {
+      "key": "facility.address",
+      "label": "시험기관 주소",
+      "authority": "ORGANIZATION_SNAPSHOT",
+      "path": "TEST_FACILITY.address",
+      "type": "TEXT"
+    },
+    {
+      "key": "facility.phone",
+      "label": "시험기관 전화",
+      "authority": "ORGANIZATION_SNAPSHOT",
+      "path": "TEST_FACILITY.phone",
+      "type": "TEXT"
+    },
+    {
+      "key": "facility.website",
+      "label": "시험기관 웹 주소",
+      "authority": "ORGANIZATION_SNAPSHOT",
+      "path": "TEST_FACILITY.website",
+      "type": "TEXT"
+    },
+    {
+      "key": "person.analysis_lead",
+      "label": "분석책임자",
+      "authority": "PERSON_SNAPSHOT",
+      "path": "ANALYSIS_DIRECTOR.user_name",
+      "type": "TEXT"
+    },
+    {
+      "key": "person.operations_lead",
+      "label": "운영책임자",
+      "authority": "PERSON_SNAPSHOT",
+      "path": "OPERATIONS_DIRECTOR.user_name",
+      "type": "TEXT"
+    },
+    {
+      "key": "person.analyst",
+      "label": "분석담당자",
+      "authority": "PERSON_SNAPSHOT",
+      "path": "ANALYST.user_name",
+      "type": "TEXT"
+    },
+    {
+      "key": "study.analysis_start",
+      "label": "분석 개시일",
+      "authority": "STUDY",
+      "path": "analysis_start",
+      "type": "DATE"
+    },
+    {
+      "key": "study.experiment_start",
+      "label": "실험 개시 예정일",
+      "authority": "STUDY",
+      "path": "experiment_start",
+      "type": "DATE"
+    },
+    {
+      "key": "study.experiment_end",
+      "label": "실험 종료 예정일",
+      "authority": "STUDY",
+      "path": "experiment_end",
+      "type": "DATE"
+    },
+    {
+      "key": "study.analysis_end",
+      "label": "분석 종료 예정일",
+      "authority": "STUDY",
+      "path": "analysis_end",
+      "type": "DATE"
+    },
+    {
+      "key": "document.purpose",
+      "label": "분석 목적",
+      "authority": "DOCUMENT_PAYLOAD",
+      "path": "purpose",
+      "type": "TEXT"
+    },
+    {
+      "key": "method.analyte_display_name",
+      "label": "분석물질명",
+      "authority": "DOCUMENT_PAYLOAD",
+      "path": "analyteDisplayName",
+      "type": "TEXT"
+    },
+    {
+      "key": "method.internal_standard",
+      "label": "내부표준물질",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "method.species",
+      "label": "종",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "method.matrix",
+      "label": "생체 매질",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "method.anticoagulant",
+      "label": "항응고제",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "method.stabilizer",
+      "label": "안정화제",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "method.preparation_method",
+      "label": "검체처리방법",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "method.detection",
+      "label": "분석방법",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "method.assay_volume",
+      "label": "사용 생체시료량 (μL)",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "method.regression_weighting",
+      "label": "회귀선 및 가중치",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "method.quantification",
+      "label": "정량 방식",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "method.concentration_unit",
+      "label": "농도 단위",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "method.calibration_levels",
+      "label": "검량 농도 목록",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "method.qc_levels",
+      "label": "품질관리 농도 목록",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "standard.name",
+      "label": "표준품 표준품명",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "standard.cas_no",
+      "label": "표준품 CAS 번호",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "standard.lot_no",
+      "label": "표준품 제조·로트번호",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "standard.purity",
+      "label": "표준품 순도·함량 및 수분",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "standard.formula",
+      "label": "표준품 분자식·구조",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "standard.molecular_weight",
+      "label": "표준품 분자량·분석물질 환산 분자량",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "standard.storage",
+      "label": "표준품 보관 조건",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "standard.manufacturer",
+      "label": "표준품 제조원",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "standard.coa_issuer",
+      "label": "표준품 성적서 발급처",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "standard.expiry",
+      "label": "표준품 유효기간 정책",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "internal_standard.name",
+      "label": "내부표준품 표준품명",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "internal_standard.cas_no",
+      "label": "내부표준품 CAS 번호",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "internal_standard.lot_no",
+      "label": "내부표준품 제조·로트번호",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "internal_standard.purity",
+      "label": "내부표준품 순도·함량 및 수분",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "internal_standard.formula",
+      "label": "내부표준품 분자식·구조",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "internal_standard.molecular_weight",
+      "label": "내부표준품 분자량·분석물질 환산 분자량",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "internal_standard.storage",
+      "label": "내부표준품 보관 조건",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "internal_standard.manufacturer",
+      "label": "내부표준품 제조원",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "internal_standard.coa_issuer",
+      "label": "내부표준품 성적서 발급처",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "internal_standard.expiry",
+      "label": "내부표준품 유효기간 정책",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "standard.management_no",
+      "label": "표준물질 관리번호",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "reagents.rows",
+      "label": "사용 시약 목록",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "instruments.rows",
+      "label": "기기 목록",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "solutions.standard_stock",
+      "label": "표준물질 표준원액 조제표",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "solutions.calibration_working",
+      "label": "검량용 표준용액 조제표",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "solutions.qc_working",
+      "label": "품질관리용 표준용액 조제표",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "solutions.dilution_working",
+      "label": "희석 품질관리용 표준용액 조제표",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "solutions.istd_stock",
+      "label": "내부표준물질 표준원액 조제표",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "solutions.istd_working",
+      "label": "내부표준물질 표준용액 조제표",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "samples.calibration_rows",
+      "label": "검량표준시료 조제표",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "samples.qc_rows",
+      "label": "품질관리시료 조제표",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "samples.dilution_rows",
+      "label": "희석 품질관리시료 조제표",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "stability.standard_stock_rows",
+      "label": "표준물질 원액 안정성 평가시료 조제표",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "stability.istd_stock_rows",
+      "label": "내부표준물질 원액 안정성 평가시료 조제표",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "stability.standard_working_rows",
+      "label": "표준물질 용액 안정성 평가시료 조제표",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "stability.istd_working_rows",
+      "label": "내부표준물질 용액 안정성 평가시료 조제표",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "lc.column",
+      "label": "컬럼",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "lc.oven_temperature",
+      "label": "컬럼 오븐 온도",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "lc.mobile_phase",
+      "label": "이동상 조성",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "lc.autosampler_temperature",
+      "label": "자동시료주입기 온도",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "lc.flow_rate",
+      "label": "유속",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "lc.injection_volume",
+      "label": "주입량",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "lc.run_time",
+      "label": "분석 시간",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "lc.wash_solvent",
+      "label": "세척액",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "ms.ionization",
+      "label": "질량분석 Ionization",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "ms.scan_mode",
+      "label": "질량분석 Scan Mode",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "ms.monitoring_ions",
+      "label": "질량분석 Monitoring Ions",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "ms.source_temperature",
+      "label": "질량분석 Source Temp.",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "ms.ion_voltage",
+      "label": "질량분석 Ion Spray Voltage",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "ms.gas1",
+      "label": "질량분석 Gas 1 ",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "ms.gas2",
+      "label": "질량분석 Gas 2 ",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "ms.nebulizer_current",
+      "label": "질량분석 Nebulizer Current ",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "ms.desolvation_temperature",
+      "label": "질량분석 Desolvation Temp.",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "ms.capillary_voltage",
+      "label": "질량분석 Capillary Voltage",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "ms.cone_gas",
+      "label": "질량분석 Cone Gas Flow",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "ms.desolvation_gas",
+      "label": "질량분석 Desolvation Gas Flow",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "processing.software",
+      "label": "데이터 처리 프로그램",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "processing.regression",
+      "label": "농도 계산·회귀 방식",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "processing.concentration_decimals",
+      "label": "농도 표시 자릿수",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "records.retention_duration",
+      "label": "기록 보관기간",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "DECIMAL"
+    },
+    {
+      "key": "solutions.standard_stock_solvent",
+      "label": "표준원액 희석용매",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "solutions.standard_working_solvent",
+      "label": "표준용액 희석용매",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "solutions.istd_stock_solvent",
+      "label": "내부표준원액 희석용매",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "solutions.istd_working_solvent",
+      "label": "내부표준용액 희석용매",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "reagent_preparation.mobile_a",
+      "label": "이동상 A 조제",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "reagent_preparation.mobile_b",
+      "label": "이동상 B 조제",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "reagent_preparation.dilution",
+      "label": "전처리 희석용매 조제",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "reagent_preparation.stock_solvent",
+      "label": "표준용액 희석용매 조제",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "preparation.sample_volume",
+      "label": "전처리 검체량",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "preparation.istd_volume",
+      "label": "전처리 내부표준물질 첨가량",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "preparation.precipitant",
+      "label": "제단백 용매·첨가량",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "preparation.mix_centrifuge",
+      "label": "혼합·원심분리 조건",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "preparation.dilution_volume",
+      "label": "전처리 희석액·첨가량",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "preparation.supernatant_volume",
+      "label": "상층액 분취량",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "preparation.final_mix",
+      "label": "최종 혼합·원심분리",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "stability.preparation",
+      "label": "안정성 시료 전처리",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "stability.centrifuge",
+      "label": "안정성 시료 혼합·원심분리",
+      "authority": "STUDY_FIELD",
+      "path": "",
+      "type": "TEXT"
+    },
+    {
+      "key": "template.form_no",
+      "label": "양식번호",
+      "authority": "TEMPLATE_META",
+      "path": "form_no",
+      "type": "TEXT"
+    },
+    {
+      "key": "template.effective_date",
+      "label": "시행일",
+      "authority": "TEMPLATE_META",
+      "path": "effective_date",
+      "type": "TEXT"
+    }
+  ],
+  "mappings": [
+    {
+      "field": "method.descriptive_title",
+      "target": {
+        "part": "word/document.xml",
+        "body": 3
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/3",
+          "value": "LC/MS/MS를 이용한 사람 혈장 중 Tamsulosin의 분석법밸리데이션",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "method.descriptive_title",
+      "target": {
+        "part": "word/document.xml",
+        "body": 27
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/27",
+          "value": "LC/MS/MS를 이용한 사람 혈장 중 Tamsulosin의 분석법밸리데이션 ",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "study.study_no",
+      "target": {
+        "part": "word/document.xml",
+        "body": 5,
+        "token": "DDS**-***_***_FV"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/5",
+          "value": "Method Validation Study No. : DDS26-482_TAM_FV",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "workbook",
+          "locator": "시험기본 정보!B2",
+          "value": "DDS25-558",
+          "note": "다른 과제의 준비자료. 저장된 셀 값만 읽었으며 수식을 실행하지 않음",
+          "state": "RELATED_STUDY"
+        }
+      ]
+    },
+    {
+      "field": "document.protocol_no",
+      "target": {
+        "part": "word/document.xml",
+        "body": 6,
+        "token": "DDS**-***_***_FV_P"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/6",
+          "value": "Method Validation Study Protocol No. : DDS26-482_TAM_FV_P (Ver. 01)",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "document.version_no",
+      "target": {
+        "part": "word/document.xml",
+        "body": 6,
+        "token": "01"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/6",
+          "value": "Method Validation Study Protocol No. : DDS26-482_TAM_FV_P (Ver. 01)",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "facility.name_ko",
+      "target": {
+        "part": "word/document.xml",
+        "body": 10,
+        "token": "인바이츠바이오코아㈜"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/10",
+          "value": "Test Facility : !!!검체분석기관이름!!!",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "DEIDENTIFIED"
+        }
+      ]
+    },
+    {
+      "field": "facility.name_ko",
+      "target": {
+        "part": "word/document.xml",
+        "body": 20,
+        "token": "인바이츠바이오코아㈜"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/20",
+          "value": "Test Facility !!!검체분석기관이름!!! !!!검체분석기관주소!!!",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "DEIDENTIFIED"
+        }
+      ]
+    },
+    {
+      "field": "facility.name_ko",
+      "target": {
+        "part": "word/document.xml",
+        "body": 91,
+        "token": "인바이츠바이오코아㈜"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/82",
+          "value": "본 시험은 사람 혈장 중 tamsulosin의 정량 분석을 위한 분석법밸리데이션으로서 !!!검체분석기관이름!!!의 표준작업지침서, 생체시료 분석법 밸리데이션 및 시험검체 분석 가이드라인 (-, 2025) 및 Bioanalytical method validation and study sample analysis (-, M10, 2022)에 준하여 수행한다. ",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "DEIDENTIFIED"
+        }
+      ]
+    },
+    {
+      "field": "facility.name_ko",
+      "target": {
+        "part": "word/document.xml",
+        "body": 95,
+        "token": "인바이츠바이오코아㈜"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/95",
+          "value": "시약",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "facility.name_ko",
+      "target": {
+        "part": "word/document.xml",
+        "body": 304,
+        "token": "인바이츠바이오코아㈜"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/270",
+          "value": "본 시험과 관련된 자료는 !!!검체분석기관이름!!!의 자료보관실 (!!!검체분석기관주소!!!)에 보관한다. 자료보관 기간은 분석법밸리데이션 보고서 발행일로부터 3년으로 한다.",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "DEIDENTIFIED"
+        }
+      ]
+    },
+    {
+      "field": "facility.name_en",
+      "target": {
+        "part": "word/document.xml",
+        "body": 14,
+        "token": "INVITES BIOCORE CO., LTD"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/14",
+          "value": "!!!검체분석기관이름!!! !!!검체분석기관주소!!!",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "DEIDENTIFIED"
+        }
+      ]
+    },
+    {
+      "field": "facility.address",
+      "target": {
+        "part": "word/document.xml",
+        "body": 14,
+        "token": "8, 9F, 33, Digitalro 9-gil, Geumcheon-gu, Seoul, 08511, Korea"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/14",
+          "value": "!!!검체분석기관이름!!! !!!검체분석기관주소!!!",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "DEIDENTIFIED"
+        }
+      ]
+    },
+    {
+      "field": "facility.address",
+      "target": {
+        "part": "word/document.xml",
+        "body": 20,
+        "token": "서울시 금천구 디지털로 9길 33 (가산동)"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/20",
+          "value": "Test Facility !!!검체분석기관이름!!! !!!검체분석기관주소!!!",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "DEIDENTIFIED"
+        }
+      ]
+    },
+    {
+      "field": "facility.address",
+      "target": {
+        "part": "word/document.xml",
+        "body": 304,
+        "token": "서울시 금천구 디지털로 9길 33 (가산동)"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/270",
+          "value": "본 시험과 관련된 자료는 !!!검체분석기관이름!!!의 자료보관실 (!!!검체분석기관주소!!!)에 보관한다. 자료보관 기간은 분석법밸리데이션 보고서 발행일로부터 3년으로 한다.",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "DEIDENTIFIED"
+        }
+      ]
+    },
+    {
+      "field": "facility.phone",
+      "target": {
+        "part": "word/document.xml",
+        "body": 15,
+        "token": "02-2027-6200"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/15",
+          "value": "Tel : !!!검체분석기관전화번호!!!   -",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "DEIDENTIFIED"
+        }
+      ]
+    },
+    {
+      "field": "facility.website",
+      "target": {
+        "part": "word/document.xml",
+        "body": 15,
+        "token": "www.bio-core.com"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/15",
+          "value": "Tel : !!!검체분석기관전화번호!!!   -",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "DEIDENTIFIED"
+        }
+      ]
+    },
+    {
+      "field": "person.analysis_lead",
+      "target": {
+        "part": "word/document.xml",
+        "body": 21,
+        "row": 2,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/21/row/2/cell/2",
+          "value": "     !!!분석책임!!!     ",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "DEIDENTIFIED"
+        }
+      ]
+    },
+    {
+      "field": "facility.name_ko",
+      "target": {
+        "part": "word/document.xml",
+        "body": 21,
+        "row": 2,
+        "cell": 1,
+        "token": "인바이츠바이오코아㈜"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/21/row/2/cell/1",
+          "value": "!!!분석기관!!! | 분석책임자",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "DEIDENTIFIED"
+        }
+      ]
+    },
+    {
+      "field": "person.operations_lead",
+      "target": {
+        "part": "word/document.xml",
+        "body": 23,
+        "row": 2,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/23/row/2/cell/2",
+          "value": "     !!!운영책임!!!     ",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "DEIDENTIFIED"
+        }
+      ]
+    },
+    {
+      "field": "facility.name_ko",
+      "target": {
+        "part": "word/document.xml",
+        "body": 23,
+        "row": 2,
+        "cell": 1,
+        "token": "인바이츠바이오코아㈜"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/23/row/2/cell/1",
+          "value": "!!!분석기관!!! | 운영책임자 ",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "DEIDENTIFIED"
+        }
+      ]
+    },
+    {
+      "field": "person.analysis_lead",
+      "target": {
+        "part": "word/document.xml",
+        "body": 35,
+        "row": 1,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/33/row/1/cell/2",
+          "value": "!!!분석책임!!!",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "DEIDENTIFIED"
+        },
+        {
+          "source": "workbook",
+          "locator": "시험기본 정보!B5",
+          "value": "!!!분석책임자이름!!!",
+          "note": "다른 과제의 준비자료. 저장된 셀 값만 읽었으며 수식을 실행하지 않음",
+          "state": "RELATED_STUDY"
+        }
+      ]
+    },
+    {
+      "field": "person.analyst",
+      "target": {
+        "part": "word/document.xml",
+        "body": 35,
+        "row": 2,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/33/row/2/cell/2",
+          "value": "!!!분석담당!!!",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "DEIDENTIFIED"
+        },
+        {
+          "source": "workbook",
+          "locator": "시험기본 정보!B6",
+          "value": "!!!분석담당자이름!!!",
+          "note": "다른 과제의 준비자료. 저장된 셀 값만 읽었으며 수식을 실행하지 않음",
+          "state": "RELATED_STUDY"
+        }
+      ]
+    },
+    {
+      "field": "study.analysis_start",
+      "target": {
+        "part": "word/document.xml",
+        "body": 38,
+        "row": 1,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/36/row/1/cell/2",
+          "value": "2026/07/28",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "study.experiment_start",
+      "target": {
+        "part": "word/document.xml",
+        "body": 38,
+        "row": 2,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/36/row/2/cell/2",
+          "value": "2026/07/28",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "study.experiment_end",
+      "target": {
+        "part": "word/document.xml",
+        "body": 38,
+        "row": 3,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/36/row/3/cell/2",
+          "value": "2026/11/13",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "study.analysis_end",
+      "target": {
+        "part": "word/document.xml",
+        "body": 38,
+        "row": 4,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/36/row/4/cell/2",
+          "value": "2026/11/20",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "document.purpose",
+      "target": {
+        "part": "word/document.xml",
+        "body": 30
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/30",
+          "value": "!!!검체분석기관이름!!!에서 개발한 분석법을 사용하여 LC/MS/MS를 이용한 사람의 혈장 중 tamsulosin의 정량 분석법을 밸리데이션 하는데 있다.  ",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "DEIDENTIFIED"
+        }
+      ]
+    },
+    {
+      "field": "document.purpose",
+      "target": {
+        "part": "word/document.xml",
+        "body": 32
+      },
+      "kind": "SCALAR",
+      "condition": "validation.mode=PARTIAL",
+      "evidence": []
+    },
+    {
+      "field": "method.analyte_display_name",
+      "target": {
+        "part": "word/document.xml",
+        "body": 98,
+        "row": 2,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/86/row/2/cell/2",
+          "value": "Tamsulosin",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "workbook",
+          "locator": "시험기본 정보!B7",
+          "value": "Tamsulosin",
+          "note": "다른 과제의 준비자료. 저장된 셀 값만 읽었으며 수식을 실행하지 않음",
+          "state": "RELATED_STUDY"
+        }
+      ]
+    },
+    {
+      "field": "method.internal_standard",
+      "target": {
+        "part": "word/document.xml",
+        "body": 98,
+        "row": 3,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/86/row/3/cell/2",
+          "value": "Tamsulosin-d4",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "workbook",
+          "locator": "시험기본 정보!B8",
+          "value": "Tamsulosin-d4",
+          "note": "다른 과제의 준비자료. 저장된 셀 값만 읽었으며 수식을 실행하지 않음",
+          "state": "RELATED_STUDY"
+        }
+      ]
+    },
+    {
+      "field": "method.species",
+      "target": {
+        "part": "word/document.xml",
+        "body": 98,
+        "row": 4,
+        "cell": 2,
+        "token": "[Species]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/86/row/4/cell/2",
+          "value": "Human plasma",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "workbook",
+          "locator": "시험기본 정보!B10",
+          "value": "Human / Plasma",
+          "note": "다른 과제의 준비자료. 저장된 셀 값만 읽었으며 수식을 실행하지 않음",
+          "state": "RELATED_STUDY"
+        }
+      ]
+    },
+    {
+      "field": "method.matrix",
+      "target": {
+        "part": "word/document.xml",
+        "body": 98,
+        "row": 4,
+        "cell": 2,
+        "token": "[matrix]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/86/row/4/cell/2",
+          "value": "Human plasma",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "workbook",
+          "locator": "시험기본 정보!B10",
+          "value": "Human / Plasma",
+          "note": "다른 과제의 준비자료. 저장된 셀 값만 읽었으며 수식을 실행하지 않음",
+          "state": "RELATED_STUDY"
+        }
+      ]
+    },
+    {
+      "field": "method.anticoagulant",
+      "target": {
+        "part": "word/document.xml",
+        "body": 98,
+        "row": 5,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/86/row/5/cell/2",
+          "value": "EDTA-K2 ",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "workbook",
+          "locator": "시험기본 정보!B12",
+          "value": "Sodium Heparin",
+          "note": "다른 과제의 준비자료. 저장된 셀 값만 읽었으며 수식을 실행하지 않음",
+          "state": "RELATED_STUDY"
+        }
+      ]
+    },
+    {
+      "field": "method.stabilizer",
+      "target": {
+        "part": "word/document.xml",
+        "body": 98,
+        "row": 6,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/86/row/6/cell/2",
+          "value": "해당사항 없음",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "workbook",
+          "locator": "시험기본 정보!B11",
+          "value": "해당사항 없음",
+          "note": "다른 과제의 준비자료. 저장된 셀 값만 읽었으며 수식을 실행하지 않음",
+          "state": "RELATED_STUDY"
+        }
+      ]
+    },
+    {
+      "field": "method.preparation_method",
+      "target": {
+        "part": "word/document.xml",
+        "body": 98,
+        "row": 7,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/86/row/7/cell/2",
+          "value": "Protein precipitation  ",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "method.detection",
+      "target": {
+        "part": "word/document.xml",
+        "body": 98,
+        "row": 8,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/86/row/8/cell/2",
+          "value": "LC/MS/MS (ESI, Positive ion mode, MRM)",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "method.assay_volume",
+      "target": {
+        "part": "word/document.xml",
+        "body": 98,
+        "row": 9,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/86/row/9/cell/2",
+          "value": "100 μL",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "method.regression_weighting",
+      "target": {
+        "part": "word/document.xml",
+        "body": 98,
+        "row": 10,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/86/row/10/cell/2",
+          "value": "Linear (Weighting factor 1/x2)",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "workbook",
+          "locator": "시험기본 정보!B13",
+          "value": "1/x2",
+          "note": "다른 과제의 준비자료. 저장된 셀 값만 읽었으며 수식을 실행하지 않음",
+          "state": "RELATED_STUDY"
+        }
+      ]
+    },
+    {
+      "field": "method.quantification",
+      "target": {
+        "part": "word/document.xml",
+        "body": 98,
+        "row": 11,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/86/row/11/cell/2",
+          "value": "Peak area ratio",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "method.concentration_unit",
+      "target": {
+        "part": "word/document.xml",
+        "body": 98,
+        "row": 12,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/86/row/12/cell/2",
+          "value": "ng/mL",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "method.calibration_levels",
+      "target": {
+        "part": "word/document.xml",
+        "body": 98,
+        "row": 13,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/86/row/13/cell/2",
+          "value": "0.1, 0.2, 0.5, 1, 2, 5, 10, 50",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "method.qc_levels",
+      "target": {
+        "part": "word/document.xml",
+        "body": 98,
+        "row": 14,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/86/row/14/cell/2",
+          "value": "LLOQ : 0.1, QL : 0.3, QM : 15, QH : 40",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "standard.name",
+      "target": {
+        "part": "word/document.xml",
+        "body": 103,
+        "row": 1,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/91/row/1/cell/2",
+          "value": "Tamsulosin Hydrochloride",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "standard_record_3",
+          "locator": "page/1/printed-properties/name",
+          "value": "Tamsulosin Hydrochloride",
+          "note": "인쇄 항목과 체크된 보관 조건만 확인. 자필 성명·서명은 입력하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "workbook",
+          "locator": "표준원액_표준용액 조제!A4",
+          "value": "Tamsulosin hydrochloride",
+          "note": "다른 과제의 준비자료. 저장된 셀 값만 읽었으며 수식을 실행하지 않음",
+          "state": "RELATED_STUDY"
+        }
+      ]
+    },
+    {
+      "field": "standard.cas_no",
+      "target": {
+        "part": "word/document.xml",
+        "body": 103,
+        "row": 2,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/91/row/2/cell/2",
+          "value": "106463-17-6",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "standard.lot_no",
+      "target": {
+        "part": "word/document.xml",
+        "body": 103,
+        "row": 3,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/91/row/3/cell/2",
+          "value": "R161A0",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "standard_record_3",
+          "locator": "page/1/printed-properties/lot_no",
+          "value": "R161A0",
+          "note": "인쇄 항목과 체크된 보관 조건만 확인. 자필 성명·서명은 입력하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "standard.purity",
+      "target": {
+        "part": "word/document.xml",
+        "body": 103,
+        "row": 4,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/91/row/4/cell/2",
+          "value": "99.9%  ",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "standard_record_3",
+          "locator": "page/1/printed-properties/purity",
+          "value": "99.9 %",
+          "note": "인쇄 항목과 체크된 보관 조건만 확인. 자필 성명·서명은 입력하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "workbook",
+          "locator": "표준원액_표준용액 조제!D4",
+          "value": 99.9,
+          "note": "다른 과제의 준비자료. 저장된 셀 값만 읽었으며 수식을 실행하지 않음",
+          "state": "RELATED_STUDY"
+        }
+      ]
+    },
+    {
+      "field": "standard.formula",
+      "target": {
+        "part": "word/document.xml",
+        "body": 103,
+        "row": 5,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/91/row/5/cell/2",
+          "value": " (C20H28N2O5S∙HCl)",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "standard.molecular_weight",
+      "target": {
+        "part": "word/document.xml",
+        "body": 103,
+        "row": 6,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/91/row/6/cell/2",
+          "value": "444.97 g/mol (As tamsulosin, 408.51 g/mol)",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "workbook",
+          "locator": "표준원액_표준용액 조제!B4",
+          "value": 444.97,
+          "note": "다른 과제의 준비자료. 저장된 셀 값만 읽었으며 수식을 실행하지 않음",
+          "state": "RELATED_STUDY"
+        }
+      ]
+    },
+    {
+      "field": "standard.storage",
+      "target": {
+        "part": "word/document.xml",
+        "body": 103,
+        "row": 7,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/91/row/7/cell/2",
+          "value": "Freezer/Protected from Light",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "standard_record_3",
+          "locator": "page/1/printed-properties/storage",
+          "value": "냉동 (-20±10℃), 차광",
+          "note": "인쇄 항목과 체크된 보관 조건만 확인. 자필 성명·서명은 입력하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "standard.manufacturer",
+      "target": {
+        "part": "word/document.xml",
+        "body": 103,
+        "row": 8,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/91/row/8/cell/2",
+          "value": "-",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "DEIDENTIFIED"
+        },
+        {
+          "source": "standard_record_3",
+          "locator": "page/1/printed-properties/manufacturer",
+          "value": "USP",
+          "note": "인쇄 항목과 체크된 보관 조건만 확인. 자필 성명·서명은 입력하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "standard.coa_issuer",
+      "target": {
+        "part": "word/document.xml",
+        "body": 103,
+        "row": 9,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/91/row/9/cell/2",
+          "value": "-",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "DEIDENTIFIED"
+        }
+      ]
+    },
+    {
+      "field": "standard.expiry",
+      "target": {
+        "part": "word/document.xml",
+        "body": 103,
+        "row": 10,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/91/row/10/cell/2",
+          "value": "Current Lot",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "standard_record_3",
+          "locator": "page/1/printed-properties/expiry",
+          "value": "유효기간은 사용시 확인",
+          "note": "인쇄 항목과 체크된 보관 조건만 확인. 자필 성명·서명은 입력하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "internal_standard.name",
+      "target": {
+        "part": "word/document.xml",
+        "body": 105,
+        "row": 1,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/93/row/1/cell/2",
+          "value": "Tamsulosin-d4 HCl",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "workbook",
+          "locator": "표준원액_표준용액 조제!A7",
+          "value": "Tamsulosin-d4 HCl",
+          "note": "다른 과제의 준비자료. 저장된 셀 값만 읽었으며 수식을 실행하지 않음",
+          "state": "RELATED_STUDY"
+        }
+      ]
+    },
+    {
+      "field": "internal_standard.cas_no",
+      "target": {
+        "part": "word/document.xml",
+        "body": 105,
+        "row": 2,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/93/row/2/cell/2",
+          "value": "N/A",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "internal_standard.lot_no",
+      "target": {
+        "part": "word/document.xml",
+        "body": 105,
+        "row": 3,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/93/row/3/cell/2",
+          "value": "1708-013A5",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "internal_standard.purity",
+      "target": {
+        "part": "word/document.xml",
+        "body": 105,
+        "row": 4,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/93/row/4/cell/2",
+          "value": "99.5%  ",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "workbook",
+          "locator": "표준원액_표준용액 조제!D7",
+          "value": 99.5,
+          "note": "다른 과제의 준비자료. 저장된 셀 값만 읽었으며 수식을 실행하지 않음",
+          "state": "RELATED_STUDY"
+        }
+      ]
+    },
+    {
+      "field": "internal_standard.formula",
+      "target": {
+        "part": "word/document.xml",
+        "body": 105,
+        "row": 5,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/93/row/5/cell/2",
+          "value": "(C20H24D4N2O5S∙HCl)",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "internal_standard.molecular_weight",
+      "target": {
+        "part": "word/document.xml",
+        "body": 105,
+        "row": 6,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/93/row/6/cell/2",
+          "value": "449.00 g/mol (As tamsulosin-d4, 412.54 g/mol)",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "workbook",
+          "locator": "표준원액_표준용액 조제!B7",
+          "value": 449.0,
+          "note": "다른 과제의 준비자료. 저장된 셀 값만 읽었으며 수식을 실행하지 않음",
+          "state": "RELATED_STUDY"
+        }
+      ]
+    },
+    {
+      "field": "internal_standard.storage",
+      "target": {
+        "part": "word/document.xml",
+        "body": 105,
+        "row": 7,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/93/row/7/cell/2",
+          "value": "Refrigerator",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "internal_standard.manufacturer",
+      "target": {
+        "part": "word/document.xml",
+        "body": 105,
+        "row": 8,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/93/row/8/cell/2",
+          "value": "-",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "DEIDENTIFIED"
+        }
+      ]
+    },
+    {
+      "field": "internal_standard.coa_issuer",
+      "target": {
+        "part": "word/document.xml",
+        "body": 105,
+        "row": 9,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/93/row/9/cell/2",
+          "value": "-",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "DEIDENTIFIED"
+        }
+      ]
+    },
+    {
+      "field": "internal_standard.expiry",
+      "target": {
+        "part": "word/document.xml",
+        "body": 105,
+        "row": 10,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/93/row/10/cell/2",
+          "value": "2028/10/13",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "reagents.rows",
+      "target": {
+        "part": "word/document.xml",
+        "body": 111,
+        "headerRows": 1,
+        "rowPolicy": "DYNAMIC_BY_RECORDS",
+        "columns": [
+          "Name",
+          "CAS No.",
+          "Specification",
+          "Manufacturer"
+        ]
+      },
+      "kind": "REPEAT_ROW",
+      "condition": "REVIEW_ROW_SHAPE",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/96",
+          "value": [
+            [
+              "Name",
+              "CAS No.",
+              "Specification",
+              "Manufacturer"
+            ],
+            [
+              "Acetic acid",
+              "64-19-7",
+              "0.995-1.005 mol/l",
+              "-"
+            ],
+            [
+              "Acetonitrile",
+              "75-05-8",
+              "≥99.9%",
+              "-"
+            ],
+            [
+              "Deionized water",
+              "-",
+              "-",
+              "-"
+            ],
+            [
+              "Formic acid",
+              "64-18-6",
+              "≥99.0%",
+              "-"
+            ]
+          ],
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "workbook",
+          "locator": "시험기본 정보!A20",
+          "value": "Acetic acid",
+          "note": "다른 과제의 준비자료. 저장된 셀 값만 읽었으며 수식을 실행하지 않음",
+          "state": "RELATED_STUDY"
+        },
+        {
+          "source": "workbook",
+          "locator": "시험기본 정보!C20",
+          "value": "0.995 - 1.005 Mol/l",
+          "note": "다른 과제의 준비자료. 저장된 셀 값만 읽었으며 수식을 실행하지 않음",
+          "state": "RELATED_STUDY"
+        },
+        {
+          "source": "coa",
+          "locator": "page/1/specification",
+          "value": {
+            "name": "Acetic acid (CH3COOH) = 1 mol/L",
+            "product": "1.60305.0000",
+            "batch": "HC42770205",
+            "specification": "0.995–1.005 mol/L",
+            "batch_value": "1.001 mol/L",
+            "minimum_shelf_life": "2027-02-28",
+            "manufacturer": "Merck KGaA"
+          },
+          "note": "이미지로 확인. mol/L 규격을 순도 %로 바꾸지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "instruments.rows",
+      "target": {
+        "part": "word/document.xml",
+        "body": 127,
+        "headerRows": 1,
+        "rowPolicy": "DYNAMIC_BY_RECORDS",
+        "columns": [
+          "Name",
+          "Model",
+          "Manufacturer",
+          "Country"
+        ]
+      },
+      "kind": "REPEAT_ROW",
+      "condition": "REVIEW_ROW_SHAPE",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/112",
+          "value": [
+            [
+              "Name",
+              "Model",
+              "Manufacturer",
+              "Country"
+            ],
+            [
+              "LC",
+              "- LC-40",
+              "-",
+              "Japan"
+            ],
+            [
+              "MS/MS",
+              "TQ5500+(2)",
+              "-",
+              "USA"
+            ]
+          ],
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "workbook",
+          "locator": "시험기본 정보!B14",
+          "value": "TQ6500(2)",
+          "note": "다른 과제의 준비자료. 저장된 셀 값만 읽었으며 수식을 실행하지 않음",
+          "state": "RELATED_STUDY"
+        },
+        {
+          "source": "lcms",
+          "locator": "page/2/Pump/Model",
+          "value": "LC-40D X3",
+          "note": "장비 구성 근거이며 MS 장비 모델은 이 PDF만으로 단정하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "solutions.standard_stock",
+      "target": {
+        "part": "word/document.xml",
+        "body": 156,
+        "headerRows": 1,
+        "rowPolicy": "DYNAMIC_BY_RECORDS",
+        "columns": [
+          "Stock solution | name",
+          "Weighed amount (mg)*",
+          "Dissolved to | (mL)*",
+          "Used solvent",
+          "Nominal Conc. | (mg/mL)"
+        ]
+      },
+      "kind": "REPEAT_ROW",
+      "condition": "REVIEW_ROW_SHAPE",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/149",
+          "value": [
+            [
+              "Stock solution | name",
+              "Weighed amount (mg)*",
+              "Dissolved to | (mL)*",
+              "Used solvent",
+              "Nominal Conc. | (mg/mL)"
+            ],
+            [
+              "T-Stock-1",
+              "10.90",
+              "10",
+              "50% acetonitrile",
+              "1"
+            ],
+            [
+              "T-Stock-2",
+              "10.90",
+              "10",
+              "50% acetonitrile",
+              "1"
+            ]
+          ],
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "solutions.calibration_working",
+      "target": {
+        "part": "word/document.xml",
+        "body": 165,
+        "headerRows": 2,
+        "rowPolicy": "DYNAMIC_BY_RECORDS",
+        "columns": [
+          "Working solution name",
+          "Source solution",
+          "Volume of | [solvent-2] | (mL)*",
+          "Final Conc. of working solution ([농도단위])"
+        ]
+      },
+      "kind": "REPEAT_ROW",
+      "condition": "REVIEW_ROW_SHAPE",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/158",
+          "value": [
+            [
+              "Working solution name",
+              "Source solution",
+              "Volume of | 50% acetonitrile | (mL)*",
+              "Final Conc. of working solution (ng/mL)"
+            ],
+            [
+              "",
+              "Solution name",
+              "Added volume (mL)*",
+              "",
+              ""
+            ],
+            [
+              "T-IW-1-1",
+              "T-Stock-1",
+              "1",
+              "9",
+              "100000"
+            ],
+            [
+              "T-IW-1-2",
+              "T-IW-1-1",
+              "1",
+              "9",
+              "10000"
+            ],
+            [
+              "T-STD8",
+              "T-IW-1-2",
+              "1",
+              "9",
+              "1000"
+            ],
+            [
+              "T-STD7",
+              "T-STD8",
+              "2",
+              "8",
+              "200"
+            ],
+            [
+              "T-STD6",
+              "T-STD8",
+              "1",
+              "9",
+              "100"
+            ],
+            [
+              "T-STD5",
+              "T-STD7",
+              "2",
+              "8",
+              "40"
+            ],
+            [
+              "T-STD4",
+              "T-STD7",
+              "1",
+              "9",
+              "20"
+            ],
+            [
+              "T-STD3",
+              "T-STD6",
+              "1",
+              "9",
+              "10"
+            ],
+            [
+              "T-STD2",
+              "T-STD5",
+              "1",
+              "9",
+              "4"
+            ],
+            [
+              "T-STD1",
+              "T-STD4",
+              "1",
+              "9",
+              "2"
+            ]
+          ],
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "solutions.qc_working",
+      "target": {
+        "part": "word/document.xml",
+        "body": 168,
+        "headerRows": 2,
+        "rowPolicy": "DYNAMIC_BY_RECORDS",
+        "columns": [
+          "Working solution name",
+          "Source solution",
+          "Volume of | [solvent-2] | (mL)*",
+          "Final Conc. of working solution ([농도단위])"
+        ]
+      },
+      "kind": "REPEAT_ROW",
+      "condition": "REVIEW_ROW_SHAPE",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/160",
+          "value": [
+            [
+              "Working solution name",
+              "Source solution",
+              "Volume of | 50% acetonitrile | (mL)*",
+              "Final Conc. of working solution (ng/mL)"
+            ],
+            [
+              "",
+              "Solution name",
+              "Added volume (mL)*",
+              "",
+              ""
+            ],
+            [
+              "T-IW-2-1",
+              "T-Stock-2",
+              "1",
+              "9",
+              "100000"
+            ],
+            [
+              "T-IW-2-2",
+              "T-IW-2-1",
+              "1",
+              "9",
+              "10000"
+            ],
+            [
+              "T-IW-2-3",
+              "T-IW-2-2",
+              "2",
+              "8",
+              "2000"
+            ],
+            [
+              "T-QH",
+              "T-IW-2-3",
+              "4",
+              "6",
+              "800"
+            ],
+            [
+              "T-QM ",
+              "T-IW-2-3",
+              "1.5",
+              "8.5",
+              "300"
+            ],
+            [
+              "T-IW-2-4",
+              "T-QM ",
+              "1",
+              "9",
+              "30"
+            ],
+            [
+              "T-QL",
+              "T-IW-2-4",
+              "2",
+              "8",
+              "6"
+            ],
+            [
+              "T-LLOQ",
+              "T-QL",
+              "3",
+              "6",
+              "2"
+            ]
+          ],
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "solutions.dilution_working",
+      "target": {
+        "part": "word/document.xml",
+        "body": 177,
+        "headerRows": 2,
+        "rowPolicy": "DYNAMIC_BY_RECORDS",
+        "columns": [
+          "Working solution name",
+          "Source solution",
+          "Volume of | [solvent-2] | (mL)*",
+          "Final Conc. of working solution ([농도단위])"
+        ]
+      },
+      "kind": "REPEAT_ROW",
+      "condition": "REVIEW_ROW_SHAPE",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/169",
+          "value": [
+            [
+              "Working solution name",
+              "Source solution",
+              "Volume of | 50% acetonitrile | (mL)*",
+              "Final Conc. of working solution (ng/mL)"
+            ],
+            [
+              "",
+              "Solution name",
+              "Added volume (mL)*",
+              "",
+              ""
+            ],
+            [
+              "T-5D-QH",
+              "T-IW-2-2",
+              "0.4",
+              "0.6",
+              "4000"
+            ],
+            [
+              "T-5D-QM",
+              "T-IW-2-2",
+              "0.15",
+              "0.85",
+              "1500"
+            ],
+            [
+              "T-5D-QL",
+              "T-IW-2-4",
+              "1",
+              "-",
+              "30"
+            ]
+          ],
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "solutions.istd_stock",
+      "target": {
+        "part": "word/document.xml",
+        "body": 187,
+        "headerRows": 1,
+        "rowPolicy": "DYNAMIC_BY_RECORDS",
+        "columns": [
+          "Stock solution | name",
+          "Weighed amount (mg)*",
+          "Dissolved to | (mL)*",
+          "Used solvent",
+          "Nominal Conc. | (mg/mL)"
+        ]
+      },
+      "kind": "REPEAT_ROW",
+      "condition": "REVIEW_ROW_SHAPE",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/178",
+          "value": [
+            [
+              "Stock solution | name",
+              "Weighed amount (mg)*",
+              "Dissolved to | (mL)*",
+              "Used solvent",
+              "Nominal Conc. | (mg/mL)"
+            ],
+            [
+              "Td4-Stock",
+              "1.08",
+              "0.987",
+              "50% acetonitrile",
+              "1"
+            ]
+          ],
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "solutions.istd_working",
+      "target": {
+        "part": "word/document.xml",
+        "body": 196,
+        "headerRows": 2,
+        "rowPolicy": "DYNAMIC_BY_RECORDS",
+        "columns": [
+          "Working solution name",
+          "Source solution",
+          "Volume of | [solvent-4] | (mL)*",
+          "Final Conc. of working solution ([농도단위])"
+        ]
+      },
+      "kind": "REPEAT_ROW",
+      "condition": "REVIEW_ROW_SHAPE",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/187",
+          "value": [
+            [
+              "Working solution name",
+              "Source solution",
+              "Volume of | 50% acetonitrile | (mL)*",
+              "Final Conc. of working solution (ng/mL)"
+            ],
+            [
+              "",
+              "Solution name",
+              "Added volume (mL)*",
+              "",
+              ""
+            ],
+            [
+              "Td4-IW-1",
+              "Td4-Stock",
+              "0.5",
+              "4.5",
+              "100000"
+            ],
+            [
+              "Td4-IW-2",
+              "Td4-IW-1",
+              "1",
+              "9",
+              "10000"
+            ],
+            [
+              "Td4-IW-3",
+              "Td4-IW-2",
+              "1",
+              "9",
+              "1000"
+            ],
+            [
+              "Td4-ISTD",
+              "Td4-IW-3",
+              "2",
+              "8",
+              "200"
+            ]
+          ],
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "samples.calibration_rows",
+      "target": {
+        "part": "word/document.xml",
+        "body": 206,
+        "headerRows": 2,
+        "rowPolicy": "DYNAMIC_BY_RECORDS",
+        "columns": [
+          "No.",
+          "Analyte working solution",
+          "Volume of | blank [matrix] | (μL)*",
+          "Analyte Conc.  | in [matrix] ([농도단위])"
+        ]
+      },
+      "kind": "REPEAT_ROW",
+      "condition": "REVIEW_ROW_SHAPE",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/198",
+          "value": [
+            [
+              "No.",
+              "Tamsulosin working solution",
+              "Volume of | blank plasma | (μL)*",
+              "Tamsulosin Conc. in plasma (ng/mL)"
+            ],
+            [
+              "",
+              "Working solution name",
+              "Conc. | (ng/mL)",
+              "Added volume (μL)*",
+              "",
+              ""
+            ],
+            [
+              "S1",
+              "T-STD1",
+              "2",
+              "5",
+              "95",
+              "0.1"
+            ],
+            [
+              "S2",
+              "T-STD2",
+              "4",
+              "5",
+              "95",
+              "0.2"
+            ],
+            [
+              "S3",
+              "T-STD3",
+              "10",
+              "5",
+              "95",
+              "0.5"
+            ],
+            [
+              "S4",
+              "T-STD4",
+              "20",
+              "5",
+              "95",
+              "1"
+            ],
+            [
+              "S5",
+              "T-STD5",
+              "40",
+              "5",
+              "95",
+              "2"
+            ],
+            [
+              "S6",
+              "T-STD6",
+              "100",
+              "5",
+              "95",
+              "5"
+            ],
+            [
+              "S7",
+              "T-STD7",
+              "200",
+              "5",
+              "95",
+              "10"
+            ],
+            [
+              "S8",
+              "T-STD8",
+              "1000",
+              "5",
+              "95",
+              "50"
+            ]
+          ],
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "samples.qc_rows",
+      "target": {
+        "part": "word/document.xml",
+        "body": 212,
+        "headerRows": 2,
+        "rowPolicy": "DYNAMIC_BY_RECORDS",
+        "columns": [
+          "No.",
+          "Analyte working solution",
+          "Volume of | blank [matrix] | (μL)*",
+          "Analyte Conc.  | in [matrix] ([농도단위])"
+        ]
+      },
+      "kind": "REPEAT_ROW",
+      "condition": "REVIEW_ROW_SHAPE",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/204",
+          "value": [
+            [
+              "No.",
+              "Tamsulosin working solution",
+              "Volume of | blank plasma | (μL)*",
+              "Tamsulosin Conc. in plasma (ng/mL)"
+            ],
+            [
+              "",
+              "Working solution name",
+              "Conc. | (ng/mL)",
+              "Added volume (μL)*",
+              "",
+              ""
+            ],
+            [
+              "LLOQ ",
+              "T-LLOQ",
+              "2",
+              "5",
+              "95",
+              "0.1"
+            ],
+            [
+              "QL ",
+              "T-QL",
+              "6",
+              "5",
+              "95",
+              "0.3"
+            ],
+            [
+              "QM",
+              "T-QM",
+              "300",
+              "5",
+              "95",
+              "15"
+            ],
+            [
+              "QH",
+              "T-QH",
+              "800",
+              "5",
+              "95",
+              "40"
+            ]
+          ],
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "samples.dilution_rows",
+      "target": {
+        "part": "word/document.xml",
+        "body": 221,
+        "headerRows": 2,
+        "rowPolicy": "DYNAMIC_BY_RECORDS",
+        "columns": [
+          "No.",
+          "Analyte working solution",
+          "Volume of blank [matrix] (μL)*",
+          "Analyte Conc.  | in [matrix]: A ([농도단위])",
+          "Volume  | of A | (μL)*",
+          "Volume of blank [matrix] (μL)*",
+          "Analyte Conc.  | in [matrix] | ([농도단위])"
+        ]
+      },
+      "kind": "REPEAT_ROW",
+      "condition": "REVIEW_ROW_SHAPE",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/211",
+          "value": [
+            [
+              "No.",
+              "Tamsulosin working solution",
+              "Volume of blank plasma (μL)*",
+              "Tamsulosin  | Conc. in plasma: A (ng/mL)",
+              "Volume  | of A | (μL)*",
+              "Volume of blank plasma (μL)*",
+              "Tamsulosin  | Conc. in plasma | (ng/mL)"
+            ],
+            [
+              "",
+              "Working solution name",
+              "Conc. (ng/mL)",
+              "Added volume (μL)*",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "5DF_L",
+              "T-5D-QL",
+              "30",
+              "5",
+              "95",
+              "1.5",
+              "20",
+              "80",
+              "0.3"
+            ],
+            [
+              "5DF_M",
+              "T-5D-QM",
+              "1500",
+              "5",
+              "95",
+              "75",
+              "20",
+              "80",
+              "15"
+            ],
+            [
+              "5DF_H",
+              "T-5D-QH",
+              "4000",
+              "5",
+              "95",
+              "200",
+              "20",
+              "80",
+              "40"
+            ]
+          ],
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "stability.standard_stock_rows",
+      "target": {
+        "part": "word/document.xml",
+        "body": 242,
+        "headerRows": 2,
+        "rowPolicy": "DYNAMIC_BY_RECORDS",
+        "columns": [
+          "Working solution name",
+          "Source solution",
+          "Volume of | [solvent-2] | (mL)*",
+          "Final Conc. of working solution ([농도단위])"
+        ]
+      },
+      "kind": "REPEAT_ROW",
+      "condition": "REVIEW_ROW_SHAPE",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/231",
+          "value": [
+            [
+              "Working solution name",
+              "Source solution",
+              "Volume of | 50% acetonitrile | (mL)*",
+              "Final Conc. of working solution (ng/mL)"
+            ],
+            [
+              "",
+              "Solution name",
+              "Added volume (mL)*",
+              "",
+              ""
+            ],
+            [
+              "T-IW-1",
+              "T-Stock-1",
+              "0.1",
+              "0.9",
+              "100000"
+            ],
+            [
+              "T-IW-2",
+              "T-IW-1",
+              "0.1",
+              "0.9",
+              "10000"
+            ],
+            [
+              "T-IW-3",
+              "T-IW-2",
+              "0.1",
+              "0.9",
+              "1000"
+            ],
+            [
+              "T-IW-4",
+              "T-IW-3",
+              "0.1",
+              "0.9",
+              "100"
+            ],
+            [
+              "T-IW-5",
+              "T-IW-4",
+              "0.1",
+              "0.9",
+              "10"
+            ],
+            [
+              "T-STD1",
+              "T-IW-5",
+              "0.2",
+              "0.8",
+              "2"
+            ]
+          ],
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "stability.istd_stock_rows",
+      "target": {
+        "part": "word/document.xml",
+        "body": 248,
+        "headerRows": 2,
+        "rowPolicy": "DYNAMIC_BY_RECORDS",
+        "columns": [
+          "Working solution name",
+          "Source solution",
+          "Volume of | [solvent-4] | (mL)*",
+          "Final Conc. of working solution ([농도단위])"
+        ]
+      },
+      "kind": "REPEAT_ROW",
+      "condition": "REVIEW_APPLICABILITY",
+      "evidence": []
+    },
+    {
+      "field": "stability.standard_working_rows",
+      "target": {
+        "part": "word/document.xml",
+        "body": 257,
+        "headerRows": 2,
+        "rowPolicy": "DYNAMIC_BY_RECORDS",
+        "columns": [
+          "Working solution name",
+          "Source solution",
+          "Volume of | [solvent-2] | (mL)*",
+          "Final Conc. of working solution ([농도단위])"
+        ]
+      },
+      "kind": "REPEAT_ROW",
+      "condition": "REVIEW_ROW_SHAPE",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/239",
+          "value": [
+            [
+              "Working solution name",
+              "Source solution",
+              "Volume of | 50% acetonitrile | (mL)*",
+              "Final Conc. of working solution (ng/mL)"
+            ],
+            [
+              "",
+              "Solution name",
+              "Added volume (mL)*",
+              "",
+              ""
+            ],
+            [
+              "T-IW-6",
+              "T-Stock-1",
+              "0.1",
+              "0.9",
+              "100000"
+            ],
+            [
+              "T-IW-7",
+              "T-IW-6",
+              "0.1",
+              "0.9",
+              "10000"
+            ],
+            [
+              "T-STD8",
+              "T-IW-7",
+              "0.1",
+              "0.9",
+              "1000"
+            ],
+            [
+              "T-IW-8",
+              "T-STD8",
+              "0.1",
+              "0.9",
+              "100"
+            ],
+            [
+              "T-IW-9",
+              "T-IW-8",
+              "0.1",
+              "0.9",
+              "10"
+            ],
+            [
+              "T-STD1",
+              "T-IW-9",
+              "0.2",
+              "0.8",
+              "2"
+            ]
+          ],
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "stability.istd_working_rows",
+      "target": {
+        "part": "word/document.xml",
+        "body": 263,
+        "headerRows": 2,
+        "rowPolicy": "DYNAMIC_BY_RECORDS",
+        "columns": [
+          "Working solution name",
+          "Source solution",
+          "Volume of | [solvent-4] | (mL)*",
+          "Final Conc. of working solution ([농도단위])"
+        ]
+      },
+      "kind": "REPEAT_ROW",
+      "condition": "REVIEW_APPLICABILITY",
+      "evidence": []
+    },
+    {
+      "field": "lc.column",
+      "target": {
+        "part": "word/document.xml",
+        "body": 281,
+        "row": 1,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/250/row/1/cell/2",
+          "value": "Unison UK-C8 (2.0 mm, i.d. x 75 mm,ℓ; particle size, 3 μm)",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "lc.oven_temperature",
+      "target": {
+        "part": "word/document.xml",
+        "body": 281,
+        "row": 2,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/250/row/2/cell/2",
+          "value": "40℃",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "lcms",
+          "locator": "page/3/Oven",
+          "value": "40 °C",
+          "note": "",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "lc.mobile_phase",
+      "target": {
+        "part": "word/document.xml",
+        "body": 281,
+        "row": 3,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/250/row/3/cell/2",
+          "value": "Deionized water : formic acid = 100 : 0.1 (v/v) | Acetonitrile : formic acid = 100 : 0.1 (v/v)  | ",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "lc.autosampler_temperature",
+      "target": {
+        "part": "word/document.xml",
+        "body": 281,
+        "row": 4,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/250/row/4/cell/2",
+          "value": "15℃",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "lcms",
+          "locator": "page/3/Autosampler",
+          "value": "15 °C",
+          "note": "",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "lc.flow_rate",
+      "target": {
+        "part": "word/document.xml",
+        "body": 281,
+        "row": 5,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/250/row/5/cell/2",
+          "value": "0.4 mL/min",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "lcms",
+          "locator": "page/2/Flow",
+          "value": "0.4000 mL/min",
+          "note": "",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "lc.injection_volume",
+      "target": {
+        "part": "word/document.xml",
+        "body": 281,
+        "row": 6,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/250/row/6/cell/2",
+          "value": "5 μL",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "lcms",
+          "locator": "page/2/Injection Volume",
+          "value": "5.00 μL",
+          "note": "",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "lc.run_time",
+      "target": {
+        "part": "word/document.xml",
+        "body": 281,
+        "row": 7,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/250/row/7/cell/2",
+          "value": "3.0 minutes",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "lcms",
+          "locator": "page/1/Acquisition Duration",
+          "value": "3 min",
+          "note": "",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "lc.wash_solvent",
+      "target": {
+        "part": "word/document.xml",
+        "body": 281,
+        "row": 8,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/250/row/8/cell/2",
+          "value": "Deionized water : acetonitrile : formic acid = 50 : 50 : 0.1 (v/v/v)",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "ms.ionization",
+      "target": {
+        "part": "word/document.xml",
+        "body": 283,
+        "row": 1,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "instrument.branch=SCIEX_ESI",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/252/row/1/cell/2",
+          "value": "ESI (Positive ion mode)",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "ms.scan_mode",
+      "target": {
+        "part": "word/document.xml",
+        "body": 283,
+        "row": 2,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "instrument.branch=SCIEX_ESI",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/252/row/2/cell/2",
+          "value": "MRM (Multiple Reaction Monitoring)",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "ms.monitoring_ions",
+      "target": {
+        "part": "word/document.xml",
+        "body": 283,
+        "row": 3,
+        "cell": 2
+      },
+      "kind": "REPEAT_ROW",
+      "condition": "instrument.branch=SCIEX_ESI",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/252/row/3/cell/2",
+          "value": "",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "lcms",
+          "locator": "page/1/MRM",
+          "value": {
+            "analyte": [
+              409.2,
+              228.1
+            ],
+            "istd": [
+              413.2,
+              228.1
+            ],
+            "dwell_ms": 350,
+            "DP": 110,
+            "EP": 10,
+            "CE": 32,
+            "CXP": 20,
+            "CUR": 30,
+            "CAD": 9
+          },
+          "note": "MRM 및 기기 파라미터의 명칭·단위를 유지",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "ms.source_temperature",
+      "target": {
+        "part": "word/document.xml",
+        "body": 283,
+        "row": 4,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "instrument.branch=SCIEX_ESI",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/254/row/1/cell/2",
+          "value": "500℃",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "ms.ion_voltage",
+      "target": {
+        "part": "word/document.xml",
+        "body": 283,
+        "row": 5,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "instrument.branch=SCIEX_ESI",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/254/row/2/cell/2",
+          "value": "4000 V",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "ms.gas1",
+      "target": {
+        "part": "word/document.xml",
+        "body": 283,
+        "row": 6,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "instrument.branch=SCIEX_ESI",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/254/row/3/cell/2",
+          "value": "40 psi",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "ms.gas2",
+      "target": {
+        "part": "word/document.xml",
+        "body": 283,
+        "row": 7,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "instrument.branch=SCIEX_ESI",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/254/row/4/cell/2",
+          "value": "40 psi",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "ms.ionization",
+      "target": {
+        "part": "word/document.xml",
+        "body": 286,
+        "row": 1,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "instrument.branch=SCIEX_APCI",
+      "evidence": []
+    },
+    {
+      "field": "ms.scan_mode",
+      "target": {
+        "part": "word/document.xml",
+        "body": 286,
+        "row": 2,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "instrument.branch=SCIEX_APCI",
+      "evidence": []
+    },
+    {
+      "field": "ms.monitoring_ions",
+      "target": {
+        "part": "word/document.xml",
+        "body": 286,
+        "row": 3,
+        "cell": 2
+      },
+      "kind": "REPEAT_ROW",
+      "condition": "instrument.branch=SCIEX_APCI",
+      "evidence": []
+    },
+    {
+      "field": "ms.source_temperature",
+      "target": {
+        "part": "word/document.xml",
+        "body": 286,
+        "row": 4,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "instrument.branch=SCIEX_APCI",
+      "evidence": []
+    },
+    {
+      "field": "ms.nebulizer_current",
+      "target": {
+        "part": "word/document.xml",
+        "body": 286,
+        "row": 5,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "instrument.branch=SCIEX_APCI",
+      "evidence": []
+    },
+    {
+      "field": "ms.gas1",
+      "target": {
+        "part": "word/document.xml",
+        "body": 286,
+        "row": 6,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "instrument.branch=SCIEX_APCI",
+      "evidence": []
+    },
+    {
+      "field": "ms.gas2",
+      "target": {
+        "part": "word/document.xml",
+        "body": 286,
+        "row": 7,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "instrument.branch=SCIEX_APCI",
+      "evidence": []
+    },
+    {
+      "field": "ms.ionization",
+      "target": {
+        "part": "word/document.xml",
+        "body": 289,
+        "row": 1,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "instrument.branch=WATERS_ESI",
+      "evidence": []
+    },
+    {
+      "field": "ms.scan_mode",
+      "target": {
+        "part": "word/document.xml",
+        "body": 289,
+        "row": 2,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "instrument.branch=WATERS_ESI",
+      "evidence": []
+    },
+    {
+      "field": "ms.monitoring_ions",
+      "target": {
+        "part": "word/document.xml",
+        "body": 289,
+        "row": 3,
+        "cell": 2
+      },
+      "kind": "REPEAT_ROW",
+      "condition": "instrument.branch=WATERS_ESI",
+      "evidence": []
+    },
+    {
+      "field": "ms.source_temperature",
+      "target": {
+        "part": "word/document.xml",
+        "body": 289,
+        "row": 4,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "instrument.branch=WATERS_ESI",
+      "evidence": []
+    },
+    {
+      "field": "ms.desolvation_temperature",
+      "target": {
+        "part": "word/document.xml",
+        "body": 289,
+        "row": 5,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "instrument.branch=WATERS_ESI",
+      "evidence": []
+    },
+    {
+      "field": "ms.capillary_voltage",
+      "target": {
+        "part": "word/document.xml",
+        "body": 289,
+        "row": 6,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "instrument.branch=WATERS_ESI",
+      "evidence": []
+    },
+    {
+      "field": "ms.cone_gas",
+      "target": {
+        "part": "word/document.xml",
+        "body": 289,
+        "row": 7,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "instrument.branch=WATERS_ESI",
+      "evidence": []
+    },
+    {
+      "field": "ms.desolvation_gas",
+      "target": {
+        "part": "word/document.xml",
+        "body": 289,
+        "row": 8,
+        "cell": 2
+      },
+      "kind": "SCALAR",
+      "condition": "instrument.branch=WATERS_ESI",
+      "evidence": []
+    },
+    {
+      "field": "processing.software",
+      "target": {
+        "part": "word/document.xml",
+        "body": 292
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/258",
+          "value": "모든 분석결과는 <Analyst 1.7.2 (-)>를 사용하여 처리한다.",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "quant",
+          "locator": "page/1/regression",
+          "value": {
+            "software_source": "LCMS_01: Analyst 1.7.2",
+            "fit": "linear",
+            "weighting": "1/x^2",
+            "parameter": "area",
+            "expected_rt_min": 1.28
+          },
+          "note": "정량 방법 파라미터. PDF Operator를 분석책임자·서명자로 사용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "processing.regression",
+      "target": {
+        "part": "word/document.xml",
+        "body": 293
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/259",
+          "value": "Tamsulosin의 농도와 반응 (peak area ratio)의 상관관계는 1/x2의 가중치를 적용한 linear regression으로 분석하며, 품질관리시료를 포함한 모든 시료의 tamsulosin 농도는 <Analyst 1.7.2 (-)>에서 검량선식에 반응 (peak area ratio)을 대입하여 계산한다. 이를 엑셀 <Microsoft Office Excel 2013>에서 도표화한다.",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        },
+        {
+          "source": "quant",
+          "locator": "page/1/regression",
+          "value": {
+            "software_source": "LCMS_01: Analyst 1.7.2",
+            "fit": "linear",
+            "weighting": "1/x^2",
+            "parameter": "area",
+            "expected_rt_min": 1.28
+          },
+          "note": "정량 방법 파라미터. PDF Operator를 분석책임자·서명자로 사용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "method.concentration_unit",
+      "target": {
+        "part": "word/document.xml",
+        "body": 294
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/260",
+          "value": "농도 측정 단위 : ng/mL   ",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "processing.concentration_decimals",
+      "target": {
+        "part": "word/document.xml",
+        "body": 296
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/262",
+          "value": "측정 농도 값 : 소수점 3자리  ",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "records.retention_duration",
+      "target": {
+        "part": "word/document.xml",
+        "body": 304,
+        "token": "3년"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/270",
+          "value": "본 시험과 관련된 자료는 !!!검체분석기관이름!!!의 자료보관실 (!!!검체분석기관주소!!!)에 보관한다. 자료보관 기간은 분석법밸리데이션 보고서 발행일로부터 3년으로 한다.",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "DEIDENTIFIED"
+        }
+      ]
+    },
+    {
+      "field": "method.species",
+      "target": {
+        "part": "word/document.xml",
+        "body": 91,
+        "token": "[종]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "method.matrix",
+      "target": {
+        "part": "word/document.xml",
+        "body": 91,
+        "token": "[생체 매질]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "method.matrix",
+      "target": {
+        "part": "word/document.xml",
+        "body": 92,
+        "token": "[생체 매질]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "method.species",
+      "target": {
+        "part": "word/document.xml",
+        "body": 95,
+        "token": "[종]"
+      },
+      "kind": "SCALAR",
+      "condition": "validation.mode=PARTIAL",
+      "evidence": []
+    },
+    {
+      "field": "method.matrix",
+      "target": {
+        "part": "word/document.xml",
+        "body": 95,
+        "token": "[생체 매질]"
+      },
+      "kind": "SCALAR",
+      "condition": "validation.mode=PARTIAL",
+      "evidence": []
+    },
+    {
+      "field": "method.matrix",
+      "target": {
+        "part": "word/document.xml",
+        "body": 96,
+        "token": "[생체 매질]"
+      },
+      "kind": "SCALAR",
+      "condition": "validation.mode=PARTIAL",
+      "evidence": []
+    },
+    {
+      "field": "method.analyte_display_name",
+      "target": {
+        "part": "word/document.xml",
+        "body": 152,
+        "token": "analyte"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "solutions.standard_stock_solvent",
+      "target": {
+        "part": "word/document.xml",
+        "body": 155,
+        "token": "[solvent-1]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "method.analyte_display_name",
+      "target": {
+        "part": "word/document.xml",
+        "body": 155,
+        "token": "analyte"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "solutions.standard_working_solvent",
+      "target": {
+        "part": "word/document.xml",
+        "body": 164,
+        "token": "[solvent-2]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "method.analyte_display_name",
+      "target": {
+        "part": "word/document.xml",
+        "body": 164,
+        "token": "analyte"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "solutions.standard_working_solvent",
+      "target": {
+        "part": "word/document.xml",
+        "body": 176,
+        "token": "[solvent-2]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "method.analyte_display_name",
+      "target": {
+        "part": "word/document.xml",
+        "body": 176,
+        "token": "analyte"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "method.internal_standard",
+      "target": {
+        "part": "word/document.xml",
+        "body": 183,
+        "token": "[ISTD]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "method.internal_standard",
+      "target": {
+        "part": "word/document.xml",
+        "body": 184,
+        "token": "[ISTD]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "method.internal_standard",
+      "target": {
+        "part": "word/document.xml",
+        "body": 186,
+        "token": "[ISTD]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "solutions.istd_stock_solvent",
+      "target": {
+        "part": "word/document.xml",
+        "body": 186,
+        "token": "[solvent-3]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "method.internal_standard",
+      "target": {
+        "part": "word/document.xml",
+        "body": 195,
+        "token": "[ISTD]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "solutions.istd_working_solvent",
+      "target": {
+        "part": "word/document.xml",
+        "body": 195,
+        "token": "[solvent-4]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "method.matrix",
+      "target": {
+        "part": "word/document.xml",
+        "body": 204,
+        "token": "[생체 매질]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "method.matrix",
+      "target": {
+        "part": "word/document.xml",
+        "body": 204,
+        "token": "[matrix]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "method.matrix",
+      "target": {
+        "part": "word/document.xml",
+        "body": 217,
+        "token": "[생체 매질]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "method.matrix",
+      "target": {
+        "part": "word/document.xml",
+        "body": 217,
+        "token": "[matrix]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "lc.injection_volume",
+      "target": {
+        "part": "word/document.xml",
+        "body": 236,
+        "token": "[주입량]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "solutions.standard_working_solvent",
+      "target": {
+        "part": "word/document.xml",
+        "body": 241,
+        "token": "[solvent-2]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "method.analyte_display_name",
+      "target": {
+        "part": "word/document.xml",
+        "body": 241,
+        "token": "analyte"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "method.internal_standard",
+      "target": {
+        "part": "word/document.xml",
+        "body": 247,
+        "token": "[ISTD]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "solutions.istd_working_solvent",
+      "target": {
+        "part": "word/document.xml",
+        "body": 247,
+        "token": "[solvent-4]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "solutions.standard_working_solvent",
+      "target": {
+        "part": "word/document.xml",
+        "body": 254,
+        "token": "[solvent-2]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "method.analyte_display_name",
+      "target": {
+        "part": "word/document.xml",
+        "body": 254,
+        "token": "analyte"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "method.internal_standard",
+      "target": {
+        "part": "word/document.xml",
+        "body": 262,
+        "token": "[ISTD]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "solutions.istd_working_solvent",
+      "target": {
+        "part": "word/document.xml",
+        "body": 262,
+        "token": "[solvent-4]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "lc.injection_volume",
+      "target": {
+        "part": "word/document.xml",
+        "body": 277,
+        "token": "[주입량]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "method.matrix",
+      "target": {
+        "part": "word/document.xml",
+        "body": 336,
+        "token": "[생체 매질]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "method.matrix",
+      "target": {
+        "part": "word/document.xml",
+        "body": 361,
+        "token": "[생체 매질]"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "reagent_preparation.mobile_a",
+      "target": {
+        "part": "word/document.xml",
+        "body": 132
+      },
+      "kind": "SCALAR",
+      "condition": "REVIEW_RECIPE_GROUP_REPLACEMENT",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/117",
+          "value": "Deionized water : formic acid = 100 : 0.1 (v/v) (이동상 A) ",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "reagent_preparation.mobile_b",
+      "target": {
+        "part": "word/document.xml",
+        "body": 136
+      },
+      "kind": "SCALAR",
+      "condition": "REVIEW_RECIPE_GROUP_REPLACEMENT",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/121",
+          "value": "Acetonitrile : formic acid = 100 : 0.1 (v/v) (이동상 B)",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "reagent_preparation.dilution",
+      "target": {
+        "part": "word/document.xml",
+        "body": 140
+      },
+      "kind": "SCALAR",
+      "condition": "REVIEW_RECIPE_GROUP_REPLACEMENT",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/125",
+          "value": "Deionized water : acetic acid = 100 : 0.1 (v/v) (전처리 희석용매) ",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "reagent_preparation.stock_solvent",
+      "target": {
+        "part": "word/document.xml",
+        "body": 144
+      },
+      "kind": "SCALAR",
+      "condition": "REVIEW_RECIPE_GROUP_REPLACEMENT",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/138",
+          "value": "50% acetonitrile (표준원액 및 표준용액 희석용매)",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "preparation.sample_volume",
+      "target": {
+        "part": "word/document.xml",
+        "body": 228
+      },
+      "kind": "SCALAR",
+      "condition": "REVIEW_PREPARATION_SEQUENCE",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/217",
+          "value": "각각의 표준시료 100 μL를 polypropylene tube에 분주한다.",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "preparation.istd_volume",
+      "target": {
+        "part": "word/document.xml",
+        "body": 229
+      },
+      "kind": "SCALAR",
+      "condition": "REVIEW_PREPARATION_SEQUENCE",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/218",
+          "value": "내부표준물질 표준용액 10 μL를 첨가한다.",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "preparation.precipitant",
+      "target": {
+        "part": "word/document.xml",
+        "body": 230
+      },
+      "kind": "SCALAR",
+      "condition": "REVIEW_PREPARATION_SEQUENCE",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/219",
+          "value": "Acetonitrile 300 μL를 첨가한다.",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "preparation.mix_centrifuge",
+      "target": {
+        "part": "word/document.xml",
+        "body": 231
+      },
+      "kind": "SCALAR",
+      "condition": "REVIEW_PREPARATION_SEQUENCE",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/220",
+          "value": "Vortex mixer를 이용하여 1분간 잘 섞은 후, 13000 rpm에서 5분간 원심분리한다.",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "preparation.dilution_volume",
+      "target": {
+        "part": "word/document.xml",
+        "body": 232
+      },
+      "kind": "SCALAR",
+      "condition": "REVIEW_PREPARATION_SEQUENCE",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/221",
+          "value": "깨끗한 polypropylene tube에 deionized water : acetic acid = 100 : 0.1 (v/v) 100 μL를 넣는다.",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "preparation.supernatant_volume",
+      "target": {
+        "part": "word/document.xml",
+        "body": 233
+      },
+      "kind": "SCALAR",
+      "condition": "REVIEW_PREPARATION_SEQUENCE",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/222",
+          "value": "(4)항의 상층액 100 μL를 (5)항의 polypropylene tube에 첨가한다.",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "preparation.final_mix",
+      "target": {
+        "part": "word/document.xml",
+        "body": 234
+      },
+      "kind": "SCALAR",
+      "condition": "REVIEW_PREPARATION_SEQUENCE",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/223",
+          "value": "Vortex mixer를 이용하여 10초간 잘 섞은 후, 13000 rpm에서 10초간 원심분리한다.",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "stability.preparation",
+      "target": {
+        "part": "word/document.xml",
+        "body": 270
+      },
+      "kind": "SCALAR",
+      "condition": "REVIEW_PREPARATION_SEQUENCE",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/243",
+          "value": "Deionized water : acetonitrile : acetic acid = 60 : 40 : 0.1 (v/v/v) 500 μL와 표준용액 (T-STD1, 2 ng/mL) 10 μL를 polypropylene tube에 넣는다.",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "stability.centrifuge",
+      "target": {
+        "part": "word/document.xml",
+        "body": 276
+      },
+      "kind": "SCALAR",
+      "condition": "REVIEW_PREPARATION_SEQUENCE",
+      "evidence": [
+        {
+          "source": "example",
+          "locator": "word/document.xml#body/245",
+          "value": "Vortex mixer를 이용하여 10초간 잘 섞은 후, 13000 rpm에서 10초간 원심분리한다.",
+          "note": "작성 완료 사례의 값이며 다른 과제 기본값으로 적용하지 않음",
+          "state": "REFERENCE_ONLY"
+        }
+      ]
+    },
+    {
+      "field": "document.protocol_no",
+      "target": {
+        "part": "word/header2.xml",
+        "node": 0,
+        "token": "DDS**-***_***_FV_P"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "document.version_no",
+      "target": {
+        "part": "word/header2.xml",
+        "node": 0,
+        "token": "01"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "method.analyte_display_name",
+      "target": {
+        "part": "word/header2.xml",
+        "node": 1,
+        "token": "Analyte"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "template.form_no",
+      "target": {
+        "part": "word/footer2.xml",
+        "node": 1,
+        "token": "BPF/ANA/D/023_05"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "facility.name_en",
+      "target": {
+        "part": "word/footer2.xml",
+        "node": 1,
+        "token": "INVITES BIOCORE CO., LTD"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    },
+    {
+      "field": "template.effective_date",
+      "target": {
+        "part": "word/footer2.xml",
+        "node": 2,
+        "token": "2026/04/30"
+      },
+      "kind": "SCALAR",
+      "condition": "ALWAYS",
+      "evidence": []
+    }
+  ],
+  "issues": [
+    {
+      "code": "STUDY_MISMATCH",
+      "field": "study.study_no",
+      "description": "완료본·장비 PDF는 DDS26-482_TAM_FV, Excel은 DDS25-558. 서로 다른 과제의 값은 자동 병합하지 않음.",
+      "status": "OPEN"
+    },
+    {
+      "code": "ANTICOAGULANT_MISMATCH",
+      "field": "method.anticoagulant",
+      "description": "완료본 EDTA-K2, Excel Sodium Heparin. 과제별 선택 확인 필요.",
+      "status": "OPEN"
+    },
+    {
+      "code": "INSTRUMENT_MISMATCH",
+      "field": "instruments.rows",
+      "description": "완료본 TQ5500+(2), Excel TQ6500(2). LCMS PDF는 LC 구성과 acquisition 조건 근거로만 사용.",
+      "status": "OPEN"
+    },
+    {
+      "code": "ISTD_PREPARATION_MISMATCH",
+      "field": "solutions.istd_stock",
+      "description": "완료본 1.08 mg/0.987 mL, Excel 1.05 mg/0.9599135... mL. 캐시 계산값을 실행·승인한 것으로 보지 않음.",
+      "status": "OPEN"
+    },
+    {
+      "code": "SOLVENT_MISMATCH",
+      "field": "lc.wash_solvent",
+      "description": "완료본 세척액 50:50:0.1 formic acid, Excel 50% ACN. 안정성 평가 희석용매도 60:40:0.1과 90:10:0.1로 다름.",
+      "status": "OPEN"
+    },
+    {
+      "code": "COA_SPECIFICATION_UNIT",
+      "field": "reagents.rows",
+      "description": "acetic acid COA는 1 mol/L 적정액, 규격 0.995–1.005 mol/L. 원본 예시의 ≥99.0%와 구분. 배치 측정값 1.001 mol/L를 규격으로 대체하지 않음.",
+      "status": "OPEN"
+    },
+    {
+      "code": "STANDARD_ID_NOT_LOT",
+      "field": "standard.management_no",
+      "description": "DDS/ST/1T605는 관리번호, R161A0는 Lot 번호. 관리번호 전용 출력 칸이 없어 제조번호에 자동 삽입하지 않음.",
+      "status": "OPEN"
+    },
+    {
+      "code": "ORIGINAL_CASE_STRUCTURE",
+      "field": "document.validation_scope",
+      "description": "원본 양식에 첨부자료 12절이 있으나 완료 사례는 11절까지. 원본의 첨부자료 구조를 유지하고 실제 첨부 여부를 검토.",
+      "status": "OPEN"
+    },
+    {
+      "code": "REDACTED_IDENTITY",
+      "field": "person.analysis_lead",
+      "description": "완료본·Excel의 !!!성명/기관!!! 등은 익명화 표시. 실제 기관·담당자·서명 값으로 저장하지 않음.",
+      "status": "OPEN"
+    },
+    {
+      "code": "SIGNATURE_IMAGES_NOT_REUSED",
+      "field": null,
+      "description": "자필 서명·확인 성명 이미지는 서명 자산으로 가져오지 않음. 서명 및 승인일 출력은 향후 적법한 승인 이벤트에 연결.",
+      "status": "OPEN"
+    },
+    {
+      "code": "PROPOSED_PHYSICAL_ANCHORS",
+      "field": null,
+      "description": "기존 원본의 문단/표/셀 위치 후보를 저장함. 원본을 수정하거나 검증된 SDT/책갈피를 만들지 않으며 Word 최종 출력 승인을 의미하지 않음.",
+      "status": "OPEN"
+    },
+    {
+      "code": "ROW_SHAPE_AND_FORMULAS",
+      "field": null,
+      "description": "표준용액 중간희석 단계 및 행 수가 원본과 완료본에서 다름. 반복 행·조건부 문단·공식/반올림은 별도 구현·업무 검증 필요.",
+      "status": "OPEN"
+    }
+  ],
+  "policies": {
+    "sourceValuesAppliedToStudies": false,
+    "sourceValuesAreExamples": true,
+    "formulaExecution": false,
+    "originalMutation": false,
+    "approval": "PROPOSED",
+    "unmappedBlocks": "FIXED_TEMPLATE_OR_MANUAL_REVIEW",
+    "signatureImport": false
+  }
+}

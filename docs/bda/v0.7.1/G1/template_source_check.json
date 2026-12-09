@@ -1,0 +1,80 @@
+{
+  "recorded_utc" : "2026-12-08T04:06:05.064087400Z",
+  "sourceHash" : "a8e50b4596a1a42543e555a9b97c232e19d0ece273c060e7df0734b663a27473",
+  "detectorVersion" : "BDA_V071_INVENTORY_1",
+  "sourceSummary" : {
+    "formalOccurrences" : 95,
+    "uniqueTokens" : 59,
+    "existingSdtOccurrences" : 48,
+    "missingSdtOccurrences" : 47,
+    "splitRunOccurrences" : 70,
+    "invalidGrammar" : 0,
+    "unsafeOccurrences" : 0,
+    "sdtTotal" : 48,
+    "duplicateSdtTags" : 0,
+    "duplicateSdtIds" : 0,
+    "aliasMismatches" : 0,
+    "repeatCells" : 8,
+    "compoundOccurrences" : 0,
+    "nonmarkerCandidates" : 362,
+    "comments" : 0,
+    "findingTypeCounts" : {
+      "ASTERISK" : 197,
+      "BRACKET" : 64,
+      "DATE_EXAMPLE" : 2,
+      "DATE_LITERAL" : 1,
+      "ORGANIZATION_LITERAL" : 1,
+      "OR_CHOICE" : 26,
+      "SLASH_CONTEXT" : 71
+    },
+    "findingScopeCounts" : {
+      "FOLLOWUP_TOC_ONLY" : 315,
+      "P1" : 47
+    },
+    "formalPartCounts" : {
+      "word/document.xml" : 91,
+      "word/footer1.xml" : 1,
+      "word/header1.xml" : 3
+    },
+    "phaseScopeLocated" : true,
+    "stories" : [ {
+      "part" : "word/document.xml",
+      "formalCount" : 91,
+      "findingCount" : 356,
+      "paragraphCount" : 1110,
+      "rendererSupported" : true
+    }, {
+      "part" : "word/endnotes.xml",
+      "formalCount" : 0,
+      "findingCount" : 0,
+      "paragraphCount" : 3,
+      "rendererSupported" : false
+    }, {
+      "part" : "word/footer1.xml",
+      "formalCount" : 1,
+      "findingCount" : 6,
+      "paragraphCount" : 3,
+      "rendererSupported" : true
+    }, {
+      "part" : "word/footnotes.xml",
+      "formalCount" : 0,
+      "findingCount" : 0,
+      "paragraphCount" : 3,
+      "rendererSupported" : false
+    }, {
+      "part" : "word/header1.xml",
+      "formalCount" : 3,
+      "findingCount" : 0,
+      "paragraphCount" : 2,
+      "rendererSupported" : true
+    } ],
+    "mappingState" : "REVIEW_REQUIRED",
+    "officialReleaseAllowed" : false,
+    "wordRenderExecuted" : false,
+    "visualReviewRequired" : true,
+    "notVerifiedByXmlScan" : [ "INHERITED_GRAY_STYLE_APPEARANCE", "BITMAP_TEXT", "PAGINATION" ],
+    "offsetUnit" : "UTF16_TEXT_NODE_OFFSETS"
+  },
+  "registered" : false,
+  "business_approval" : "NOT_PERFORMED"
+}

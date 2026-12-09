@@ -1,0 +1,2050 @@
+{
+  "expiredConsumedTokens" : [ {
+    "eligible_rows" : 0
+  } ],
+  "foreignKeys" : [ {
+    "table_name" : "ba_ai_generation_tests",
+    "column_name" : "job_id",
+    "referenced_table_name" : "ba_ai_sync_jobs",
+    "referenced_column_name" : "job_id",
+    "constraint_name" : "ba_ai_generation_tests_ibfk_1"
+  }, {
+    "table_name" : "ba_ai_generation_tests",
+    "column_name" : "service_id",
+    "referenced_table_name" : "ba_ai_models",
+    "referenced_column_name" : "service_id",
+    "constraint_name" : "ba_ai_generation_tests_ibfk_2"
+  }, {
+    "table_name" : "ba_ai_generation_tests",
+    "column_name" : "model_id",
+    "referenced_table_name" : "ba_ai_models",
+    "referenced_column_name" : "model_id",
+    "constraint_name" : "ba_ai_generation_tests_ibfk_2"
+  }, {
+    "table_name" : "ba_ai_models",
+    "column_name" : "service_id",
+    "referenced_table_name" : "ba_ai_services",
+    "referenced_column_name" : "service_id",
+    "constraint_name" : "ba_ai_models_ibfk_1"
+  }, {
+    "table_name" : "ba_ai_model_policies",
+    "column_name" : "service_id",
+    "referenced_table_name" : "ba_ai_models",
+    "referenced_column_name" : "service_id",
+    "constraint_name" : "ba_ai_model_policies_ibfk_1"
+  }, {
+    "table_name" : "ba_ai_model_policies",
+    "column_name" : "model_id",
+    "referenced_table_name" : "ba_ai_models",
+    "referenced_column_name" : "model_id",
+    "constraint_name" : "ba_ai_model_policies_ibfk_1"
+  }, {
+    "table_name" : "ba_ai_service_job_locks",
+    "column_name" : "service_id",
+    "referenced_table_name" : "ba_ai_services",
+    "referenced_column_name" : "service_id",
+    "constraint_name" : "ba_ai_service_job_locks_ibfk_1"
+  }, {
+    "table_name" : "ba_ai_sync_jobs",
+    "column_name" : "service_id",
+    "referenced_table_name" : "ba_ai_services",
+    "referenced_column_name" : "service_id",
+    "constraint_name" : "ba_ai_sync_jobs_ibfk_1"
+  }, {
+    "table_name" : "ba_ai_sync_jobs",
+    "column_name" : "service_id",
+    "referenced_table_name" : "ba_ai_models",
+    "referenced_column_name" : "service_id",
+    "constraint_name" : "ba_ai_sync_jobs_ibfk_2"
+  }, {
+    "table_name" : "ba_ai_sync_jobs",
+    "column_name" : "model_id",
+    "referenced_table_name" : "ba_ai_models",
+    "referenced_column_name" : "model_id",
+    "constraint_name" : "ba_ai_sync_jobs_ibfk_2"
+  }, {
+    "table_name" : "bda_analysis_assignment_set",
+    "column_name" : "study_id",
+    "referenced_table_name" : "bda_study",
+    "referenced_column_name" : "study_id",
+    "constraint_name" : "bda_analysis_assignment_set_ibfk_1"
+  }, {
+    "table_name" : "bda_analysis_assignment_set",
+    "column_name" : "previous_set_id",
+    "referenced_table_name" : "bda_analysis_assignment_set",
+    "referenced_column_name" : "assignment_set_id",
+    "constraint_name" : "bda_analysis_assignment_set_ibfk_2"
+  }, {
+    "table_name" : "bda_analysis_assignment_set",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_analysis_assignment_set_ibfk_3"
+  }, {
+    "table_name" : "bda_analysis_code_assignment",
+    "column_name" : "assignment_set_id",
+    "referenced_table_name" : "bda_analysis_assignment_set",
+    "referenced_column_name" : "assignment_set_id",
+    "constraint_name" : "bda_analysis_code_assignment_ibfk_1"
+  }, {
+    "table_name" : "bda_analysis_code_assignment",
+    "column_name" : "group_id",
+    "referenced_table_name" : "bda_analysis_code_group",
+    "referenced_column_name" : "group_id",
+    "constraint_name" : "bda_analysis_code_assignment_ibfk_2"
+  }, {
+    "table_name" : "bda_analysis_code_assignment",
+    "column_name" : "field_key",
+    "referenced_table_name" : "bda_field_definition",
+    "referenced_column_name" : "field_key",
+    "constraint_name" : "bda_analysis_code_assignment_ibfk_3"
+  }, {
+    "table_name" : "bda_analysis_code_assignment",
+    "column_name" : "selection_state",
+    "referenced_table_name" : "bda_field_value_state",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_analysis_code_assignment_ibfk_4"
+  }, {
+    "table_name" : "bda_analysis_code_assignment",
+    "column_name" : "item_id",
+    "referenced_table_name" : "bda_analysis_code_item",
+    "referenced_column_name" : "item_id",
+    "constraint_name" : "bda_analysis_code_assignment_ibfk_5"
+  }, {
+    "table_name" : "bda_analysis_code_assignment",
+    "column_name" : "item_id",
+    "referenced_table_name" : "bda_analysis_code_item_revision",
+    "referenced_column_name" : "item_id",
+    "constraint_name" : "bda_analysis_code_assignment_ibfk_6"
+  }, {
+    "table_name" : "bda_analysis_code_assignment",
+    "column_name" : "item_revision_id",
+    "referenced_table_name" : "bda_analysis_code_item_revision",
+    "referenced_column_name" : "item_revision_id",
+    "constraint_name" : "bda_analysis_code_assignment_ibfk_6"
+  }, {
+    "table_name" : "bda_analysis_code_assignment",
+    "column_name" : "group_id",
+    "referenced_table_name" : "bda_analysis_code_item",
+    "referenced_column_name" : "group_id",
+    "constraint_name" : "bda_analysis_code_assignment_ibfk_7"
+  }, {
+    "table_name" : "bda_analysis_code_assignment",
+    "column_name" : "item_id",
+    "referenced_table_name" : "bda_analysis_code_item",
+    "referenced_column_name" : "item_id",
+    "constraint_name" : "bda_analysis_code_assignment_ibfk_7"
+  }, {
+    "table_name" : "bda_analysis_code_group",
+    "column_name" : "field_key",
+    "referenced_table_name" : "bda_field_definition",
+    "referenced_column_name" : "field_key",
+    "constraint_name" : "bda_analysis_code_group_ibfk_1"
+  }, {
+    "table_name" : "bda_analysis_code_group",
+    "column_name" : "status",
+    "referenced_table_name" : "bda_analysis_revision_status",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_analysis_code_group_ibfk_2"
+  }, {
+    "table_name" : "bda_analysis_code_group",
+    "column_name" : "approved_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_analysis_code_group_ibfk_3"
+  }, {
+    "table_name" : "bda_analysis_code_group",
+    "column_name" : "submitted_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_analysis_code_group_ibfk_4"
+  }, {
+    "table_name" : "bda_analysis_code_group",
+    "column_name" : "deleted_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_analysis_code_group_ibfk_5"
+  }, {
+    "table_name" : "bda_analysis_code_item",
+    "column_name" : "group_id",
+    "referenced_table_name" : "bda_analysis_code_group",
+    "referenced_column_name" : "group_id",
+    "constraint_name" : "bda_analysis_code_item_ibfk_1"
+  }, {
+    "table_name" : "bda_analysis_code_item",
+    "column_name" : "status",
+    "referenced_table_name" : "bda_analysis_revision_status",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_analysis_code_item_ibfk_2"
+  }, {
+    "table_name" : "bda_analysis_code_item",
+    "column_name" : "updated_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_analysis_code_item_ibfk_3"
+  }, {
+    "table_name" : "bda_analysis_code_item",
+    "column_name" : "deleted_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_analysis_code_item_ibfk_4"
+  }, {
+    "table_name" : "bda_analysis_code_item",
+    "column_name" : "item_id",
+    "referenced_table_name" : "bda_analysis_code_item_revision",
+    "referenced_column_name" : "item_id",
+    "constraint_name" : "fk_analysis_approved_owner"
+  }, {
+    "table_name" : "bda_analysis_code_item",
+    "column_name" : "approved_revision_id",
+    "referenced_table_name" : "bda_analysis_code_item_revision",
+    "referenced_column_name" : "item_revision_id",
+    "constraint_name" : "fk_analysis_approved_owner"
+  }, {
+    "table_name" : "bda_analysis_code_item",
+    "column_name" : "item_id",
+    "referenced_table_name" : "bda_analysis_code_item_revision",
+    "referenced_column_name" : "item_id",
+    "constraint_name" : "fk_bda_analysis_current_revision"
+  }, {
+    "table_name" : "bda_analysis_code_item",
+    "column_name" : "current_revision_id",
+    "referenced_table_name" : "bda_analysis_code_item_revision",
+    "referenced_column_name" : "item_revision_id",
+    "constraint_name" : "fk_bda_analysis_current_revision"
+  }, {
+    "table_name" : "bda_analysis_code_item_revision",
+    "column_name" : "item_id",
+    "referenced_table_name" : "bda_analysis_code_item",
+    "referenced_column_name" : "item_id",
+    "constraint_name" : "bda_analysis_code_item_revision_ibfk_1"
+  }, {
+    "table_name" : "bda_analysis_code_item_revision",
+    "column_name" : "status",
+    "referenced_table_name" : "bda_analysis_revision_status",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_analysis_code_item_revision_ibfk_2"
+  }, {
+    "table_name" : "bda_analysis_code_item_revision",
+    "column_name" : "approved_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_analysis_code_item_revision_ibfk_3"
+  }, {
+    "table_name" : "bda_analysis_code_rule_ref",
+    "column_name" : "template_id",
+    "referenced_table_name" : "bda_document_template",
+    "referenced_column_name" : "template_id",
+    "constraint_name" : "bda_analysis_code_rule_ref_ibfk_1"
+  }, {
+    "table_name" : "bda_analysis_code_rule_ref",
+    "column_name" : "group_id",
+    "referenced_table_name" : "bda_analysis_code_group",
+    "referenced_column_name" : "group_id",
+    "constraint_name" : "bda_analysis_code_rule_ref_ibfk_2"
+  }, {
+    "table_name" : "bda_analysis_code_rule_ref",
+    "column_name" : "group_id",
+    "referenced_table_name" : "bda_analysis_code_item",
+    "referenced_column_name" : "group_id",
+    "constraint_name" : "bda_analysis_code_rule_ref_ibfk_3"
+  }, {
+    "table_name" : "bda_analysis_code_rule_ref",
+    "column_name" : "item_id",
+    "referenced_table_name" : "bda_analysis_code_item",
+    "referenced_column_name" : "item_id",
+    "constraint_name" : "bda_analysis_code_rule_ref_ibfk_3"
+  }, {
+    "table_name" : "bda_analysis_code_trial",
+    "column_name" : "study_id",
+    "referenced_table_name" : "bda_study",
+    "referenced_column_name" : "study_id",
+    "constraint_name" : "bda_analysis_code_trial_ibfk_1"
+  }, {
+    "table_name" : "bda_analysis_code_trial",
+    "column_name" : "previous_trial_id",
+    "referenced_table_name" : "bda_analysis_code_trial",
+    "referenced_column_name" : "trial_id",
+    "constraint_name" : "bda_analysis_code_trial_ibfk_2"
+  }, {
+    "table_name" : "bda_analysis_code_trial",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_analysis_code_trial_ibfk_3"
+  }, {
+    "table_name" : "bda_analysis_code_trial_selection",
+    "column_name" : "trial_id",
+    "referenced_table_name" : "bda_analysis_code_trial",
+    "referenced_column_name" : "trial_id",
+    "constraint_name" : "bda_analysis_code_trial_selection_ibfk_1"
+  }, {
+    "table_name" : "bda_analysis_code_trial_selection",
+    "column_name" : "group_id",
+    "referenced_table_name" : "bda_analysis_code_group",
+    "referenced_column_name" : "group_id",
+    "constraint_name" : "bda_analysis_code_trial_selection_ibfk_2"
+  }, {
+    "table_name" : "bda_analysis_code_trial_selection",
+    "column_name" : "selection_state",
+    "referenced_table_name" : "bda_field_value_state",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_analysis_code_trial_selection_ibfk_3"
+  }, {
+    "table_name" : "bda_analysis_code_trial_selection",
+    "column_name" : "item_revision_id",
+    "referenced_table_name" : "bda_analysis_code_item_revision",
+    "referenced_column_name" : "item_revision_id",
+    "constraint_name" : "bda_analysis_code_trial_selection_ibfk_4"
+  }, {
+    "table_name" : "bda_analysis_review_event",
+    "column_name" : "group_id",
+    "referenced_table_name" : "bda_analysis_code_group",
+    "referenced_column_name" : "group_id",
+    "constraint_name" : "bda_analysis_review_event_ibfk_1"
+  }, {
+    "table_name" : "bda_analysis_review_event",
+    "column_name" : "item_revision_id",
+    "referenced_table_name" : "bda_analysis_code_item_revision",
+    "referenced_column_name" : "item_revision_id",
+    "constraint_name" : "bda_analysis_review_event_ibfk_2"
+  }, {
+    "table_name" : "bda_analysis_review_event",
+    "column_name" : "actor_id",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_analysis_review_event_ibfk_3"
+  }, {
+    "table_name" : "bda_analysis_review_event",
+    "column_name" : "change_id",
+    "referenced_table_name" : "bda_audit_change",
+    "referenced_column_name" : "change_id",
+    "constraint_name" : "bda_analysis_review_event_ibfk_4"
+  }, {
+    "table_name" : "bda_analysis_revision_review",
+    "column_name" : "item_revision_id",
+    "referenced_table_name" : "bda_analysis_code_item_revision",
+    "referenced_column_name" : "item_revision_id",
+    "constraint_name" : "bda_analysis_revision_review_ibfk_1"
+  }, {
+    "table_name" : "bda_analysis_revision_review",
+    "column_name" : "status",
+    "referenced_table_name" : "bda_analysis_revision_status",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_analysis_revision_review_ibfk_2"
+  }, {
+    "table_name" : "bda_analysis_revision_review",
+    "column_name" : "submitted_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_analysis_revision_review_ibfk_3"
+  }, {
+    "table_name" : "bda_analysis_revision_review",
+    "column_name" : "approved_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_analysis_revision_review_ibfk_4"
+  }, {
+    "table_name" : "bda_analysis_seed_batch",
+    "column_name" : "template_id",
+    "referenced_table_name" : "bda_document_template",
+    "referenced_column_name" : "template_id",
+    "constraint_name" : "bda_analysis_seed_batch_ibfk_1"
+  }, {
+    "table_name" : "bda_analysis_seed_batch",
+    "column_name" : "manifest_object_id",
+    "referenced_table_name" : "bda_storage_object",
+    "referenced_column_name" : "object_id",
+    "constraint_name" : "bda_analysis_seed_batch_ibfk_2"
+  }, {
+    "table_name" : "bda_analysis_seed_batch",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_analysis_seed_batch_ibfk_3"
+  }, {
+    "table_name" : "bda_analysis_unit_migration",
+    "column_name" : "item_id",
+    "referenced_table_name" : "bda_analysis_code_item",
+    "referenced_column_name" : "item_id",
+    "constraint_name" : "bda_analysis_unit_migration_ibfk_1"
+  }, {
+    "table_name" : "bda_analysis_unit_migration",
+    "column_name" : "item_revision_id",
+    "referenced_table_name" : "bda_analysis_code_item_revision",
+    "referenced_column_name" : "item_revision_id",
+    "constraint_name" : "bda_analysis_unit_migration_ibfk_2"
+  }, {
+    "table_name" : "bda_analysis_word_copy",
+    "column_name" : "study_id",
+    "referenced_table_name" : "bda_study",
+    "referenced_column_name" : "study_id",
+    "constraint_name" : "bda_analysis_word_copy_ibfk_1"
+  }, {
+    "table_name" : "bda_analysis_word_copy",
+    "column_name" : "template_id",
+    "referenced_table_name" : "bda_document_template",
+    "referenced_column_name" : "template_id",
+    "constraint_name" : "bda_analysis_word_copy_ibfk_2"
+  }, {
+    "table_name" : "bda_analysis_word_copy",
+    "column_name" : "trial_id",
+    "referenced_table_name" : "bda_analysis_code_trial",
+    "referenced_column_name" : "trial_id",
+    "constraint_name" : "bda_analysis_word_copy_ibfk_3"
+  }, {
+    "table_name" : "bda_analysis_word_copy",
+    "column_name" : "object_id",
+    "referenced_table_name" : "bda_storage_object",
+    "referenced_column_name" : "object_id",
+    "constraint_name" : "bda_analysis_word_copy_ibfk_4"
+  }, {
+    "table_name" : "bda_analysis_word_copy",
+    "column_name" : "change_id",
+    "referenced_table_name" : "bda_audit_change",
+    "referenced_column_name" : "change_id",
+    "constraint_name" : "bda_analysis_word_copy_ibfk_5"
+  }, {
+    "table_name" : "bda_analysis_word_copy",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_analysis_word_copy_ibfk_6"
+  }, {
+    "table_name" : "bda_audit_change",
+    "column_name" : "event_id",
+    "referenced_table_name" : "ba_audit_events",
+    "referenced_column_name" : "event_id",
+    "constraint_name" : "bda_audit_change_ibfk_1"
+  }, {
+    "table_name" : "bda_audit_change",
+    "column_name" : "document_id",
+    "referenced_table_name" : "bda_study_document",
+    "referenced_column_name" : "document_id",
+    "constraint_name" : "bda_audit_change_ibfk_2"
+  }, {
+    "table_name" : "bda_audit_change",
+    "column_name" : "template_id",
+    "referenced_table_name" : "bda_document_template",
+    "referenced_column_name" : "template_id",
+    "constraint_name" : "bda_audit_change_ibfk_3"
+  }, {
+    "table_name" : "bda_audit_change",
+    "column_name" : "study_id",
+    "referenced_table_name" : "bda_study",
+    "referenced_column_name" : "study_id",
+    "constraint_name" : "bda_audit_change_ibfk_4"
+  }, {
+    "table_name" : "bda_audit_change",
+    "column_name" : "field_key",
+    "referenced_table_name" : "bda_field_definition",
+    "referenced_column_name" : "field_key",
+    "constraint_name" : "bda_audit_change_ibfk_5"
+  }, {
+    "table_name" : "bda_audit_document_impact",
+    "column_name" : "change_id",
+    "referenced_table_name" : "bda_audit_change",
+    "referenced_column_name" : "change_id",
+    "constraint_name" : "bda_audit_document_impact_ibfk_1"
+  }, {
+    "table_name" : "bda_audit_document_impact",
+    "column_name" : "document_id",
+    "referenced_table_name" : "bda_study_document",
+    "referenced_column_name" : "document_id",
+    "constraint_name" : "bda_audit_document_impact_ibfk_2"
+  }, {
+    "table_name" : "bda_audit_document_impact",
+    "column_name" : "section_id",
+    "referenced_table_name" : "bda_template_section",
+    "referenced_column_name" : "section_id",
+    "constraint_name" : "bda_audit_document_impact_ibfk_3"
+  }, {
+    "table_name" : "bda_audit_impact",
+    "column_name" : "change_id",
+    "referenced_table_name" : "bda_audit_change",
+    "referenced_column_name" : "change_id",
+    "constraint_name" : "bda_audit_impact_ibfk_1"
+  }, {
+    "table_name" : "bda_audit_impact",
+    "column_name" : "field_key",
+    "referenced_table_name" : "bda_field_definition",
+    "referenced_column_name" : "field_key",
+    "constraint_name" : "bda_audit_impact_ibfk_2"
+  }, {
+    "table_name" : "bda_audit_impact",
+    "column_name" : "section_id",
+    "referenced_table_name" : "bda_template_section",
+    "referenced_column_name" : "section_id",
+    "constraint_name" : "bda_audit_impact_ibfk_3"
+  }, {
+    "table_name" : "bda_audit_impact",
+    "column_name" : "block_id",
+    "referenced_table_name" : "bda_template_block",
+    "referenced_column_name" : "block_id",
+    "constraint_name" : "bda_audit_impact_ibfk_4"
+  }, {
+    "table_name" : "bda_document_concentration",
+    "column_name" : "document_id",
+    "referenced_table_name" : "bda_study_document",
+    "referenced_column_name" : "document_id",
+    "constraint_name" : "bda_document_concentration_ibfk_1"
+  }, {
+    "table_name" : "bda_document_concentration",
+    "column_name" : "unit_code",
+    "referenced_table_name" : "bda_unit",
+    "referenced_column_name" : "unit_code",
+    "constraint_name" : "bda_document_concentration_ibfk_2"
+  }, {
+    "table_name" : "bda_document_resource",
+    "column_name" : "document_id",
+    "referenced_table_name" : "bda_study_document",
+    "referenced_column_name" : "document_id",
+    "constraint_name" : "bda_document_resource_ibfk_1"
+  }, {
+    "table_name" : "bda_document_resource",
+    "column_name" : "resource_id",
+    "referenced_table_name" : "bda_resource_revision",
+    "referenced_column_name" : "resource_id",
+    "constraint_name" : "bda_document_resource_ibfk_2"
+  }, {
+    "table_name" : "bda_document_resource",
+    "column_name" : "resource_revision_id",
+    "referenced_table_name" : "bda_resource_revision",
+    "referenced_column_name" : "resource_revision_id",
+    "constraint_name" : "bda_document_resource_ibfk_2"
+  }, {
+    "table_name" : "bda_document_resource",
+    "column_name" : "resource_id",
+    "referenced_table_name" : "bda_resource_lot",
+    "referenced_column_name" : "resource_id",
+    "constraint_name" : "bda_document_resource_ibfk_3"
+  }, {
+    "table_name" : "bda_document_resource",
+    "column_name" : "lot_id",
+    "referenced_table_name" : "bda_resource_lot",
+    "referenced_column_name" : "lot_id",
+    "constraint_name" : "bda_document_resource_ibfk_3"
+  }, {
+    "table_name" : "bda_document_resource",
+    "column_name" : "lot_id",
+    "referenced_table_name" : "bda_resource_lot_revision",
+    "referenced_column_name" : "lot_id",
+    "constraint_name" : "bda_document_resource_ibfk_4"
+  }, {
+    "table_name" : "bda_document_resource",
+    "column_name" : "lot_revision_id",
+    "referenced_table_name" : "bda_resource_lot_revision",
+    "referenced_column_name" : "lot_revision_id",
+    "constraint_name" : "bda_document_resource_ibfk_4"
+  }, {
+    "table_name" : "bda_document_resource_history",
+    "column_name" : "document_id",
+    "referenced_table_name" : "bda_study_document",
+    "referenced_column_name" : "document_id",
+    "constraint_name" : "bda_document_resource_history_ibfk_1"
+  }, {
+    "table_name" : "bda_document_resource_history",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_document_resource_history_ibfk_2"
+  }, {
+    "table_name" : "bda_document_resource_history",
+    "column_name" : "resource_id",
+    "referenced_table_name" : "bda_resource_revision",
+    "referenced_column_name" : "resource_id",
+    "constraint_name" : "bda_document_resource_history_ibfk_3"
+  }, {
+    "table_name" : "bda_document_resource_history",
+    "column_name" : "resource_revision_id",
+    "referenced_table_name" : "bda_resource_revision",
+    "referenced_column_name" : "resource_revision_id",
+    "constraint_name" : "bda_document_resource_history_ibfk_3"
+  }, {
+    "table_name" : "bda_document_resource_history",
+    "column_name" : "lot_id",
+    "referenced_table_name" : "bda_resource_lot_revision",
+    "referenced_column_name" : "lot_id",
+    "constraint_name" : "bda_document_resource_history_ibfk_4"
+  }, {
+    "table_name" : "bda_document_resource_history",
+    "column_name" : "lot_revision_id",
+    "referenced_table_name" : "bda_resource_lot_revision",
+    "referenced_column_name" : "lot_revision_id",
+    "constraint_name" : "bda_document_resource_history_ibfk_4"
+  }, {
+    "table_name" : "bda_document_resource_state",
+    "column_name" : "document_id",
+    "referenced_table_name" : "bda_study_document",
+    "referenced_column_name" : "document_id",
+    "constraint_name" : "bda_document_resource_state_ibfk_1"
+  }, {
+    "table_name" : "bda_document_resource_state",
+    "column_name" : "value_state",
+    "referenced_table_name" : "bda_field_value_state",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_document_resource_state_ibfk_2"
+  }, {
+    "table_name" : "bda_document_snapshot",
+    "column_name" : "document_id",
+    "referenced_table_name" : "bda_study_document",
+    "referenced_column_name" : "document_id",
+    "constraint_name" : "bda_document_snapshot_ibfk_1"
+  }, {
+    "table_name" : "bda_document_snapshot",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_document_snapshot_ibfk_2"
+  }, {
+    "table_name" : "bda_document_template",
+    "column_name" : "document_type",
+    "referenced_table_name" : "bda_document_type",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_document_template_ibfk_1"
+  }, {
+    "table_name" : "bda_document_template",
+    "column_name" : "status",
+    "referenced_table_name" : "bda_template_status",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_document_template_ibfk_2"
+  }, {
+    "table_name" : "bda_document_template",
+    "column_name" : "storage_object_id",
+    "referenced_table_name" : "bda_storage_object",
+    "referenced_column_name" : "object_id",
+    "constraint_name" : "bda_document_template_ibfk_3"
+  }, {
+    "table_name" : "bda_document_template",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_document_template_ibfk_4"
+  }, {
+    "table_name" : "bda_document_template",
+    "column_name" : "approved_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_document_template_ibfk_5"
+  }, {
+    "table_name" : "bda_field_dependency",
+    "column_name" : "template_id",
+    "referenced_table_name" : "bda_document_template",
+    "referenced_column_name" : "template_id",
+    "constraint_name" : "bda_field_dependency_ibfk_1"
+  }, {
+    "table_name" : "bda_field_dependency",
+    "column_name" : "source_field_key",
+    "referenced_table_name" : "bda_field_definition",
+    "referenced_column_name" : "field_key",
+    "constraint_name" : "bda_field_dependency_ibfk_2"
+  }, {
+    "table_name" : "bda_field_dependency",
+    "column_name" : "derived_field_key",
+    "referenced_table_name" : "bda_field_definition",
+    "referenced_column_name" : "field_key",
+    "constraint_name" : "bda_field_dependency_ibfk_3"
+  }, {
+    "table_name" : "bda_mapping_batch",
+    "column_name" : "template_id",
+    "referenced_table_name" : "bda_document_template",
+    "referenced_column_name" : "template_id",
+    "constraint_name" : "bda_mapping_batch_ibfk_1"
+  }, {
+    "table_name" : "bda_mapping_batch",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_mapping_batch_ibfk_2"
+  }, {
+    "table_name" : "bda_mapping_evidence",
+    "column_name" : "batch_id",
+    "referenced_table_name" : "bda_mapping_batch",
+    "referenced_column_name" : "batch_id",
+    "constraint_name" : "bda_mapping_evidence_ibfk_1"
+  }, {
+    "table_name" : "bda_mapping_evidence",
+    "column_name" : "binding_id",
+    "referenced_table_name" : "bda_template_binding",
+    "referenced_column_name" : "binding_id",
+    "constraint_name" : "bda_mapping_evidence_ibfk_2"
+  }, {
+    "table_name" : "bda_mapping_evidence",
+    "column_name" : "source_id",
+    "referenced_table_name" : "bda_mapping_source",
+    "referenced_column_name" : "source_id",
+    "constraint_name" : "bda_mapping_evidence_ibfk_3"
+  }, {
+    "table_name" : "bda_mapping_snapshot",
+    "column_name" : "template_id",
+    "referenced_table_name" : "bda_document_template",
+    "referenced_column_name" : "template_id",
+    "constraint_name" : "bda_mapping_snapshot_ibfk_1"
+  }, {
+    "table_name" : "bda_mapping_snapshot",
+    "column_name" : "storage_object_id",
+    "referenced_table_name" : "bda_storage_object",
+    "referenced_column_name" : "object_id",
+    "constraint_name" : "bda_mapping_snapshot_ibfk_2"
+  }, {
+    "table_name" : "bda_mapping_snapshot",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_mapping_snapshot_ibfk_3"
+  }, {
+    "table_name" : "bda_mapping_source",
+    "column_name" : "template_id",
+    "referenced_table_name" : "bda_document_template",
+    "referenced_column_name" : "template_id",
+    "constraint_name" : "bda_mapping_source_ibfk_1"
+  }, {
+    "table_name" : "bda_mapping_source",
+    "column_name" : "storage_object_id",
+    "referenced_table_name" : "bda_storage_object",
+    "referenced_column_name" : "object_id",
+    "constraint_name" : "bda_mapping_source_ibfk_2"
+  }, {
+    "table_name" : "bda_mapping_source",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_mapping_source_ibfk_3"
+  }, {
+    "table_name" : "bda_mvr_draft",
+    "column_name" : "report_kind",
+    "referenced_table_name" : "bda_mvr_report_kind",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_mvr_draft_ibfk_1"
+  }, {
+    "table_name" : "bda_mvr_draft",
+    "column_name" : "template_id",
+    "referenced_table_name" : "bda_document_template",
+    "referenced_column_name" : "template_id",
+    "constraint_name" : "bda_mvr_draft_ibfk_2"
+  }, {
+    "table_name" : "bda_mvr_draft",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_mvr_draft_ibfk_3"
+  }, {
+    "table_name" : "bda_mvr_draft",
+    "column_name" : "edited_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_mvr_draft_ibfk_4"
+  }, {
+    "table_name" : "bda_mvr_draft",
+    "column_name" : "study_id",
+    "referenced_table_name" : "bda_study",
+    "referenced_column_name" : "study_id",
+    "constraint_name" : "bda_mvr_draft_ibfk_5"
+  }, {
+    "table_name" : "bda_mvr_draft",
+    "column_name" : "analysis_kind",
+    "referenced_table_name" : "bda_study",
+    "referenced_column_name" : "analysis_kind",
+    "constraint_name" : "bda_mvr_draft_ibfk_5"
+  }, {
+    "table_name" : "bda_mvr_draft_checkpoint",
+    "column_name" : "draft_id",
+    "referenced_table_name" : "bda_mvr_draft",
+    "referenced_column_name" : "draft_id",
+    "constraint_name" : "bda_mvr_draft_checkpoint_ibfk_1"
+  }, {
+    "table_name" : "bda_mvr_draft_checkpoint",
+    "column_name" : "change_id",
+    "referenced_table_name" : "bda_audit_change",
+    "referenced_column_name" : "change_id",
+    "constraint_name" : "bda_mvr_draft_checkpoint_ibfk_2"
+  }, {
+    "table_name" : "bda_mvr_draft_checkpoint",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_mvr_draft_checkpoint_ibfk_3"
+  }, {
+    "table_name" : "bda_plan_import_batch",
+    "column_name" : "preview_id",
+    "referenced_table_name" : "bda_plan_import_preview",
+    "referenced_column_name" : "preview_id",
+    "constraint_name" : "bda_plan_import_batch_ibfk_1"
+  }, {
+    "table_name" : "bda_plan_import_batch",
+    "column_name" : "draft_id",
+    "referenced_table_name" : "bda_mvr_draft",
+    "referenced_column_name" : "draft_id",
+    "constraint_name" : "bda_plan_import_batch_ibfk_2"
+  }, {
+    "table_name" : "bda_plan_import_batch",
+    "column_name" : "source_id",
+    "referenced_table_name" : "bda_plan_source",
+    "referenced_column_name" : "source_id",
+    "constraint_name" : "bda_plan_import_batch_ibfk_3"
+  }, {
+    "table_name" : "bda_plan_import_batch",
+    "column_name" : "mapping_id",
+    "referenced_table_name" : "bda_report_map_revision",
+    "referenced_column_name" : "mapping_id",
+    "constraint_name" : "bda_plan_import_batch_ibfk_4"
+  }, {
+    "table_name" : "bda_plan_import_batch",
+    "column_name" : "imported_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_plan_import_batch_ibfk_5"
+  }, {
+    "table_name" : "bda_plan_import_batch",
+    "column_name" : "change_id",
+    "referenced_table_name" : "bda_audit_change",
+    "referenced_column_name" : "change_id",
+    "constraint_name" : "bda_plan_import_batch_ibfk_6"
+  }, {
+    "table_name" : "bda_plan_import_preview",
+    "column_name" : "draft_id",
+    "referenced_table_name" : "bda_mvr_draft",
+    "referenced_column_name" : "draft_id",
+    "constraint_name" : "bda_plan_import_preview_ibfk_1"
+  }, {
+    "table_name" : "bda_plan_import_preview",
+    "column_name" : "source_id",
+    "referenced_table_name" : "bda_plan_source",
+    "referenced_column_name" : "source_id",
+    "constraint_name" : "bda_plan_import_preview_ibfk_2"
+  }, {
+    "table_name" : "bda_plan_import_preview",
+    "column_name" : "mapping_id",
+    "referenced_table_name" : "bda_report_map_revision",
+    "referenced_column_name" : "mapping_id",
+    "constraint_name" : "bda_plan_import_preview_ibfk_3"
+  }, {
+    "table_name" : "bda_plan_import_preview",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_plan_import_preview_ibfk_4"
+  }, {
+    "table_name" : "bda_plan_import_preview",
+    "column_name" : "change_id",
+    "referenced_table_name" : "bda_audit_change",
+    "referenced_column_name" : "change_id",
+    "constraint_name" : "bda_plan_import_preview_ibfk_5"
+  }, {
+    "table_name" : "bda_plan_source",
+    "column_name" : "study_id",
+    "referenced_table_name" : "bda_study",
+    "referenced_column_name" : "study_id",
+    "constraint_name" : "bda_plan_source_ibfk_1"
+  }, {
+    "table_name" : "bda_plan_source",
+    "column_name" : "document_id",
+    "referenced_table_name" : "bda_study_document",
+    "referenced_column_name" : "document_id",
+    "constraint_name" : "bda_plan_source_ibfk_2"
+  }, {
+    "table_name" : "bda_plan_source",
+    "column_name" : "snapshot_id",
+    "referenced_table_name" : "bda_document_snapshot",
+    "referenced_column_name" : "snapshot_id",
+    "constraint_name" : "bda_plan_source_ibfk_3"
+  }, {
+    "table_name" : "bda_plan_source",
+    "column_name" : "confirmed_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_plan_source_ibfk_4"
+  }, {
+    "table_name" : "bda_plan_source",
+    "column_name" : "change_id",
+    "referenced_table_name" : "bda_audit_change",
+    "referenced_column_name" : "change_id",
+    "constraint_name" : "bda_plan_source_ibfk_5"
+  }, {
+    "table_name" : "bda_plan_source_event",
+    "column_name" : "source_id",
+    "referenced_table_name" : "bda_plan_source",
+    "referenced_column_name" : "source_id",
+    "constraint_name" : "bda_plan_source_event_ibfk_1"
+  }, {
+    "table_name" : "bda_plan_source_event",
+    "column_name" : "change_id",
+    "referenced_table_name" : "bda_audit_change",
+    "referenced_column_name" : "change_id",
+    "constraint_name" : "bda_plan_source_event_ibfk_2"
+  }, {
+    "table_name" : "bda_plan_source_event",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_plan_source_event_ibfk_3"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "status",
+    "referenced_table_name" : "bda_study_status",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_project_ibfk_1"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "deleted_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_project_ibfk_10"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_project_ibfk_2"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "project_type",
+    "referenced_table_name" : "bda_project_type",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_project_ibfk_3"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "species_code_revision_id",
+    "referenced_table_name" : "bda_analysis_code_item_revision",
+    "referenced_column_name" : "item_revision_id",
+    "constraint_name" : "bda_project_ibfk_4"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "matrix_code_revision_id",
+    "referenced_table_name" : "bda_analysis_code_item_revision",
+    "referenced_column_name" : "item_revision_id",
+    "constraint_name" : "bda_project_ibfk_5"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "test_facility_org_id",
+    "referenced_table_name" : "bda_organization",
+    "referenced_column_name" : "organization_id",
+    "constraint_name" : "bda_project_ibfk_6"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "sponsor_org_id",
+    "referenced_table_name" : "bda_organization",
+    "referenced_column_name" : "organization_id",
+    "constraint_name" : "bda_project_ibfk_7"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "reference_drug_manufacturer_org_id",
+    "referenced_table_name" : "bda_organization",
+    "referenced_column_name" : "organization_id",
+    "constraint_name" : "bda_project_ibfk_8"
+  }, {
+    "table_name" : "bda_project",
+    "column_name" : "updated_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_project_ibfk_9"
+  }, {
+    "table_name" : "bda_project_code_use",
+    "column_name" : "project_id",
+    "referenced_table_name" : "bda_project",
+    "referenced_column_name" : "project_id",
+    "constraint_name" : "bda_project_code_use_ibfk_1"
+  }, {
+    "table_name" : "bda_project_code_use",
+    "column_name" : "item_revision_id",
+    "referenced_table_name" : "bda_analysis_code_item_revision",
+    "referenced_column_name" : "item_revision_id",
+    "constraint_name" : "bda_project_code_use_ibfk_2"
+  }, {
+    "table_name" : "bda_project_code_use",
+    "column_name" : "item_id",
+    "referenced_table_name" : "bda_analysis_code_item",
+    "referenced_column_name" : "item_id",
+    "constraint_name" : "bda_project_code_use_ibfk_3"
+  }, {
+    "table_name" : "bda_project_code_use",
+    "column_name" : "group_id",
+    "referenced_table_name" : "bda_analysis_code_group",
+    "referenced_column_name" : "group_id",
+    "constraint_name" : "bda_project_code_use_ibfk_4"
+  }, {
+    "table_name" : "bda_project_organization_use",
+    "column_name" : "project_id",
+    "referenced_table_name" : "bda_project",
+    "referenced_column_name" : "project_id",
+    "constraint_name" : "bda_project_organization_use_ibfk_1"
+  }, {
+    "table_name" : "bda_project_organization_use",
+    "column_name" : "organization_id",
+    "referenced_table_name" : "bda_organization",
+    "referenced_column_name" : "organization_id",
+    "constraint_name" : "bda_project_organization_use_ibfk_2"
+  }, {
+    "table_name" : "bda_project_revision",
+    "column_name" : "project_id",
+    "referenced_table_name" : "bda_project",
+    "referenced_column_name" : "project_id",
+    "constraint_name" : "bda_project_revision_ibfk_1"
+  }, {
+    "table_name" : "bda_project_revision",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_project_revision_ibfk_2"
+  }, {
+    "table_name" : "bda_project_revision",
+    "column_name" : "change_id",
+    "referenced_table_name" : "bda_audit_change",
+    "referenced_column_name" : "change_id",
+    "constraint_name" : "bda_project_revision_ibfk_3"
+  }, {
+    "table_name" : "bda_report_dataset_verification",
+    "column_name" : "dataset_id",
+    "referenced_table_name" : "bda_report_result_dataset",
+    "referenced_column_name" : "dataset_id",
+    "constraint_name" : "bda_report_dataset_verification_ibfk_1"
+  }, {
+    "table_name" : "bda_report_dataset_verification",
+    "column_name" : "verified_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_report_dataset_verification_ibfk_2"
+  }, {
+    "table_name" : "bda_report_dataset_verification",
+    "column_name" : "change_id",
+    "referenced_table_name" : "bda_audit_change",
+    "referenced_column_name" : "change_id",
+    "constraint_name" : "bda_report_dataset_verification_ibfk_3"
+  }, {
+    "table_name" : "bda_report_field",
+    "column_name" : "value_type",
+    "referenced_table_name" : "bda_report_value_type",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_report_field_ibfk_1"
+  }, {
+    "table_name" : "bda_report_field",
+    "column_name" : "source_mode",
+    "referenced_table_name" : "bda_report_source_mode",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_report_field_ibfk_2"
+  }, {
+    "table_name" : "bda_report_map_revision",
+    "column_name" : "layer",
+    "referenced_table_name" : "bda_report_mapping_layer",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_report_map_revision_ibfk_1"
+  }, {
+    "table_name" : "bda_report_map_revision",
+    "column_name" : "source_template_id",
+    "referenced_table_name" : "bda_document_template",
+    "referenced_column_name" : "template_id",
+    "constraint_name" : "bda_report_map_revision_ibfk_2"
+  }, {
+    "table_name" : "bda_report_map_revision",
+    "column_name" : "target_template_id",
+    "referenced_table_name" : "bda_document_template",
+    "referenced_column_name" : "template_id",
+    "constraint_name" : "bda_report_map_revision_ibfk_3"
+  }, {
+    "table_name" : "bda_report_map_revision",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_report_map_revision_ibfk_4"
+  }, {
+    "table_name" : "bda_report_map_revision",
+    "column_name" : "change_id",
+    "referenced_table_name" : "bda_audit_change",
+    "referenced_column_name" : "change_id",
+    "constraint_name" : "bda_report_map_revision_ibfk_5"
+  }, {
+    "table_name" : "bda_report_result_apply",
+    "column_name" : "dataset_id",
+    "referenced_table_name" : "bda_report_result_dataset",
+    "referenced_column_name" : "dataset_id",
+    "constraint_name" : "bda_report_result_apply_ibfk_1"
+  }, {
+    "table_name" : "bda_report_result_apply",
+    "column_name" : "draft_id",
+    "referenced_table_name" : "bda_mvr_draft",
+    "referenced_column_name" : "draft_id",
+    "constraint_name" : "bda_report_result_apply_ibfk_2"
+  }, {
+    "table_name" : "bda_report_result_apply",
+    "column_name" : "target_field",
+    "referenced_table_name" : "bda_report_field",
+    "referenced_column_name" : "field_key",
+    "constraint_name" : "bda_report_result_apply_ibfk_3"
+  }, {
+    "table_name" : "bda_report_result_apply",
+    "column_name" : "mapping_id",
+    "referenced_table_name" : "bda_report_map_revision",
+    "referenced_column_name" : "mapping_id",
+    "constraint_name" : "bda_report_result_apply_ibfk_4"
+  }, {
+    "table_name" : "bda_report_result_apply",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_report_result_apply_ibfk_5"
+  }, {
+    "table_name" : "bda_report_result_apply",
+    "column_name" : "change_id",
+    "referenced_table_name" : "bda_audit_change",
+    "referenced_column_name" : "change_id",
+    "constraint_name" : "bda_report_result_apply_ibfk_6"
+  }, {
+    "table_name" : "bda_report_result_dataset",
+    "column_name" : "source_id",
+    "referenced_table_name" : "bda_report_result_source",
+    "referenced_column_name" : "source_id",
+    "constraint_name" : "bda_report_result_dataset_ibfk_1"
+  }, {
+    "table_name" : "bda_report_result_dataset",
+    "column_name" : "draft_id",
+    "referenced_table_name" : "bda_mvr_draft",
+    "referenced_column_name" : "draft_id",
+    "constraint_name" : "bda_report_result_dataset_ibfk_2"
+  }, {
+    "table_name" : "bda_report_result_dataset",
+    "column_name" : "content_object_id",
+    "referenced_table_name" : "bda_storage_object",
+    "referenced_column_name" : "object_id",
+    "constraint_name" : "bda_report_result_dataset_ibfk_3"
+  }, {
+    "table_name" : "bda_report_result_dataset",
+    "column_name" : "validation_state",
+    "referenced_table_name" : "bda_report_validation_state",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_report_result_dataset_ibfk_4"
+  }, {
+    "table_name" : "bda_report_result_dataset",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_report_result_dataset_ibfk_5"
+  }, {
+    "table_name" : "bda_report_result_dataset",
+    "column_name" : "change_id",
+    "referenced_table_name" : "bda_audit_change",
+    "referenced_column_name" : "change_id",
+    "constraint_name" : "bda_report_result_dataset_ibfk_6"
+  }, {
+    "table_name" : "bda_report_result_observation",
+    "column_name" : "dataset_id",
+    "referenced_table_name" : "bda_report_result_dataset",
+    "referenced_column_name" : "dataset_id",
+    "constraint_name" : "bda_report_result_observation_ibfk_1"
+  }, {
+    "table_name" : "bda_report_result_observation",
+    "column_name" : "qualifier",
+    "referenced_table_name" : "bda_report_result_qualifier",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_report_result_observation_ibfk_2"
+  }, {
+    "table_name" : "bda_report_result_observation",
+    "column_name" : "unit_code",
+    "referenced_table_name" : "bda_unit",
+    "referenced_column_name" : "unit_code",
+    "constraint_name" : "bda_report_result_observation_ibfk_3"
+  }, {
+    "table_name" : "bda_report_result_observation",
+    "column_name" : "unit_revision_id",
+    "referenced_table_name" : "bda_analysis_code_item_revision",
+    "referenced_column_name" : "item_revision_id",
+    "constraint_name" : "bda_report_result_observation_ibfk_4"
+  }, {
+    "table_name" : "bda_report_result_source",
+    "column_name" : "study_id",
+    "referenced_table_name" : "bda_study",
+    "referenced_column_name" : "study_id",
+    "constraint_name" : "bda_report_result_source_ibfk_1"
+  }, {
+    "table_name" : "bda_report_result_source",
+    "column_name" : "draft_id",
+    "referenced_table_name" : "bda_mvr_draft",
+    "referenced_column_name" : "draft_id",
+    "constraint_name" : "bda_report_result_source_ibfk_2"
+  }, {
+    "table_name" : "bda_report_result_source",
+    "column_name" : "storage_object_id",
+    "referenced_table_name" : "bda_storage_object",
+    "referenced_column_name" : "object_id",
+    "constraint_name" : "bda_report_result_source_ibfk_3"
+  }, {
+    "table_name" : "bda_report_result_source",
+    "column_name" : "inventory_object_id",
+    "referenced_table_name" : "bda_storage_object",
+    "referenced_column_name" : "object_id",
+    "constraint_name" : "bda_report_result_source_ibfk_4"
+  }, {
+    "table_name" : "bda_report_result_source",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_report_result_source_ibfk_5"
+  }, {
+    "table_name" : "bda_report_result_source",
+    "column_name" : "change_id",
+    "referenced_table_name" : "bda_audit_change",
+    "referenced_column_name" : "change_id",
+    "constraint_name" : "bda_report_result_source_ibfk_6"
+  }, {
+    "table_name" : "bda_report_result_source_event",
+    "column_name" : "source_id",
+    "referenced_table_name" : "bda_report_result_source",
+    "referenced_column_name" : "source_id",
+    "constraint_name" : "bda_report_result_source_event_ibfk_1"
+  }, {
+    "table_name" : "bda_report_result_source_event",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_report_result_source_event_ibfk_2"
+  }, {
+    "table_name" : "bda_report_result_source_event",
+    "column_name" : "change_id",
+    "referenced_table_name" : "bda_audit_change",
+    "referenced_column_name" : "change_id",
+    "constraint_name" : "bda_report_result_source_event_ibfk_3"
+  }, {
+    "table_name" : "bda_report_word_check",
+    "column_name" : "template_id",
+    "referenced_table_name" : "bda_document_template",
+    "referenced_column_name" : "template_id",
+    "constraint_name" : "bda_report_word_check_ibfk_1"
+  }, {
+    "table_name" : "bda_report_word_check",
+    "column_name" : "mapping_id",
+    "referenced_table_name" : "bda_report_map_revision",
+    "referenced_column_name" : "mapping_id",
+    "constraint_name" : "bda_report_word_check_ibfk_2"
+  }, {
+    "table_name" : "bda_report_word_check",
+    "column_name" : "validation_state",
+    "referenced_table_name" : "bda_report_validation_state",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_report_word_check_ibfk_3"
+  }, {
+    "table_name" : "bda_report_word_check",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_report_word_check_ibfk_4"
+  }, {
+    "table_name" : "bda_report_word_check",
+    "column_name" : "change_id",
+    "referenced_table_name" : "bda_audit_change",
+    "referenced_column_name" : "change_id",
+    "constraint_name" : "bda_report_word_check_ibfk_5"
+  }, {
+    "table_name" : "bda_report_word_output",
+    "column_name" : "draft_id",
+    "referenced_table_name" : "bda_mvr_draft",
+    "referenced_column_name" : "draft_id",
+    "constraint_name" : "bda_report_word_output_ibfk_1"
+  }, {
+    "table_name" : "bda_report_word_output",
+    "column_name" : "check_id",
+    "referenced_table_name" : "bda_report_word_check",
+    "referenced_column_name" : "check_id",
+    "constraint_name" : "bda_report_word_output_ibfk_2"
+  }, {
+    "table_name" : "bda_report_word_output",
+    "column_name" : "checkpoint_id",
+    "referenced_table_name" : "bda_mvr_draft_checkpoint",
+    "referenced_column_name" : "checkpoint_id",
+    "constraint_name" : "bda_report_word_output_ibfk_3"
+  }, {
+    "table_name" : "bda_report_word_output",
+    "column_name" : "storage_object_id",
+    "referenced_table_name" : "bda_storage_object",
+    "referenced_column_name" : "object_id",
+    "constraint_name" : "bda_report_word_output_ibfk_4"
+  }, {
+    "table_name" : "bda_report_word_output",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_report_word_output_ibfk_5"
+  }, {
+    "table_name" : "bda_report_word_output",
+    "column_name" : "change_id",
+    "referenced_table_name" : "bda_audit_change",
+    "referenced_column_name" : "change_id",
+    "constraint_name" : "bda_report_word_output_ibfk_6"
+  }, {
+    "table_name" : "bda_reset_execution",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_reset_execution_ibfk_1"
+  }, {
+    "table_name" : "bda_resolution_event",
+    "column_name" : "request_id",
+    "referenced_table_name" : "bda_resolution_request",
+    "referenced_column_name" : "request_id",
+    "constraint_name" : "bda_resolution_event_ibfk_1"
+  }, {
+    "table_name" : "bda_resolution_event",
+    "column_name" : "actor_id",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_resolution_event_ibfk_2"
+  }, {
+    "table_name" : "bda_resolution_event",
+    "column_name" : "change_id",
+    "referenced_table_name" : "bda_audit_change",
+    "referenced_column_name" : "change_id",
+    "constraint_name" : "bda_resolution_event_ibfk_3"
+  }, {
+    "table_name" : "bda_resolution_notification",
+    "column_name" : "request_id",
+    "referenced_table_name" : "bda_resolution_request",
+    "referenced_column_name" : "request_id",
+    "constraint_name" : "bda_resolution_notification_ibfk_1"
+  }, {
+    "table_name" : "bda_resolution_notification",
+    "column_name" : "event_id",
+    "referenced_table_name" : "bda_resolution_event",
+    "referenced_column_name" : "event_id",
+    "constraint_name" : "bda_resolution_notification_ibfk_2"
+  }, {
+    "table_name" : "bda_resolution_notification",
+    "column_name" : "recipient_id",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_resolution_notification_ibfk_3"
+  }, {
+    "table_name" : "bda_resolution_request",
+    "column_name" : "study_id",
+    "referenced_table_name" : "bda_study",
+    "referenced_column_name" : "study_id",
+    "constraint_name" : "bda_resolution_request_ibfk_1"
+  }, {
+    "table_name" : "bda_resolution_request",
+    "column_name" : "resolution_ref",
+    "referenced_table_name" : "bda_audit_change",
+    "referenced_column_name" : "change_id",
+    "constraint_name" : "bda_resolution_request_ibfk_10"
+  }, {
+    "table_name" : "bda_resolution_request",
+    "column_name" : "document_id",
+    "referenced_table_name" : "bda_study_document",
+    "referenced_column_name" : "document_id",
+    "constraint_name" : "bda_resolution_request_ibfk_2"
+  }, {
+    "table_name" : "bda_resolution_request",
+    "column_name" : "request_type",
+    "referenced_table_name" : "bda_resolution_type",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_resolution_request_ibfk_3"
+  }, {
+    "table_name" : "bda_resolution_request",
+    "column_name" : "status",
+    "referenced_table_name" : "bda_resolution_status",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_resolution_request_ibfk_4"
+  }, {
+    "table_name" : "bda_resolution_request",
+    "column_name" : "template_id",
+    "referenced_table_name" : "bda_document_template",
+    "referenced_column_name" : "template_id",
+    "constraint_name" : "bda_resolution_request_ibfk_5"
+  }, {
+    "table_name" : "bda_resolution_request",
+    "column_name" : "section_id",
+    "referenced_table_name" : "bda_template_section",
+    "referenced_column_name" : "section_id",
+    "constraint_name" : "bda_resolution_request_ibfk_6"
+  }, {
+    "table_name" : "bda_resolution_request",
+    "column_name" : "block_id",
+    "referenced_table_name" : "bda_template_block",
+    "referenced_column_name" : "block_id",
+    "constraint_name" : "bda_resolution_request_ibfk_7"
+  }, {
+    "table_name" : "bda_resolution_request",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_resolution_request_ibfk_8"
+  }, {
+    "table_name" : "bda_resolution_request",
+    "column_name" : "assigned_to",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_resolution_request_ibfk_9"
+  }, {
+    "table_name" : "bda_resolution_type",
+    "column_name" : "menu_id",
+    "referenced_table_name" : "system_menus",
+    "referenced_column_name" : "menu_id",
+    "constraint_name" : "bda_resolution_type_ibfk_1"
+  }, {
+    "table_name" : "bda_resource",
+    "column_name" : "resource_id",
+    "referenced_table_name" : "bda_resource_revision",
+    "referenced_column_name" : "resource_id",
+    "constraint_name" : "bda_resource_ibfk_1"
+  }, {
+    "table_name" : "bda_resource",
+    "column_name" : "current_revision_id",
+    "referenced_table_name" : "bda_resource_revision",
+    "referenced_column_name" : "resource_revision_id",
+    "constraint_name" : "bda_resource_ibfk_1"
+  }, {
+    "table_name" : "bda_resource_lot",
+    "column_name" : "resource_id",
+    "referenced_table_name" : "bda_resource",
+    "referenced_column_name" : "resource_id",
+    "constraint_name" : "bda_resource_lot_ibfk_1"
+  }, {
+    "table_name" : "bda_resource_lot",
+    "column_name" : "lot_id",
+    "referenced_table_name" : "bda_resource_lot_revision",
+    "referenced_column_name" : "lot_id",
+    "constraint_name" : "bda_resource_lot_ibfk_2"
+  }, {
+    "table_name" : "bda_resource_lot",
+    "column_name" : "current_revision_id",
+    "referenced_table_name" : "bda_resource_lot_revision",
+    "referenced_column_name" : "lot_revision_id",
+    "constraint_name" : "bda_resource_lot_ibfk_2"
+  }, {
+    "table_name" : "bda_resource_lot_revision",
+    "column_name" : "lot_id",
+    "referenced_table_name" : "bda_resource_lot",
+    "referenced_column_name" : "lot_id",
+    "constraint_name" : "bda_resource_lot_revision_ibfk_1"
+  }, {
+    "table_name" : "bda_resource_lot_revision",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_resource_lot_revision_ibfk_2"
+  }, {
+    "table_name" : "bda_resource_revision",
+    "column_name" : "resource_id",
+    "referenced_table_name" : "bda_resource",
+    "referenced_column_name" : "resource_id",
+    "constraint_name" : "bda_resource_revision_ibfk_1"
+  }, {
+    "table_name" : "bda_resource_revision",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_resource_revision_ibfk_2"
+  }, {
+    "table_name" : "bda_sample_collection_timepoint",
+    "column_name" : "study_id",
+    "referenced_table_name" : "bda_study",
+    "referenced_column_name" : "study_id",
+    "constraint_name" : "bda_sample_collection_timepoint_ibfk_1"
+  }, {
+    "table_name" : "bda_sample_collection_timepoint",
+    "column_name" : "time_unit_code",
+    "referenced_table_name" : "bda_unit",
+    "referenced_column_name" : "unit_code",
+    "constraint_name" : "bda_sample_collection_timepoint_ibfk_2"
+  }, {
+    "table_name" : "bda_sample_logistics",
+    "column_name" : "study_id",
+    "referenced_table_name" : "bda_study",
+    "referenced_column_name" : "study_id",
+    "constraint_name" : "bda_sample_logistics_ibfk_1"
+  }, {
+    "table_name" : "bda_section_data_state",
+    "column_name" : "document_id",
+    "referenced_table_name" : "bda_study_document",
+    "referenced_column_name" : "document_id",
+    "constraint_name" : "bda_section_data_state_ibfk_1"
+  }, {
+    "table_name" : "bda_section_data_state",
+    "column_name" : "section_id",
+    "referenced_table_name" : "bda_template_section",
+    "referenced_column_name" : "section_id",
+    "constraint_name" : "bda_section_data_state_ibfk_2"
+  }, {
+    "table_name" : "bda_section_data_state",
+    "column_name" : "state",
+    "referenced_table_name" : "bda_section_data_status",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_section_data_state_ibfk_3"
+  }, {
+    "table_name" : "bda_section_data_state",
+    "column_name" : "confirmed_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_section_data_state_ibfk_4"
+  }, {
+    "table_name" : "bda_snapshot_word_output",
+    "column_name" : "document_id",
+    "referenced_table_name" : "bda_study_document",
+    "referenced_column_name" : "document_id",
+    "constraint_name" : "bda_snapshot_word_output_ibfk_1"
+  }, {
+    "table_name" : "bda_snapshot_word_output",
+    "column_name" : "mapping_snapshot_id",
+    "referenced_table_name" : "bda_mapping_snapshot",
+    "referenced_column_name" : "mapping_snapshot_id",
+    "constraint_name" : "bda_snapshot_word_output_ibfk_2"
+  }, {
+    "table_name" : "bda_snapshot_word_output",
+    "column_name" : "template_id",
+    "referenced_table_name" : "bda_document_template",
+    "referenced_column_name" : "template_id",
+    "constraint_name" : "bda_snapshot_word_output_ibfk_3"
+  }, {
+    "table_name" : "bda_snapshot_word_output",
+    "column_name" : "word_object_id",
+    "referenced_table_name" : "bda_storage_object",
+    "referenced_column_name" : "object_id",
+    "constraint_name" : "bda_snapshot_word_output_ibfk_4"
+  }, {
+    "table_name" : "bda_snapshot_word_output",
+    "column_name" : "report_object_id",
+    "referenced_table_name" : "bda_storage_object",
+    "referenced_column_name" : "object_id",
+    "constraint_name" : "bda_snapshot_word_output_ibfk_5"
+  }, {
+    "table_name" : "bda_snapshot_word_output",
+    "column_name" : "change_id",
+    "referenced_table_name" : "bda_audit_change",
+    "referenced_column_name" : "change_id",
+    "constraint_name" : "bda_snapshot_word_output_ibfk_6"
+  }, {
+    "table_name" : "bda_snapshot_word_output",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_snapshot_word_output_ibfk_7"
+  }, {
+    "table_name" : "bda_snapshot_word_output",
+    "column_name" : "document_id",
+    "referenced_table_name" : "bda_document_snapshot",
+    "referenced_column_name" : "document_id",
+    "constraint_name" : "bda_snapshot_word_output_ibfk_8"
+  }, {
+    "table_name" : "bda_snapshot_word_output",
+    "column_name" : "snapshot_id",
+    "referenced_table_name" : "bda_document_snapshot",
+    "referenced_column_name" : "snapshot_id",
+    "constraint_name" : "bda_snapshot_word_output_ibfk_8"
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "status",
+    "referenced_table_name" : "bda_study_status",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_study_ibfk_1"
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_study_ibfk_2"
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "project_id",
+    "referenced_table_name" : "bda_project",
+    "referenced_column_name" : "project_id",
+    "constraint_name" : "bda_study_ibfk_3"
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "analysis_kind",
+    "referenced_table_name" : "bda_analysis_kind",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_study_ibfk_4"
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "deleted_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_study_ibfk_5"
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "project17_id",
+    "referenced_table_name" : "bda_project",
+    "referenced_column_name" : "project_id",
+    "constraint_name" : "bda_study_ibfk_6"
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "validation_type_code_revision_id",
+    "referenced_table_name" : "bda_analysis_code_item_revision",
+    "referenced_column_name" : "item_revision_id",
+    "constraint_name" : "bda_study_ibfk_7"
+  }, {
+    "table_name" : "bda_study",
+    "column_name" : "updated_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_study_ibfk_8"
+  }, {
+    "table_name" : "bda_study_clinical",
+    "column_name" : "study_id",
+    "referenced_table_name" : "bda_study",
+    "referenced_column_name" : "study_id",
+    "constraint_name" : "bda_study_clinical_ibfk_1"
+  }, {
+    "table_name" : "bda_study_document",
+    "column_name" : "study_id",
+    "referenced_table_name" : "bda_study",
+    "referenced_column_name" : "study_id",
+    "constraint_name" : "bda_study_document_ibfk_1"
+  }, {
+    "table_name" : "bda_study_document",
+    "column_name" : "document_type",
+    "referenced_table_name" : "bda_document_type",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_study_document_ibfk_2"
+  }, {
+    "table_name" : "bda_study_document",
+    "column_name" : "template_id",
+    "referenced_table_name" : "bda_document_template",
+    "referenced_column_name" : "template_id",
+    "constraint_name" : "bda_study_document_ibfk_3"
+  }, {
+    "table_name" : "bda_study_document",
+    "column_name" : "status",
+    "referenced_table_name" : "bda_document_status",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_study_document_ibfk_4"
+  }, {
+    "table_name" : "bda_study_document",
+    "column_name" : "previous_document_id",
+    "referenced_table_name" : "bda_study_document",
+    "referenced_column_name" : "document_id",
+    "constraint_name" : "bda_study_document_ibfk_5"
+  }, {
+    "table_name" : "bda_study_document",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_study_document_ibfk_6"
+  }, {
+    "table_name" : "bda_study_document",
+    "column_name" : "study_id",
+    "referenced_table_name" : "bda_analysis_assignment_set",
+    "referenced_column_name" : "study_id",
+    "constraint_name" : "fk_document_analysis_study"
+  }, {
+    "table_name" : "bda_study_document",
+    "column_name" : "analysis_assignment_set_id",
+    "referenced_table_name" : "bda_analysis_assignment_set",
+    "referenced_column_name" : "assignment_set_id",
+    "constraint_name" : "fk_document_analysis_study"
+  }, {
+    "table_name" : "bda_study_field",
+    "column_name" : "document_id",
+    "referenced_table_name" : "bda_study_document",
+    "referenced_column_name" : "document_id",
+    "constraint_name" : "bda_study_field_ibfk_1"
+  }, {
+    "table_name" : "bda_study_field",
+    "column_name" : "field_key",
+    "referenced_table_name" : "bda_field_definition",
+    "referenced_column_name" : "field_key",
+    "constraint_name" : "bda_study_field_ibfk_2"
+  }, {
+    "table_name" : "bda_study_field",
+    "column_name" : "value_state",
+    "referenced_table_name" : "bda_field_value_state",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_study_field_ibfk_3"
+  }, {
+    "table_name" : "bda_study_field",
+    "column_name" : "unit_code",
+    "referenced_table_name" : "bda_unit",
+    "referenced_column_name" : "unit_code",
+    "constraint_name" : "bda_study_field_ibfk_4"
+  }, {
+    "table_name" : "bda_study_field",
+    "column_name" : "entered_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_study_field_ibfk_5"
+  }, {
+    "table_name" : "bda_study_members",
+    "column_name" : "study_id",
+    "referenced_table_name" : "bda_study",
+    "referenced_column_name" : "study_id",
+    "constraint_name" : "bda_study_members_ibfk_1"
+  }, {
+    "table_name" : "bda_study_members",
+    "column_name" : "user_id",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_study_members_ibfk_2"
+  }, {
+    "table_name" : "bda_study_organization",
+    "column_name" : "study_id",
+    "referenced_table_name" : "bda_study",
+    "referenced_column_name" : "study_id",
+    "constraint_name" : "bda_study_organization_ibfk_1"
+  }, {
+    "table_name" : "bda_study_organization",
+    "column_name" : "organization_id",
+    "referenced_table_name" : "bda_organization",
+    "referenced_column_name" : "organization_id",
+    "constraint_name" : "bda_study_organization_ibfk_2"
+  }, {
+    "table_name" : "bda_study_user",
+    "column_name" : "study_id",
+    "referenced_table_name" : "bda_study",
+    "referenced_column_name" : "study_id",
+    "constraint_name" : "bda_study_user_ibfk_1"
+  }, {
+    "table_name" : "bda_study_user",
+    "column_name" : "user_id",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_study_user_ibfk_2"
+  }, {
+    "table_name" : "bda_template_asset",
+    "column_name" : "template_id",
+    "referenced_table_name" : "bda_document_template",
+    "referenced_column_name" : "template_id",
+    "constraint_name" : "bda_template_asset_ibfk_1"
+  }, {
+    "table_name" : "bda_template_binding",
+    "column_name" : "template_id",
+    "referenced_table_name" : "bda_document_template",
+    "referenced_column_name" : "template_id",
+    "constraint_name" : "bda_template_binding_ibfk_1"
+  }, {
+    "table_name" : "bda_template_binding",
+    "column_name" : "status",
+    "referenced_table_name" : "bda_binding_status",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_template_binding_ibfk_2"
+  }, {
+    "table_name" : "bda_template_binding",
+    "column_name" : "confirmed_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_template_binding_ibfk_3"
+  }, {
+    "table_name" : "bda_template_binding",
+    "column_name" : "section_id",
+    "referenced_table_name" : "bda_template_section",
+    "referenced_column_name" : "section_id",
+    "constraint_name" : "bda_template_binding_ibfk_4"
+  }, {
+    "table_name" : "bda_template_binding",
+    "column_name" : "block_id",
+    "referenced_table_name" : "bda_template_block",
+    "referenced_column_name" : "block_id",
+    "constraint_name" : "bda_template_binding_ibfk_5"
+  }, {
+    "table_name" : "bda_template_binding",
+    "column_name" : "field_key",
+    "referenced_table_name" : "bda_field_definition",
+    "referenced_column_name" : "field_key",
+    "constraint_name" : "bda_template_binding_ibfk_6"
+  }, {
+    "table_name" : "bda_template_block",
+    "column_name" : "section_id",
+    "referenced_table_name" : "bda_template_section",
+    "referenced_column_name" : "section_id",
+    "constraint_name" : "bda_template_block_ibfk_1"
+  }, {
+    "table_name" : "bda_template_block",
+    "column_name" : "parent_block_id",
+    "referenced_table_name" : "bda_template_block",
+    "referenced_column_name" : "block_id",
+    "constraint_name" : "bda_template_block_ibfk_2"
+  }, {
+    "table_name" : "bda_template_block",
+    "column_name" : "content_policy",
+    "referenced_table_name" : "bda_block_content_policy",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_template_block_ibfk_3"
+  }, {
+    "table_name" : "bda_template_comment_batch",
+    "column_name" : "template_id",
+    "referenced_table_name" : "bda_document_template",
+    "referenced_column_name" : "template_id",
+    "constraint_name" : "bda_template_comment_batch_ibfk_1"
+  }, {
+    "table_name" : "bda_template_comment_batch",
+    "column_name" : "comment_xml_object_id",
+    "referenced_table_name" : "bda_storage_object",
+    "referenced_column_name" : "object_id",
+    "constraint_name" : "bda_template_comment_batch_ibfk_2"
+  }, {
+    "table_name" : "bda_template_comment_batch",
+    "column_name" : "evidence_object_id",
+    "referenced_table_name" : "bda_storage_object",
+    "referenced_column_name" : "object_id",
+    "constraint_name" : "bda_template_comment_batch_ibfk_3"
+  }, {
+    "table_name" : "bda_template_comment_batch",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_template_comment_batch_ibfk_4"
+  }, {
+    "table_name" : "bda_template_comment_candidate",
+    "column_name" : "batch_id",
+    "referenced_table_name" : "bda_template_comment_batch",
+    "referenced_column_name" : "batch_id",
+    "constraint_name" : "bda_template_comment_candidate_ibfk_1"
+  }, {
+    "table_name" : "bda_template_comment_candidate",
+    "column_name" : "category",
+    "referenced_table_name" : "bda_comment_candidate_category",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_template_comment_candidate_ibfk_2"
+  }, {
+    "table_name" : "bda_template_comment_candidate",
+    "column_name" : "approval_status",
+    "referenced_table_name" : "bda_analysis_revision_status",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_template_comment_candidate_ibfk_3"
+  }, {
+    "table_name" : "bda_template_comment_candidate",
+    "column_name" : "assigned_to",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_template_comment_candidate_ibfk_4"
+  }, {
+    "table_name" : "bda_template_release_test",
+    "column_name" : "template_id",
+    "referenced_table_name" : "bda_document_template",
+    "referenced_column_name" : "template_id",
+    "constraint_name" : "bda_template_release_test_ibfk_1"
+  }, {
+    "table_name" : "bda_template_release_test",
+    "column_name" : "evidence_object_id",
+    "referenced_table_name" : "bda_storage_object",
+    "referenced_column_name" : "object_id",
+    "constraint_name" : "bda_template_release_test_ibfk_2"
+  }, {
+    "table_name" : "bda_template_release_test",
+    "column_name" : "verified_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_template_release_test_ibfk_3"
+  }, {
+    "table_name" : "bda_template_section",
+    "column_name" : "template_id",
+    "referenced_table_name" : "bda_document_template",
+    "referenced_column_name" : "template_id",
+    "constraint_name" : "bda_template_section_ibfk_1"
+  }, {
+    "table_name" : "bda_template_section",
+    "column_name" : "parent_id",
+    "referenced_table_name" : "bda_template_section",
+    "referenced_column_name" : "section_id",
+    "constraint_name" : "bda_template_section_ibfk_2"
+  }, {
+    "table_name" : "bda_template_section",
+    "column_name" : "review_state",
+    "referenced_table_name" : "bda_binding_status",
+    "referenced_column_name" : "code",
+    "constraint_name" : "bda_template_section_ibfk_3"
+  }, {
+    "table_name" : "bda_template_section_field",
+    "column_name" : "section_id",
+    "referenced_table_name" : "bda_template_section",
+    "referenced_column_name" : "section_id",
+    "constraint_name" : "bda_template_section_field_ibfk_1"
+  }, {
+    "table_name" : "bda_template_section_field",
+    "column_name" : "block_id",
+    "referenced_table_name" : "bda_template_block",
+    "referenced_column_name" : "block_id",
+    "constraint_name" : "bda_template_section_field_ibfk_2"
+  }, {
+    "table_name" : "bda_template_section_field",
+    "column_name" : "field_key",
+    "referenced_table_name" : "bda_field_definition",
+    "referenced_column_name" : "field_key",
+    "constraint_name" : "bda_template_section_field_ibfk_3"
+  }, {
+    "table_name" : "bda_unit",
+    "column_name" : "common_code_id",
+    "referenced_table_name" : "system_codes",
+    "referenced_column_name" : "code_id",
+    "constraint_name" : "bda_unit_ibfk_1"
+  }, {
+    "table_name" : "bda_unit",
+    "column_name" : "analysis_item_revision_id",
+    "referenced_table_name" : "bda_analysis_code_item_revision",
+    "referenced_column_name" : "item_revision_id",
+    "constraint_name" : "bda_unit_ibfk_2"
+  }, {
+    "table_name" : "bda_word_program_comment",
+    "column_name" : "template_id",
+    "referenced_table_name" : "bda_document_template",
+    "referenced_column_name" : "template_id",
+    "constraint_name" : "bda_word_program_comment_ibfk_1"
+  }, {
+    "table_name" : "bda_word_program_comment",
+    "column_name" : "classified_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_word_program_comment_ibfk_2"
+  }, {
+    "table_name" : "bda_word_program_compile",
+    "column_name" : "template_id",
+    "referenced_table_name" : "bda_document_template",
+    "referenced_column_name" : "template_id",
+    "constraint_name" : "bda_word_program_compile_ibfk_1"
+  }, {
+    "table_name" : "bda_word_program_compile",
+    "column_name" : "word_object_id",
+    "referenced_table_name" : "bda_storage_object",
+    "referenced_column_name" : "object_id",
+    "constraint_name" : "bda_word_program_compile_ibfk_2"
+  }, {
+    "table_name" : "bda_word_program_compile",
+    "column_name" : "change_id",
+    "referenced_table_name" : "bda_audit_change",
+    "referenced_column_name" : "change_id",
+    "constraint_name" : "bda_word_program_compile_ibfk_3"
+  }, {
+    "table_name" : "bda_word_program_compile",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_word_program_compile_ibfk_4"
+  }, {
+    "table_name" : "bda_word_program_config",
+    "column_name" : "template_id",
+    "referenced_table_name" : "bda_document_template",
+    "referenced_column_name" : "template_id",
+    "constraint_name" : "bda_word_program_config_ibfk_1"
+  }, {
+    "table_name" : "bda_word_program_config",
+    "column_name" : "compiled_id",
+    "referenced_table_name" : "bda_word_program_compile",
+    "referenced_column_name" : "compile_id",
+    "constraint_name" : "bda_word_program_config_ibfk_2"
+  }, {
+    "table_name" : "bda_word_program_map",
+    "column_name" : "template_id",
+    "referenced_table_name" : "bda_document_template",
+    "referenced_column_name" : "template_id",
+    "constraint_name" : "bda_word_program_map_ibfk_1"
+  }, {
+    "table_name" : "bda_word_program_map",
+    "column_name" : "field_key",
+    "referenced_table_name" : "bda_field_definition",
+    "referenced_column_name" : "field_key",
+    "constraint_name" : "bda_word_program_map_ibfk_2"
+  }, {
+    "table_name" : "bda_word_program_map",
+    "column_name" : "rule_id",
+    "referenced_table_name" : "bda_word_program_rule",
+    "referenced_column_name" : "rule_id",
+    "constraint_name" : "bda_word_program_map_ibfk_3"
+  }, {
+    "table_name" : "bda_word_program_map",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_word_program_map_ibfk_4"
+  }, {
+    "table_name" : "bda_word_program_map",
+    "column_name" : "updated_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_word_program_map_ibfk_5"
+  }, {
+    "table_name" : "bda_word_program_rule",
+    "column_name" : "template_id",
+    "referenced_table_name" : "bda_document_template",
+    "referenced_column_name" : "template_id",
+    "constraint_name" : "bda_word_program_rule_ibfk_1"
+  }, {
+    "table_name" : "bda_word_program_rule",
+    "column_name" : "field_key",
+    "referenced_table_name" : "bda_field_definition",
+    "referenced_column_name" : "field_key",
+    "constraint_name" : "bda_word_program_rule_ibfk_2"
+  }, {
+    "table_name" : "bda_word_program_rule",
+    "column_name" : "group_id",
+    "referenced_table_name" : "bda_analysis_code_group",
+    "referenced_column_name" : "group_id",
+    "constraint_name" : "bda_word_program_rule_ibfk_3"
+  }, {
+    "table_name" : "bda_word_program_rule",
+    "column_name" : "created_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_word_program_rule_ibfk_4"
+  }, {
+    "table_name" : "bda_word_program_rule",
+    "column_name" : "updated_by",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "bda_word_program_rule_ibfk_5"
+  }, {
+    "table_name" : "bda_word_program_rule",
+    "column_name" : "group_id",
+    "referenced_table_name" : "bda_analysis_code_item",
+    "referenced_column_name" : "group_id",
+    "constraint_name" : "bda_word_program_rule_ibfk_6"
+  }, {
+    "table_name" : "bda_word_program_rule",
+    "column_name" : "item_id",
+    "referenced_table_name" : "bda_analysis_code_item",
+    "referenced_column_name" : "item_id",
+    "constraint_name" : "bda_word_program_rule_ibfk_6"
+  }, {
+    "table_name" : "system_notices",
+    "column_name" : "author_id",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "system_notices_ibfk_1"
+  }, {
+    "table_name" : "user_invitations",
+    "column_name" : "user_id",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "user_invitations_ibfk_1"
+  }, {
+    "table_name" : "user_menu_action_permissions",
+    "column_name" : "user_id",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "user_menu_action_permissions_ibfk_1"
+  }, {
+    "table_name" : "user_menu_action_permissions",
+    "column_name" : "menu_id",
+    "referenced_table_name" : "system_menus",
+    "referenced_column_name" : "menu_id",
+    "constraint_name" : "user_menu_action_permissions_ibfk_2"
+  }, {
+    "table_name" : "user_menu_action_permissions",
+    "column_name" : "action_code",
+    "referenced_table_name" : "system_action_types",
+    "referenced_column_name" : "action_code",
+    "constraint_name" : "user_menu_action_permissions_ibfk_3"
+  }, {
+    "table_name" : "user_signature_versions",
+    "column_name" : "user_id",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "user_signature_versions_ibfk_1"
+  }, {
+    "table_name" : "user_signature_versions",
+    "column_name" : "state",
+    "referenced_table_name" : "signature_state_types",
+    "referenced_column_name" : "state",
+    "constraint_name" : "user_signature_versions_ibfk_2"
+  }, {
+    "table_name" : "user_system_roles",
+    "column_name" : "user_id",
+    "referenced_table_name" : "users",
+    "referenced_column_name" : "user_id",
+    "constraint_name" : "user_system_roles_ibfk_1"
+  }, {
+    "table_name" : "user_system_roles",
+    "column_name" : "role_code",
+    "referenced_table_name" : "system_role_types",
+    "referenced_column_name" : "role_code",
+    "constraint_name" : "user_system_roles_ibfk_2"
+  } ],
+  "legacyRowsToMigrate" : [ {
+    "source_table" : "bda_study_user",
+    "rows_to_migrate" : 3
+  } ]
+}

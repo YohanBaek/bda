@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('실제 Word 페이지·매핑')}"></head>
+<body class="native-preview-page">
+<aside th:replace="~{fragments/layout :: sidebar}"></aside>
+<main class="main">
+  <header th:replace="~{fragments/layout :: header('실제 Word 페이지·매핑')}"></header>
+  <div class="page-content document-page native-preview" data-word-preview
+       th:attr="data-template-id=${preview.template.template_id},data-mode=${preview.mode},data-document-id=${preview.documentId},data-output-id=${preview.outputId}">
+    <div class="management-heading"><h1>실제 Word 페이지·매핑</h1>
+      <a class="secondary" th:if="${preview.mode != 'OUTPUT'}" th:href="@{/admin/document-mappings(templateId=${preview.template.template_id})}">문서 매핑으로</a>
+      <a class="secondary" th:if="${preview.mode == 'OUTPUT'}" th:href="@{/studies/documents/{id}/word-output(id=${preview.documentId})}">Word 출력 이력으로</a>
+    </div>
+    <div class="wp-toolbar">
+      <label th:if="${preview.mode != 'OUTPUT'}">보기 기준<select data-wp-mode><option value="SOURCE" th:selected="${preview.mode == 'SOURCE'}">원본 양식 · 표식 위치 연결</option><option value="WORKING" th:selected="${preview.mode == 'WORKING'}">시험용 작업본 · 현재 저장 매핑</option></select></label>
+      <strong th:if="${preview.mode == 'OUTPUT'}">생성된 Word · 저장된 입력 기준</strong>
+      <span class="muted wp-filename" th:text="${preview.template.file_name}"></span>
+      <button type="button" class="primary" data-wp-generate hidden>페이지 생성</button>
+      <a class="secondary" data-wp-pdf hidden target="_blank" rel="noopener">PDF 열기</a>
+      <a class="secondary" th:if="${preview.mode != 'OUTPUT' and preview.template.document_type == 'METHOD_VALIDATION_PROTOCOL' and writeMenus.contains('document-mappings')}" th:href="@{/admin/document-templates/{id}/word-program(id=${preview.template.template_id},tab='history')}">시험용 작업본 생성·이력</a>
+    </div>
+    <p class="wp-status" data-wp-status role="status" aria-live="polite">페이지 정보를 불러오는 중입니다.</p>
+    <details class="wp-help"><summary>사용 방법·미리보기 기준</summary><p>① 표식을 선택하면 실제 페이지의 해당 위치를 강조합니다. ② 페이지 안의 강조 영역을 눌러 연결 내용을 확인합니다. ③ ‘연결 설정·수정’을 누르면 현재 페이지를 유지한 채 입력 항목을 지정합니다.</p><p>원본 양식의 연결을 수정한 뒤에는 시험용 작업본을 다시 생성하세요. 생성된 Word는 해당 출력 파일과 저장된 매핑 기준으로 표시합니다. 머리글·바닥글은 사용된 페이지마다 표시합니다. 빈 값·제외된 영역 등 실제 표시가 없는 항목은 위치 확인 필요로 안내합니다.</p><p>로컬 Microsoft Word의 실제 페이지를 사용합니다. 승인·서명 상태를 변경하지 않으며 프린터·글꼴·Word 버전에 따라 페이지 배치가 달라질 수 있습니다.</p></details>
+    <div class="wp-workspace">
+      <section class="panel wp-target-pane" aria-label="표식 목록">
+        <h2>① 표식·연결 항목</h2>
+        <label class="sr-only" for="wp-search">표식 검색</label><input id="wp-search" type="search" data-wp-search maxlength="150" placeholder="목차·표식·항목명 검색" autocomplete="off">
+        <label class="sr-only" for="wp-filter">연결 상태</label><select id="wp-filter" data-wp-filter><option value="all">전체 항목</option><option value="mapped">연결됨</option><option value="unmapped">미연결</option><option value="unlocated">위치 확인 필요</option><option value="deferred">후속 범위</option></select>
+        <p class="muted" data-wp-count></p><div class="wp-target-list" data-wp-targets></div>
+      </section>
+      <section class="panel wp-page-pane" aria-label="실제 Word 페이지">
+        <div class="wp-page-controls"><h2>② 실제 페이지</h2><button type="button" class="secondary" data-wp-prev aria-label="이전 페이지">이전</button><label class="sr-only" for="wp-page-select">페이지 선택</label><select id="wp-page-select" data-wp-pages></select><button type="button" class="secondary" data-wp-next aria-label="다음 페이지">다음</button><label class="sr-only" for="wp-zoom">확대 비율</label><select id="wp-zoom" data-wp-zoom><option value="100">맞춤</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select></div>
+        <p class="muted wp-page-caption" data-wp-caption>페이지를 생성하면 여기에 표시합니다.</p>
+        <div class="wp-canvas-scroll" data-wp-scroll><div class="wp-canvas" data-wp-canvas><p class="wp-empty">실제 Word 페이지를 준비하세요.</p></div></div>
+      </section>
+      <section class="panel wp-detail-pane" aria-label="선택 위치 연결 정보">
+        <h2>③ 선택한 위치·매핑</h2><div data-wp-detail><p>왼쪽 표식 또는 페이지의 강조 영역을 선택하세요.</p></div>
+        <label data-wp-position-label hidden>이 항목이 표시된 페이지<select data-wp-positions></select></label>
+        <button type="button" class="primary" data-wp-edit hidden>연결 설정·수정</button><p class="muted" data-wp-edit-help></p>
+      </section>
+    </div>
+    <dialog class="wp-editor-dialog" data-wp-dialog aria-label="페이지의 표식 연결 설정"><div class="wp-dialog-heading"><strong>표식 연결 설정</strong><button type="button" class="secondary" data-wp-close>닫기</button></div><iframe data-wp-editor title="선택한 표식의 입력 항목 연결 설정" src="about:blank"></iframe></dialog>
+  </div>
+</main>
+<script defer th:src="@{/js/word-preview.js(v='20261204-native1')}"></script>
+</body></html>

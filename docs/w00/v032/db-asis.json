@@ -1,0 +1,322 @@
+{
+  "dateKst" : "2026-12-03",
+  "schema" : [ {
+    "version" : "40",
+    "description" : "rich word bindings"
+  } ],
+  "resourceTables" : [ {
+    "table_name" : "bda_document_resource",
+    "column_name" : "selection_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_document_resource",
+    "column_name" : "document_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_document_resource",
+    "column_name" : "role_code",
+    "column_type" : "varchar(24)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_document_resource",
+    "column_name" : "slot_key",
+    "column_type" : "varchar(60)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_document_resource",
+    "column_name" : "sort_order",
+    "column_type" : "int(11)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_document_resource",
+    "column_name" : "resource_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_document_resource",
+    "column_name" : "resource_revision_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_document_resource",
+    "column_name" : "lot_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "YES"
+  }, {
+    "table_name" : "bda_document_resource",
+    "column_name" : "lot_revision_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "YES"
+  }, {
+    "table_name" : "bda_document_resource",
+    "column_name" : "content_json",
+    "column_type" : "text",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_document_resource",
+    "column_name" : "content_hash",
+    "column_type" : "varchar(64)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_document_resource_history",
+    "column_name" : "history_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_document_resource_history",
+    "column_name" : "document_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_document_resource_history",
+    "column_name" : "selection_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_document_resource_history",
+    "column_name" : "action",
+    "column_type" : "varchar(12)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_document_resource_history",
+    "column_name" : "resource_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_document_resource_history",
+    "column_name" : "resource_revision_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_document_resource_history",
+    "column_name" : "lot_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "YES"
+  }, {
+    "table_name" : "bda_document_resource_history",
+    "column_name" : "lot_revision_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "YES"
+  }, {
+    "table_name" : "bda_document_resource_history",
+    "column_name" : "content_json",
+    "column_type" : "text",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_document_resource_history",
+    "column_name" : "content_hash",
+    "column_type" : "varchar(64)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_document_resource_history",
+    "column_name" : "created_by",
+    "column_type" : "varchar(50)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_document_resource_history",
+    "column_name" : "created_at",
+    "column_type" : "timestamp",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_document_resource_state",
+    "column_name" : "document_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_document_resource_state",
+    "column_name" : "role_code",
+    "column_type" : "varchar(24)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_document_resource_state",
+    "column_name" : "value_state",
+    "column_type" : "varchar(20)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_document_resource_state",
+    "column_name" : "na_reason",
+    "column_type" : "varchar(300)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource",
+    "column_name" : "resource_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource",
+    "column_name" : "resource_key",
+    "column_type" : "varchar(50)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource",
+    "column_name" : "resource_kind",
+    "column_type" : "varchar(20)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource",
+    "column_name" : "state",
+    "column_type" : "varchar(12)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource",
+    "column_name" : "current_revision_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "YES"
+  }, {
+    "table_name" : "bda_resource",
+    "column_name" : "row_revision",
+    "column_type" : "bigint(20)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource_lot",
+    "column_name" : "lot_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource_lot",
+    "column_name" : "resource_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource_lot",
+    "column_name" : "lot_key",
+    "column_type" : "varchar(80)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource_lot",
+    "column_name" : "state",
+    "column_type" : "varchar(12)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource_lot",
+    "column_name" : "current_revision_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "YES"
+  }, {
+    "table_name" : "bda_resource_lot",
+    "column_name" : "row_revision",
+    "column_type" : "bigint(20)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource_lot_revision",
+    "column_name" : "lot_revision_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource_lot_revision",
+    "column_name" : "lot_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource_lot_revision",
+    "column_name" : "revision_no",
+    "column_type" : "int(11)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource_lot_revision",
+    "column_name" : "content_json",
+    "column_type" : "text",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource_lot_revision",
+    "column_name" : "content_hash",
+    "column_type" : "varchar(64)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource_lot_revision",
+    "column_name" : "change_reason",
+    "column_type" : "varchar(300)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource_lot_revision",
+    "column_name" : "created_by",
+    "column_type" : "varchar(50)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource_lot_revision",
+    "column_name" : "created_at",
+    "column_type" : "timestamp",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource_revision",
+    "column_name" : "resource_revision_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource_revision",
+    "column_name" : "resource_id",
+    "column_type" : "varchar(36)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource_revision",
+    "column_name" : "revision_no",
+    "column_type" : "int(11)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource_revision",
+    "column_name" : "content_json",
+    "column_type" : "text",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource_revision",
+    "column_name" : "content_hash",
+    "column_type" : "varchar(64)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource_revision",
+    "column_name" : "change_reason",
+    "column_type" : "varchar(300)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource_revision",
+    "column_name" : "created_by",
+    "column_type" : "varchar(50)",
+    "is_nullable" : "NO"
+  }, {
+    "table_name" : "bda_resource_revision",
+    "column_name" : "created_at",
+    "column_type" : "timestamp",
+    "is_nullable" : "NO"
+  } ],
+  "counts" : {
+    "bda_document_resource" : [ {
+      "count" : 0
+    } ],
+    "bda_document_resource_history" : [ {
+      "count" : 0
+    } ],
+    "bda_document_template" : [ {
+      "count" : 0
+    } ],
+    "bda_project" : [ {
+      "count" : 0
+    } ],
+    "bda_resource" : [ {
+      "count" : 0
+    } ],
+    "bda_resource_lot" : [ {
+      "count" : 0
+    } ],
+    "bda_resource_revision" : [ {
+      "count" : 0
+    } ],
+    "bda_study" : [ {
+      "count" : 0
+    } ],
+    "bda_study_document" : [ {
+      "count" : 0
+    } ],
+    "bda_word_program_compile" : [ {
+      "count" : 0
+    } ],
+    "bda_word_program_map" : [ {
+      "count" : 0
+    } ]
+  },
+  "masters" : [ ],
+  "templates" : [ ],
+  "readOnly" : true,
+  "browserChecked" : false
+}

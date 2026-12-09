@@ -1,0 +1,9 @@
+# Explicit H2 mode; excludes the real application-local.yaml.
+spring:
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: ${BDA_DB_URL:jdbc:h2:file:./data/bda;MODE=MariaDB;DATABASE_TO_LOWER=TRUE;DB_CLOSE_ON_EXIT=FALSE;IFEXISTS=TRUE}
+    username: ${BDA_DB_USER:bda}
+    password: ${BDA_DB_PASSWORD}
+    hikari:
+      connection-init-sql: SET TIME ZONE 'UTC'

@@ -1,0 +1,1783 @@
+{
+  "baseline_sha256": "71e73a400a4c7620e2415393656495430617b8ff9d59d5de8ce1c9f67d510d82",
+  "total": 221,
+  "retired": 5,
+  "active_by_gate": {
+    "G1": 71,
+    "G3": 47,
+    "G2": 43,
+    "G4": 25,
+    "W00": 20,
+    "G5": 10
+  },
+  "acceptance_criteria": [
+    {
+      "id": "V06-AC-01",
+      "disposition": "RETIRE",
+      "criterion": "신규 원본 38종/74위치 재현; header/footer 중복 없음",
+      "gate": "—",
+      "followup": "V07-01",
+      "baseline_line": 808
+    },
+    {
+      "id": "V06-AC-02",
+      "disposition": "KEEP",
+      "criterion": "분할 run 표식 치환 후 서식 보존",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 809
+    },
+    {
+      "id": "V06-AC-03",
+      "disposition": "REVISE",
+      "criterion": "한글 alias는 Word 원본에 유지하고 내부 binding에서 실제 컬럼·역할·참조 관계를 검증한다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 810
+    },
+    {
+      "id": "V06-AC-04",
+      "disposition": "REVISE",
+      "criterion": "미등록 alias 원문 유지, REVIEW_REQUIRED 및 FEATURE_MISSING 등 원인 표시.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 811
+    },
+    {
+      "id": "V06-AC-05",
+      "disposition": "KEEP",
+      "criterion": "없는 테이블/컬럼 각각 확인 필요 표시",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 812
+    },
+    {
+      "id": "V06-AC-06",
+      "disposition": "KEEP",
+      "criterion": "존재하지만 다른 의미 컬럼 자동확정 금지",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 813
+    },
+    {
+      "id": "V06-AC-07",
+      "disposition": "KEEP",
+      "criterion": "참조형 사용자 ID 대신 성명 출력",
+      "gate": "G3",
+      "followup": "G4",
+      "baseline_line": 814
+    },
+    {
+      "id": "V06-AC-08",
+      "disposition": "KEEP",
+      "criterion": "분석책임자 두 위치 동일값; 운영책임자/분석담당자 구분",
+      "gate": "G3",
+      "followup": "G4",
+      "baseline_line": 815
+    },
+    {
+      "id": "V06-AC-09",
+      "disposition": "KEEP",
+      "criterion": "역할 0/복수 서명 차단",
+      "gate": "G2",
+      "followup": "G3",
+      "baseline_line": 816
+    },
+    {
+      "id": "V06-AC-10",
+      "disposition": "KEEP",
+      "criterion": "일정 4개 event 분리 및 계획/실제 구분",
+      "gate": "G2",
+      "followup": "G3/G4",
+      "baseline_line": 817
+    },
+    {
+      "id": "V06-AC-11",
+      "disposition": "KEEP",
+      "criterion": "종/매질 ID 대신 승인 표시값",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 818
+    },
+    {
+      "id": "V06-AC-12",
+      "disposition": "KEEP",
+      "criterion": "output_en 두 위치 다른 selector",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 819
+    },
+    {
+      "id": "V06-AC-13",
+      "disposition": "KEEP",
+      "criterion": "UNIT 미존재 시 보류",
+      "gate": "G1",
+      "followup": "G2/G3",
+      "baseline_line": 820
+    },
+    {
+      "id": "V06-AC-14",
+      "disposition": "REVISE",
+      "criterion": "시약 0/1/N행 및 과제별 확정 규격·Lot/CoA/MASTER/비적용 원천 정합.",
+      "gate": "G3",
+      "followup": "G4",
+      "baseline_line": 821
+    },
+    {
+      "id": "V06-AC-15",
+      "disposition": "KEEP",
+      "criterion": "기기 0/1/N행 정확성 및 행별 4열 정합",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 822
+    },
+    {
+      "id": "V06-AC-16",
+      "disposition": "KEEP",
+      "criterion": "타 과제 사용행 조회 차단",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 823
+    },
+    {
+      "id": "V06-AC-17",
+      "disposition": "KEEP",
+      "criterion": "미지원 반복/조건 실행 금지",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 824
+    },
+    {
+      "id": "V06-AC-18",
+      "disposition": "KEEP",
+      "criterion": "SQL/함수/중첩 콜론 거부",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 825
+    },
+    {
+      "id": "V06-AC-19",
+      "disposition": "REVISE",
+      "criterion": "원본 불변, 컴파일본 별도 revision 및 hash·manifest 연결.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 826
+    },
+    {
+      "id": "V06-AC-20",
+      "disposition": "KEEP",
+      "criterion": "미해결 매핑 공식 발행 차단",
+      "gate": "G3",
+      "followup": "G4",
+      "baseline_line": 827
+    },
+    {
+      "id": "V06-AC-21",
+      "disposition": "KEEP",
+      "criterion": "사용자명 변경 후 승인 snapshot 불변",
+      "gate": "G4",
+      "followup": "—",
+      "baseline_line": 828
+    },
+    {
+      "id": "V06-AC-22",
+      "disposition": "KEEP",
+      "criterion": "동시 수정 충돌 및 Audit 실패 롤백",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 829
+    },
+    {
+      "id": "V06-AC-23",
+      "disposition": "REVISE",
+      "criterion": "Full/Partial 포함 비표식 후보를 분류하고 미해결 시 공식 발행 차단.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 830
+    },
+    {
+      "id": "V06-AC-24",
+      "disposition": "KEEP",
+      "criterion": "기존 4종 문서 및 승인 승계 회귀 시험",
+      "gate": "G4",
+      "followup": "—",
+      "baseline_line": 831
+    },
+    {
+      "id": "CORE03-AC-01",
+      "disposition": "REVISE",
+      "criterion": "현행 단일 MD만으로 데이터/UI/API/게이트/시험을 정의하고 구 MD를 요구하지 않는다.",
+      "gate": "W00",
+      "followup": "—",
+      "baseline_line": 832
+    },
+    {
+      "id": "CORE03-AC-02",
+      "disposition": "KEEP",
+      "criterion": "일반 표시 문법은 `$$...$$`·`{$...$}`만 활성이다. MVP 시약/기기 2개 표는 등록된 제한형 행 컬렉션 앵커만 활성이고, 다른 `{%repeat}`와 모든 `{%if}`는 `DEFERRED`다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 833
+    },
+    {
+      "id": "CORE03-AC-03",
+      "disposition": "KEEP",
+      "criterion": "승인된 MVP 시약/기기 2개 표가 컴파일된 경우를 제외하고, 보류 지시어가 활성 출력범위에 있으면 공식 DOCX/PDF 생성이 중단된다. 허용 표에도 미컴파일 표식 잔존 시 중단된다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 834
+    },
+    {
+      "id": "CORE03-AC-04",
+      "disposition": "KEEP",
+      "criterion": "MV/SA는 별도 Project이며 연계 FK·자동 Project 연결이 없다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 835
+    },
+    {
+      "id": "CORE03-AC-05",
+      "disposition": "REVISE",
+      "criterion": "W00 승인 전 코드·DB·설정·권한·데이터 변경 금지; 기존 기능 재사용 및 삭제 금지.",
+      "gate": "W00",
+      "followup": "G1~G5",
+      "baseline_line": 836
+    },
+    {
+      "id": "CORE03-AC-06",
+      "disposition": "KEEP",
+      "criterion": "Project/Study/문서 상태와 TEST_ONLY/승인 상태를 구분한다.",
+      "gate": "G4",
+      "followup": "—",
+      "baseline_line": 837
+    },
+    {
+      "id": "PRJ03-AC-01",
+      "disposition": "KEEP",
+      "criterion": "(`project_type`,`study_no`) 유일성과 Project 1:1 Study 등록이 트랜잭션으로 보장된다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 838
+    },
+    {
+      "id": "PRJ03-AC-02",
+      "disposition": "KEEP",
+      "criterion": "MV Project에 MVP/MVR, SA Project에 SAP/SAR만 생성할 수 있다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 839
+    },
+    {
+      "id": "PRJ03-AC-03",
+      "disposition": "KEEP",
+      "criterion": "Project 최초 등록에서 species/matrix/analyte/기관/제품 입력, 타입별 필수/NA 적용.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 840
+    },
+    {
+      "id": "PRJ03-AC-04",
+      "disposition": "KEEP",
+      "criterion": "검체분석기관/의뢰사/대조약 제조사의 역할별 FK가 별도 저장된다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 841
+    },
+    {
+      "id": "PRJ03-AC-05",
+      "disposition": "KEEP",
+      "criterion": "eligible=false 또는 INACTIVE 기관은 대조약 제조사로 신규 선택할 수 없다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 842
+    },
+    {
+      "id": "PRJ03-AC-06",
+      "disposition": "KEEP",
+      "criterion": "사용자 ACTIVE/퇴사 조건에 따라 로그인과 현재 세션이 제어되며 옛 기록 작성자 정보는 보존된다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 843
+    },
+    {
+      "id": "PRJ03-AC-07",
+      "disposition": "KEEP",
+      "criterion": "분석책임/분석담당/QC/QA 역할을 코드로 지정하고 실제 사용자 검색 선택한다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 844
+    },
+    {
+      "id": "PRJ03-AC-08",
+      "disposition": "KEEP",
+      "criterion": "예정일·실제일이 별도 원천으로 저장되며 MVP/MVR 라벨이 구분된다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 845
+    },
+    {
+      "id": "PRJ03-AC-09",
+      "disposition": "REVISE",
+      "criterion": "승인된 코드 revision만 신규 선택 가능; 승인 후 수정은 새 revision·재승인, 사용 이력 있으면 삭제 금지, INACTIVE 가능.",
+      "gate": "G1",
+      "followup": "G2/G4",
+      "baseline_line": 846
+    },
+    {
+      "id": "PRJ03-AC-10",
+      "disposition": "KEEP",
+      "criterion": "미사용 코드 삭제 후 같은 item_key 재사용 불가.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 847
+    },
+    {
+      "id": "MAP03-AC-01",
+      "disposition": "KEEP",
+      "criterion": "Word 페이지에서 일반 `$$...$$` 클릭 후 한글명+물리 ID/안정 필드 ID를 보고 연결한다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 848
+    },
+    {
+      "id": "MAP03-AC-02",
+      "disposition": "KEEP",
+      "criterion": "동일 의미 필드의 header/footer/body occurrence가 일괄 연결되고 관리자에서 대상 확인한다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 849
+    },
+    {
+      "id": "MAP03-AC-03",
+      "disposition": "REVISE",
+      "criterion": "같은 문자열의 서로 다른 역할·Rich Text 슬롯은 별도 field_definition_id로 맵핑된다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 850
+    },
+    {
+      "id": "MAP03-AC-04",
+      "disposition": "KEEP",
+      "criterion": "alias의 field owner 변경·폐기 후 재할당이 불가하다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 851
+    },
+    {
+      "id": "MAP03-AC-05",
+      "disposition": "KEEP",
+      "criterion": "미등록/모호 토큰은 검증 오류+조치 Drawer를 표시하고 자동 첫 후보 선택 금지.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 852
+    },
+    {
+      "id": "MAP03-AC-06",
+      "disposition": "KEEP",
+      "criterion": "5.3 및 7. 분석방법 등 미매핑 항목은 목차만 표시한다.",
+      "gate": "G1",
+      "followup": "G2/G3",
+      "baseline_line": 853
+    },
+    {
+      "id": "MAP03-AC-07",
+      "disposition": "KEEP",
+      "criterion": "원본/승인 템플릿 개정은 hash·manifest·change-control·승인자/UTC와 함께 새 버전이다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 854
+    },
+    {
+      "id": "MAP03-AC-08",
+      "disposition": "KEEP",
+      "criterion": "사용 이력 있는 mapping/field 정의는 기존 승인 사용처를 훼손하지 않는다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 855
+    },
+    {
+      "id": "MAP03-AC-09",
+      "disposition": "KEEP",
+      "criterion": "Word run 분할·표·머리글·바닥글에서 표식 위치가 정확히 스캔된다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 856
+    },
+    {
+      "id": "MAP03-AC-10",
+      "disposition": "REVISE",
+      "criterion": "업로드 원본별 실제 Word 댓글 전수 등록·원문/anchor/분류 대조 및 생성본 제거. 동봉본은 0건; 댓글 포함 합성 fixture로 양성 시험.",
+      "gate": "G1",
+      "followup": "G3",
+      "baseline_line": 857
+    },
+    {
+      "id": "TXT03-AC-01",
+      "disposition": "KEEP",
+      "criterion": "원문 `$$table.column$$`은 안정 field ID+catalog revision AST로 저장된다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 858
+    },
+    {
+      "id": "TXT03-AC-02",
+      "disposition": "REVISE",
+      "criterion": "복합 슬롯은 개수와 무관하게 발생 위치별 고유 binding 및 업무 의미별 field ID로 독립 저장/출력. 동봉본 0개; 복수 슬롯 합성 fixture로 검증.",
+      "gate": "G1",
+      "followup": "G3",
+      "baseline_line": 859
+    },
+    {
+      "id": "TXT03-AC-03",
+      "disposition": "KEEP",
+      "criterion": "Rich Text 굵게/기울임/밑줄/위·아래첨자/줄바꿈이 미리보기·DOCX에서 유지된다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 860
+    },
+    {
+      "id": "TXT03-AC-04",
+      "disposition": "KEEP",
+      "criterion": "FIELD_REF는 단일 패스. 치환된 데이터에 `$$`가 있어도 재귀 평가하지 않는다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 861
+    },
+    {
+      "id": "TXT03-AC-05",
+      "disposition": "KEEP",
+      "criterion": "RICH_TEXT_BLOCK은 다른 문안의 참조 원천으로 선택할 수 없다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 862
+    },
+    {
+      "id": "TXT03-AC-06",
+      "disposition": "KEEP",
+      "criterion": "한글 조사는 자동 변경하지 않고 위험 인접 문구는 warning/수동 검토를 요구한다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 863
+    },
+    {
+      "id": "TXT03-AC-07",
+      "disposition": "KEEP",
+      "criterion": "UNIT의 revision/표시/환산은 기존 공통 코드 기반이고 별도 단위 마스터 중복 생성 금지.",
+      "gate": "G1",
+      "followup": "G2/G3",
+      "baseline_line": 864
+    },
+    {
+      "id": "TXT03-AC-08",
+      "disposition": "KEEP",
+      "criterion": "미해결 필수 필드·표식/legacy `!!!`가 공식 출력에 남으면 발행 중단.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 865
+    },
+    {
+      "id": "TXT03-AC-09",
+      "disposition": "KEEP",
+      "criterion": "입력길이 20,000자·토큰100개 잠정 한도를 넘으면 위치/수를 알리고 서버가 거부한다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 866
+    },
+    {
+      "id": "TXT03-AC-10",
+      "disposition": "KEEP",
+      "criterion": "코드/필드 revision 변경 후 기존 승인 resolved snapshot은 변하지 않는다.",
+      "gate": "G4",
+      "followup": "—",
+      "baseline_line": 867
+    },
+    {
+      "id": "IMP03-AC-01",
+      "disposition": "KEEP",
+      "criterion": "운영 MVR은 동일 MV 승인 MVP, SAR은 동일 SA 승인 SAP만 가져올 수 있다.",
+      "gate": "G4",
+      "followup": "—",
+      "baseline_line": 868
+    },
+    {
+      "id": "IMP03-AC-02",
+      "disposition": "KEEP",
+      "criterion": "기본 import는 승인 당시 resolved Rich Text/값을 고정해 재사용한다.",
+      "gate": "G4",
+      "followup": "—",
+      "baseline_line": 869
+    },
+    {
+      "id": "IMP03-AC-03",
+      "disposition": "KEEP",
+      "criterion": "명시적 원문 재평가는 Draft/사유/차이확인 후만 가능하고 원본 승인값 불변.",
+      "gate": "G4",
+      "followup": "—",
+      "baseline_line": 870
+    },
+    {
+      "id": "IMP03-AC-04",
+      "disposition": "KEEP",
+      "criterion": "결과 파일의 시험번호 불일치·UNIT/검증상태 불일치가 공식 사용을 차단한다.",
+      "gate": "G4",
+      "followup": "G5",
+      "baseline_line": 871
+    },
+    {
+      "id": "IMP03-AC-05",
+      "disposition": "KEEP",
+      "criterion": "MVR/SAR 직접 입력·실적값은 승인 계획서 데이터를 덮어쓰지 않는다.",
+      "gate": "G4",
+      "followup": "—",
+      "baseline_line": 872
+    },
+    {
+      "id": "IMP03-AC-06",
+      "disposition": "KEEP",
+      "criterion": "레거시 승인 계획서는 QA 증거/서식 대조/해시/승인 기록 없으면 운영 승계 금지.",
+      "gate": "G4",
+      "followup": "—",
+      "baseline_line": 873
+    },
+    {
+      "id": "IMP03-AC-07",
+      "disposition": "KEEP",
+      "criterion": "legacy Rich Text의 mark 손실·`!!!` 미해결을 UNVERIFIED로 표시하고 임의 복원하지 않는다.",
+      "gate": "G4",
+      "followup": "—",
+      "baseline_line": 874
+    },
+    {
+      "id": "IMP03-AC-08",
+      "disposition": "KEEP",
+      "criterion": "계획서 원천 변경 시 보고서에 출처 변경 알림만 표시하고 자동 재승계 금지.",
+      "gate": "G4",
+      "followup": "—",
+      "baseline_line": 875
+    },
+    {
+      "id": "UX03-AC-01",
+      "disposition": "KEEP",
+      "criterion": "문서 작성 필수 작업은 관리 메뉴 이동 없이 완수한다.",
+      "gate": "G2",
+      "followup": "G4/G5",
+      "baseline_line": 876
+    },
+    {
+      "id": "UX03-AC-02",
+      "disposition": "KEEP",
+      "criterion": "3영역/Stepper·목차 병행 탐색에서 context·미저장 입력이 유지된다.",
+      "gate": "G2",
+      "followup": "G4/G5",
+      "baseline_line": 877
+    },
+    {
+      "id": "UX03-AC-03",
+      "disposition": "KEEP",
+      "criterion": "Drawer/모달 뒤로/닫기 후 목차·scroll·focus·cursor·입력값 복구가 100%다.",
+      "gate": "G2",
+      "followup": "G5",
+      "baseline_line": 878
+    },
+    {
+      "id": "UX03-AC-04",
+      "disposition": "KEEP",
+      "criterion": "코드·마스터·매핑 누락 시 추가/요청/상태/담당자/원래 필드 재연결이 존재한다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 879
+    },
+    {
+      "id": "UX03-AC-05",
+      "disposition": "REVISE",
+      "criterion": "G5 정식 UAT 전 UX_ACCEPTANCE_TARGETS 승인 revision·시험 계획 필요; 에이전트 예비시험은 별도.",
+      "gate": "G5",
+      "followup": "—",
+      "baseline_line": 880
+    },
+    {
+      "id": "UX03-AC-06",
+      "disposition": "KEEP",
+      "criterion": "5명×3과업=15회 시도에서 90%는 14회 이상 성공이고 통계적 보증이라고 표현하지 않는다.",
+      "gate": "G5",
+      "followup": "—",
+      "baseline_line": 881
+    },
+    {
+      "id": "UX03-AC-07",
+      "disposition": "KEEP",
+      "criterion": "보고서 전환≤6회, 일반 저장≤3조작은 잠정 목표로 측정 증거와 기준 승인상태를 표시한다.",
+      "gate": "G5",
+      "followup": "—",
+      "baseline_line": 882
+    },
+    {
+      "id": "UX03-AC-08",
+      "disposition": "KEEP",
+      "criterion": "키보드만으로 핵심 폼·Drawer·Stepper·오류 이동을 수행할 수 있다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 883
+    },
+    {
+      "id": "AUD03-AC-01",
+      "disposition": "KEEP",
+      "criterion": "서버 영속 Draft 자동저장마다 Audit delta·working revision이 같은 transaction으로 저장된다.",
+      "gate": "G2",
+      "followup": "G4",
+      "baseline_line": 884
+    },
+    {
+      "id": "AUD03-AC-02",
+      "disposition": "KEEP",
+      "criterion": "QA 변경 승인 전 비공식 복구 버퍼 모드가 운영 활성화되지 않는다.",
+      "gate": "G4",
+      "followup": "—",
+      "baseline_line": 885
+    },
+    {
+      "id": "AUD03-AC-03",
+      "disposition": "KEEP",
+      "criterion": "자동저장 모드 전환시 승인증거·기존 버퍼 정리·전환 Audit가 필요하다.",
+      "gate": "G4",
+      "followup": "—",
+      "baseline_line": 886
+    },
+    {
+      "id": "AUD03-AC-04",
+      "disposition": "KEEP",
+      "criterion": "제출/검토 이력 있는 문서의 필드 수정/삭제는 반려 Draft라도 사유 필수다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 887
+    },
+    {
+      "id": "AUD03-AC-05",
+      "disposition": "KEEP",
+      "criterion": "일반 DB 계정으로 Audit UPDATE/DELETE/TRUNCATE가 실패한다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 888
+    },
+    {
+      "id": "AUD03-AC-06",
+      "disposition": "KEEP",
+      "criterion": "필드 감사 조회는 project/document/section/field/user/action/time/reason 검색과 old/new 다운로드를 지원한다.",
+      "gate": "G4",
+      "followup": "—",
+      "baseline_line": 889
+    },
+    {
+      "id": "AUD03-AC-07",
+      "disposition": "KEEP",
+      "criterion": "Audit의 권한 없는 데이터 old/new는 조회/다운로드 모두 가려진다.",
+      "gate": "G4",
+      "followup": "—",
+      "baseline_line": 890
+    },
+    {
+      "id": "AUD03-AC-08",
+      "disposition": "KEEP",
+      "criterion": "버전 비교는 같은 문서끼리 snapshot 기반 의미 키로 계산되며 승인 값 재계산 금지다.",
+      "gate": "G4",
+      "followup": "—",
+      "baseline_line": 891
+    },
+    {
+      "id": "AUD03-AC-09",
+      "disposition": "KEEP",
+      "criterion": "비교 불가능한 레거시 필드는 FIELD_DIFF_UNAVAILABLE로 노출한다.",
+      "gate": "G4",
+      "followup": "—",
+      "baseline_line": 892
+    },
+    {
+      "id": "AUD03-AC-10",
+      "disposition": "KEEP",
+      "criterion": "삭제 거부 및 코드 사용 중지 event를 실제 DELETE와 구분한다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 893
+    },
+    {
+      "id": "DOC03-AC-01",
+      "disposition": "REVISE",
+      "criterion": "동봉 v0.7 Word SHA-256과 원본/컴파일본 hash·보존을 검증한다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 894
+    },
+    {
+      "id": "DOC03-AC-02",
+      "disposition": "REVISE",
+      "criterion": "동봉본은 작성용 업로드 후보이며 승인된 컴파일본이 아니다. §11의 95 occurrence/59종/48 기존 SDT/47 미생성 SDT 및 실제 댓글 0건 검증.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 895
+    },
+    {
+      "id": "DOC03-AC-03",
+      "disposition": "KEEP",
+      "criterion": "`{%if}` 보류지시어 방침은 단 하나: 파서 실행/자동제거 안함. 활성 범위 공식 발행 차단.",
+      "gate": "G1",
+      "followup": "G3/G4",
+      "baseline_line": 896
+    },
+    {
+      "id": "DOC03-AC-04",
+      "disposition": "REVISE",
+      "criterion": "승인된 활성 범위의 컴파일본 작성용 표식 0건; 공식 생성본 전체 미해결 표식·SDT·댓글 0건. 보류 범위는 TEST_ONLY.",
+      "gate": "G3",
+      "followup": "G4",
+      "baseline_line": 897
+    },
+    {
+      "id": "DOC03-AC-05",
+      "disposition": "KEEP",
+      "criterion": "Word header/footer/TOC/표 번호·이미지·서식이 적격성 시험 환경에서 문서별로 시각 검증된다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 898
+    },
+    {
+      "id": "DOC03-AC-06",
+      "disposition": "KEEP",
+      "criterion": "템플릿 수정은 승인자·변경관리·새 SHA-256·manifest 연계 후 이전 버전을 보존한다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 899
+    },
+    {
+      "id": "NFR03-AC-01",
+      "disposition": "KEEP",
+      "criterion": "p95 요청≥100개·nearest-rank 방식과 timeout/오류를 별도로 집계한다.",
+      "gate": "G5",
+      "followup": "—",
+      "baseline_line": 900
+    },
+    {
+      "id": "NFR03-AC-02",
+      "disposition": "KEEP",
+      "criterion": "부하 데이터량·동시사용자·HW/DB/네트워크·캐시·버전을 명시하지 않으면 PASS 불가.",
+      "gate": "G5",
+      "followup": "—",
+      "baseline_line": 901
+    },
+    {
+      "id": "NFR03-AC-03",
+      "disposition": "KEEP",
+      "criterion": "MVR 섹션 미리보기 5초·diff 10초·Audit 검색 3초는 잠정 기준과 승인 기준을 구분한다.",
+      "gate": "G5",
+      "followup": "—",
+      "baseline_line": 902
+    },
+    {
+      "id": "NFR03-AC-04",
+      "disposition": "KEEP",
+      "criterion": "대량 export의 파일권한·쿼터·TTL·취소·CSV injection 방어가 동작한다.",
+      "gate": "G4",
+      "followup": "—",
+      "baseline_line": 903
+    },
+    {
+      "id": "CSV03-AC-01",
+      "disposition": "KEEP",
+      "criterion": "URS/FS/DS/RA/RTM/테스트케이스·편차·최종 VSR이 기능별로 연결된다.",
+      "gate": "G5",
+      "followup": "—",
+      "baseline_line": 904
+    },
+    {
+      "id": "CSV03-AC-02",
+      "disposition": "KEEP",
+      "criterion": "전자서명은 서명 표시란과 구분해 승인된 공식기록 hash/의미/시각에 연결된다.",
+      "gate": "G4",
+      "followup": "—",
+      "baseline_line": 905
+    },
+    {
+      "id": "CSV03-AC-03",
+      "disposition": "KEEP",
+      "criterion": "규제 적용성/UX/NFR/자동저장 정책·레거시 이관 QA_HOLD가 승인 없이는 운영 PASS 되지 않는다.",
+      "gate": "G5",
+      "followup": "—",
+      "baseline_line": 906
+    },
+    {
+      "id": "CSV03-AC-04",
+      "disposition": "KEEP",
+      "criterion": "원본·결과·서명·Audit·변경 전후 snapshot이 보존 정책·DRP/복구 시험과 연결된다.",
+      "gate": "G5",
+      "followup": "—",
+      "baseline_line": 907
+    },
+    {
+      "id": "CSV03-AC-05",
+      "disposition": "REVISE",
+      "criterion": "W00 결과 근거로 승인된 범위에서 기존 기능 재사용·중복 구조 개선/이관을 수행한다. 승인 전 변경 금지.",
+      "gate": "W00",
+      "followup": "G1~G5",
+      "baseline_line": 908
+    },
+    {
+      "id": "REP03-AC-01",
+      "disposition": "REVISE",
+      "criterion": "동봉 MVP의 5.2 시약 및 6. 기기 표만 안정 block_key와 헤더/문맥으로 식별; 표 번호·쪽수는 힌트.",
+      "gate": "G1",
+      "followup": "G3",
+      "baseline_line": 909
+    },
+    {
+      "id": "REP03-AC-02",
+      "disposition": "KEEP",
+      "criterion": "시약·기기 등록은 마스터와 Project별 실제 사용 목록으로 분리되며 **마스터 전체가 자동 출력되지 않는다**.",
+      "gate": "G2",
+      "followup": "G3",
+      "baseline_line": 910
+    },
+    {
+      "id": "REP03-AC-03",
+      "disposition": "KEEP",
+      "criterion": "시약 표는 Name/CAS/Specification/Manufacturer 4열이며 Project의 선택 N행과 Word 출력 N행이 정확히 일치한다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 911
+    },
+    {
+      "id": "REP03-AC-04",
+      "disposition": "KEEP",
+      "criterion": "기기 표는 Name/Model/Manufacturer/Country 4열이며 Project 선택 N행과 Word 출력 N행이 정확히 일치한다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 912
+    },
+    {
+      "id": "REP03-AC-05",
+      "disposition": "KEEP",
+      "criterion": "레거시 예시행의 `{%repeat=`와 `%}`는 **허용 표의 컴파일 과정에서만** 사라지고, 다른 `{%repeat}`/`{%if}`는 자동 해석되지 않는다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 913
+    },
+    {
+      "id": "REP03-AC-06",
+      "disposition": "KEEP",
+      "criterion": "등록되지 않은 예시 Acetic acid/LC/MS-MS/placeholder 값이 문서에 자동 기본 출력되지 않는다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 914
+    },
+    {
+      "id": "REP03-AC-07",
+      "disposition": "KEEP",
+      "criterion": "`display_order`·포함 여부 변경이 Word 행 순서·행 수에 즉시 반영되고 변경 감사가 남는다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 915
+    },
+    {
+      "id": "REP03-AC-08",
+      "disposition": "KEEP",
+      "criterion": "시약 규격/제조사 및 기기 4열 값은 실제 Master/Lot/Study 사용 revision을 표시하며 샘플값을 덮어쓰기 기본값으로 사용하지 않는다.",
+      "gate": "G3",
+      "followup": "G4",
+      "baseline_line": 916
+    },
+    {
+      "id": "REP03-AC-09",
+      "disposition": "KEEP",
+      "criterion": "Project별 사용 목록이 0건이거나 필수 4열이 UNSET일 때 승인 규칙 없는 `-`/예시로 대체하지 않고 공식 생성이 차단된다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 917
+    },
+    {
+      "id": "REP03-AC-10",
+      "disposition": "KEEP",
+      "criterion": "`물질-시약-기기 관리` Drawer에서 선택 후 Project·MVP·목차·스크롤·미저장 입력이 100% 보존되고 관리자 메뉴 이동은 0회다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 918
+    },
+    {
+      "id": "REP03-AC-11",
+      "disposition": "KEEP",
+      "criterion": "`row_revision` 경합·다중 선택/재정렬이 무음 덮어쓰기로 처리되지 않고 오류 및 비교 화면을 제공한다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 919
+    },
+    {
+      "id": "REP03-AC-12",
+      "disposition": "KEEP",
+      "criterion": "승인 MVP의 행 스냅샷은 Master/Study 사용행이 바뀌어도 불변이며, MVR 기본 가져오기는 승인 당시 행 값을 사용한다.",
+      "gate": "G4",
+      "followup": "—",
+      "baseline_line": 920
+    },
+    {
+      "id": "REP03-AC-13",
+      "disposition": "KEEP",
+      "criterion": "사용행 및 표 행 차이를 신규/수정/제외/순서 변경으로 분류하고 Audit에서 Project·목차·행·열·사용자·UTC·사유 검색 가능하다.",
+      "gate": "G4",
+      "followup": "—",
+      "baseline_line": 921
+    },
+    {
+      "id": "REP03-AC-14",
+      "disposition": "KEEP",
+      "criterion": "시약/기기 표 Word 렌더 후 머리글·4열 서식·테두리·표 순서가 유지되고 표의 미해결 반복 토큰이 0건이다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 922
+    },
+    {
+      "id": "REP03-AC-15",
+      "disposition": "KEEP",
+      "criterion": "허용되지 않은 표/문서 유형에서 컬렉션 엔진 호출 시 `COLLECTION_BINDING_UNSUPPORTED`를 반환하고 발행을 차단한다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 923
+    },
+    {
+      "id": "REP03-AC-16",
+      "disposition": "KEEP",
+      "criterion": "시약/기기 기능만 정상이어도 활성 범위에 미지원 `{%if}` 등이 남으면 공식 문서는 여전히 발행 불가다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 924
+    },
+    {
+      "id": "TBL032-AC-01",
+      "disposition": "REVISE",
+      "criterion": "시약 5행 합성/승인된 참고 fixture를 현재 Word 시약 헤더·안정 block_key에 연결한다. 구 byh 파일 불필요.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 925
+    },
+    {
+      "id": "TBL032-AC-02",
+      "disposition": "REVISE",
+      "criterion": "시약 4행/5행 별개 fixture를 구분하고 Methanol 등 다른 과제 데이터가 자동 추가되지 않는다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 926
+    },
+    {
+      "id": "TBL032-AC-03",
+      "disposition": "KEEP",
+      "criterion": "`Acetic acid` 규격 `≥99.0%` / `0.995-1.005 mol/l` 차이를 과제별 출력 snapshot으로 유지하고 임의 덮어쓰지 않는다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 927
+    },
+    {
+      "id": "TBL032-AC-04",
+      "disposition": "KEEP",
+      "criterion": "이미지의 시약 제조사와 실 MVP `-` 간 차이를 source/value_state로 설명하고 임의 default 복제하지 않는다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 928
+    },
+    {
+      "id": "TBL032-AC-05",
+      "disposition": "KEEP",
+      "criterion": "기기 `- LC-40`, `TQ5500+(2)`, `Japan`, `USA`를 정확히 유지하고 Model 문자열에서 가상 호기를 추출하지 않는다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 929
+    },
+    {
+      "id": "TBL032-AC-06",
+      "disposition": "KEEP",
+      "criterion": "현행 마스터 CRUD의 실 구현/부분/미구현/검증불가 상태를 소스 위치와 테스트 근거로 기록한다.",
+      "gate": "W00",
+      "followup": "G1/G2",
+      "baseline_line": 930
+    },
+    {
+      "id": "TBL032-AC-07",
+      "disposition": "KEEP",
+      "criterion": "현행 Project별 시약·기기 사용목록의 별도 소유권/다중 선택 기능을 실 DB·API로 확인한다.",
+      "gate": "W00",
+      "followup": "G2",
+      "baseline_line": 931
+    },
+    {
+      "id": "TBL032-AC-08",
+      "disposition": "KEEP",
+      "criterion": "8개 열의 원천 조회·override·revision·UNSET/NA 처리 가능 여부를 실 코드/DB에서 확인한다.",
+      "gate": "W00",
+      "followup": "G2/G3",
+      "baseline_line": 932
+    },
+    {
+      "id": "TBL032-AC-09",
+      "disposition": "KEEP",
+      "criterion": "실제 Template→Word 표→컬렉션 바인딩이 존재하는지 증명하고, 없다면 미구현으로 분류한다.",
+      "gate": "W00",
+      "followup": "G1/G3",
+      "baseline_line": 933
+    },
+    {
+      "id": "TBL032-AC-10",
+      "disposition": "KEEP",
+      "criterion": "작성용 예시 행→canonical 행→Project N행 Word 출력 실제 구현과 샘플 잔존 검사 유무를 확인한다.",
+      "gate": "W00",
+      "followup": "G3",
+      "baseline_line": 934
+    },
+    {
+      "id": "TBL032-AC-11",
+      "disposition": "KEEP",
+      "criterion": "현행 사용자 화면에서 관리 메뉴 이동 없이 Master 선택 Drawer→MVP 복귀 및 미리보기를 끝낼 수 있다.",
+      "gate": "W00",
+      "followup": "G2/G3",
+      "baseline_line": 935
+    },
+    {
+      "id": "TBL032-AC-12",
+      "disposition": "KEEP",
+      "criterion": "시약·기기 행의 승인 snapshot 및 row_revision/Audit/Diff 동작을 시스템 근거로 확인한다.",
+      "gate": "W00",
+      "followup": "G4",
+      "baseline_line": 936
+    },
+    {
+      "id": "TBL032-AC-13",
+      "disposition": "KEEP",
+      "criterion": "5/4/2/0행 실제 Word 테스트 결과가 존재하고 행 수·4열·순서·원천값이 일치한다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 937
+    },
+    {
+      "id": "TBL032-AC-14",
+      "disposition": "KEEP",
+      "criterion": "`UNVERIFIABLE`을 미구현이나 PASS로 오기록하지 않고 실제 코드·테이블·테스트 증거로 등급을 판정한다.",
+      "gate": "W00",
+      "followup": "—",
+      "baseline_line": 938
+    },
+    {
+      "id": "TBL032-AC-15",
+      "disposition": "KEEP",
+      "criterion": "관리자 Word 표 클릭 시 한글 표시명+stable field ID 4개가 제안되고 검토·승인 후 매핑된다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 939
+    },
+    {
+      "id": "TBL032-AC-16",
+      "disposition": "KEEP",
+      "criterion": "Word 표 인덱스/페이지/표시 목차가 바뀌어도 section_key/block_key/헤더 fingerprint·앵커로 대상 두 표를 식별한다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 940
+    },
+    {
+      "id": "TBL032-AC-17",
+      "disposition": "KEEP",
+      "criterion": "프로젝트별 선택 목록 N개만 출력하고 마스터 전체 또는 원본 예시 5행/2행은 자동 출력하지 않는다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 941
+    },
+    {
+      "id": "TBL032-AC-18",
+      "disposition": "KEEP",
+      "criterion": "Word 렌더러는 정확히 4열로 시약/기기 사용행을 생성하고 헤더·표 테두리·서식을 보존한다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 942
+    },
+    {
+      "id": "TBL032-AC-19",
+      "disposition": "KEEP",
+      "criterion": "출력 셀을 위한 참조 키가 stable field_definition_id에 묶이고 물리 컬럼명 변경 후에도 같은 매핑이 유지된다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 943
+    },
+    {
+      "id": "TBL032-AC-20",
+      "disposition": "KEEP",
+      "criterion": "미사용/제외/정렬·동시 변경이 Audit/row_revision 규칙을 따르고 승인된 행 snapshot을 변조하지 않는다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 944
+    },
+    {
+      "id": "TBL032-AC-21",
+      "disposition": "KEEP",
+      "criterion": "등록 없음을 마스터 0건/과제 사용 0건/Template 미연결/UNSET으로 구분해 메시지와 해결 버튼을 표시한다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 945
+    },
+    {
+      "id": "TBL032-AC-22",
+      "disposition": "KEEP",
+      "criterion": "교차 Project 정보 참조와 허용 외 `{%repeat}` 실행을 서버에서 거부하고 오류/감사 기록을 남긴다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 946
+    },
+    {
+      "id": "TBL032-AC-23",
+      "disposition": "KEEP",
+      "criterion": "문서 생성 완료 시 rendered row N=사용목록 snapshot N, 미해결 표식 0, 샘플값 누출 0을 자동 대조한다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 947
+    },
+    {
+      "id": "TBL032-AC-24",
+      "disposition": "REVISE",
+      "criterion": "이 명세 단독으로 개발 에이전트가 W00 증거·게이트별 승인된 구현/시험·manifest·RTM을 제출한다.",
+      "gate": "W00",
+      "followup": "G1~G5",
+      "baseline_line": 948
+    },
+    {
+      "id": "V04-AC-01",
+      "disposition": "KEEP",
+      "criterion": "W00에서 기관·코드·표준품·시약·기기 마스터의 현행 기능·실제 테이블·API·화면과 누락 기능을 근거로 판정한다.",
+      "gate": "W00",
+      "followup": "—",
+      "baseline_line": 949
+    },
+    {
+      "id": "V04-AC-02",
+      "disposition": "KEEP",
+      "criterion": "미사용/사용 중 코드·마스터의 수정·비활성/삭제 정책과 이력·동시성을 DB·API·UI에서 동일하게 적용한다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 950
+    },
+    {
+      "id": "V04-AC-03",
+      "disposition": "KEEP",
+      "criterion": "시약·기기 마스터 0건, 과제 선택 0건, 선택 N건을 구분한다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 951
+    },
+    {
+      "id": "V04-AC-04",
+      "disposition": "KEEP",
+      "criterion": "시스템 개발자 겸 관리자가 `문서 템플릿 관리` 한 메뉴에서 업로드부터 미확정 해결까지 이동 없이 완료한다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 952
+    },
+    {
+      "id": "V04-AC-05",
+      "disposition": "KEEP",
+      "criterion": "일반 작성자는 템플릿 업로드·매핑 수정·교체/삭제 API와 UI에 접근할 수 없다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 953
+    },
+    {
+      "id": "V04-AC-06",
+      "disposition": "KEEP",
+      "criterion": "원본 DOCX 업로드 후 원본 SHA-256·버전·양식번호·발효일·업로더를 기록한다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 954
+    },
+    {
+      "id": "V04-AC-07",
+      "disposition": "KEEP",
+      "criterion": "템플릿 원본을 권한 범위에서 바이트 동일하게 다운로드하며 다운로드 감사를 남긴다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 955
+    },
+    {
+      "id": "V04-AC-08",
+      "disposition": "REVISE",
+      "criterion": "표지·본문·표·서명·목차·header/footer 등 지원 story의 scalar/compound/제한형 repeat 발생 위치 등록.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 956
+    },
+    {
+      "id": "V04-AC-09",
+      "disposition": "KEEP",
+      "criterion": "동일 표식이 여러 페이지에 있어도 각 위치는 고유 occurrence/binding_key를 가진다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 957
+    },
+    {
+      "id": "V04-AC-10",
+      "disposition": "KEEP",
+      "criterion": "실제 DB 컬럼만 존재하고 승인된 Field Catalog/유효 어댑터가 없으면 AUTO_CONFIRMED가 되지 않는다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 958
+    },
+    {
+      "id": "V04-AC-11",
+      "disposition": "KEEP",
+      "criterion": "활성 Field Catalog 단일 별칭·실제 어댑터·타입/locale/role/scope가 모두 일치하면 AUTO_CONFIRMED가 된다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 959
+    },
+    {
+      "id": "V04-AC-12",
+      "disposition": "REVISE",
+      "criterion": "같은 문자열이 다른 역할을 의미하면 자동 확정·일괄 전파 금지; 역할별 안정 field ID와 selector 확인.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 960
+    },
+    {
+      "id": "V04-AC-13",
+      "disposition": "KEEP",
+      "criterion": "동일 의미/role/locale 일반 필드가 여러 위치에 있으면 영향 N건을 제시한 후 안전하게 전파한다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 961
+    },
+    {
+      "id": "V04-AC-14",
+      "disposition": "REVISE",
+      "criterion": "동일 문자열의 복합 슬롯 N곳은 업무 의미별 독립 필드 및 고유 occurrence로 매핑. 현재 원본 0개; 합성 fixture로 회귀시험.",
+      "gate": "G1",
+      "followup": "G3",
+      "baseline_line": 962
+    },
+    {
+      "id": "V04-AC-15",
+      "disposition": "KEEP",
+      "criterion": "미등록/모호/보류 필드는 REVIEW_REQUIRED/UNMAPPED/DEFERRED로 보이고 위치·수정 경로를 제공한다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 963
+    },
+    {
+      "id": "V04-AC-16",
+      "disposition": "KEEP",
+      "criterion": "연결 가능한 소스 필드가 없을 때 요청번호·상태로 관리자 필드 보완을 관리하고 추측값으로 확정하지 않는다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 964
+    },
+    {
+      "id": "V04-AC-17",
+      "disposition": "KEEP",
+      "criterion": "매핑 확정 상태와 값 UNSET/NA/VALUE, 템플릿 승인 상태가 UI와 DB에서 분리된다.",
+      "gate": "G1",
+      "followup": "G2/G4",
+      "baseline_line": 965
+    },
+    {
+      "id": "V04-AC-18",
+      "disposition": "KEEP",
+      "criterion": "미확정 목록 필터 및 Word 위치 탐색은 한 클릭/동일 메뉴에서 가능하고 현재 작업 컨텍스트가 유지된다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 966
+    },
+    {
+      "id": "V04-AC-19",
+      "disposition": "KEEP",
+      "criterion": "표식 감지 실패 또는 unsupported part가 있으면 숨기지 않고 오류·사용자 조치 안내를 표시한다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 967
+    },
+    {
+      "id": "V04-AC-20",
+      "disposition": "KEEP",
+      "criterion": "수정 DOCX 재업로드는 원본 overwrite가 아니라 신규 template version과 변경 대비 결과를 생성한다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 968
+    },
+    {
+      "id": "V04-AC-21",
+      "disposition": "KEEP",
+      "criterion": "재업로드 후 일치 매핑은 승계 후보로 제시하되 변경된 위치·표는 재검토하고 자동 승인하지 않는다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 969
+    },
+    {
+      "id": "V04-AC-22",
+      "disposition": "KEEP",
+      "criterion": "승인·TEST_ONLY 포함 사용 이력이 있는 템플릿 삭제가 UI/API/DB에서 차단되고 사용처와 미사용 처리 경로가 표시된다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 970
+    },
+    {
+      "id": "V04-AC-23",
+      "disposition": "KEEP",
+      "criterion": "이력 없는 미승인 Draft 템플릿은 논리 삭제 가능하고 해시/감사/보존 규칙을 따른다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 971
+    },
+    {
+      "id": "V04-AC-24",
+      "disposition": "KEEP",
+      "criterion": "템플릿의 원본 미리보기와 생성본 치환 미리보기를 명확히 구분한다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 972
+    },
+    {
+      "id": "V04-AC-25",
+      "disposition": "KEEP",
+      "criterion": "일반 고정 문구·스타일·표·레이아웃은 Word 생성 시 의도한 그대로 유지된다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 973
+    },
+    {
+      "id": "V04-AC-26",
+      "disposition": "KEEP",
+      "criterion": "`$$`는 승인된 안정 필드 ID 값으로, `{$`는 occurrence별 복합 문안 resolved 값으로 출력된다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 974
+    },
+    {
+      "id": "V04-AC-27",
+      "disposition": "KEEP",
+      "criterion": "헤더·푸터·표지·서명·목차에 포함된 모든 매핑값과 Word 필드/쪽번호 갱신을 검증한다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 975
+    },
+    {
+      "id": "V04-AC-28",
+      "disposition": "KEEP",
+      "criterion": "MVP 시약·기기 Word 두 표는 Project 선택 N행·각 4열·출력 순서·스타일을 보존한다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 976
+    },
+    {
+      "id": "V04-AC-29",
+      "disposition": "KEEP",
+      "criterion": "범위 외 `{%if}`/`{%repeat}`와 미확정 필수 표식이 활성 출력에 남으면 공식 생성·승인이 차단된다.",
+      "gate": "G3",
+      "followup": "G4",
+      "baseline_line": 977
+    },
+    {
+      "id": "V04-AC-30",
+      "disposition": "KEEP",
+      "criterion": "생성된 문서의 일반 텍스트와 치환값은 데이터/매핑 버전 스냅샷 및 SHA-256으로 재현 가능하다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 978
+    },
+    {
+      "id": "V04-AC-31",
+      "disposition": "KEEP",
+      "criterion": "[원본 다운로드](관리자)와 [생성본 다운로드](작성자)가 권한/URL/이력/해시를 별도로 사용한다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 979
+    },
+    {
+      "id": "V04-AC-32",
+      "disposition": "KEEP",
+      "criterion": "공식 문서 다운로드는 승인/QA 조건으로 제한되고 시험본에는 TEST_ONLY 표시가 유지된다.",
+      "gate": "G4",
+      "followup": "—",
+      "baseline_line": 980
+    },
+    {
+      "id": "V04-AC-33",
+      "disposition": "KEEP",
+      "criterion": "등록·자동 판정·수동 확정·전파·재업로드·삭제 거부·다운로드·생성 이벤트가 감사 정책에 따라 남는다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 981
+    },
+    {
+      "id": "V04-AC-34",
+      "disposition": "KEEP",
+      "criterion": "감사 실패·동시 수정 충돌 시 해당 작업은 성공 처리되지 않으며 재시도/차이 확인이 가능하다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 982
+    },
+    {
+      "id": "V04-AC-35",
+      "disposition": "KEEP",
+      "criterion": "템플릿 담당자와 문서 작성자의 작업 화면을 구분하되 작성 중 관리자 메뉴 이동 0회를 유지한다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 983
+    },
+    {
+      "id": "V04-AC-36",
+      "disposition": "KEEP",
+      "criterion": "템플릿 등록→미확정 해결→시험 생성 절차를 신규 관리자에게 제공하여 버튼 역할·이전 상태·오류 해결을 검증한다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 984
+    },
+    {
+      "id": "V04-AC-37",
+      "disposition": "REVISE",
+      "criterion": "W00/G1~G5 각 게이트의 구현 증거·편차·시험 결과·사람 승인 및 정지점 기록.",
+      "gate": "W00",
+      "followup": "G1~G5",
+      "baseline_line": 985
+    },
+    {
+      "id": "V04-AC-38",
+      "disposition": "REVISE",
+      "criterion": "현행 단일 MD만으로 개발 가능하며 이전 MD를 선행 입력으로 요구하지 않는다.",
+      "gate": "W00",
+      "followup": "—",
+      "baseline_line": 986
+    },
+    {
+      "id": "V05-AC-01",
+      "disposition": "KEEP",
+      "criterion": "신규 과제 등록은 MV/SA 유형 선택 후 **승인·매핑 템플릿 선택** 없이 다음으로 진행·저장할 수 없다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 987
+    },
+    {
+      "id": "V05-AC-02",
+      "disposition": "RETIRE",
+      "criterion": "문서 템플릿 화면에서 Word 26종 표식, 96개 논리 발생 위치를 원본과 1:1로 인벤토리하며 split-run을 처리한다.",
+      "gate": "—",
+      "followup": "V07-01",
+      "baseline_line": 988
+    },
+    {
+      "id": "V05-AC-03",
+      "disposition": "KEEP",
+      "criterion": "실제 DB 테이블이 없거나 컬럼이 없는 표식은 `REVIEW_REQUIRED`로 등록되고 `AUTO_CONFIRMED`가 되지 않는다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 989
+    },
+    {
+      "id": "V05-AC-04",
+      "disposition": "KEEP",
+      "criterion": "스키마 조회 권한 부재/환경 접속 실패는 `UNVERIFIABLE`로 표시하며 `TABLE_NOT_FOUND`로 오판하지 않는다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 990
+    },
+    {
+      "id": "V05-AC-05",
+      "disposition": "RETIRE",
+      "criterion": "`$$bda_document_resource.content_json$$` 25곳이 각각 확인 필요로 등록되며 Word 위치와 별개 관리자 조치가 가능하다.",
+      "gate": "—",
+      "followup": "V05-AC-06",
+      "baseline_line": 991
+    },
+    {
+      "id": "V05-AC-06",
+      "disposition": "REVISE",
+      "criterion": "범용 JSON/EAV 컬럼은 존재만으로 자동 확정 금지. 업무 속성·타입·원천·resolver 검증 필요; 동봉본에는 해당 표식 없음.",
+      "gate": "G1",
+      "followup": "G2",
+      "baseline_line": 992
+    },
+    {
+      "id": "V05-AC-07",
+      "disposition": "RETIRE",
+      "criterion": "`$$system_codes.code_name$$` 8개 occurrence가 서명/관련자/일정 역할별로 구분되고 하나의 코드값으로 일괄 출력되지 않는다.",
+      "gate": "—",
+      "followup": "V06-AC-08, V05-AC-10",
+      "baseline_line": 993
+    },
+    {
+      "id": "V05-AC-08",
+      "disposition": "REVISE",
+      "criterion": "서명 분석책임자·운영책임자 고정 블록에 역할별 표시명 출력; DB ID/UUID 또는 전자서명으로 오인 금지.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 994
+    },
+    {
+      "id": "V05-AC-09",
+      "disposition": "KEEP",
+      "criterion": "사용자 0명/복수 연결, 동일 역할 충돌, 미정 역할 등은 `COLLECTION_CARDINALITY_MISMATCH`로 출력 차단한다.",
+      "gate": "G2",
+      "followup": "G3",
+      "baseline_line": 995
+    },
+    {
+      "id": "V05-AC-10",
+      "disposition": "KEEP",
+      "criterion": "분석 일정 4행의 `planned_date`는 서로 다른 승인된 `event_code` 기준으로 출력되고 무음 중복되지 않는다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 996
+    },
+    {
+      "id": "V05-AC-11",
+      "disposition": "RETIRE",
+      "criterion": "동일한 `{$bda_document_field_value.value_text$}` 2곳은 서로 다른 고유 `binding_key`로 저장·입력한다.",
+      "gate": "—",
+      "followup": "TXT03-AC-02, V04-AC-14",
+      "baseline_line": 997
+    },
+    {
+      "id": "V05-AC-12",
+      "disposition": "REVISE",
+      "criterion": "§9 전체 목차 계층 등록, 후속 범위 TOC_ONLY; 표준품/분석조건 P1 포함.",
+      "gate": "G1",
+      "followup": "G2/G3",
+      "baseline_line": 998
+    },
+    {
+      "id": "V05-AC-13",
+      "disposition": "KEEP",
+      "criterion": "실제 소속이 없는 추정 테이블을 임의 생성하지 않으며 설계 변경은 QA/업무 변경관리와 DB 마이그레이션을 따른다.",
+      "gate": "W00",
+      "followup": "—",
+      "baseline_line": 999
+    },
+    {
+      "id": "V05-AC-14",
+      "disposition": "KEEP",
+      "criterion": "과제 등록의 템플릿 버전 FK/Project/Study/계획서 Draft/감사가 **한 트랜잭션**으로 성공하거나 전부 롤백한다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 1000
+    },
+    {
+      "id": "V05-AC-15",
+      "disposition": "KEEP",
+      "criterion": "다른 문서 유형/비활성/매핑 미승인 버전을 신규 과제 등록에서 선택·위조할 수 없다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 1001
+    },
+    {
+      "id": "V05-AC-16",
+      "disposition": "KEEP",
+      "criterion": "동일 의미 공통 필드는 최초 등록 후 다른 목차에 재사용되고 Draft 수정이 화면/미리보기에 동기화되지만 과거 승인본 스냅샷은 변하지 않는다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 1002
+    },
+    {
+      "id": "V05-AC-17",
+      "disposition": "KEEP",
+      "criterion": "`5.2 시약`/`6. 기기`는 원본 예시 5/2행에 고정되지 않고 Project 선택 N행의 실제 4열 값으로 출력된다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 1003
+    },
+    {
+      "id": "V05-AC-18",
+      "disposition": "KEEP",
+      "criterion": "서명/담당자/일정 반복 처리 때문에 **범용** `{%repeat}` 기능이 무단 활성화되지 않는다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 1004
+    },
+    {
+      "id": "V05-AC-19",
+      "disposition": "KEEP",
+      "criterion": "원본 Word 일반 고정 텍스트, 머리글·바닥글, 서식, 목차 계층을 임의 삭제·재작성하지 않는다.",
+      "gate": "G3",
+      "followup": "—",
+      "baseline_line": 1005
+    },
+    {
+      "id": "V05-AC-20",
+      "disposition": "KEEP",
+      "criterion": "원본/수정본/승인본의 해시와 템플릿·필드/컬렉션 바인딩 revision을 생성 문서까지 추적한다.",
+      "gate": "G1",
+      "followup": "—",
+      "baseline_line": 1006
+    },
+    {
+      "id": "V05-AC-21",
+      "disposition": "KEEP",
+      "criterion": "일반 사용자는 문서 작성 중 관리자 메뉴로 이동하지 않으며 필요 시 `확인 요청` Modal/Drawer로 처리한다.",
+      "gate": "G2",
+      "followup": "—",
+      "baseline_line": 1007
+    },
+    {
+      "id": "V05-AC-22",
+      "disposition": "REVISE",
+      "criterion": "REVIEW_REQUIRED/MAPPING_REQUIRED/INPUT_REQUIRED 등 미해결 필수 항목 또는 미검증 영역이 있으면 공식 승인·발행 차단.",
+      "gate": "G3",
+      "followup": "G4",
+      "baseline_line": 1008
+    },
+    {
+      "id": "V07-01",
+      "disposition": "KEEP_NEW_V07",
+      "criterion": "동봉 Word hash/59종·95위치 및 분할 run 재현; 원본/컴파일 후보 구분",
+      "gate": "G1",
+      "followup": "W00",
+      "baseline_line": 1013
+    },
+    {
+      "id": "V07-02",
+      "disposition": "KEEP_NEW_V07",
+      "criterion": "alias 원본 유지, 역할별 field ID, occurrence별 unique SDT, 재업로드 충돌 확인",
+      "gate": "G1",
+      "followup": "G3",
+      "baseline_line": 1014
+    },
+    {
+      "id": "V07-03",
+      "disposition": "KEEP_NEW_V07",
+      "criterion": "분석조건 9개 항목 및 단위 저장·조회·수정·출력·승계, 구조화 코드/농도 목록",
+      "gate": "G2",
+      "followup": "G3/G4",
+      "baseline_line": 1015
+    },
+    {
+      "id": "V07-04",
+      "disposition": "KEEP_NEW_V07",
+      "criterion": "표준품 두 표 20개 alias 역할별 원천 검증, 미등록 데이터 차단",
+      "gate": "G2",
+      "followup": "G3",
+      "baseline_line": 1016
+    },
+    {
+      "id": "V07-05",
+      "disposition": "KEEP_NEW_V07",
+      "criterion": "시약/기기 표 헤더 1행·prototype 1행 확인, 빈 예시행 0, 0/1/N행·각주 보존",
+      "gate": "G3",
+      "followup": "G1",
+      "baseline_line": 1017
+    },
+    {
+      "id": "V07-06",
+      "disposition": "KEEP_NEW_V07",
+      "criterion": "Lot/CoA, 예정 규격, 비적용, 누락 구분 및 승인 snapshot 불변",
+      "gate": "G3",
+      "followup": "G4",
+      "baseline_line": 1018
+    },
+    {
+      "id": "V07-07",
+      "disposition": "KEEP_NEW_V07",
+      "criterion": "비표식 후보 탐지·분류·예외 승인·작성 메모 제거·공식 발행 차단",
+      "gate": "G1",
+      "followup": "G3/G4",
+      "baseline_line": 1019
+    },
+    {
+      "id": "V07-08",
+      "disposition": "KEEP_NEW_V07",
+      "criterion": "5.3 및 7~12 미해결 상태에서 시험 출력만 가능, 정식 MVR 승계 차단",
+      "gate": "G3",
+      "followup": "G4",
+      "baseline_line": 1020
+    },
+    {
+      "id": "V07-09",
+      "disposition": "KEEP_NEW_V07",
+      "criterion": "승인된 전체 MVP 버전 선택 후 MVR 직접 입력/승계/재치환/차이·감사; 합성 fixture와 실제 승인 분리",
+      "gate": "G4",
+      "followup": "G5",
+      "baseline_line": 1021
+    },
+    {
+      "id": "V07-10",
+      "disposition": "KEEP_NEW_V07",
+      "criterion": "신규 과제 템플릿 우선 선택, 보고서 기존 Project 재사용, 중복/위조/동시성 차단",
+      "gate": "G2",
+      "followup": "G4",
+      "baseline_line": 1022
+    },
+    {
+      "id": "V07-11",
+      "disposition": "KEEP_NEW_V07",
+      "criterion": "Audit I/U/D, 사용자/UTC/사유/이전값/신규값 검색·다운로드, 버전 비교·접근권한",
+      "gate": "G4",
+      "followup": "G5",
+      "baseline_line": 1023
+    },
+    {
+      "id": "V07-12",
+      "disposition": "KEEP_NEW_V07",
+      "criterion": "원본/컴파일/생성본 hash, 목차/페이지 갱신, 미해결 표식·댓글 제거",
+      "gate": "G3",
+      "followup": "G4",
+      "baseline_line": 1024
+    },
+    {
+      "id": "V071-01",
+      "disposition": "ADD",
+      "criterion": "W00 읽기 전용 조사 및 필수 산출물 제출 후 정지; 승인 전 코드/DDL/데이터 변경 0건, 승인 기록 없으면 다음 게이트 거부",
+      "gate": "W00",
+      "followup": "G1~G5",
+      "baseline_line": 1025
+    },
+    {
+      "id": "V071-02",
+      "disposition": "ADD",
+      "criterion": "최소 권한·마스킹·집계·원본값 미기록, 접근 불가 UNVERIFIABLE; 비운영 합성 fixture 우선",
+      "gate": "W00",
+      "followup": "G1~G5",
+      "baseline_line": 1026
+    },
+    {
+      "id": "V071-03",
+      "disposition": "ADD",
+      "criterion": "전체 AC 게이트 배정·시험 ID·증거·상태 계획, RETIRE 제외 및 누락/중복 ID 0건",
+      "gate": "W00",
+      "followup": "G1~G5",
+      "baseline_line": 1027
+    },
+    {
+      "id": "V071-04",
+      "disposition": "ADD",
+      "criterion": "기존 SDT 48개 검증·47개 신규 생성 대상 대조, alias 표시명 정규화·tag 충돌/중첩 검출, 95 occurrence 1:1 manifest",
+      "gate": "G1",
+      "followup": "G3",
+      "baseline_line": 1028
+    },
+    {
+      "id": "V071-05",
+      "disposition": "ADD",
+      "criterion": "자리표시자 후보 전수 집계·P1/후속 분류·revision별 승인 예외·미해결 차단; 정상 고정 문구 보존",
+      "gate": "G1",
+      "followup": "G3/G4",
+      "baseline_line": 1029
+    },
+    {
+      "id": "V071-06",
+      "disposition": "ADD",
+      "criterion": "Microsoft Word 검증 환경 및 페이지/TOC/표/머리글 비교 기록; 고정 32/34쪽을 합격 기준으로 사용하지 않음",
+      "gate": "G3",
+      "followup": "G5",
+      "baseline_line": 1030
+    },
+    {
+      "id": "V071-07",
+      "disposition": "ADD",
+      "criterion": "UAT/CSV/QA 준비물·잔여 범위·편차·승인 대기 기록; 에이전트 승인/전자서명/운영 전환 금지",
+      "gate": "G5",
+      "followup": "—",
+      "baseline_line": 1031
+    },
+    {
+      "id": "V071-08",
+      "disposition": "ADD",
+      "criterion": "handoff 및 승인 참조로 세션 재개; hash/commit/범위 불일치 시 HOLD; 게이트별 승인 없이 연속 실행 금지",
+      "gate": "W00",
+      "followup": "G1~G5",
+      "baseline_line": 1032
+    }
+  ]
+}

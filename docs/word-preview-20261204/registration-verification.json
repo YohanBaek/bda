@@ -1,0 +1,23 @@
+{
+  "SOURCE" : {
+    "targetCount" : 98,
+    "renderId" : "0c259c36-8b6d-4a8e-a884-2fc28ec5387e",
+    "locatedTargets" : 98,
+    "pdfHash" : "c50fb1d6a6d8ef7025c809aef3fcfceff208b9f4892553876fd212a3bae6cdb8",
+    "pages" : 37
+  },
+  "WORKING" : {
+    "targetCount" : 83,
+    "renderId" : "7462c3b0-1778-4c50-9a20-26bbd303f6cc",
+    "locatedTargets" : 83,
+    "pdfHash" : "e7856ee96e8754e7f46a8e3ae0faa0f6b07b5d5e297dd70ae07acadd46fbb764",
+    "pages" : 36
+  },
+  "allExistingRowsPreserved" : true,
+  "applicationLocalUnchanged" : true,
+  "backup" : false,
+  "browserChecked" : false,
+  "existingWordOutputs" : 0,
+  "mapsUnchanged" : 83,
+  "serverRestarted" : false
+}
