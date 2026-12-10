@@ -133,6 +133,9 @@ class TemplateG3RenderTest {
         String after = mvc.perform(get("/studies/documents/" + document + "/write").param("section", section).with(user("author")))
                 .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
         assertTrue(after.contains("합성 입력값"), "saved value is shown again");
+        Path out = Path.of("build", "g2");
+        Files.createDirectories(out);
+        Files.writeString(out.resolve("write_TEST_ONLY.html"), after, StandardCharsets.UTF_8);
     }
 
     private void users() {
