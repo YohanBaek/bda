@@ -90,6 +90,7 @@ public class TemplateMappingReviewService {
         boolean narrow = "ALIAS".equals(marker.mappingType()) && !"REPEAT_CELL".equals(occurrence.kind()) && TemplateSourceRules.fieldsForAlias(marker.mapping()).isEmpty();
         String alias = narrow ? labelKey(marker.mapping()) : "";
         var matches = new ArrayList<String>();
+        var preferred = new ArrayList<String>();
         for (var field : fields) {
             String label = labelKey(str(field.get("label")));
             if (!alias.isEmpty() && (label.isEmpty() || !(label.contains(alias) || alias.contains(label)))) {
@@ -97,13 +98,18 @@ public class TemplateMappingReviewService {
             }
             try {
                 verify(field, occurrence);
-                matches.add(str(field.get("field_definition_id")));
+                if (str(field.get("field_key")).startsWith(PLAN_ORGANIZATION)) preferred.add(str(field.get("field_definition_id")));
+                else matches.add(str(field.get("field_definition_id")));
             } catch (ResponseStatusException e) {
                 // Not a verified source for this location; the reviewer can still search all fields.
             }
         }
-        return matches;
+        preferred.addAll(matches);
+        return preferred;
     }
+
+    /** A bare bda_organization column in a plan means the test facility first; other roles stay selectable. */
+    private static final String PLAN_ORGANIZATION = "organization.test_facility.";
 
     private static String labelKey(String text) {
         String normalized = java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC);
