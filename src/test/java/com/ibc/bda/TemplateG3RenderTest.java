@@ -45,6 +45,8 @@ class TemplateG3RenderTest {
     @Autowired AnalysisCodeManagementService codes;
     @Autowired StudyCollections collections;
     @Autowired ResourceCatalog masters;
+    @Autowired DocumentResources resources;
+    @Autowired AnalysisUnitService units;
     @Autowired TemplateMappingReviewService reviews;
     @Autowired TemplateV071OutputService outputs;
     @Autowired TemplateV071Inventory inventory;
@@ -65,6 +67,11 @@ class TemplateG3RenderTest {
         String study = project();
         document = docs.saveDocument("author", study, Map.of("templateId", template, "protocolNo", "G3-SYN-P001", "versionNo", "1"));
         reagentsAndEquipment();
+        standards();
+        writeOnScreen("phase1.stabilizer", Map.of("value", "합성 안정화제 없음"));
+        writeOnScreen("phase1.quantification", Map.of("value", "합성 정량 방식"));
+        units.save("admin", Map.of("unitCode", "uL", "labelKo", "마이크로리터", "labelEn", "microliter", "dimension", "VOLUME", "symbol", "μL", "baseFactor", "0.000001", "sortOrder", "1", "active", "true"));
+        writeOnScreen("phase1.assay_volume", Map.of("value", "50", "unitCode", "uL"));
         long revision = db.queryForObject("SELECT draft_revision FROM bda_study_document WHERE document_id=?", Long.class, document);
         String snapshot = docs.snapshot("author", document, revision, "");
         var rendered = outputs.renderTestOnly("admin", template, compileId, document, snapshot);
@@ -78,7 +85,43 @@ class TemplateG3RenderTest {
         assertTrue(body.contains("G3-SYN-001"), "study number is filled");
         assertTrue(body.contains("합성 분석물질"), "analyte name is filled");
         assertTrue(body.contains("합성시험기관"), "facility name is filled");
+        assertTrue(body.contains("Synthetic Test Facility"), "facility English name is filled");
+        assertTrue(body.contains("G3-SYN-P001"), "protocol number is filled");
+        assertTrue(body.contains("합성 안정화제 없음"), "value typed on the writing screen is filled");
+        assertTrue(body.contains("합성 정량 방식"), "second typed value is filled");
+        assertTrue(body.contains("SYN-STD-LOT"), "analyte standard lot is filled");
+        assertTrue(body.contains("합성 시약 A") && body.contains("합성 시약 B") && body.contains("합성 LC"), "reagent and equipment rows are filled");
+        assertEquals(2, rowsFor(rendered, "REAGENT"));
+        assertEquals(1, rowsFor(rendered, "EQUIPMENT"));
         for (var table : rendered.tables()) assertEquals(table.snapshotRows(), table.renderedRows(), table.role());
+    }
+
+    private static int rowsFor(TemplateV071WordRenderer.Rendered rendered, String role) {
+        return rendered.tables().stream().filter(t -> t.role().equals(role)).mapToInt(TemplateV071WordRenderer.Table::renderedRows).sum();
+    }
+
+    /** Types a study field through the G2 writing screen's autosave endpoint. */
+    private void writeOnScreen(String key, Map<String, String> values) throws Exception {
+        long revision = db.queryForObject("SELECT draft_revision FROM bda_study_document WHERE document_id=?", Long.class, document);
+        var request = post("/studies/documents/" + document + "/write/fields").with(user("author")).with(csrf())
+                .param("fieldKey", key).param("section", "").param("revision", String.valueOf(revision)).param("valueState", "VALUE");
+        for (var entry : values.entrySet()) request = request.param(entry.getKey(), entry.getValue());
+        mvc.perform(request).andExpect(status().isOk());
+    }
+
+    private void standards() {
+        for (String role : List.of("ANALYTE_STANDARD", "INTERNAL_STANDARD")) {
+            String prefix = role.equals("ANALYTE_STANDARD") ? "STD" : "ISTD";
+            var master = new HashMap<String, String>(Map.of("key", "SYN-" + prefix, "kind", "STANDARD", "name_ko", "합성 " + prefix, "name_en", "Synthetic " + prefix,
+                    "display_name", "SYN-" + prefix, "cas_no", "000-00-1", "molecular_weight", "100.1", "manufacturer", "합성표준품사"));
+            String id = masters.save("admin", master);
+            String lot = masters.saveLot("admin", id, Map.ofEntries(Map.entry("key", "L001"), Map.entry("lot_label", "LOT"), Map.entry("lot_number", "SYN-" + prefix + "-LOT"),
+                    Map.entry("quality_label", "PURITY"), Map.entry("quality_percent", "99.9"), Map.entry("water_percent", "0.1"), Map.entry("specification", "99.9 %"),
+                    Map.entry("manufacturer", "합성표준품사"), Map.entry("storage_temperature", "FREEZER"), Map.entry("protected_light", "YES"), Map.entry("desiccated", "NO"),
+                    Map.entry("expiry_mode", "AT_USE"), Map.entry("expiry_text", "Check at use")));
+            long revision = db.queryForObject("SELECT draft_revision FROM bda_study_document WHERE document_id=?", Long.class, document);
+            resources.save("author", document, role, Map.of("choice", id + ":" + lot, "sortOrder", "1", "revision", Long.toString(revision)));
+        }
     }
 
     /** G2 writing screen on the same confirmed baseline: TOC, current values, autosave with 409/422. */

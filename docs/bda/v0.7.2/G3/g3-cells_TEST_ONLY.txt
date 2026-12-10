@@ -1,0 +1,102 @@
+states={BLOCKED=2, UNSET=12, VALUE=85}
+table REAGENT snapshot=2 rendered=2
+table EQUIPMENT snapshot=1 rendered=1
+VALUE	document.status	DOCUMENT_COLUMN	DRAFT	
+VALUE	project.analyte_name	STRING	합성 분석물질	
+VALUE	project.matrix	CODE_REVISION_OUTPUT	혈장	
+VALUE	project.species	CODE_REVISION_OUTPUT	랫드	
+VALUE	project.study_no	STRING	G3-SYN-001	
+VALUE	document.version_no	DOCUMENT_COLUMN	1	
+VALUE	document.protocol_no	DOCUMENT_COLUMN	G3-SYN-P001	
+VALUE	organization.test_facility.name_ko	ORGANIZATION_NAME_KO	합성시험기관	
+VALUE	facility.address_en	ORGANIZATION_ATTRIBUTE	1 Synthetic-ro, Synthetic City	
+VALUE	organization.test_facility.name_en	ORGANIZATION_NAME_EN	Synthetic Test Facility	
+VALUE	facility.website	ORGANIZATION_ATTRIBUTE	https://www.example.test	
+VALUE	facility.phone	ORGANIZATION_ATTRIBUTE	000-0000-0000	
+VALUE	facility.address	ORGANIZATION_ATTRIBUTE	합성시 합성로 1	
+VALUE	organization.test_facility.name_ko	ORGANIZATION_NAME_KO	합성시험기관	
+VALUE	organization.test_facility.name_ko	ORGANIZATION_NAME_KO	합성시험기관	
+VALUE	person.analysis_lead	PERSON_NAME	합성관리자	
+VALUE	organization.test_facility.name_ko	ORGANIZATION_NAME_KO	합성시험기관	
+UNSET	person.operations_lead	PERSON_NAME		입력값 없음
+VALUE	project.analyte_name	STRING	합성 분석물질	
+VALUE	project.matrix	CODE_REVISION_OUTPUT	혈장	
+VALUE	project.species	CODE_REVISION_OUTPUT	랫드	
+VALUE	project.analyte_name	STRING	합성 분석물질	
+VALUE	project.matrix	CODE_REVISION_OUTPUT	혈장	
+VALUE	project.species	CODE_REVISION_OUTPUT	랫드	
+VALUE	organization.test_facility.name_ko	ORGANIZATION_NAME_KO	합성시험기관	
+VALUE	project.analyte_name	STRING	합성 분석물질	
+VALUE	project.matrix	CODE_REVISION_OUTPUT	혈장	
+VALUE	project.species	CODE_REVISION_OUTPUT	랫드	
+VALUE	organization.test_facility.name_ko	ORGANIZATION_NAME_KO	합성시험기관	
+VALUE	person.analysis_lead	PERSON_NAME	합성관리자	
+VALUE	person.analyst	PERSON_NAME	합성작성자	
+VALUE	schedule.ANALYSIS_START.label	PROJECT_CODE_LABEL	분석 개시	
+UNSET	schedule.EXPERIMENT_START.planned	DATE_YYYY_MM_DD		입력값 없음
+UNSET	schedule.EXPERIMENT_END.planned	DATE_YYYY_MM_DD		입력값 없음
+VALUE	schedule.ANALYSIS_END.planned	DATE_YYYY_MM_DD	2026-02-20T00:00:00.000Z	
+VALUE	organization.test_facility.name_ko	ORGANIZATION_NAME_KO	합성시험기관	
+VALUE	project.analyte_name	STRING	합성 분석물질	
+VALUE	project.matrix	CODE_REVISION_OUTPUT	혈장	
+VALUE	project.species	CODE_REVISION_OUTPUT	랫드	
+VALUE	project.analyte_name	STRING	합성 분석물질	
+VALUE	project.matrix	CODE_REVISION_OUTPUT	혈장	
+VALUE	organization.test_facility.name_ko	ORGANIZATION_NAME_KO	합성시험기관	
+VALUE	project.analyte_name	STRING	합성 분석물질	
+VALUE	project.matrix	CODE_REVISION_OUTPUT	혈장	
+VALUE	project.species	CODE_REVISION_OUTPUT	랫드	
+VALUE	project.analyte_name	STRING	합성 분석물질	
+VALUE	project.matrix	CODE_REVISION_OUTPUT	혈장	
+VALUE	project.analyte_name	STRING	합성 분석물질	
+VALUE	material.istd.display_name	MATERIAL_ATTRIBUTE	SYN-ISTD	
+VALUE	project.matrix	CODE_REVISION_OUTPUT	혈장	
+VALUE	project.species	CODE_REVISION_OUTPUT	랫드	
+BLOCKED	method.anticoagulant	ANALYSIS_CODE_OUTPUT		영문 출력은 고정된 과제 코드 선택이 필요합니다.
+VALUE	phase1.stabilizer	STUDY_FIELD_TEXT	합성 안정화제 없음	
+BLOCKED	method.preparation_method	ANALYSIS_CODE_OUTPUT		영문 출력은 고정된 과제 코드 선택이 필요합니다.
+UNSET	mvp.method.description.full	RICH_TEXT_SNAPSHOT		입력값 없음
+VALUE	project.matrix	CODE_REVISION_OUTPUT	혈장	
+VALUE	phase1.assay_volume_unit	STUDY_FIELD_UNIT	μL	
+VALUE	phase1.assay_volume	STUDY_FIELD_DECIMAL	50	
+UNSET	phase1.regression	STUDY_FIELD_TEXT		입력값 없음
+VALUE	phase1.quantification	STUDY_FIELD_TEXT	합성 정량 방식	
+UNSET	phase1.concentration_unit	CONCENTRATION_UNIT		입력값 없음
+UNSET	phase1.calibration_display	CONCENTRATION_LEVELS		입력값 없음
+UNSET	phase1.qc_display	CONCENTRATION_LEVELS		입력값 없음
+VALUE	material.analyte.name_en	MATERIAL_ATTRIBUTE	Synthetic STD	
+VALUE	material.analyte.cas_no	MATERIAL_ATTRIBUTE	000-00-1	
+VALUE	material.analyte.lot_number	MATERIAL_ATTRIBUTE	SYN-STD-LOT	
+VALUE	material.analyte.quality_display	MATERIAL_ATTRIBUTE	99.9 % (Water content: 0.1 %)	
+UNSET	material.analyte.formula	MATERIAL_ATTRIBUTE		입력값 없음
+VALUE	material.analyte.molecular_weight_display	MATERIAL_ATTRIBUTE	100.1 g/mol	
+VALUE	material.analyte.storage_display	MATERIAL_ATTRIBUTE	Freezer / Protected from Light	
+VALUE	material.analyte.manufacturer	MATERIAL_ATTRIBUTE	합성표준품사	
+UNSET	material.analyte.coa_issuer	MATERIAL_ATTRIBUTE		입력값 없음
+VALUE	material.analyte.expiry_display	MATERIAL_ATTRIBUTE	Check at use	
+VALUE	material.istd.name_en	MATERIAL_ATTRIBUTE	Synthetic ISTD	
+VALUE	material.istd.cas_no	MATERIAL_ATTRIBUTE	000-00-1	
+VALUE	material.istd.lot_number	MATERIAL_ATTRIBUTE	SYN-ISTD-LOT	
+VALUE	material.istd.quality_display	MATERIAL_ATTRIBUTE	99.9 % (Water content: 0.1 %)	
+UNSET	material.istd.formula	MATERIAL_ATTRIBUTE		입력값 없음
+VALUE	material.istd.molecular_weight_display	MATERIAL_ATTRIBUTE	100.1 g/mol	
+VALUE	material.istd.storage_display	MATERIAL_ATTRIBUTE	Freezer / Protected from Light	
+VALUE	material.istd.manufacturer	MATERIAL_ATTRIBUTE	합성표준품사	
+UNSET	material.istd.coa_issuer	MATERIAL_ATTRIBUTE		입력값 없음
+VALUE	material.istd.expiry_display	MATERIAL_ATTRIBUTE	Check at use	
+VALUE	organization.test_facility.name_en	ORGANIZATION_NAME_EN	Synthetic Test Facility	
+VALUE	document.version_no	DOCUMENT_COLUMN	1	
+VALUE	document.protocol_no	DOCUMENT_COLUMN	G3-SYN-P001	
+VALUE	project.analyte_name	STRING	합성 분석물질	
+VALUE	collection.reagent.name	COLLECTION_ITEM	합성 시약 A	
+VALUE	collection.reagent.cas_no	COLLECTION_ITEM	000-00-0	
+VALUE	collection.reagent.specification	COLLECTION_ITEM	≥99.0%	
+VALUE	collection.reagent.manufacturer	COLLECTION_ITEM	합성제조사	
+VALUE	collection.reagent.name	COLLECTION_ITEM	합성 시약 B	
+VALUE	collection.reagent.cas_no	COLLECTION_ITEM	000-00-0	
+VALUE	collection.reagent.specification	COLLECTION_ITEM	HPLC grade	
+VALUE	collection.reagent.manufacturer	COLLECTION_ITEM	합성제조사	
+VALUE	collection.equipment.name	COLLECTION_ITEM	합성 LC	
+VALUE	collection.equipment.model	COLLECTION_ITEM	SYN-LC-1	
+VALUE	collection.equipment.manufacturer	COLLECTION_ITEM	합성기기사	
+VALUE	collection.equipment.country	COLLECTION_ITEM	Korea	
