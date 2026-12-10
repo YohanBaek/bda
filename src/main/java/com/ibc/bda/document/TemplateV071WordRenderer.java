@@ -64,7 +64,7 @@ public final class TemplateV071WordRenderer {
         return new Rendered(result, List.copyOf(cells), List.copyOf(tables));
     }
 
-    private static Cell resolve(FrozenWordValues values, Map<String, Object> binding) {
+    static Cell resolve(FrozenWordValues values, Map<String, Object> binding) {
         String id = str(binding.get("occurrenceId"));
         String key = str(binding.get("fieldKey"));
         String adapter = str(binding.get("readAdapterId"));

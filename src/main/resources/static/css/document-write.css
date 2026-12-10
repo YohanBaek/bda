@@ -1,0 +1,28 @@
+.write-tabs { display: flex; gap: .25rem; border-bottom: 1px solid #e3e3ea; margin: .5rem 0 1rem; flex-wrap: wrap; }
+.write-tabs a { padding: .5rem .9rem; border-radius: 6px 6px 0 0; text-decoration: none; color: inherit; }
+.write-tabs a.active { background: #efeafc; font-weight: 600; }
+.write-summary { margin: 0 0 .25rem; }
+.write-status { min-height: 1.4em; margin: 0 0 .75rem; }
+.write-layout { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 1.25rem; align-items: start; }
+.write-toc { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; border: 1px solid #e3e3ea; border-radius: 8px; padding: .75rem; background: #fff; }
+.write-toc h2 { font-size: 1rem; margin: 0 0 .5rem; }
+.write-toc ol { list-style: none; margin: 0; padding: 0; }
+.write-toc li { display: flex; align-items: baseline; gap: .4rem; padding: .2rem .25rem .2rem calc(.25rem + (var(--depth, 1) - 1) * .8rem); border-radius: 4px; }
+.write-toc li.current { background: #efeafc; }
+.write-toc li.toc-only a { color: #777; }
+.write-toc a { flex: 1; text-decoration: none; color: inherit; }
+.write-toc .toc-number { color: #666; margin-right: .25rem; }
+.toc-badge { font-size: .75rem; padding: 0 .35rem; border-radius: 8px; background: #f1f1f5; white-space: nowrap; }
+.write-body { min-width: 0; }
+.write-location { border: 1px solid #e3e3ea; border-radius: 8px; padding: .75rem 1rem; margin-bottom: .75rem; background: #fff; }
+.write-location header { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-bottom: .5rem; }
+.write-location code { font-size: .8rem; color: #666; }
+.state-chip { font-size: .75rem; padding: .05rem .45rem; border-radius: 8px; background: #f1f1f5; }
+.write-location[data-state="VALUE"] .state-chip { background: #e5f5ea; }
+.write-location[data-state="BLOCKED"] .state-chip, .write-location[data-state="UNMAPPED"] .state-chip { background: #fdecec; }
+.write-field { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .5rem .75rem; }
+.write-field label { display: flex; flex-direction: column; gap: .2rem; }
+.write-field .field-status { grid-column: 1 / -1; margin: 0; min-height: 1.2em; font-size: .85rem; }
+.write-field[data-save-state="error"] .field-status { color: #b42318; }
+.write-field[data-save-state="saved"] .field-status { color: #1f7a3a; }
+@media (max-width: 900px) { .write-layout { grid-template-columns: 1fr; } .write-toc { position: static; max-height: none; } }

@@ -12,8 +12,8 @@ import org.springframework.http.*;
 
 @Controller
 public class DocumentController {
-    private final DocumentService docs;private final TemplateCatalog catalog;private final FoundationService foundation;private final MvWorkspaceService workspaces;private final ProjectRegistry projects;private final TemplateV071Service inventory;private final TemplateMappingReviewService reviews;
-    public DocumentController(DocumentService docs,TemplateCatalog catalog,FoundationService foundation,MvWorkspaceService workspaces,ProjectRegistry projects,TemplateV071Service inventory,TemplateMappingReviewService reviews){this.docs=docs;this.catalog=catalog;this.foundation=foundation;this.workspaces=workspaces;this.projects=projects;this.inventory=inventory;this.reviews=reviews;}
+    private final DocumentService docs;private final TemplateCatalog catalog;private final FoundationService foundation;private final MvWorkspaceService workspaces;private final ProjectRegistry projects;private final TemplateV071Service inventory;private final TemplateMappingReviewService reviews;private final DocumentWritingService writing;
+    public DocumentController(DocumentService docs,TemplateCatalog catalog,FoundationService foundation,MvWorkspaceService workspaces,ProjectRegistry projects,TemplateV071Service inventory,TemplateMappingReviewService reviews,DocumentWritingService writing){this.writing=writing;this.docs=docs;this.catalog=catalog;this.foundation=foundation;this.workspaces=workspaces;this.projects=projects;this.inventory=inventory;this.reviews=reviews;}
     @GetMapping("/help/documents") public String guide(){return "documents/guide";}
     @GetMapping("/admin/document-templates") public String templates(Authentication auth,Model model,@RequestParam(name="templateId",defaultValue="")String id,
             @RequestParam(defaultValue="info") String tab,@RequestParam(defaultValue="")String q,@RequestParam(defaultValue="")String kind,
@@ -60,7 +60,7 @@ public class DocumentController {
     @PostMapping("/studies/save") public String saveStudy(Authentication auth,@RequestParam Map<String,String> f){if(f.getOrDefault("studyId","").isBlank())throw new org.springframework.web.server.ResponseStatusException(HttpStatus.CONFLICT,"PROJECT_REGISTRATION_REQUIRED: 최초 과제 등록 화면을 사용하세요.");return "redirect:/studies/"+docs.saveStudy(auth.getName(),f)+"?saved";}
     @PostMapping("/studies/{id}/documents/save") public String saveDocument(Authentication auth,@PathVariable String id,@RequestParam Map<String,String> f){return "redirect:/studies/documents/"+docs.saveDocument(auth.getName(),id,f)+"?saved";}
     @GetMapping("/studies/documents/{id}") public String document(Authentication auth,@PathVariable String id,Model model){
-        String actor=auth.getName();var d=docs.document(actor,id);var study=docs.study(actor,(String)d.get("study_id"));
+        String actor=auth.getName();var d=docs.document(actor,id);var study=docs.study(actor,(String)d.get("study_id"));model.addAttribute("writingScreen",writing.supports(actor,id));
         var storedPayload=docs.payload(actor,id);Map<String,Object> payload=storedPayload==null?Map.of():storedPayload;
         String projectId=Objects.toString(study.get("project17_id"),"");boolean projectOwned=!projectId.isBlank();
         // Project-owned analytes are intentionally absent from the legacy document payload.

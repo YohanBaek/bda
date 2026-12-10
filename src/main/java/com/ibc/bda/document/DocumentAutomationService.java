@@ -132,6 +132,8 @@ public class DocumentAutomationService {
         if(!"DRAFT".equals(d.get("status")))bad("초안 문서에서만 입력할 수 있습니다.");
         long revision=DocumentService.revision(form);
         if(((Number)d.get("draft_revision")).longValue()!=revision)conflict();
+        int bound=db.queryForObject("SELECT COUNT(*) FROM bda_template_marker_occurrence o JOIN bda_template_binding_group g ON g.binding_group_id=o.binding_group_id WHERE o.template_id=? AND o.status='CONFIRMED' AND g.field_key=? AND g.read_adapter_id NOT IN ('ANALYSIS_CODE_OUTPUT','COLLECTION_ITEM')",Integer.class,template,key);
+        if(bound==0)bad("이 양식에서 직접 입력하는 위치의 항목이 아닙니다. 분석 조건 또는 물질·시약·기기 화면에서 입력하세요.");
         var def=definition(key);
         if(!"STUDY_FIELD".equals(def.get("authority_type"))||!Boolean.TRUE.equals(def.get("editable")))bad("원천 화면에서 관리하는 공통 값 또는 파생 필드는 여기서 수정할 수 없습니다.");
         if("RICH_TEXT_BLOCK".equals(def.get("value_type")))bad("목적·분석방법 문안 편집에서 변수와 출력 미리보기를 확인한 후 저장하세요.");

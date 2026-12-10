@@ -5,7 +5,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.ibc.bda.document.*;
@@ -77,6 +79,60 @@ class TemplateG3RenderTest {
         assertTrue(body.contains("합성 분석물질"), "analyte name is filled");
         assertTrue(body.contains("합성시험기관"), "facility name is filled");
         for (var table : rendered.tables()) assertEquals(table.snapshotRows(), table.renderedRows(), table.role());
+    }
+
+    /** G2 writing screen on the same confirmed baseline: TOC, current values, autosave with 409/422. */
+    @Test
+    void writingScreenShowsTheTocAndAutosavesStudyFields() throws Exception {
+        String path = System.getenv("BDA_TEST_TEMPLATE");
+        assumeTrue(path != null && !path.isBlank(), "BDA_TEST_TEMPLATE is not set");
+        byte[] original = Files.readAllBytes(Path.of(path));
+        var flyway = Flyway.configure().dataSource(URL, "sa", "g3-render-test").cleanDisabled(false).load();
+        flyway.clean();
+        flyway.migrate();
+        users();
+        String template = upload(original);
+        confirmAndCompile(template, original);
+        String study = project();
+        document = docs.saveDocument("author", study, Map.of("templateId", template, "protocolNo", "G2-SYN-P001", "versionNo", "1"));
+        String page = mvc.perform(get("/studies/documents/" + document + "/write").with(user("author")))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        assertTrue(page.contains("목차"), "table of contents is shown");
+        assertTrue(page.contains("표지"), "cover is a TOC entry");
+        assertTrue(page.contains("목차만"), "follow-up sections are marked TOC only");
+        assertTrue(page.contains("G2-SYN-P001"), "document number is shown");
+        String key = db.queryForObject("""
+                SELECT MIN(g.field_key) FROM bda_template_marker_occurrence o
+                JOIN bda_template_binding_group g ON g.binding_group_id=o.binding_group_id
+                JOIN bda_field_definition f ON f.field_key=g.field_key
+                WHERE o.template_id=? AND o.status='CONFIRMED' AND f.authority_type='STUDY_FIELD' AND f.editable=TRUE AND f.value_type='TEXT' AND g.read_adapter_id NOT IN ('ANALYSIS_CODE_OUTPUT','COLLECTION_ITEM')""", String.class, template);
+        assertTrue(key != null, "at least one confirmed study field is typed on this screen");
+        String section = db.queryForObject("SELECT MIN(o.section_key) FROM bda_template_marker_occurrence o JOIN bda_template_binding_group g ON g.binding_group_id=o.binding_group_id WHERE o.template_id=? AND g.field_key=?", String.class, template, key);
+        String sectionPage = mvc.perform(get("/studies/documents/" + document + "/write").param("section", section).with(user("author")))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        assertTrue(sectionPage.contains("value=\"" + key + "\""), "the field has an input form");
+        long revision = db.queryForObject("SELECT draft_revision FROM bda_study_document WHERE document_id=?", Long.class, document);
+        mvc.perform(post("/studies/documents/" + document + "/write/fields").with(user("author")).with(csrf())
+                        .param("fieldKey", key).param("section", section).param("revision", String.valueOf(revision))
+                        .param("valueState", "VALUE").param("value", "합성 입력값"))
+                .andExpect(status().isOk());
+        assertEquals(revision + 1, db.queryForObject("SELECT draft_revision FROM bda_study_document WHERE document_id=?", Long.class, document));
+        assertEquals("합성 입력값", db.queryForObject("SELECT value_text FROM bda_study_field WHERE document_id=? AND field_key=?", String.class, document, key));
+        mvc.perform(post("/studies/documents/" + document + "/write/fields").with(user("author")).with(csrf())
+                        .param("fieldKey", key).param("section", section).param("revision", String.valueOf(revision))
+                        .param("valueState", "VALUE").param("value", "오래된 화면 값"))
+                .andExpect(status().isConflict());
+        mvc.perform(post("/studies/documents/" + document + "/write/fields").with(user("author")).with(csrf())
+                        .param("fieldKey", key).param("section", section).param("revision", String.valueOf(revision + 1))
+                        .param("valueState", "BROKEN"))
+                .andExpect(status().isUnprocessableContent());
+        mvc.perform(post("/studies/documents/" + document + "/write/fields").with(user("author")).with(csrf())
+                        .param("fieldKey", "study.study_no").param("section", section).param("revision", String.valueOf(revision + 1))
+                        .param("valueState", "VALUE").param("value", "덮어쓰기"))
+                .andExpect(status().isUnprocessableContent());
+        String after = mvc.perform(get("/studies/documents/" + document + "/write").param("section", section).with(user("author")))
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        assertTrue(after.contains("합성 입력값"), "saved value is shown again");
     }
 
     private void users() {

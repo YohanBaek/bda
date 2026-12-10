@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('계획서 작성')}"></head>
+<body>
+<aside th:replace="~{fragments/layout :: sidebar}"></aside>
+<main class="main"><header th:replace="~{fragments/layout :: header('계획서 작성')}"></header>
+<div class="page-content document-page write-page" th:with="d=${writing.document},canWrite=${writeMenus.contains('studies') and writing.document.status == 'DRAFT'}"
+     data-write-page th:attr="data-revision=${writing.revision},data-can-write=${canWrite}">
+  <div class="management-heading">
+    <h1 th:text="${d.protocol_no + ' · 계획서 작성'}">계획서 작성</h1>
+    <a class="secondary" th:href="@{/studies/documents/{id}(id=${d.document_id})}">문서 정보·스냅샷</a>
+  </div>
+  <nav class="write-tabs" aria-label="문서 작업">
+    <a class="active" aria-current="page" th:href="@{/studies/documents/{id}/write(id=${d.document_id})}">본문 작성</a>
+    <a th:href="@{/studies/documents/{id}/resources(id=${d.document_id})}">물질·시약·기기</a>
+    <a th:href="@{/studies/documents/{id}/rich-text(id=${d.document_id})}">목적·분석방법 문안</a>
+    <a th:href="@{/studies/documents/{id}(id=${d.document_id})}">분석 조건·스냅샷</a>
+  </nav>
+  <p class="write-summary">
+    양식 위치 <strong th:text="${writing.total}">0</strong>곳 중 매핑 확정 <strong th:text="${writing.confirmed}">0</strong>곳,
+    값이 채워진 위치 <strong data-write-filled th:text="${writing.filled}">0</strong>곳 ·
+    초안 개정 <strong data-write-revision th:text="${writing.revision}">0</strong>
+  </p>
+  <p class="write-status" data-write-status role="status" aria-live="polite"></p>
+  <div class="write-layout">
+    <nav class="write-toc" aria-label="목차">
+      <h2>목차</h2>
+      <ol>
+        <li th:each="s : ${writing.sections}" th:classappend="${(writing.selected != null and writing.selected.key == s.key) ? 'current' : ''} + ${s.tocOnly ? ' toc-only' : ''}"
+            th:style="${'--depth:' + s.depth}">
+          <a th:href="@{/studies/documents/{id}/write(id=${d.document_id},section=${s.key})}"
+             th:attr="aria-current=${(writing.selected != null and writing.selected.key == s.key) ? 'page' : null}">
+            <span class="toc-number" th:text="${s.number}"></span>
+            <span th:text="${s.title}">제목</span>
+          </a>
+          <span class="toc-badge" th:if="${s.total > 0}" th:text="${s.confirmed + '/' + s.total}"></span>
+          <span class="toc-badge muted" th:if="${s.tocOnly and s.total == 0}">목차만</span>
+        </li>
+      </ol>
+    </nav>
+    <section class="write-body" th:with="sel=${writing.selected}">
+      <p th:if="${sel == null}">이 문서의 양식에서 입력할 위치를 찾지 못했습니다. 양식 매핑 확정 상태를 확인하세요.</p>
+      <th:block th:if="${sel != null}">
+        <h2 th:text="${(sel.number.isBlank() ? '' : sel.number + ' ') + sel.title}">절 제목</h2>
+        <p class="muted" th:if="${sel.tocOnly}">이 절은 목차만 출력합니다. 본문 입력은 후속 단계(1차 범위 밖)에서 다룹니다.</p>
+        <p class="muted" th:if="${sel.total == 0 and !sel.tocOnly}">이 절에는 양식 입력 위치가 없습니다. 양식 문구가 그대로 출력됩니다.</p>
+        <article class="write-location" th:each="l : ${sel.locations}" th:attr="data-state=${l.state}">
+          <header>
+            <strong th:text="${l.label.isBlank() ? l.marker : l.label}">항목</strong>
+            <code th:text="${l.marker}">$$표식$$</code>
+            <span class="state-chip" th:text="${l.state == 'VALUE' ? '입력됨' : l.state == 'NOT_APPLICABLE' ? '해당 없음' : l.state == 'UNSET' ? '미입력' : l.state == 'TABLE' ? '표 반복 행' : l.state == 'UNMAPPED' ? '매핑 미확정' : '확인 필요'}">상태</span>
+          </header>
+          <form th:if="${l.editable}" class="write-field" method="post" data-write-field
+                th:action="@{/studies/documents/{id}/write/fields(id=${d.document_id})}">
+            <input type="hidden" name="fieldKey" th:value="${l.fieldKey}">
+            <input type="hidden" name="section" th:value="${sel.key}">
+            <input type="hidden" name="revision" th:value="${writing.revision}" data-write-revision-input>
+            <label>입력 상태
+              <select name="valueState" th:disabled="${!canWrite}">
+                <option value="VALUE" th:selected="${l.state != 'NOT_APPLICABLE' and l.state != 'UNSET'}">값 입력</option>
+                <option value="UNSET" th:selected="${l.state == 'UNSET'}">미입력</option>
+                <option value="NOT_APPLICABLE" th:if="${l.naAllowed}" th:selected="${l.state == 'NOT_APPLICABLE'}">해당 없음</option>
+              </select>
+            </label>
+            <label th:if="${l.valueType == 'DATE'}">값<input type="date" name="value" th:value="${l.state == 'VALUE' ? l.text : ''}" th:disabled="${!canWrite}"></label>
+            <label th:if="${l.valueType == 'DECIMAL'}">값<input type="text" inputmode="decimal" name="value" th:value="${l.state == 'VALUE' ? l.text : ''}" th:disabled="${!canWrite}"></label>
+            <label th:if="${l.valueType == 'DECIMAL'}">단위
+              <select name="unitCode" th:disabled="${!canWrite}">
+                <option value="">선택</option>
+                <option th:each="u : ${writing.units}" th:if="${u.dimension_code == l.dimension}" th:value="${u.unit_code}" th:text="${u.symbol}" th:selected="${u.unit_code == l.unitCode}"></option>
+              </select>
+            </label>
+            <label th:if="${l.valueType != 'DATE' and l.valueType != 'DECIMAL'}">값<textarea name="value" rows="2" maxlength="4000" th:text="${l.state == 'VALUE' ? l.text : ''}" th:disabled="${!canWrite}"></textarea></label>
+            <label th:if="${l.naAllowed}">해당 없음 사유<input type="text" name="naReason" maxlength="500" th:value="${l.naReason}" th:disabled="${!canWrite}"></label>
+            <label>변경 사유(첫 입력 외 필수)<input type="text" name="reason" maxlength="300" th:disabled="${!canWrite}"></label>
+            <p class="field-status" data-field-status aria-live="polite"></p>
+          </form>
+          <div th:unless="${l.editable}" class="write-readonly">
+            <p th:if="${l.state == 'VALUE' or l.state == 'NOT_APPLICABLE'}">현재 값: <span th:text="${l.text}">값</span></p>
+            <p class="muted" th:if="${!l.message.isBlank()}" th:text="${l.message}">안내</p>
+            <p th:if="${!l.ownerLink.isBlank()}"><a th:href="${l.ownerLink}" th:text="${l.owner + '에서 입력'}">원천 화면</a></p>
+          </div>
+        </article>
+      </th:block>
+    </section>
+  </div>
+</div></main>
+<link rel="stylesheet" th:href="@{/css/document-write.css(v='20261210-1')}">
+<script defer th:src="@{/js/document-write.js(v='20261210-1')}"></script>
+</body></html>

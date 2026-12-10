@@ -44,6 +44,13 @@ public class ProjectStartService {
         return documents.saveDocument(actor, study, document);
     }
 
+    /** Where the author lands after registration: the writing screen for v0.7.1 templates, else the document page. */
+    public String landing(String document) {
+        String contract = db.queryForObject("SELECT t.contract_version FROM bda_study_document d JOIN bda_document_template t ON t.template_id=d.template_id WHERE d.document_id=?", String.class, document);
+        if (TemplateV071Service.CONTRACT.equals(contract)) return "/studies/documents/" + document + "/write?saved";
+        return "/studies/documents/" + document + "?saved";
+    }
+
     /** Plan templates that passed inspection and are not retired, newest first. */
     public List<TemplateChoice> choices() {
         var choices = new ArrayList<TemplateChoice>();

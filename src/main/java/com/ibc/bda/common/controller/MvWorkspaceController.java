@@ -20,7 +20,10 @@ public class MvWorkspaceController {
  /** G2: with a template the Project, Study and first Draft are created together and the author lands in the document. */
  @PostMapping("/studies/workspaces") public String save(Authentication a,@RequestParam Map<String,String> f,Model m){
   try{
-   if(!f.getOrDefault("templateId","").isBlank())return "redirect:/studies/documents/"+starts.start(a.getName(),f)+"?saved";
+   if(!f.getOrDefault("templateId","").isBlank()){
+    String document=starts.start(a.getName(),f);
+    return "redirect:"+starts.landing(document);
+   }
    return "redirect:/studies/workspaces/"+registry.save(a.getName(),"",f)+"?saved";
   }catch(ResponseStatusException e){
    if(e.getStatusCode().value()==403)throw e;
