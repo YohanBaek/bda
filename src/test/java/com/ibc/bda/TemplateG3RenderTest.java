@@ -1,6 +1,7 @@
 package com.ibc.bda;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
@@ -176,6 +177,25 @@ class TemplateG3RenderTest {
         String after = mvc.perform(get("/studies/documents/" + document + "/write").param("section", section).with(user("author")))
                 .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
         assertTrue(after.contains("합성 입력값"), "saved value is shown again");
+        assertTrue(after.contains("분석 조건 선택·적용"), "analysis codes open in the existing inline panel");
+        assertTrue(after.contains("담당자·일정 (과제 화면, 새 탭)"), "personnel and schedule stay on the project screen");
+        assertTrue(after.contains("data-document-inline"), "inline dialog is on the page");
+        String codeSection = db.queryForObject("SELECT MIN(o.section_key) FROM bda_template_marker_occurrence o JOIN bda_template_binding_group g ON g.binding_group_id=o.binding_group_id WHERE o.template_id=? AND g.field_key='method.anticoagulant'", String.class, template);
+        String before = mvc.perform(get("/studies/documents/" + document + "/write").param("section", codeSection).with(user("author")))
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        assertTrue(before.contains("분석 조건 선택·적용"), "an unapplied code location offers the panel");
+        assertFalse(before.contains("Synthetic EDTA"), "no code output before applying");
+        mvc.perform(get("/studies/documents/" + document + "/inline-panel").param("kind", "CODE").with(user("author"))).andExpect(status().isOk());
+        String group = codes.saveGroup("admin", Map.of("groupKey", "g2_anticoagulant", "nameKo", "항응고제", "fieldKey", "method.anticoagulant"));
+        String item = codes.saveItem("admin", Map.of("groupId", group, "itemKey", "edta", "labelKo", "합성 EDTA", "labelEn", "Synthetic EDTA", "outputKo", "합성 EDTA", "outputEn", "Synthetic EDTA"));
+        long current = db.queryForObject("SELECT draft_revision FROM bda_study_document WHERE document_id=?", Long.class, document);
+        mvc.perform(post("/studies/documents/" + document + "/inline-panel").with(user("author")).with(csrf())
+                        .param("kind", "CODE").param("assignmentRevision", "0").param("documentRevision", String.valueOf(current))
+                        .param(group + "State", "VALUE").param(group + "Revision", item).param("reason", "G2 합성 코드 적용"))
+                .andExpect(status().isOk());
+        String applied = mvc.perform(get("/studies/documents/" + document + "/write").param("section", codeSection).with(user("author")))
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        assertTrue(applied.contains("Synthetic EDTA"), "the applied code prints its English output on the writing screen");
         Path out = Path.of("build", "g2");
         Files.createDirectories(out);
         Files.writeString(out.resolve("write_TEST_ONLY.html"), after, StandardCharsets.UTF_8);

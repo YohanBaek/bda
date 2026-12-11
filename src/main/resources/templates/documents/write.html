@@ -21,6 +21,13 @@
     값이 채워진 위치 <strong data-write-filled th:text="${writing.filled}">0</strong>곳 ·
     초안 개정 <strong data-write-revision th:text="${writing.revision}">0</strong>
   </p>
+  <section class="write-inputs" th:if="${canWrite}" aria-label="문서 안에서 입력">
+    <strong>문서 안에서 입력</strong>
+    <a class="secondary" data-inline-open th:href="${writing.codePanel}">분석 조건 선택·적용</a>
+    <a class="secondary" th:if="${!writing.projectLink.isBlank()}" th:href="${writing.projectLink}" target="_blank" rel="noopener">담당자·일정 (과제 화면, 새 탭)</a>
+    <a class="secondary" th:if="${writing.projectLink.isBlank()}" data-inline-open th:href="@{/studies/documents/{id}/inline-panel(id=${d.document_id},kind='STUDY')}">기관·담당자 선택</a>
+    <span class="muted">담당자·일정은 과제 공통 값이라 과제 화면에서 바꿉니다. 저장 후 이 화면을 새로고침하면 반영됩니다.</span>
+  </section>
   <p class="write-status" data-write-status role="status" aria-live="polite"></p>
   <div class="write-layout">
     <nav class="write-toc" aria-label="목차">
@@ -78,13 +85,15 @@
           <div th:unless="${l.editable}" class="write-readonly">
             <p th:if="${l.state == 'VALUE' or l.state == 'NOT_APPLICABLE'}">현재 값: <span th:text="${l.text}">값</span></p>
             <p class="muted" th:if="${!l.message.isBlank()}" th:text="${l.message}">안내</p>
-            <p th:if="${!l.ownerLink.isBlank()}"><a th:href="${l.ownerLink}" th:text="${l.owner + '에서 입력'}">원천 화면</a></p>
+            <p th:if="${!l.ownerLink.isBlank()}"><a th:if="${l.ownerInline and canWrite}" class="secondary" data-inline-open th:href="${l.ownerLink}" th:text="${l.owner + ' 선택·적용'}">분석 조건</a><a th:unless="${l.ownerInline and canWrite}" th:href="${l.ownerLink}" th:text="${l.owner + '에서 입력'}">원천 화면</a></p>
           </div>
         </article>
       </th:block>
     </section>
   </div>
 </div></main>
-<link rel="stylesheet" th:href="@{/css/document-write.css(v='20261210-1')}">
-<script defer th:src="@{/js/document-write.js(v='20261210-1')}"></script>
+<dialog th:replace="~{documents/inline-tools :: dialog}"></dialog>
+<link rel="stylesheet" th:href="@{/css/document-write.css(v='20261211-1')}">
+<script defer th:src="@{/js/document-inline.js(v='20261201-plan1')}"></script>
+<script defer th:src="@{/js/document-write.js(v='20261211-1')}"></script>
 </body></html>

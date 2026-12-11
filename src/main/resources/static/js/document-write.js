@@ -87,12 +87,22 @@
       form.addEventListener('change', () => schedule(200));
       form.addEventListener('submit', event => { event.preventDefault(); schedule(0); });
     }
+    // An inline panel (analysis codes) raised the draft revision: reload to show its values, unless typing is unsaved.
+    document.addEventListener('bda:inline-saved', () => {
+      if (canReload(forms.map(f => f.dataset.saveState))) location.reload();
+      else status.textContent = '패널 선택을 반영했습니다. 입력 중인 칸을 저장한 뒤 새로고침하세요.';
+    });
     window.addEventListener('beforeunload', event => {
       if (forms.some(f => f.dataset.saveState === 'pending' || f.dataset.saveState === 'error')) event.preventDefault();
     });
   }
 
-  if (typeof module !== 'undefined' && module.exports) module.exports = {outcome, createSaver};
+  /** Reloading is safe only when no field is waiting to save or failed to save. */
+  function canReload(states) {
+    return !states.some(state => state === 'pending' || state === 'error');
+  }
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = {outcome, createSaver, canReload};
   if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-write-page]').forEach(init);
   });

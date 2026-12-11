@@ -14,14 +14,14 @@ import org.springframework.web.server.ResponseStatusException;
 @Service
 public class DocumentWritingService {
     public record Location(String occurrenceId, String marker, String fieldKey, String label, String adapter,
-            String state, String text, String message, String owner, String ownerLink, boolean editable,
+            String state, String text, String message, String owner, String ownerLink, boolean ownerInline, boolean editable,
             String valueType, String dimension, boolean naAllowed, String unitCode, String naReason) { }
 
     public record Section(String key, String number, String title, int depth, boolean tocOnly,
             int confirmed, int total, List<Location> locations) { }
 
     public record Page(Map<String, Object> document, List<Section> sections, Section selected, long revision,
-            int confirmed, int total, int filled, List<Map<String, Object>> units) { }
+            int confirmed, int total, int filled, List<Map<String, Object>> units, String codePanel, String projectLink) { }
 
     private final JdbcTemplate db;
     private final DocumentService documents;
@@ -101,14 +101,16 @@ public class DocumentWritingService {
         if (!sectionKey.isBlank() && selected == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "이 문서의 목차가 아닙니다.");
         var units = automation.units();
         long revision = ((Number) d.get("draft_revision")).longValue();
-        return new Page(d, List.copyOf(sections), selected, revision, confirmed, total, filled, units);
+        String codePanel = codePanel(document);
+        String projectLink = project == null ? "" : "/studies/workspaces/" + project;
+        return new Page(d, List.copyOf(sections), selected, revision, confirmed, total, filled, units, codePanel, projectLink);
     }
 
     private Location location(Map<String, Object> o, boolean done, FrozenWordValues values, Map<String, Map<String, Object>> definitions,
             Map<String, Map<String, Object>> structured, String document, Object project) {
         String id = (String) o.get("occurrence_id");
         String marker = (String) o.get("raw_marker");
-        if (!done) return new Location(id, marker, "", "", "", "UNMAPPED", "", "양식 매핑에서 아직 확정되지 않은 위치입니다.", "문서 매핑", "", false, "", "", false, "", "");
+        if (!done) return new Location(id, marker, "", "", "", "UNMAPPED", "", "양식 매핑에서 아직 확정되지 않은 위치입니다.", "문서 매핑", "", false, false, "", "", false, "", "");
         String key = (String) o.get("field_key");
         String adapter = Objects.toString(o.get("read_adapter_id"), "");
         var definition = definitions.getOrDefault(key, Map.of());
@@ -121,7 +123,7 @@ public class DocumentWritingService {
         var current = structured.getOrDefault(key, Map.of());
         String owner = owner(authority, adapter, key);
         String link = ownerLink(owner, document, project);
-        return new Location(id, marker, key, label, adapter, cell.state(), cell.text(), cell.message(), owner, link, editable,
+        return new Location(id, marker, key, label, adapter, cell.state(), cell.text(), cell.message(), owner, link, owner.equals("분석 조건"), editable,
                 Objects.toString(definition.get("value_type"), ""), Objects.toString(definition.get("dimension_code"), ""),
                 Boolean.TRUE.equals(definition.get("na_allowed")), Objects.toString(current.get("unit_code"), ""), Objects.toString(current.get("na_reason"), ""));
     }
@@ -135,6 +137,8 @@ public class DocumentWritingService {
     static String owner(String authority, String adapter, String key) {
         if (adapter.equals("COLLECTION_ITEM") || adapter.equals("MATERIAL_ATTRIBUTE") || authority.equals("RESOURCE_SNAPSHOT")) return "물질·시약·기기";
         if (adapter.equals("ANALYSIS_CODE_OUTPUT") || key.startsWith("method.")) return "분석 조건";
+        if (key.startsWith("person.")) return "담당자(과제)";
+        if (key.startsWith("schedule.")) return "일정(과제)";
         if (authority.equals("STUDY_FIELD")) return "이 화면";
         if (authority.equals("DOCUMENT") || authority.equals("DOCUMENT_PAYLOAD") || authority.equals("TEMPLATE_META")) return "문서 정보";
         return "과제 등록";
@@ -143,10 +147,16 @@ public class DocumentWritingService {
     static String ownerLink(String owner, String document, Object project) {
         return switch (owner) {
             case "물질·시약·기기" -> "/studies/documents/" + document + "/resources";
-            case "분석 조건", "문서 정보" -> "/studies/documents/" + document;
-            case "과제 등록" -> project == null ? "/studies/documents/" + document : "/studies/workspaces/" + project;
+            case "분석 조건" -> codePanel(document);
+            case "문서 정보" -> "/studies/documents/" + document;
+            case "과제 등록", "담당자(과제)", "일정(과제)" -> project == null ? "/studies/documents/" + document : "/studies/workspaces/" + project;
             default -> "";
         };
+    }
+
+    /** The existing inline panel that selects project analysis codes and applies them to this document in one transaction. */
+    static String codePanel(String document) {
+        return "/studies/documents/" + document + "/inline-panel?kind=CODE";
     }
 
     private static String scopeTitle(String key) {

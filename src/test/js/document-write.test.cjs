@@ -53,3 +53,10 @@ test('a conflict stops further autosaves so nothing overwrites newer work', asyn
   assert.deepEqual(results, ['conflict']);
   assert.equal(saver.blocked(), true);
 });
+
+test('a saved inline panel reloads only when no typing is waiting or failed', () => {
+  const {canReload} = require('../../main/resources/static/js/document-write.js');
+  assert.equal(canReload(['saved', undefined]), true);
+  assert.equal(canReload(['saved', 'pending']), false);
+  assert.equal(canReload(['error']), false);
+});
