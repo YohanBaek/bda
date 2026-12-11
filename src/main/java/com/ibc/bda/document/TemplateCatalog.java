@@ -37,11 +37,7 @@ public class TemplateCatalog {
             db.update("INSERT INTO bda_document_template(template_id,document_type,form_no,effective_date,template_revision,storage_object_id,sha256,file_name,section_count,inspection_json,inspection_status,created_by) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",id,type,formNo,effective,revision,object,hash,filename,report.summary().get("sections"),inspection,inspectionStatus,actor);
             for(var asset:report.assets())db.update("INSERT INTO bda_template_asset(asset_id,template_id,asset_role,part_name,sha256) VALUES(?,?,'ORIGINAL_IMAGE',?,?)",UUID.randomUUID().toString(),id,asset.get("part"),asset.get("sha256"));
             db.update("INSERT INTO ba_audit_events(event_id,actor_id,action,target_type,target_id,summary,reason) VALUES(?,?,'TEMPLATE_REGISTER','DOCUMENT_TEMPLATE',?,?,?)",UUID.randomUUID().toString(),actor,id,"원본 불변 등록; 검사="+inspectionStatus+"; sha256="+hash,"신규저장");
-            // A new version of a form already managed under the v0.7.1 contract stays under it, so its markers are
-            // inventoried and compared with the previous version's confirmed mapping (consultation item 3, 2026-12-11).
-            boolean successor = db.queryForObject("SELECT COUNT(*) FROM bda_document_template WHERE document_type=? AND form_no=? AND contract_version=? AND template_id<>?",
-                    Integer.class, type, formNo, TemplateV071Service.CONTRACT, id) > 0;
-            if (hash.equals(TemplateV071Service.BASELINE_HASH) || successor)
+            if (hash.equals(TemplateV071Service.BASELINE_HASH))
                 db.update("UPDATE bda_document_template SET contract_version='V071',mapping_scope='P1',lifecycle_state='ACTIVE',mapping_approval_state='DRAFT',official_release_allowed=FALSE,test_enabled=FALSE WHERE template_id=?", id);
             return id;
         });

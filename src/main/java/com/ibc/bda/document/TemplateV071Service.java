@@ -61,12 +61,25 @@ public class TemplateV071Service {
         foundation.require(actor, "document-templates", "WRITE");
         return transaction.execute(status -> {
             String id = templates.register(actor, type, form, effectiveDate, revision, filename, original);
+            adoptSuccessor(id, type, form);
             if (CONTRACT.equals(db.queryForObject("SELECT contract_version FROM bda_document_template WHERE template_id=?", String.class, id))) {
                 scan(actor, id, null);
                 recordComparison(actor, id);
             }
             return id;
         });
+    }
+
+    /**
+     * A new version of a form already managed under the v0.7.1 contract stays under it, so its markers are inventoried
+     * and compared with the previous version's confirmed mapping (consultation item 3, 2026-12-11).
+     */
+    private void adoptSuccessor(String id, String type, String form) {
+        if (CONTRACT.equals(db.queryForObject("SELECT contract_version FROM bda_document_template WHERE template_id=?", String.class, id))) return;
+        int managed = db.queryForObject("SELECT COUNT(*) FROM bda_document_template WHERE document_type=? AND form_no=? AND contract_version=? AND template_id<>?",
+                Integer.class, type, form, CONTRACT, id);
+        if (managed == 0) return;
+        db.update("UPDATE bda_document_template SET contract_version=?,mapping_scope='P1',lifecycle_state='ACTIVE',mapping_approval_state='DRAFT',official_release_allowed=FALSE,test_enabled=FALSE WHERE template_id=?", CONTRACT, id);
     }
 
     /** Audits what a new version adds or drops against the previous confirmed mapping; the first version has nothing to compare. */
@@ -124,6 +137,7 @@ public class TemplateV071Service {
         foundation.require(actor, "document-templates", "WRITE");
         return transaction.execute(status -> {
             String id = templates.register(actor, type, form, effective, revision, filename, original);
+            adoptSuccessor(id, type, form);
             if (CONTRACT.equals(db.queryForObject("SELECT contract_version FROM bda_document_template WHERE template_id=?", String.class, id))) {
                 scan(actor, id, null);
                 recordComparison(actor, id);
