@@ -70,6 +70,30 @@ class NewDrugTransferPolicyTest {
     }
 
     @Test
+    void newDrugYesIsProtectedAndNoUsesTheServiceRule() {
+        db.update("UPDATE bda_project SET new_drug_state='YES' WHERE project_id='p1'");
+        assertTrue(policy.protection("p1").protectedProject());
+        assertThrows(ResponseStatusException.class, () -> inTransaction(() -> policy.requireAiTransferAllowed("author", "p1", "external", "결과 파일 추출")));
+        db.update("UPDATE bda_project SET new_drug_state='NO' WHERE project_id='p1'");
+        assertEquals("NO", policy.protection("p1").newDrugState());
+        policy.requireAiTransferAllowed("author", "p1", "external", "결과 파일 추출");
+        policy.requireExternalLookupAllowed("author", "p1", "CAS_STRUCTURE", "CAS로 분자식 조회");
+        db.update("UPDATE ba_ai_services SET external_transfer_allowed=FALSE WHERE service_id='external'");
+        var refused = assertThrows(ResponseStatusException.class, () -> policy.requireAiTransferAllowed("author", "p1", "external", "결과 파일 추출"));
+        assertTrue(refused.getReason().startsWith("AI_EXTERNAL_TRANSFER_NOT_ALLOWED"), "a non-new-drug project still needs the service's external-transfer setting");
+        assertEquals(1, blockedEvents(), "only the new-drug refusal is audited as a new-drug block");
+    }
+
+    @Test
+    void v49AddsThreeUnsetFlagsAndRejectsOtherValues() {
+        var row = db.queryForMap("SELECT new_drug_state,single_formulation_state,concomitant_drug_state FROM bda_project WHERE project_id='p1'");
+        assertTrue(row.values().stream().allMatch(java.util.Objects::isNull), "existing projects stay not-entered");
+        assertThrows(org.springframework.dao.DataIntegrityViolationException.class, () -> db.update("UPDATE bda_project SET single_formulation_state='MAYBE' WHERE project_id='p1'"));
+        db.update("UPDATE bda_project SET single_formulation_state='YES',concomitant_drug_state='NO' WHERE project_id='p1'");
+        assertEquals(49, db.queryForObject("SELECT MAX(CAST(version AS INT)) FROM \"flyway_schema_history\" WHERE success=TRUE", Integer.class));
+    }
+
+    @Test
     void unknownProjectIsNotFound() {
         var missing = assertThrows(ResponseStatusException.class, () -> policy.protection("none"));
         assertEquals(404, missing.getStatusCode().value());

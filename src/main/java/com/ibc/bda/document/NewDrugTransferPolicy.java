@@ -60,12 +60,10 @@ public class NewDrugTransferPolicy {
         if (protection.protectedProject()) refuse(actor, protection, "LOOKUP:" + lookup, purpose);
     }
 
-    /**
-     * The project's new-drug flag. No stored flag exists yet: the input and its column (planned V49) wait for the
-     * user's approval, so every project reads UNSET and is protected, as the user decided for an unset flag.
-     */
+    /** The project's new-drug flag (V49 bda_project.new_drug_state); NULL reads UNSET and is protected. */
     private String newDrugState(String projectId) {
-        return "UNSET";
+        String state = db.queryForObject("SELECT new_drug_state FROM bda_project WHERE project_id=?", String.class, projectId);
+        return state == null ? "UNSET" : state;
     }
 
     private void refuse(String actor, Protection protection, String destination, String purpose) {
