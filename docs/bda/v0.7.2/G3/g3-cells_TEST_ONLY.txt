@@ -1,4 +1,4 @@
-states={BLOCKED=2, UNSET=12, VALUE=85}
+states={BLOCKED=2, UNSET=10, VALUE=87}
 table REAGENT snapshot=2 rendered=2
 table EQUIPMENT snapshot=1 rendered=1
 VALUE	document.status	DOCUMENT_COLUMN	DRAFT	
@@ -32,10 +32,10 @@ VALUE	project.species	CODE_REVISION_OUTPUT	랫드
 VALUE	organization.test_facility.name_ko	ORGANIZATION_NAME_KO	합성시험기관	
 VALUE	person.analysis_lead	PERSON_NAME	합성관리자	
 VALUE	person.analyst	PERSON_NAME	합성작성자	
-VALUE	schedule.ANALYSIS_START.label	PROJECT_CODE_LABEL	분석 개시	
+VALUE	schedule.ANALYSIS_START.planned	DATE_YYYY_MM_DD	2026-01-05	
 UNSET	schedule.EXPERIMENT_START.planned	DATE_YYYY_MM_DD		입력값 없음
 UNSET	schedule.EXPERIMENT_END.planned	DATE_YYYY_MM_DD		입력값 없음
-VALUE	schedule.ANALYSIS_END.planned	DATE_YYYY_MM_DD	2026-02-20T00:00:00.000Z	
+VALUE	schedule.ANALYSIS_END.planned	DATE_YYYY_MM_DD	2026-02-20	
 VALUE	organization.test_facility.name_ko	ORGANIZATION_NAME_KO	합성시험기관	
 VALUE	project.analyte_name	STRING	합성 분석물질	
 VALUE	project.matrix	CODE_REVISION_OUTPUT	혈장	
@@ -61,8 +61,8 @@ VALUE	phase1.assay_volume_unit	STUDY_FIELD_UNIT	μL
 VALUE	phase1.assay_volume	STUDY_FIELD_DECIMAL	50	
 UNSET	phase1.regression	STUDY_FIELD_TEXT		입력값 없음
 VALUE	phase1.quantification	STUDY_FIELD_TEXT	합성 정량 방식	
-UNSET	phase1.concentration_unit	CONCENTRATION_UNIT		입력값 없음
-UNSET	phase1.calibration_display	CONCENTRATION_LEVELS		입력값 없음
+VALUE	phase1.concentration_unit	CONCENTRATION_UNIT	ng/mL	
+VALUE	phase1.calibration_display	CONCENTRATION_LEVELS	1 ~ 1000 ng/mL	
 UNSET	phase1.qc_display	CONCENTRATION_LEVELS		입력값 없음
 VALUE	material.analyte.name_en	MATERIAL_ATTRIBUTE	Synthetic STD	
 VALUE	material.analyte.cas_no	MATERIAL_ATTRIBUTE	000-00-1	
