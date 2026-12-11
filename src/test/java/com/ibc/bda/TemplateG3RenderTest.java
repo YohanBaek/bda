@@ -213,6 +213,19 @@ class TemplateG3RenderTest {
         String applied = mvc.perform(get("/studies/documents/" + document + "/write").param("section", codeSection).with(user("author")))
                 .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
         assertTrue(applied.contains("Synthetic EDTA"), "the applied code prints its English output on the writing screen");
+        assertTrue(applied.contains("미리보기 DOCX 받기 (개발 검증용, 공식 아님)"), "the preview button says it is not official");
+        var preview = mvc.perform(post("/studies/documents/" + document + "/write/preview.docx").with(user("author")).with(csrf()))
+                .andExpect(status().isOk()).andReturn().getResponse();
+        assertTrue(preview.getHeader("Content-Disposition").contains("PREVIEW_TEST_ONLY.docx"), "the file name marks it as a test preview");
+        byte[] word = preview.getContentAsByteArray();
+        assertEquals('P', word[0]);
+        assertEquals('K', word[1]);
+        String previewBody = text(word);
+        assertEquals(0, count(previewBody, "$$"), "no scalar marker remains in the preview");
+        assertTrue(previewBody.contains("합성 입력값") && previewBody.contains("Synthetic EDTA"), "the preview carries the current draft");
+        assertEquals(1, db.queryForObject("SELECT COUNT(*) FROM ba_audit_events WHERE action='TEMPLATE_TEST_RENDER'", Integer.class), "the preview is audited");
+        mvc.perform(post("/studies/documents/" + document + "/write/preview.docx").with(user("viewer")).with(csrf()))
+                .andExpect(status().isForbidden());
         Path out = Path.of("build", "g2");
         Files.createDirectories(out);
         Files.writeString(out.resolve("write_TEST_ONLY.html"), after, StandardCharsets.UTF_8);
@@ -224,6 +237,9 @@ class TemplateG3RenderTest {
             db.update("INSERT INTO user_system_roles VALUES(?,?)", id, id.equals("admin") ? "SYSTEM_ADMIN" : "USER");
         }
         for (String action : List.of("VIEW", "WRITE")) db.update("INSERT INTO user_menu_action_permissions VALUES('author','studies',?)", action);
+        db.update("INSERT INTO users(user_id,password,user_name,email,must_change_password) VALUES('viewer','unused','합성조회자','viewer@example.test',FALSE)");
+        db.update("INSERT INTO user_system_roles VALUES('viewer','USER')");
+        db.update("INSERT INTO user_menu_action_permissions VALUES('viewer','studies','VIEW')");
     }
 
     private String upload(byte[] original) throws Exception {

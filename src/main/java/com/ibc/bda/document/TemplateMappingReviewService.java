@@ -190,6 +190,18 @@ public class TemplateMappingReviewService {
         var row=verifiedCompile(template,compileId);
         return new CompiledCopy((byte[])row.get("content"),map(str(row.get("manifest_json"))));
     }
+    /**
+     * The newest verified working copy of a document's template, for the author's preview.
+     * The caller has already checked the author's document permission; template-admin rights are not required here.
+     */
+    CompiledCopy latestForDocument(String template){
+        var ids=db.queryForList("SELECT compile_id FROM bda_word_program_compile WHERE template_id=? AND compiler_version=? ORDER BY compile_no DESC LIMIT 1",String.class,template,TemplateV071SdtCompiler.VERSION);
+        if(ids.isEmpty())throw new ResponseStatusException(HttpStatus.CONFLICT,"TEMPLATE_NOT_COMPILED: 양식 매핑 확정 후 작업본을 컴파일해야 미리보기를 만들 수 있습니다.");
+        var row=verifiedCompile(template,ids.get(0));
+        var manifest=new LinkedHashMap<String,Object>(map(str(row.get("manifest_json"))));
+        manifest.put("compileId",ids.get(0));
+        return new CompiledCopy((byte[])row.get("content"),manifest);
+    }
     private Map<String,Object> verifiedCompile(String template,String id){
         var rows=db.queryForList("SELECT c.*,s.content,s.sha256 storage_hash FROM bda_word_program_compile c JOIN bda_storage_object s ON s.object_id=c.word_object_id WHERE c.template_id=? AND c.compile_id=? AND c.compiler_version=?",template,id,TemplateV071SdtCompiler.VERSION);if(rows.size()!=1)notFound();var r=rows.get(0);
         if(!hash(str(r.get("manifest_json"))).equals(r.get("manifest_hash"))||!DocxInspector.hash((byte[])r.get("content")).equals(r.get("word_hash"))||!Objects.equals(r.get("word_hash"),r.get("storage_hash")))bad("TEMPLATE_COMPILE_HASH_MISMATCH");

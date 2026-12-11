@@ -26,6 +26,9 @@
     <a class="secondary" data-inline-open th:href="${writing.codePanel}">분석 조건 선택·적용</a>
     <a class="secondary" th:if="${!writing.projectLink.isBlank()}" th:href="${writing.projectLink}" target="_blank" rel="noopener">담당자·일정 (과제 화면, 새 탭)</a>
     <a class="secondary" th:if="${writing.projectLink.isBlank()}" data-inline-open th:href="@{/studies/documents/{id}/inline-panel(id=${d.document_id},kind='STUDY')}">기관·담당자 선택</a>
+    <form method="post" class="write-preview" th:action="@{/studies/documents/{id}/write/preview.docx(id=${d.document_id})}">
+      <button class="secondary" type="submit">미리보기 DOCX 받기 (개발 검증용, 공식 아님)</button>
+    </form>
     <span class="muted">담당자·일정은 과제 공통 값이라 과제 화면에서 바꿉니다. 저장 후 이 화면을 새로고침하면 반영됩니다.</span>
   </section>
   <p class="write-status" data-write-status role="status" aria-live="polite"></p>

@@ -18,8 +18,10 @@ import org.springframework.web.server.ResponseStatusException;
 public class DocumentWritingController {
     private final DocumentWritingService writing;
     private final DocumentAutomationService automation;
+    private final com.ibc.bda.document.TemplateV071OutputService outputs;
 
-    public DocumentWritingController(DocumentWritingService writing, DocumentAutomationService automation) {
+    public DocumentWritingController(DocumentWritingService writing, DocumentAutomationService automation, com.ibc.bda.document.TemplateV071OutputService outputs) {
+        this.outputs = outputs;
         this.writing = writing;
         this.automation = automation;
     }
@@ -28,6 +30,18 @@ public class DocumentWritingController {
     public String page(Authentication auth, @PathVariable String id, @RequestParam(defaultValue = "") String section, Model model) {
         model.addAttribute("writing", writing.page(auth.getName(), id, section));
         return "documents/write";
+    }
+
+    /** Development preview of the filled Word. There is no official download before approval; this one is always TEST_ONLY. */
+    @PostMapping("/studies/documents/{id}/write/preview.docx")
+    public ResponseEntity<byte[]> preview(Authentication auth, @PathVariable String id) {
+        var preview = outputs.previewCurrentDraft(auth.getName(), id);
+        var disposition = org.springframework.http.ContentDisposition.attachment().filename(preview.filename(), java.nio.charset.StandardCharsets.UTF_8).build();
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.noStore())
+                .header(org.springframework.http.HttpHeaders.CONTENT_DISPOSITION, disposition.toString())
+                .contentType(org.springframework.http.MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.wordprocessingml.document"))
+                .body(preview.content());
     }
 
     /** Autosave: 409 when the draft moved on (stale revision), 422 when the value itself is refused. */
