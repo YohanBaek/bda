@@ -90,7 +90,7 @@ class NewDrugTransferPolicyTest {
         assertTrue(row.values().stream().allMatch(java.util.Objects::isNull), "existing projects stay not-entered");
         assertThrows(org.springframework.dao.DataIntegrityViolationException.class, () -> db.update("UPDATE bda_project SET single_formulation_state='MAYBE' WHERE project_id='p1'"));
         db.update("UPDATE bda_project SET single_formulation_state='YES',concomitant_drug_state='NO' WHERE project_id='p1'");
-        assertEquals(49, db.queryForObject("SELECT MAX(CAST(version AS INT)) FROM \"flyway_schema_history\" WHERE success=TRUE", Integer.class));
+        assertTrue(db.queryForObject("SELECT COUNT(*) FROM \"flyway_schema_history\" WHERE version='49' AND success=TRUE", Integer.class) == 1);
     }
 
     @Test

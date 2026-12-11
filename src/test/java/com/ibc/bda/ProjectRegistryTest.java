@@ -40,6 +40,18 @@ class ProjectRegistryTest {
   String html=mvc.perform(get("/studies/workspaces/"+p).with(user("author"))).andExpect(status().isOk()).andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
   assertTrue(html.contains("신약 여부")&&html.contains("단일제제 여부")&&html.contains("병용약물 여부"));
  }
+ @Test void stabilityTemperatureIsSavedAndDrivesTheSharedConditions(){
+  String p=save("MV","TEMP-1");var snapshot=ProjectRegistry.view(db,p);
+  assertEquals("",com.ibc.bda.document.ProjectConditions.stabilityTemperature(snapshot));assertEquals(com.ibc.bda.document.ProjectConditions.Inclusion.UNSET,com.ibc.bda.document.ProjectConditions.concomitantSections(snapshot));
+  var f=opsForm(p);f.put("stabilityTemperature","REFRIGERATED");f.put("concomitantDrug","YES");registry.save("author",p,f);
+  assertEquals("REFRIGERATED",db.queryForObject("SELECT stability_temperature FROM bda_project WHERE project_id=?",String.class,p));
+  snapshot=ProjectRegistry.view(db,p);
+  assertEquals("냉장",com.ibc.bda.document.ProjectConditions.stabilityTemperature(snapshot));assertEquals(com.ibc.bda.document.ProjectConditions.Inclusion.INCLUDE,com.ibc.bda.document.ProjectConditions.concomitantSections(snapshot));
+  var g=opsForm(p);g.put("stabilityTemperature","ROOM_TEMPERATURE");g.put("concomitantDrug","NO");registry.save("author",p,g);snapshot=ProjectRegistry.view(db,p);
+  assertEquals("실온",com.ibc.bda.document.ProjectConditions.stabilityTemperature(snapshot));assertEquals(com.ibc.bda.document.ProjectConditions.Inclusion.EXCLUDE,com.ibc.bda.document.ProjectConditions.concomitantSections(snapshot));
+  var bad=opsForm(p);bad.put("stabilityTemperature","FROZEN");expectStatus(400,()->registry.save("author",p,bad));
+  assertThrows(org.springframework.dao.DataAccessException.class,()->db.update("UPDATE bda_project SET stability_temperature='FROZEN' WHERE project_id=?",p));
+ }
  HashMap<String,String> opsForm(String p){var f=new HashMap<String,String>((Map<String,String>)registry.editor("author",p,Map.of()).get("form"));f.put("reason","약물 구분 입력");return f;}
  @Test void permissionAndCsrfApplyToAllNewRoutes()throws Exception{String p=save("MV","AUTH-1");expectStatus(404,()->registry.project("stranger",p,false));expectStatus(403,()->registry.save("viewer","",form("MV","DENIED")));mvc.perform(post("/api/bda/projects").with(user("admin"))).andExpect(status().isForbidden());for(String url:List.of("/studies/workspaces/new","/studies/workspaces/"+p))mvc.perform(get(url).with(user("author"))).andExpect(status().isOk()).andExpect(content().string(containsString("과제 유형")));mvc.perform(get("/api/bda/projects/options").param("kind","REFERENCE_MANUFACTURER").with(user("author"))).andExpect(status().isOk()).andExpect(content().string(not(containsString(facility))));}
  @Test void saWorkspaceHasNoMvCardOrRelationship()throws Exception{String p=save("SA","SA-ONLY");String html=mvc.perform(get("/studies/workspaces/"+p).with(user("author"))).andExpect(status().isOk()).andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);assertTrue(html.contains("SAP 분석계획서"));assertTrue(html.contains("SAR 성적서"));assertFalse(html.contains("MVP 계획서"));assertFalse(html.contains("MVR 보고서"));assertFalse(html.contains("관련 MV"));}
