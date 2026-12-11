@@ -73,15 +73,24 @@ public final class TemplateV071WordRenderer {
                 case "ANALYSIS_CODE_OUTPUT" -> values.englishCode(key);
                 case "STUDY_FIELD_DECIMAL" -> values.decimalPart(key, "DECIMAL_NUMBER");
                 case "STUDY_FIELD_UNIT" -> values.decimalPart(str(map(binding.get("selector")).get("field_key")), "UNIT_SYMBOL");
-                default -> null;
+                default -> key.equals("phase1.calibration_display") ? values.calibrationRange() : null;
             };
+            if (text != null && text.isBlank()) return new Cell(id, key, adapter, "UNSET", "", "입력값 없음");
             if (text != null) return checked(new Cell(id, key, adapter, "VALUE", text, ""));
             var value = values.resolve(key);
             if (value.state().equals("UNSET")) return new Cell(id, key, adapter, "UNSET", "", "입력값 없음");
-            return checked(new Cell(id, key, adapter, value.state(), value.text(), ""));
+            String printed = value.text();
+            if (value.state().equals("VALUE") && adapter.equals("DATE_YYYY_MM_DD")) printed = dateOnly(printed);
+            return checked(new Cell(id, key, adapter, value.state(), printed, ""));
         } catch (IllegalArgumentException e) {
             return new Cell(id, key, adapter, "BLOCKED", "", e.getMessage());
         }
+    }
+
+    /** Snapshot dates may arrive as an ISO timestamp at UTC midnight; the adapter prints the calendar date. */
+    static String dateOnly(String text) {
+        if (text.matches("\\d{4}-\\d{2}-\\d{2}.*")) return text.substring(0, 10);
+        return text;
     }
 
     /** A value that still looks like a template marker would leave the document unresolved. */

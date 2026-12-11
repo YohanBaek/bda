@@ -73,6 +73,7 @@ class TemplateG3RenderTest {
         writeOnScreen("phase1.quantification", Map.of("value", "합성 정량 방식"));
         units.save("admin", Map.of("unitCode", "uL", "labelKo", "마이크로리터", "labelEn", "microliter", "dimension", "VOLUME", "symbol", "μL", "baseFactor", "0.000001", "sortOrder", "1", "active", "true"));
         writeOnScreen("phase1.assay_volume", Map.of("value", "50", "unitCode", "uL"));
+        calibrationLevels();
         long revision = db.queryForObject("SELECT draft_revision FROM bda_study_document WHERE document_id=?", Long.class, document);
         String snapshot = docs.snapshot("author", document, revision, "");
         var rendered = outputs.renderTestOnly("admin", template, compileId, document, snapshot);
@@ -92,6 +93,11 @@ class TemplateG3RenderTest {
         assertTrue(body.contains("합성 정량 방식"), "second typed value is filled");
         assertTrue(body.contains("SYN-STD-LOT"), "analyte standard lot is filled");
         assertTrue(body.contains("합성 시약 A") && body.contains("합성 시약 B") && body.contains("합성 LC"), "reagent and equipment rows are filled");
+        assertTrue(body.contains("1 ~ 1000 ng/mL"), "calibration range prints lowest ~ highest with the unit");
+        assertTrue(body.contains("Method Validation Protocol DRAFT"), "cover status keeps the DRAFT code");
+        assertFalse(body.contains("T00:00:00"), "schedule dates print as calendar dates");
+        assertTrue(body.contains("2026-01-05"), "analysis start prints the planned date");
+        assertTrue(body.contains("2026-02-20"), "analysis end prints the planned date");
         assertEquals(2, rowsFor(rendered, "REAGENT"));
         assertEquals(1, rowsFor(rendered, "EQUIPMENT"));
         for (var table : rendered.tables()) assertEquals(table.snapshotRows(), table.renderedRows(), table.role());
@@ -108,6 +114,17 @@ class TemplateG3RenderTest {
                 .param("fieldKey", key).param("section", "").param("revision", String.valueOf(revision)).param("valueState", "VALUE");
         for (var entry : values.entrySet()) request = request.param(entry.getKey(), entry.getValue());
         mvc.perform(request).andExpect(status().isOk());
+    }
+
+    /** Four synthetic calibration levels entered out of order; the range uses the lowest and highest. */
+    private void calibrationLevels() {
+        units.save("admin", Map.of("unitCode", "ng_ml", "labelKo", "나노그램/밀리리터", "labelEn", "ng/mL", "dimension", "CONCENTRATION", "symbol", "ng/mL", "baseFactor", "1", "active", "true"));
+        int order = 1;
+        for (String concentration : List.of("10", "1", "1000", "100")) {
+            long revision = db.queryForObject("SELECT draft_revision FROM bda_study_document WHERE document_id=?", Long.class, document);
+            resources.saveLevel("author", document, Map.of("kind", "CALIBRATION", "levelKey", "S" + order, "sortOrder", Integer.toString(order), "concentration", concentration, "unitCode", "ng_ml", "revision", Long.toString(revision)));
+            order++;
+        }
     }
 
     private void standards() {

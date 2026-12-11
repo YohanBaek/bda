@@ -31,6 +31,19 @@ final class FrozenWordValues {
         }
         return raw==null||raw.toString().isBlank()?new Value("UNSET","",authority):new Value("VALUE",raw.toString(),authority);
     }
+    /**
+     * Business default (2026-12-11): the calibration range prints "lowest ~ highest unit" from the frozen calibration levels.
+     * Returns "" when no calibration level was entered.
+     */
+    String calibrationRange(){
+        var levels=rows(map(input.get("phase1Resources")),"levels").stream().filter(l->"CALIBRATION".equals(l.get("level_kind"))).toList();
+        if(levels.isEmpty())return "";
+        var lowest=levels.stream().min(Comparator.comparing((Map<String,Object> l)->new BigDecimal(str(l.get("concentration"))))).orElseThrow();
+        var highest=levels.stream().max(Comparator.comparing((Map<String,Object> l)->new BigDecimal(str(l.get("concentration"))))).orElseThrow();
+        String symbol=str(map(lowest.get("unit")).get("symbol"));
+        String range=str(lowest.get("concentration"))+" ~ "+str(highest.get("concentration"));
+        return symbol.isBlank()?range:range+" "+symbol;
+    }
     String decimalPart(String key,String format){
         var value=resolve(key);if(!"VALUE".equals(value.state()))throw new IllegalArgumentException("숫자·단위 분리 출력은 입력된 수치가 필요합니다.");
         var definition=rows(model,"fields").stream().filter(f->key.equals(f.get("field_key"))).findFirst().orElseThrow();

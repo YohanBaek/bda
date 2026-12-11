@@ -91,14 +91,20 @@ public class TemplateMappingReviewService {
         String alias = narrow ? labelKey(marker.mapping()) : "";
         var matches = new ArrayList<String>();
         var preferred = new ArrayList<String>();
+        // Business default (2026-12-11): a date alias such as 분석개시일 prints the planned schedule date first.
+        boolean dateAlias = alias.endsWith("일");
         for (var field : fields) {
             String label = labelKey(str(field.get("label")));
-            if (!alias.isEmpty() && (label.isEmpty() || !(label.contains(alias) || alias.contains(label)))) {
+            String plannedLabel = dateAlias ? label.replace("예정", "") : label;
+            boolean named = label.contains(alias) || alias.contains(label) || plannedLabel.contains(alias);
+            if (!alias.isEmpty() && (label.isEmpty() || !named)) {
                 continue;
             }
             try {
                 verify(field, occurrence);
-                if (str(field.get("field_key")).startsWith(PLAN_ORGANIZATION)) preferred.add(str(field.get("field_definition_id")));
+                String key = str(field.get("field_key"));
+                boolean plannedDate = dateAlias && key.startsWith("schedule.") && key.endsWith(".planned");
+                if (key.startsWith(PLAN_ORGANIZATION) || plannedDate) preferred.add(str(field.get("field_definition_id")));
                 else matches.add(str(field.get("field_definition_id")));
             } catch (ResponseStatusException e) {
                 // Not a verified source for this location; the reviewer can still search all fields.
