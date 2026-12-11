@@ -25,11 +25,14 @@ public class TemplateV071Service {
     private final DocxOutlineExtractor outlines;
     private final AutomationAudit audit;
     private final TemplateReviewAccess access;
+    private final TemplateVersionComparison comparisons;
     private final TransactionTemplate transaction;
     private final JsonMapper json = JsonMapper.builder().build();
 
     public TemplateV071Service(JdbcTemplate db, FoundationService foundation, TemplateCatalog templates,
-            TemplateV071Inventory inventory, DocxOutlineExtractor outlines, AutomationAudit audit, PlatformTransactionManager manager, TemplateReviewAccess access) {
+            TemplateV071Inventory inventory, DocxOutlineExtractor outlines, AutomationAudit audit, PlatformTransactionManager manager, TemplateReviewAccess access,
+            TemplateVersionComparison comparisons) {
+        this.comparisons = comparisons;
         this.db = db; this.foundation = foundation; this.templates = templates; this.inventory = inventory;
         this.outlines = outlines; this.audit = audit; this.transaction = new TransactionTemplate(manager); this.access=access;
     }
@@ -58,9 +61,25 @@ public class TemplateV071Service {
         foundation.require(actor, "document-templates", "WRITE");
         return transaction.execute(status -> {
             String id = templates.register(actor, type, form, effectiveDate, revision, filename, original);
-            if (CONTRACT.equals(db.queryForObject("SELECT contract_version FROM bda_document_template WHERE template_id=?", String.class, id))) scan(actor, id, null);
+            if (CONTRACT.equals(db.queryForObject("SELECT contract_version FROM bda_document_template WHERE template_id=?", String.class, id))) {
+                scan(actor, id, null);
+                recordComparison(actor, id);
+            }
             return id;
         });
+    }
+
+    /** Audits what a new version adds or drops against the previous confirmed mapping; the first version has nothing to compare. */
+    private void recordComparison(String actor, String id) {
+        var result = comparisons.compare(actor, id);
+        if (!result.available()) return;
+        var after = new LinkedHashMap<String, Object>();
+        after.put("previousTemplateId", result.previousTemplateId());
+        after.put("previousRevision", result.previousRevision());
+        after.put("documentOnly", result.documentOnly().stream().map(TemplateVersionComparison.Marker::token).toList());
+        after.put("mappingOnly", result.mappingOnly().stream().map(TemplateVersionComparison.Marker::token).toList());
+        after.put("carried", result.carried().size());
+        audit.record(actor, "TEMPLATE_VERSION_COMPARE", id, null, null, null, null, Map.of(), after, "새 버전 표식과 이전 확정 매핑 비교", List.of());
     }
 
     public byte[] originalDownload(String actor, String id) {
@@ -105,7 +124,10 @@ public class TemplateV071Service {
         foundation.require(actor, "document-templates", "WRITE");
         return transaction.execute(status -> {
             String id = templates.register(actor, type, form, effective, revision, filename, original);
-            if (DocxInspector.hash(original).equals(BASELINE_HASH)) scan(actor, id, null);
+            if (CONTRACT.equals(db.queryForObject("SELECT contract_version FROM bda_document_template WHERE template_id=?", String.class, id))) {
+                scan(actor, id, null);
+                recordComparison(actor, id);
+            }
             return id;
         });
     }

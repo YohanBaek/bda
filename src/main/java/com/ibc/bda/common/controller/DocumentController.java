@@ -12,15 +12,15 @@ import org.springframework.http.*;
 
 @Controller
 public class DocumentController {
-    private final DocumentService docs;private final TemplateCatalog catalog;private final FoundationService foundation;private final MvWorkspaceService workspaces;private final ProjectRegistry projects;private final TemplateV071Service inventory;private final TemplateMappingReviewService reviews;private final DocumentWritingService writing;
-    public DocumentController(DocumentService docs,TemplateCatalog catalog,FoundationService foundation,MvWorkspaceService workspaces,ProjectRegistry projects,TemplateV071Service inventory,TemplateMappingReviewService reviews,DocumentWritingService writing){this.writing=writing;this.docs=docs;this.catalog=catalog;this.foundation=foundation;this.workspaces=workspaces;this.projects=projects;this.inventory=inventory;this.reviews=reviews;}
+    private final DocumentService docs;private final TemplateCatalog catalog;private final FoundationService foundation;private final MvWorkspaceService workspaces;private final ProjectRegistry projects;private final TemplateV071Service inventory;private final TemplateMappingReviewService reviews;private final DocumentWritingService writing;private final TemplateVersionComparison comparisons;
+    public DocumentController(DocumentService docs,TemplateCatalog catalog,FoundationService foundation,MvWorkspaceService workspaces,ProjectRegistry projects,TemplateV071Service inventory,TemplateMappingReviewService reviews,DocumentWritingService writing,TemplateVersionComparison comparisons){this.comparisons=comparisons;this.writing=writing;this.docs=docs;this.catalog=catalog;this.foundation=foundation;this.workspaces=workspaces;this.projects=projects;this.inventory=inventory;this.reviews=reviews;}
     @GetMapping("/help/documents") public String guide(){return "documents/guide";}
     @GetMapping("/admin/document-templates") public String templates(Authentication auth,Model model,@RequestParam(name="templateId",defaultValue="")String id,
             @RequestParam(defaultValue="info") String tab,@RequestParam(defaultValue="")String q,@RequestParam(defaultValue="")String kind,
             @RequestParam(defaultValue="0")int page,@RequestParam(defaultValue="")String occurrenceId){
         if(!id.isBlank()&&inventory.manages(auth.getName(),id)){
             model.addAttribute("templates",docs.templateRows());model.addAttribute("types",docs.types());
-            model.addAllAttributes(reviews.model(auth.getName(),id,tab,q,kind,page,occurrenceId));
+            model.addAllAttributes(reviews.model(auth.getName(),id,tab,q,kind,page,occurrenceId));model.addAttribute("versionComparison",comparisons.compare(auth.getName(),id));
             boolean sourceDownload=true;try{foundation.require(auth.getName(),"document-templates","VIEW");}catch(org.springframework.web.server.ResponseStatusException e){if(e.getStatusCode().value()!=403)throw e;sourceDownload=false;}
             model.addAttribute("canSourceDownload",sourceDownload);
             return "documents/template-review";
@@ -29,7 +29,7 @@ public class DocumentController {
         if(id.isBlank()&&!rows.isEmpty())id=(String)rows.get(0).get("template_id");
         var selected=id.isBlank()?null:docs.template(auth.getName(),id);model.addAttribute("selected",selected);
         if(selected!=null&&TemplateV071Service.CONTRACT.equals(selected.get("contract_version"))){
-            model.addAllAttributes(reviews.model(auth.getName(),id,tab,q,kind,page,occurrenceId));
+            model.addAllAttributes(reviews.model(auth.getName(),id,tab,q,kind,page,occurrenceId));model.addAttribute("versionComparison",comparisons.compare(auth.getName(),id));
             model.addAttribute("canSourceDownload",true);
             return "documents/template-review";
         }

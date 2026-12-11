@@ -45,7 +45,8 @@ public final class TemplateV071SetupMain {
                     // Invitation/mail/account-mutating collaborators are intentionally not constructed or invoked.
                     var foundation = new FoundationService(db, new BCryptPasswordEncoder(), null, null, null);
                     var catalog = new TemplateCatalog(db, inspector, manager);
-                    var service = new TemplateV071Service(db, foundation, catalog, inventory, outlines, audit, manager, new TemplateReviewAccess(foundation));
+                    var access = new TemplateReviewAccess(foundation);
+                    var service = new TemplateV071Service(db, foundation, catalog, inventory, outlines, audit, manager, access, new TemplateVersionComparison(db, access));
                     String id = service.registerBaseline(actor, bytes);
                     var stored = db.queryForMap("SELECT template_revision,scan_revision,mapping_approval_state,official_release_allowed FROM bda_document_template WHERE template_id=?", id);
                     report.put("templateId", id); report.put("templateState", stored);
