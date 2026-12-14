@@ -4,6 +4,19 @@
 
  사용자 선택 "G4-a만 먼저"(2026-12-13)에 따른 범위다. G4-b(공식 승계)·G4-c(감사·비교·내보내기)는 포함하지 않는다.
 
+## 0. 구현 현황 (2026-12-14, 사용자 선택 "V51 만들고 G4-a 시작", C1~C5 기본안 확정)
+
+- 구현: `V51__document_review_approval`(Java migration), `DocumentApprovalSqlGuard`(H2), `DocumentApprovalPolicy`, `DocumentApprovalService`, `ApprovalReadiness`/`StrictApprovalReadiness`, 작성 화면 상태·버튼, 실행 계정 SELECT·INSERT 권한. 커밋 4e25d09(로컬 WIP).
+- 설계와 다른 점:
+  - 승인 시각 `approved_at_utc`는 TIMESTAMP가 아니라 hash에 넣은 ISO 문자열 그대로(VARCHAR(20)) 저장한다. 세션 시간대와 무관하게 hash를 다시 검증하기 위해서다.
+  - 검토 이력에 `snapshot_id`·`compile_id`를 둔다. 검토 요청 시점에 입력값과 작업본을 고정하고, 승인은 그 고정본으로 렌더한다.
+  - 필드 카탈로그 개정은 템플릿 매핑에 쓰인 개정 id 전체(`field_catalog_revision_ids`, 쉼표 구분)를 기록한다.
+  - 승인 DOCX는 저장하지 않고 hash만 남긴다(보관 위치 미정, `STORE_APPROVED_DOCX=false`).
+  - 완성도 검사: 렌더 결과에 BLOCKED·UNSET이 하나라도 있으면 검토 요청·승인을 거부한다(`DOCUMENT_INPUT_INCOMPLETE`).
+  - "마지막 저장자": 감사 기록에서 이 문서의 가장 최근 편집 행위자(스냅샷·시험 렌더·검토 행위 제외, 같은 시각이면 모두).
+- C1(분석책임자 여러 명): 기존 역할 정책(V33 `bda_project_role_policy`)이 분석책임자 활성 지정을 과제당 1명으로 제한하므로 실제로는 1명이다.
+- **발견(확인 필요)**: 과제 담당자로 지정돼도 문서 접근 권한(과제 생성자·`bda_study_members`·시스템 관리자)은 생기지 않는다. 분석책임자가 생성자나 관리자가 아니면 문서를 열 수 없어 승인할 수 없다. 테스트에서는 `bda_study_members`에 직접 넣었다. 접근 규칙을 바꾸는 것은 권한 결정이라 손대지 않았다.
+
 ## 1. 기존 테이블·컬럼으로 되는 것과 안 되는 것
 
 | 필요한 것 | 기존 구조 | 판단 |
