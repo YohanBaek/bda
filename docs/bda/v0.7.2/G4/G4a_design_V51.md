@@ -1,6 +1,6 @@
 # G4-a 설계안 — 검토·승인 상태와 승인 스냅샷 (V51 필요, 2026-12-14)
 
-상태: **설계안. V51 승인 전이라 코드는 만들지 않았다.** 사용자 선택 "설계만 더 다듬기"(2026-12-14): V51은 만들지 않고 승인 기능은 보류한다.
+상태: **설계안. V51 승인 전이라 코드는 만들지 않았다.** 사용자 선택 "설계만 더 다듬기"(2026-12-14): V51은 만들지 않고 승인 기능은 보류한다. 승인자 자격은 사용자 선택(2026-12-14) **(가) 과제 담당자 중 분석책임자**로 확정.
 
  사용자 선택 "G4-a만 먼저"(2026-12-13)에 따른 범위다. G4-b(공식 승계)·G4-c(감사·비교·내보내기)는 포함하지 않는다.
 
@@ -44,21 +44,21 @@ CREATE TABLE bda_document_approval(
  project_revision_no BIGINT NOT NULL, project_snapshot_sha256 VARCHAR(64) NOT NULL,
  output_docx_sha256 VARCHAR(64) NOT NULL,
  output_object_id VARCHAR(36) NULL,        -- §7 (1)안이면 bda_storage_object FK
- approver_basis VARCHAR(100) NOT NULL,   -- §5 (가) assignment_id 또는 (나) studies:APPROVE
+ approver_assignment_id VARCHAR(36) NOT NULL REFERENCES bda_project_user_assignment(assignment_id), -- 승인 근거(분석책임자 지정)
  policy_json TEXT NOT NULL,              -- 승인 당시 적용한 규칙(단계 수, 자기 승인 금지, 재인증 여부)
  approved_by VARCHAR(50) NOT NULL REFERENCES users(user_id),
  approved_at_utc TIMESTAMP NOT NULL,
  approval_sha256 VARCHAR(64) NOT NULL);  -- 위 값 전체의 hash(변조 탐지)
--- §5 (나)안을 고르면 추가: INSERT INTO system_action_types VALUES('APPROVE');
+-- 권한 체계는 바꾸지 않는다: system_action_types·capabilities에 APPROVE를 추가하지 않는다.
 ```
 
 트리거와 권한은 §6, 승인 hash 구성은 §8을 따른다. 기존 행·데이터는 바꾸지 않는다(기존 문서는 현재 상태 유지).
 
 ## 3. 동작
 
-1. **검토 요청**(작성자, studies WRITE): DRAFT → REVIEW. 미해결 필수 항목·표식이 있으면 거부(G3 검사 재사용). 이후 저장은 기존 DRAFT 검사로 막힌다.
-2. **반려**(승인자): REVIEW → DRAFT, 사유 필수, draft_revision+1. 이력 보존.
-3. **승인**(승인자): REVIEW → APPROVED. 한 transaction에서:
+1. **검토 요청**(작성자 또는 문서 작성 권한자, studies WRITE): DRAFT → REVIEW. 미해결 필수 항목·표식이 있으면 거부(G3 검사 재사용). 이후 저장은 기존 DRAFT 검사로 막힌다.
+2. **반려**(승인자 자격자, §5.3): REVIEW → DRAFT, 사유 필수, draft_revision+1. 이력 보존.
+3. **승인**(승인자 자격자, §5.3): REVIEW → APPROVED. 한 transaction에서:
    - 현재 draft 스냅샷 고정(없으면 생성), 최신 검증 컴파일(`latestForDocument`)·manifest hash, 필드 카탈로그 개정, 과제 개정 번호·hash 수집
    - 고정 스냅샷으로 DOCX를 렌더해 파일 hash 기록(보관 위치 후보는 §7)
    - `bda_document_approval`·검토 이력·`ba_audit_events`(APPROVE) 원자 저장. 실패하면 전체 롤백.
@@ -70,14 +70,14 @@ CREATE TABLE bda_document_approval(
 
 | 항목 | 기본안 | 상태 |
 |---|---|---|
-| 승인 단계 | 승인자 1단계 | **확인 필요**(G4-Q2) |
-| 자기 승인 | 금지(작성자·마지막 수정자 ≠ 승인자) | **확인 필요**(G4-Q3) |
-| 재인증 | 하지 않음. 승인 기록만 남김(전자서명 아님) | **확인 필요**(G4-Q4) |
-| 승인자 자격 | 미정. §5의 (가)·(나) 중 선택 | **확인 필요** |
+| 승인 단계 | 승인자 1단계 | **확정**(2026-12-14 지시) |
+| 자기 승인 | 금지(작성자·마지막 수정자 ≠ 승인자) | **확정** |
+| 재인증 | 하지 않음. 승인 기록만 남김(전자서명 아님) | **확정** |
+| 승인자 자격 | (가) 과제 담당자 중 분석책임자(§5.3) | **확정**(사용자 선택) |
 | 승인 DOCX 보관 위치 | 미정. §7 후보 중 선택 | **확인 필요** |
 
 
-## 5. 승인자 자격 — 두 안 비교 (추천 없음, 근거만)
+## 5. 승인자 자격 — **(가) 확정** (아래 5.2는 선택 당시 비교 기록)
 
 ### 5.1 현재 권한 구조 (코드 확인)
 
@@ -101,6 +101,28 @@ CREATE TABLE bda_document_approval(
 | 담당자 퇴직·교체 | 유효기간·비활성으로 자동 반영(기존 재직 상태 규칙) | 권한 회수를 사람이 해야 함 |
 | 되돌리기 난이도 | 낮음: 승인 서비스의 검사 1곳만 바꾸면 됨. DB 변경 없음 | 중간: 동작 코드 행과 부여 이력이 남는다. 코드표 행은 참조 무결성 때문에 지우기 어렵고, 비활성 처리로 되돌려야 한다 |
 | 명세 근거 | §7.2.2는 승인자·UTC 고정만 요구, 승인자 자격 규칙은 명세에 없음(확인 필요) | 같음 |
+
+### 5.3 확정 규칙 — (가) 과제 담당자 중 분석책임자
+
+권한 체계(`system_action_types`, `capabilities`, `user_menu_action_permissions`)는 바꾸지 않는다. 승인·반려 가능 조건은 모두 만족해야 한다.
+
+1. `require(actor,"studies","WRITE")` 통과(기존 동작 재사용).
+2. 문서가 속한 과제의 `bda_project_user_assignment`에 actor의 행이 있고:
+   - 역할 = `PROJECT_PERSONNEL_ROLE`의 **ANALYSIS_DIRECTOR**(분석책임자)
+   - `is_active` = TRUE
+   - 승인 시점(서버 날짜)이 `effective_from`~`effective_to` 안(비어 있으면 제한 없음)
+   - 사용자 계정이 재직·활성(기존 계정 상태 규칙)
+3. actor ≠ 문서 작성자, actor ≠ 마지막 저장자(자기 승인 금지).
+4. 근거로 쓴 `assignment_id`를 승인 기록(`approver_assignment_id`)과 hash(§8)에 남긴다. 담당자 지정은 기존 과제 담당자 화면·개정 감사를 그대로 쓴다.
+
+화면: 위 조건을 만족하는 사용자에게만 [승인]/[반려] 버튼을 보인다. 서버는 버튼 표시와 무관하게 다시 검사한다.
+
+남은 확인 항목:
+- **확인 필요 C1** 한 과제에 분석책임자가 여러 명일 때: 그중 누구든 1명이 승인하면 되는가(기본안), 아니면 대표 1명만인가?
+- **확인 필요 C2** 분석책임자 지정이 없거나 모두 비활성·기간 밖이면: 승인 불가로 막고 "분석책임자를 먼저 지정하세요"를 보여준다(기본안). 시스템 관리자 대리 승인은 두지 않는다(기본안) — 맞는가?
+- **확인 필요 C3** 분석책임자가 작성자 본인뿐이면: 자기 승인 금지로 승인할 수 없다. 다른 분석책임자를 추가 지정해야 한다 — 맞는가?
+- **확인 필요 C4** 검토 요청 후 승인 전에 분석책임자 지정이 바뀌면: 승인 시점의 지정으로 판정한다(기본안).
+- **확인 필요 C5** 승인 후 분석책임자 지정이 해제·변경되어도 승인 기록은 그대로 둔다(기본안, 승인 당시 근거를 hash로 고정).
 
 ## 6. 트리거·권한 목록 (MariaDB와 임시 H2)
 
@@ -153,9 +175,9 @@ CREATE TABLE bda_document_approval(
 16. `project_revision_no`
 17. `project_snapshot_sha256` (`bda_project_revision.sha256`)
 18. `output_docx_sha256` (승인 시 렌더한 DOCX)
-19. `policy_json_sha256` (승인 당시 규칙: 단계 수, 자기 승인 금지, 재인증 여부, 승인자 자격 방식)
+19. `policy_json_sha256` (승인 당시 규칙: 1단계, 자기 승인 금지, 재인증 없음, 승인자 자격 `PROJECT_ROLE:ANALYSIS_DIRECTOR`)
 20. `approved_by`
-21. `approver_basis` ((가)안이면 assignment_id, (나)안이면 `studies:APPROVE`)
+21. `approver_assignment_id` (승인 근거인 분석책임자 지정 행)
 22. `approved_at_utc` (ISO-8601, 초 단위, Z)
 
 검증: 승인 문서를 열 때 위 값을 다시 읽어 hash를 계산하고, 다르면 `APPROVAL_HASH_MISMATCH`로 표시하고 공식 사용을 막는다. 이전 승인과의 연결(hash chain)은 명세 §7.9.3 감사 체인 범위라 G4-c 이후로 둔다.
@@ -163,6 +185,7 @@ CREATE TABLE bda_document_approval(
 ## 9. 시험 계획(임시 H2, V51 승인 후)
 
 - 상태 전환 정상·비정상(DRAFT에서 승인 불가, 자기 승인 거부, 반려 사유 필수)
+- 승인자 자격: 분석책임자만 승인, 다른 역할·비활성·기간 밖·다른 과제의 분석책임자·studies WRITE 없음은 거부, 지정 없음은 승인 불가
 - 승인 후 사용자명·코드·필드·마스터·과제 변경에도 승인 스냅샷 불변(V06-AC-21, TXT03-AC-10, REP03-AC-12)
 - 승인본·스냅샷·이력의 DB 직접 UPDATE/DELETE 거부
 - 승인 transaction 중 감사 실패 시 전체 롤백
