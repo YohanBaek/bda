@@ -17,12 +17,12 @@
     <p class="error" role="alert" th:if="${reviewError}" th:text="${reviewError}"></p>
     <form method="post" th:if="${ap.canSubmit}" th:action="@{/studies/documents/{id}/review/submit(id=${d.document_id})}">
       <input type="hidden" name="revision" th:value="${writing.revision}">
-      <button type="submit">검토 요청</button>
+      <button class="primary" type="submit">검토 요청</button>
       <span class="muted">요청하면 이 시점의 입력값이 고정되고, 분석책임자가 승인하거나 반려할 때까지 수정할 수 없습니다.</span>
     </form>
     <th:block th:if="${ap.status == 'REVIEW'}">
       <form method="post" th:if="${ap.canDecide}" th:action="@{/studies/documents/{id}/review/approve(id=${d.document_id})}">
-        <button type="submit">승인</button>
+        <button class="primary" type="submit">승인</button>
       </form>
       <form method="post" th:if="${ap.canDecide}" th:action="@{/studies/documents/{id}/review/reject(id=${d.document_id})}">
         <label>반려 사유<input name="reason" maxlength="1000" required></label>
