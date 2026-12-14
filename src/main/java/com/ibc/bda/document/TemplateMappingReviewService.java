@@ -202,6 +202,13 @@ public class TemplateMappingReviewService {
         manifest.put("compileId",ids.get(0));
         return new CompiledCopy((byte[])row.get("content"),manifest);
     }
+    /** A verified working copy pinned by its id (G4-a approval uses the compile recorded when review was requested). */
+    CompiledCopy compiledForDocument(String template,String compileId){
+        var row=verifiedCompile(template,compileId);
+        var manifest=new LinkedHashMap<String,Object>(map(str(row.get("manifest_json"))));
+        manifest.put("compileId",compileId);
+        return new CompiledCopy((byte[])row.get("content"),manifest);
+    }
     private Map<String,Object> verifiedCompile(String template,String id){
         var rows=db.queryForList("SELECT c.*,s.content,s.sha256 storage_hash FROM bda_word_program_compile c JOIN bda_storage_object s ON s.object_id=c.word_object_id WHERE c.template_id=? AND c.compile_id=? AND c.compiler_version=?",template,id,TemplateV071SdtCompiler.VERSION);if(rows.size()!=1)notFound();var r=rows.get(0);
         if(!hash(str(r.get("manifest_json"))).equals(r.get("manifest_hash"))||!DocxInspector.hash((byte[])r.get("content")).equals(r.get("word_hash"))||!Objects.equals(r.get("word_hash"),r.get("storage_hash")))bad("TEMPLATE_COMPILE_HASH_MISMATCH");

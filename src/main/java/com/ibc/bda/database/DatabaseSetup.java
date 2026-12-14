@@ -49,6 +49,7 @@ public final class DatabaseSetup {
                     s.execute("GRANT SELECT, INSERT ON bda_storage_object TO bda");
                     s.execute("GRANT SELECT, INSERT ON bda_document_text_request TO bda");
                     s.execute("GRANT SELECT, INSERT ON bda_document_snapshot TO bda");
+                    for(String table:new String[]{"bda_document_review_event","bda_document_approval"})s.execute("GRANT SELECT, INSERT ON "+table+" TO bda");
                     for(String table:new String[]{"bda_plan_source","bda_plan_source_event","bda_report_map_revision","bda_plan_import_preview","bda_plan_import_batch"})s.execute("GRANT SELECT, INSERT ON "+table+" TO bda");
                     s.execute("GRANT SELECT ON bda_report_field TO bda");
                     for(String table:new String[]{"bda_report_result_source","bda_report_result_source_event","bda_report_result_dataset","bda_report_result_observation","bda_report_dataset_verification","bda_report_result_apply","bda_report_word_check","bda_report_word_output"})s.execute("GRANT SELECT, INSERT ON "+table+" TO bda");

@@ -127,7 +127,8 @@ class DocumentAutomationTest {
         assertEquals(1,db.queryForObject("SELECT COUNT(DISTINCT request_id) FROM bda_audit_change WHERE study_id=? AND field_key='study.title' AND after_json LIKE '%새 공통 정보%'",Integer.class,study));
     }
     @Test void approvedVersionStateAndHistoricalSnapshotsAreNotMutated(){
-        confirmedStates();long revision=db.queryForObject("SELECT draft_revision FROM bda_study_document WHERE document_id=?",Long.class,document);String snapshot=documents.snapshot("editor",document,revision,"과거 기준");String frozen=documents.snapshotJson("editor",document,snapshot);db.update("UPDATE bda_study_document SET status='APPROVED' WHERE document_id=?",document);
+        confirmedStates();long revision=db.queryForObject("SELECT draft_revision FROM bda_study_document WHERE document_id=?",Long.class,document);String snapshot=documents.snapshot("editor",document,revision,"과거 기준");String frozen=documents.snapshotJson("editor",document,snapshot);// Since V51 APPROVED needs an approval record (DocumentApprovalTest covers that path); REVIEW is the same "past DRAFT" state for this check.
+        db.update("UPDATE bda_study_document SET status='REVIEW' WHERE document_id=?",document);
         var f=studyForm();f.put("studyId",study);f.put("revision","0");f.put("title","후속 과제 정보");documents.saveStudy("editor",f);
         assertEquals(0,db.queryForObject("SELECT COUNT(*) FROM bda_section_data_state WHERE document_id=? AND state<>'CONFIRMED'",Integer.class,document));assertEquals(revision,db.queryForObject("SELECT draft_revision FROM bda_study_document WHERE document_id=?",Long.class,document));assertEquals(frozen,documents.snapshotJson("editor",document,snapshot));
     }

@@ -19,9 +19,12 @@ public class DocumentWritingController {
     private final DocumentWritingService writing;
     private final DocumentAutomationService automation;
     private final com.ibc.bda.document.TemplateV071OutputService outputs;
+    private final com.ibc.bda.document.DocumentApprovalService approvals;
 
-    public DocumentWritingController(DocumentWritingService writing, DocumentAutomationService automation, com.ibc.bda.document.TemplateV071OutputService outputs) {
+    public DocumentWritingController(DocumentWritingService writing, DocumentAutomationService automation, com.ibc.bda.document.TemplateV071OutputService outputs,
+            com.ibc.bda.document.DocumentApprovalService approvals) {
         this.outputs = outputs;
+        this.approvals = approvals;
         this.writing = writing;
         this.automation = automation;
     }
@@ -29,7 +32,38 @@ public class DocumentWritingController {
     @GetMapping("/studies/documents/{id}/write")
     public String page(Authentication auth, @PathVariable String id, @RequestParam(defaultValue = "") String section, Model model) {
         model.addAttribute("writing", writing.page(auth.getName(), id, section));
+        model.addAttribute("approval", approvals.status(auth.getName(), id));
         return "documents/write";
+    }
+
+    /** G4-a review request: DRAFT -> REVIEW (freezes the draft as reviewed). */
+    @PostMapping("/studies/documents/{id}/review/submit")
+    public String submit(Authentication auth, @PathVariable String id, @RequestParam long revision, org.springframework.web.servlet.mvc.support.RedirectAttributes flash) {
+        return decide(id, flash, "검토를 요청했습니다.", () -> approvals.submit(auth.getName(), id, revision));
+    }
+
+    /** G4-a rejection with a required reason: REVIEW -> DRAFT. */
+    @PostMapping("/studies/documents/{id}/review/reject")
+    public String reject(Authentication auth, @PathVariable String id, @RequestParam(defaultValue = "") String reason, org.springframework.web.servlet.mvc.support.RedirectAttributes flash) {
+        return decide(id, flash, "반려했습니다. 문서가 초안으로 돌아갔습니다.", () -> approvals.reject(auth.getName(), id, reason));
+    }
+
+    /** G4-a approval: REVIEW -> APPROVED with the frozen approval record. */
+    @PostMapping("/studies/documents/{id}/review/approve")
+    public String approve(Authentication auth, @PathVariable String id, org.springframework.web.servlet.mvc.support.RedirectAttributes flash) {
+        return decide(id, flash, "승인했습니다.", () -> approvals.approve(auth.getName(), id));
+    }
+
+    /** Refusals are shown on the writing screen instead of an error page; permission refusals stay 403. */
+    private String decide(String id, org.springframework.web.servlet.mvc.support.RedirectAttributes flash, String done, java.util.function.Supplier<String> action) {
+        try {
+            action.get();
+            flash.addFlashAttribute("reviewMessage", done);
+        } catch (ResponseStatusException e) {
+            if (e.getStatusCode().value() == 403 && !Objects.toString(e.getReason(), "").contains("APPROVER_") && !Objects.toString(e.getReason(), "").contains("SELF_APPROVAL")) throw e;
+            flash.addFlashAttribute("reviewError", Objects.toString(e.getReason(), "처리하지 못했습니다."));
+        }
+        return "redirect:/studies/documents/" + id + "/write";
     }
 
     /** Development preview of the filled Word. There is no official download before approval; this one is always TEST_ONLY. */

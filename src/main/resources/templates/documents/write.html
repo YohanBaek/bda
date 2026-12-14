@@ -10,6 +10,33 @@
     <h1 th:text="${d.protocol_no + ' · 계획서 작성'}">계획서 작성</h1>
     <a class="secondary" th:href="@{/studies/documents/{id}(id=${d.document_id})}">문서 정보·스냅샷</a>
   </div>
+  <section class="write-review" aria-label="검토·승인" th:with="ap=${approval}">
+    <strong>문서 상태</strong>
+    <span class="badge" data-review-status th:text="${ap.status == 'DRAFT' ? '초안' : ap.status == 'REVIEW' ? '검토 중' : ap.status == 'APPROVED' ? '승인됨' : ap.status == 'SUPERSEDED' ? '새 버전으로 대체됨' : ap.status}">초안</span>
+    <p class="notice" role="status" th:if="${reviewMessage}" th:text="${reviewMessage}"></p>
+    <p class="error" role="alert" th:if="${reviewError}" th:text="${reviewError}"></p>
+    <form method="post" th:if="${ap.canSubmit}" th:action="@{/studies/documents/{id}/review/submit(id=${d.document_id})}">
+      <input type="hidden" name="revision" th:value="${writing.revision}">
+      <button type="submit">검토 요청</button>
+      <span class="muted">요청하면 이 시점의 입력값이 고정되고, 분석책임자가 승인하거나 반려할 때까지 수정할 수 없습니다.</span>
+    </form>
+    <th:block th:if="${ap.status == 'REVIEW'}">
+      <form method="post" th:if="${ap.canDecide}" th:action="@{/studies/documents/{id}/review/approve(id=${d.document_id})}">
+        <button type="submit">승인</button>
+      </form>
+      <form method="post" th:if="${ap.canDecide}" th:action="@{/studies/documents/{id}/review/reject(id=${d.document_id})}">
+        <label>반려 사유<input name="reason" maxlength="1000" required></label>
+        <button class="secondary" type="submit">반려</button>
+      </form>
+      <span class="muted" th:if="${!ap.canDecide}" th:text="${ap.decideMessage}">이 과제의 분석책임자가 승인합니다.</span>
+    </th:block>
+    <dl class="approval-record" th:if="${!ap.approval.isEmpty()}">
+      <dt>승인자</dt><dd th:text="${ap.approval.approved_by}"></dd>
+      <dt>승인 시각(UTC)</dt><dd th:text="${ap.approval.approved_at_utc}"></dd>
+      <dt>승인 hash</dt><dd><code th:text="${ap.approval.approval_sha256}"></code> <span th:text="${ap.approval.hashVerified ? '검증됨' : '불일치 — 공식 사용 금지'}"></span></dd>
+      <dt>승인본 DOCX hash</dt><dd><code th:text="${ap.approval.output_docx_sha256}"></code> <span class="muted">(DOCX 파일 보관 위치 미정 — hash만 기록)</span></dd>
+    </dl>
+  </section>
   <nav class="write-tabs" aria-label="문서 작업">
     <a class="active" aria-current="page" th:href="@{/studies/documents/{id}/write(id=${d.document_id})}">본문 작성</a>
     <a th:href="@{/studies/documents/{id}/resources(id=${d.document_id})}">물질·시약·기기</a>
