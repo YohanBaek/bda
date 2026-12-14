@@ -43,10 +43,13 @@ CREATE TABLE bda_document_approval(
  field_catalog_revision_id VARCHAR(36) NOT NULL,
  project_revision_no BIGINT NOT NULL, project_snapshot_sha256 VARCHAR(64) NOT NULL,
  output_docx_sha256 VARCHAR(64) NOT NULL,
+ output_object_id VARCHAR(36) NULL,        -- §7 (1)안이면 bda_storage_object FK
+ approver_basis VARCHAR(100) NOT NULL,   -- §5 (가) assignment_id 또는 (나) studies:APPROVE
  policy_json TEXT NOT NULL,              -- 승인 당시 적용한 규칙(단계 수, 자기 승인 금지, 재인증 여부)
  approved_by VARCHAR(50) NOT NULL REFERENCES users(user_id),
  approved_at_utc TIMESTAMP NOT NULL,
  approval_sha256 VARCHAR(64) NOT NULL);  -- 위 값 전체의 hash(변조 탐지)
+-- §5 (나)안을 고르면 추가: INSERT INTO system_action_types VALUES('APPROVE');
 ```
 
 트리거와 권한은 §6, 승인 hash 구성은 §8을 따른다. 기존 행·데이터는 바꾸지 않는다(기존 문서는 현재 상태 유지).
