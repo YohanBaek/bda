@@ -30,7 +30,17 @@ public final class DatabaseSetup {
         if (!(url.startsWith("jdbc:h2:file:") || url.startsWith("jdbc:mariadb:"))) throw new IllegalArgumentException("지원하지 않는 DB입니다.");
         if (args.length != 1) throw new IllegalArgumentException("migrate 또는 bootstrap 명령이 필요합니다.");
         if (args[0].equals("migrate")) {
-            Flyway.configure().dataSource(url,user,password).initSql(url.startsWith("jdbc:h2:")?"SET TIME ZONE 'UTC'":"SET time_zone = '+00:00'").cleanDisabled(true).baselineOnMigrate(false).load().migrate();
+            // Optional upper bound so later migrations can be applied in a separate, deliberate run.
+            String target = System.getenv("BDA_MIGRATION_TARGET");
+            var config = Flyway.configure().dataSource(url,user,password).initSql(url.startsWith("jdbc:h2:")?"SET TIME ZONE 'UTC'":"SET time_zone = '+00:00'").cleanDisabled(true).baselineOnMigrate(false);
+            if (target != null && !target.isBlank()) {
+                if (!target.matches("\\d{1,4}")) throw new IllegalArgumentException("BDA_MIGRATION_TARGET은 숫자 버전이어야 합니다.");
+                // The H2 runtime grants below name tables of every version, so a partial H2 migration is refused.
+                if (url.startsWith("jdbc:h2:")) throw new IllegalArgumentException("BDA_MIGRATION_TARGET은 MariaDB에서만 사용할 수 있습니다.");
+                config.target(target);
+            }
+            var result = config.load().migrate();
+            System.out.println("적용한 migration " + result.migrationsExecuted + "개, 현재 버전 " + result.targetSchemaVersion);
             if (url.startsWith("jdbc:h2:")) {
                 String runtimePassword = env("BDA_DB_PASSWORD");
                 try (Connection c = DriverManager.getConnection(url,user,password); Statement s = c.createStatement()) {
