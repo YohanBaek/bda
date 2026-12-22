@@ -1,0 +1,32 @@
+{
+  "fix": "Read the saved binding-group Field ID for the selected occurrence",
+  "regressionBeforeFix": "Saved Field ID was absent from selectedOccurrence; failing assertion reproduced",
+  "verifiedMappingLocations": 95,
+  "tests": [
+    {
+      "name": "com.ibc.bda.TemplateAutomaticMappingTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "time": "21.592"
+    },
+    {
+      "name": "com.ibc.bda.TemplateMappingReviewServiceTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "time": "13.321"
+    }
+  ],
+  "testCount": 10,
+  "testFailures": 0,
+  "eclipseServiceClassPresent": true,
+  "eclipseClassSha256": "e14b6a12beedaa8d81d0f5bcbad5529909db4fbc6e0fee8bcc31890e536e71e0",
+  "eclipseMatchesGradle": true,
+  "eclipseJavaMajor": 61,
+  "eclipseUnresolvedCompilationError": false,
+  "resourceMismatches": [],
+  "localMariaDbModified": false,
+  "applicationRestarted": false,
+  "browserOperated": false
+}

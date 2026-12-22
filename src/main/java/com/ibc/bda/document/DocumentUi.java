@@ -6,9 +6,22 @@ import org.springframework.stereotype.Component;
 /** Presentation labels only. Persisted codes and snapshot schemas remain unchanged. */
 @Component("documentUi")
 public class DocumentUi {
+    public String version(Map<String,?> document){return DocumentVersions.label(document);}
     public String evidenceTime(Object value){return PlanEvidenceTime.kst(value);}
+    public boolean editableDraft(Map<String,?> document){return DocumentApprovalPolicy.editableDraft(document);}
+    public String reviewAction(Map<String,?> event) {
+        return switch (String.valueOf(event.get("action"))) {
+            case "SUBMIT" -> "REVIEW".equals(event.get("from_status")) ? "재제출" : "검토 요청";
+            case "REJECT" -> "반려";
+            case "WITHDRAW" -> "검토 요청 회수";
+            case "APPROVE" -> "승인";
+            case "SUPERSEDE" -> "새 버전으로 대체";
+            default -> label(event.get("action"));
+        };
+    }
     private static final Map<String, String> LABELS = Map.ofEntries(
-        Map.entry("DRAFT", "초안"), Map.entry("IN_REVIEW", "검토 요청됨"), Map.entry("PROPOSED", "검토 전"),
+        Map.entry("DRAFT", "초안"), Map.entry("REVIEW", "검토 중"), Map.entry("WITHDRAWN", "회수됨"),
+        Map.entry("IN_REVIEW", "검토 요청됨"), Map.entry("PROPOSED", "검토 전"),
         Map.entry("IN_PROGRESS", "입력 중"), Map.entry("CONFIRMED", "입력 확인 완료"),
         Map.entry("RECHECK_REQUIRED", "변경 사항 재확인"), Map.entry("APPROVED", "승인됨"),
         Map.entry("RELEASED", "발행됨"), Map.entry("RETIRED", "사용 종료"),
@@ -43,7 +56,7 @@ public class DocumentUi {
         Map.entry("OUTLINE_NUMBER_EXTRACTION_FIX", "자동 목차 번호 교정"),
         Map.entry("REFERENCE_MAPPING_IMPORT", "첨부 자료 기반 매핑 등록"),
         Map.entry("UNCLASSIFIED", "내용 구분 미확인"), Map.entry("FIXED", "고정 내용"),
-        Map.entry("INPUT", "직접 입력"), Map.entry("SELECT", "선택·원천 연결"), Map.entry("MIXED", "고정·선택·입력 혼합"),
+        Map.entry("CONDITION_IF","조건 시작"),Map.entry("CONDITION_ELSEIF","다음 조건"),Map.entry("CONDITION_END","조건 끝"),Map.entry("SKIPPED","선택하지 않은 조건"),Map.entry("INPUT", "직접 입력"), Map.entry("SELECT", "선택·원천 연결"), Map.entry("MIXED", "고정·선택·입력 혼합"),
         Map.entry("BLOCK_CONTENT_POLICY", "문단·표 내용 구분"), Map.entry("ANALYSIS_CODE", "분석 조건 코드"),
         Map.entry("COMMENT_CODE_CANDIDATE", "코드 선택 후보"), Map.entry("COMMENT_CONDITION", "조건·표현 후보"),
         Map.entry("COMMENT_EDIT", "편집 지시"), Map.entry("COMMENT_BUSINESS_NOTE", "업무 설명·마스터"),
@@ -97,6 +110,7 @@ public class DocumentUi {
     }
     public String resourceRole(String role){return DocumentResources.label(role);}
     public String resourceProperty(String key){return ResourceData.property(key);}
+    public String resourceValue(String key,Object value){return switch(key){case "standard_type"->ResourceData.choiceLabel("standardType",value);case "lot_label"->ResourceData.choiceLabel("lotLabel",value);case "quality_label"->ResourceData.choiceLabel("qualityLabel",value);default->String.valueOf(value);};}
     public String fieldPath(Map<String,Object> definition){return fieldGroup(definition)+" > "+field(definition.get("field_key"),definition.get("label"));}
     public String fieldHelp(Map<String,Object> definition){
         return switch(String.valueOf(definition.get("authority_type"))){

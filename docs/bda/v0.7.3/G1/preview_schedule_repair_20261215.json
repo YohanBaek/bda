@@ -1,0 +1,37 @@
+{
+  "documents" : [ {
+    "documentId" : "afadd20f-1084-4549-88a4-555faa21fc94",
+    "revisionAfter" : 4,
+    "previewSha256" : "c0fd5834a9f7339918ce2c74d1655cd95c02976ff71acc4837e89611c7475e82",
+    "verifiedPreviewScheduleCells" : 2,
+    "revisionBefore" : 3,
+    "idempotent" : true,
+    "priorSnapshotDateMismatches" : 2,
+    "currentSnapshotDateMismatches" : 0
+  }, {
+    "documentId" : "e526a2e4-0098-41da-82af-2b244498e23e",
+    "revisionAfter" : 9,
+    "previewSha256" : "e26408993ba26bd136403a2ccadb6aef75b227894056a4d32184dd745c23e876",
+    "verifiedPreviewScheduleCells" : 4,
+    "revisionBefore" : 8,
+    "idempotent" : true,
+    "priorSnapshotDateMismatches" : 4,
+    "currentSnapshotDateMismatches" : 0
+  }, {
+    "documentId" : "eb256308-95f0-4889-9974-1a5e9571df18",
+    "revisionAfter" : 12,
+    "previewSha256" : "0347298194646ea38a9a234ddbb4f4f14416a19575c15a27e7385f56267f043a",
+    "verifiedPreviewScheduleCells" : 2,
+    "revisionBefore" : 12,
+    "idempotent" : true,
+    "priorSnapshotDateMismatches" : 2,
+    "currentSnapshotDateMismatches" : 0
+  } ],
+  "protectedTables" : [ "bda_analysis_code_item_revision", "bda_document_approval", "bda_document_review_event", "bda_document_template", "bda_project", "bda_project_revision", "bda_project_schedule", "bda_project_user_assignment", "bda_resource", "bda_resource_lot", "bda_study", "bda_template_binding_group", "bda_template_marker_occurrence", "bda_word_program_compile", "user_menu_action_permissions", "user_system_roles", "users" ],
+  "historicalSnapshotsPreserved" : 6,
+  "businessDatesChanged" : false,
+  "originalTemplatesChanged" : false,
+  "schemaChanged" : false,
+  "applicationStarted" : false,
+  "recordedUtc" : "2026-12-15T08:59:57.423916Z"
+}

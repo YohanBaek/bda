@@ -1,0 +1,7 @@
+{
+  "newAuditRecords" : 0,
+  "transactionRolledBack" : true,
+  "newSnapshots" : 0,
+  "verifiedDocuments" : 3,
+  "coldJvmSnapshotReuse" : true
+}

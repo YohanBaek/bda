@@ -1,0 +1,18 @@
+{
+  "latestCatalog" : {
+    "revision_no" : 9,
+    "definition_count" : 208,
+    "sha256" : "04e87ba2a3eaa83ffba5eb56642fb3b0877a25b9e621f0a67e9660e880268c09"
+  },
+  "standardMasters" : 2,
+  "version" : 57,
+  "recordedUtc" : "2026-12-21T00:01:45.748635800Z",
+  "migrationsApplied" : 1,
+  "labelSources" : 4,
+  "originalBusinessValuesUnchanged" : true,
+  "historicalCatalogsUnchanged" : true,
+  "protectedTables" : [ "ba_audit_events", "bda_document_approval", "bda_document_resource", "bda_document_resource_history", "bda_document_snapshot", "bda_document_template", "bda_project", "bda_project_revision", "bda_resource", "bda_resource_lot", "bda_resource_lot_revision", "bda_resource_revision", "bda_study", "bda_study_document", "bda_template_binding_group", "bda_template_marker_occurrence", "bda_word_program_compile", "user_menu_action_permissions", "user_system_roles", "users" ],
+  "existingStandardsReclassified" : false,
+  "templatesRegisteredOrReplaced" : false,
+  "applicationStarted" : false
+}

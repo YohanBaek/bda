@@ -1,0 +1,78 @@
+{
+  "recorded_at_utc" : "2026-12-17T02:11:08.084077800Z",
+  "transaction" : "START TRANSACTION READ ONLY; ROLLBACK",
+  "volume_units" : [ ],
+  "target_markers" : [ {
+    "raw_marker" : "$$분석방법$$",
+    "field_key" : "method.detection",
+    "read_adapter_id" : "ANALYSIS_CODE_OUTPUT",
+    "selector_json" : "{\"field_key\":\"method.detection\",\"output\":\"output_en\"}"
+  }, {
+    "raw_marker" : "$$생체매질량_단위$$",
+    "field_key" : "phase1.assay_volume_unit",
+    "read_adapter_id" : "STUDY_FIELD_UNIT",
+    "selector_json" : "{\"field_key\":\"phase1.assay_volume\"}"
+  }, {
+    "raw_marker" : "$$생체매질량$$",
+    "field_key" : "phase1.assay_volume",
+    "read_adapter_id" : "STUDY_FIELD_DECIMAL",
+    "selector_json" : "{\"field_key\":\"phase1.assay_volume\"}"
+  }, {
+    "raw_marker" : "$$항응고제$$",
+    "field_key" : "method.anticoagulant",
+    "read_adapter_id" : "ANALYSIS_CODE_OUTPUT",
+    "selector_json" : "{\"field_key\":\"method.anticoagulant\",\"output\":\"output_en\"}"
+  }, {
+    "raw_marker" : "$$회귀선및가중치$$",
+    "field_key" : "phase1.regression",
+    "read_adapter_id" : "STUDY_FIELD_TEXT",
+    "selector_json" : "{\"field_key\":\"phase1.regression\"}"
+  } ],
+  "field_storage_states" : [ {
+    "field_key" : "phase1.regression",
+    "value_state" : "VALUE",
+    "row_revision" : 1,
+    "audit_entries" : 2
+  } ],
+  "condition_groups" : [ {
+    "group_key" : "UNIT",
+    "field_key" : null,
+    "name_ko" : "단위",
+    "state" : "ACTIVE",
+    "test_only" : false,
+    "scope_policy" : "SYSTEM",
+    "selection_mode" : "CATALOG",
+    "active_choices" : 3
+  }, {
+    "group_key" : "ANTICOAGULANT",
+    "field_key" : "method.anticoagulant",
+    "name_ko" : "항응고제",
+    "state" : "INACTIVE",
+    "test_only" : true,
+    "scope_policy" : "PROJECT",
+    "selection_mode" : "SINGLE",
+    "active_choices" : 0
+  } ],
+  "unit_catalog_state" : [ {
+    "unit_code" : "h",
+    "dimension_code" : "TIME",
+    "is_active" : true,
+    "group_state" : "ACTIVE",
+    "item_state" : "ACTIVE"
+  }, {
+    "unit_code" : "min",
+    "dimension_code" : "TIME",
+    "is_active" : true,
+    "group_state" : "ACTIVE",
+    "item_state" : "ACTIVE"
+  }, {
+    "unit_code" : "s",
+    "dimension_code" : "TIME",
+    "is_active" : true,
+    "group_state" : "ACTIVE",
+    "item_state" : "ACTIVE"
+  } ],
+  "document_condition_states" : [ ],
+  "database_changed" : false,
+  "business_values_recorded" : false
+}

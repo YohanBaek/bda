@@ -8,11 +8,14 @@ import com.ibc.bda.foundation.FoundationService;
 public class HomeController {
     private final FoundationService service;
     private final com.ibc.bda.foundation.ManagementService management;
-    public HomeController(FoundationService service,com.ibc.bda.foundation.ManagementService management) {
-        this.service=service;this.management=management;
+    private final com.ibc.bda.document.DashboardService dashboard;
+    public HomeController(FoundationService service,com.ibc.bda.foundation.ManagementService management,com.ibc.bda.document.DashboardService dashboard) {
+        this.service=service;this.management=management;this.dashboard=dashboard;
     }
     @GetMapping("/")
-    public String home(Model model, Authentication auth) {
+    public String home(Model model, Authentication auth,@org.springframework.web.bind.annotation.RequestParam java.util.Map<String,String> filters,jakarta.servlet.http.HttpServletResponse response) {
+        response.setHeader("Cache-Control","no-store");
+        model.addAttribute("dashboard",dashboard.page(auth.getName(),com.ibc.bda.document.DashboardFilter.from(filters)));
         model.addAttribute("notices",service.notices());
         return "home";
     }

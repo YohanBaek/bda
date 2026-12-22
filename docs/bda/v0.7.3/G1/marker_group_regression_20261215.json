@@ -1,0 +1,85 @@
+{
+  "suites": [
+    {
+      "suite": "com.ibc.bda.document.TemplateConditionsTest",
+      "errors": 0,
+      "failures": 0,
+      "timestampUtc": "2026-12-15T07:10:45.743Z",
+      "skipped": 0,
+      "tests": 8
+    },
+    {
+      "suite": "com.ibc.bda.document.TemplateMarkerGroupsTest",
+      "errors": 0,
+      "failures": 0,
+      "timestampUtc": "2026-12-15T07:10:54.2Z",
+      "skipped": 0,
+      "tests": 4
+    },
+    {
+      "suite": "com.ibc.bda.TemplateAutomaticMappingTest",
+      "errors": 0,
+      "failures": 0,
+      "timestampUtc": "2026-12-15T07:08:34.303Z",
+      "skipped": 0,
+      "tests": 4
+    },
+    {
+      "suite": "com.ibc.bda.TemplateG3RenderTest",
+      "errors": 0,
+      "failures": 0,
+      "timestampUtc": "2026-12-15T07:06:58.279Z",
+      "skipped": 0,
+      "tests": 4
+    },
+    {
+      "suite": "com.ibc.bda.TemplateMappingReviewServiceTest",
+      "errors": 0,
+      "failures": 0,
+      "timestampUtc": "2026-12-15T07:09:03.591Z",
+      "skipped": 0,
+      "tests": 7
+    },
+    {
+      "suite": "com.ibc.bda.TemplateMarkerGroupTest",
+      "errors": 0,
+      "failures": 0,
+      "timestampUtc": "2026-12-15T07:09:48.327Z",
+      "skipped": 0,
+      "tests": 5
+    }
+  ],
+  "javascriptFailures": 0,
+  "javaVersion": "17",
+  "run": "full-regression-before-final-followup-boundary-test",
+  "javascriptTests": 2,
+  "applicationStarted": false,
+  "dateKst": "2026-12-15",
+  "originalDeliveredWordSha256": "2bf86ba602a8ed84440932a51cf28a127d2f2766854efb0c6dfc82774a32fc13",
+  "finalBoundaryRun": [
+    {
+      "tests": 4,
+      "failures": 0,
+      "timestampUtc": "2026-12-15T07:13:09.955Z",
+      "suite": "com.ibc.bda.document.TemplateMarkerGroupsTest",
+      "skipped": 0,
+      "errors": 0
+    },
+    {
+      "tests": 4,
+      "failures": 0,
+      "timestampUtc": "2026-12-15T07:11:49.230Z",
+      "suite": "com.ibc.bda.TemplateAutomaticMappingTest",
+      "skipped": 0,
+      "errors": 0
+    },
+    {
+      "tests": 6,
+      "failures": 0,
+      "timestampUtc": "2026-12-15T07:12:58.545Z",
+      "suite": "com.ibc.bda.TemplateMarkerGroupTest",
+      "skipped": 0,
+      "errors": 0
+    }
+  ]
+}

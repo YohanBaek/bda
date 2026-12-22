@@ -18,6 +18,34 @@ public class AnalysisCodeAssignmentService {
     private final AnalysisCodeReadModel read;private final AutomationAudit audit;private final FieldImpactService impact;
     private final JsonMapper json=JsonMapper.builder().build();
     public AnalysisCodeAssignmentService(JdbcTemplate db,FoundationService foundation,DocumentService documents,AnalysisCodeReadModel read,AutomationAudit audit,FieldImpactService impact){this.db=db;this.foundation=foundation;this.documents=documents;this.read=read;this.audit=audit;this.impact=impact;}
+    /** Project registration/editing owns these selections; there is no separate apply step for the writer. */
+    public Map<String,Object> projectEditor(String actor,String study) {
+        foundation.require(actor,"studies","VIEW");if(!study.isBlank())documents.study(actor,study);
+        var current=study.isBlank()?Map.<String,Object>of():latest(study);
+        var saved=new HashMap<String,Map<String,Object>>();for(var s:read.selections(current))saved.put(str(s.get("groupId")),s);
+        var groups=db.queryForList("SELECT * FROM bda_analysis_code_group WHERE state='ACTIVE' AND test_only=FALSE AND scope_policy='PROJECT' AND selection_mode='SINGLE' AND field_key IS NOT NULL AND field_key<>'method.validation_type' AND group_key NOT IN ('SPECIES','MATRIX') ORDER BY name_ko,group_key");
+        for(var g:groups){
+            var selected=saved.getOrDefault(str(g.get("group_id")),Map.of("state","UNSET","revisionId","","naReason",""));g.put("saved",selected);
+            var choices=db.queryForList("SELECT r.item_revision_id,r.label_ko,r.output_en,r.revision_no FROM bda_analysis_code_item i JOIN bda_analysis_code_item_revision r ON r.item_revision_id=i.current_revision_id WHERE i.group_id=? AND i.state='ACTIVE' ORDER BY i.sort_order,i.item_key",g.get("group_id"));
+            String old=str(selected.get("revisionId"));
+            if(!old.isBlank()&&choices.stream().noneMatch(r->old.equals(r.get("item_revision_id"))))choices.addAll(db.queryForList("SELECT item_revision_id,label_ko,output_en,revision_no FROM bda_analysis_code_item_revision WHERE item_revision_id=?",old));
+            g.put("choices",choices);
+        }
+        return Map.of("groups",groups,"revision",current.getOrDefault("revision",0));
+    }
+    @Transactional(propagation=org.springframework.transaction.annotation.Propagation.MANDATORY)
+    public void saveFromProject(String actor,String study,Map<String,String> form,String reason) {
+        if(!DocumentService.checked(form,"analysisConditionsSubmitted"))return;
+        var input=new HashMap<>(form);input.put("revision",form.getOrDefault("analysisRevision","0"));input.put("reason",reason);
+        save(actor,study,input);
+        for(String document:db.queryForList("SELECT document_id FROM bda_study_document WHERE study_id=? AND "+DocumentApprovalPolicy.EDITABLE_DRAFT+" AND deleted_at IS NULL ORDER BY document_id",String.class,study))inheritLatest(actor,document,reason);
+    }
+    @Transactional(propagation=org.springframework.transaction.annotation.Propagation.MANDATORY)
+    public void inheritLatest(String actor,String document,String reason) {
+        var d=documents.document(actor,document);var set=latest(str(d.get("study_id")));if(set.isEmpty())return;
+        apply(actor,document,Map.of("assignmentSetId",str(set.get("assignmentSetId")),"revision",str(d.get("draft_revision")),"reason",reason));
+    }
+    private static String str(Object value){return Objects.toString(value,"");}
     public Map<String,Object> model(String actor,String study){
         var result=new LinkedHashMap<String,Object>();result.put("study",documents.study(actor,study));var latest=latest(study);result.put("current",latest);var saved=new HashMap<String,Map<String,Object>>();for(var s:read.selections(latest))saved.put((String)s.get("groupId"),s);
         var groups=db.queryForList("SELECT * FROM bda_analysis_code_group WHERE state='ACTIVE' AND test_only=FALSE AND scope_policy='PROJECT' AND selection_mode='SINGLE' AND field_key IS NOT NULL ORDER BY group_key");
@@ -53,7 +81,7 @@ public class AnalysisCodeAssignmentService {
     }
     @Transactional(isolation=org.springframework.transaction.annotation.Isolation.READ_COMMITTED) public void apply(String actor,String document,Map<String,String> form){
         foundation.require(actor,"studies","WRITE");var d=documents.document(actor,document);String study=(String)d.get("study_id");lockStudy(study);d=documents.document(actor,document);
-        if(!"DRAFT".equals(d.get("status")))bad("초안 문서에서만 분석 조건을 적용·해제할 수 있습니다.");if(((Number)d.get("draft_revision")).longValue()!=DocumentService.revision(form))AnalysisCodeIntegrity.conflict("문서 개정이 바뀌었습니다. 새로고침하세요.");
+        if(!DocumentApprovalPolicy.editableDraft(d))bad("편집 가능한 작업본에서 분석 조건을 적용하세요.");if(((Number)d.get("draft_revision")).longValue()!=DocumentService.revision(form))AnalysisCodeIntegrity.conflict("문서 개정이 바뀌었습니다. 새로고침하세요.");
         boolean detach=DocumentService.checked(form,"detach");var latest=latest(study);String target=detach?null:DocumentService.required(form,"assignmentSetId",36);
         if(!detach&&(latest.isEmpty()||!target.equals(latest.get("assignmentSetId"))))AnalysisCodeIntegrity.conflict("과제의 최신 분석 조건을 확인한 후 다시 적용하세요.");
         if(Objects.equals(target,d.get("analysis_assignment_set_id")))return;String reason=FoundationService.registrationReason(firstApply(document)&&!detach,form.get("reason"));

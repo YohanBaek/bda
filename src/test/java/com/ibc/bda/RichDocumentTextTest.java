@@ -42,6 +42,28 @@ class RichDocumentTextTest {
 
     @Test void oneSaveWritesRawResolvedDependenciesAndOneHeaderWithTwoDetails(){int headers=count("ba_audit_events"),details=count("bda_audit_change");var result=texts.save("author",document,request(entry("mvp.purpose.full","$$project.species$$의 $$project.analyte_name$$ 검증"),entry("mvp.method.description.full","$$project.matrix$$ 중 측정")));assertEquals(1L,result.get("draftRevision"));assertEquals(2,result.get("changedFields"));assertEquals(headers+1,count("ba_audit_events"));assertEquals(details+2,count("bda_audit_change"));var row=stored("mvp.purpose.full");assertNull(row.get("value_text"));assertEquals("합성 종의 합성 Analyte 검증",row.get("resolved_text"));assertTrue(row.get("raw_ast_json").toString().contains(StableFieldIdentity.id("project.species")));assertTrue(row.get("dependency_snapshot_json").toString().contains("read_adapter_revision"));assertEquals("신규저장",db.queryForObject("SELECT reason FROM ba_audit_events WHERE event_id=?",String.class,result.get("eventId")));assertEquals(2,db.queryForObject("SELECT COUNT(*) FROM bda_audit_change WHERE event_id=? AND field_definition_id IS NOT NULL",Integer.class,result.get("eventId")));}
     @Test void retryReturnsOriginalResponseAndDoesNotCreateAnotherAudit(){var request=request(entry("mvp.purpose.full","원문"));var first=texts.save("author",document,request);int events=count("ba_audit_events");assertEquals(first.get("draftRevision").toString(),texts.save("author",document,request).get("draftRevision").toString());assertEquals(events,count("ba_audit_events"));assertEquals(1,count("bda_document_text_request"));((Map<String,Object>)((List<?>)request.get("changes")).get(0)).put("rawText","다른 내용");error("IDEMPOTENCY_KEY_REUSED",()->texts.save("author",document,request));}
+
+    @Test void comparisonShowsFrozenRawAndResolvedTextForEachVersion() throws Exception {
+        String first = document;
+        String path = "mvp.purpose.full";
+        var old = texts.save("author", first, request(entry(path, "$$project.analyte_name$$의 이전 문안")));
+        String firstRaw = stored(path).get("raw_display_text").toString();
+        docs.snapshot("author", first, ((Number) old.get("draftRevision")).longValue(), "");
+        document = docs.saveDocument("author", study, Map.of("templateId", template, "protocolNo", "TEXT39-P",
+                "versionNo", "02", "reason", "문안 버전 추가"));
+        texts.save("author", document, request(entry(path, "$$project.analyte_name$$의 중간 문안")));
+        var change = entry(path, "$$project.analyte_name$$의 최종 문안");
+        change.put("rowRevision", 1);
+        change.put("reason", "변수를 포함한 문안 개정");
+        var saved = texts.save("author", document, request(change));
+        docs.snapshot("author", document, ((Number) saved.get("draftRevision")).longValue(), "");
+        String html = mvc.perform(get("/studies/" + study + "/document-versions/compare")
+                        .param("type", DocumentService.ORDER.get(0)).with(user("author")))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+        assertTrue(html.contains(firstRaw) && html.contains("합성 Analyte의 이전 문안"));
+        assertTrue(html.contains("합성 Analyte의 최종 문안") && html.contains("변수를 포함한 문안 개정"));
+        assertFalse(html.contains("중간 문안"));
+    }
     @Test void unchangedSaveDoesNotCreateFieldAuditOrAdvanceDraft(){texts.save("author",document,request(entry("mvp.purpose.full","같은 문안")));int events=count("ba_audit_events");var change=entry("mvp.purpose.full","같은 문안");change.put("rowRevision",1);var result=texts.save("author",document,request(change));assertEquals(0,result.get("changedFields"));assertEquals(1L,result.get("draftRevision"));assertEquals(events,count("ba_audit_events"));assertEquals(1L,stored("mvp.purpose.full").get("row_revision"));}
     @Test void auditFailureRollsBackRawResolvedDraftAndIdempotencyTogether(){int events=count("ba_audit_events");db.execute("ALTER TABLE bda_audit_change ADD CONSTRAINT reject_rich_test CHECK(field_definition_id IS NULL)");try{assertThrows(org.springframework.dao.DataAccessException.class,()->texts.save("author",document,request(entry("mvp.purpose.full","저장되면 안 되는 문안"))));assertEquals(0,count("bda_study_field"));assertEquals(0,count("bda_document_text_request"));assertEquals(0L,db.queryForObject("SELECT draft_revision FROM bda_study_document WHERE document_id=?",Long.class,document));assertEquals(events,count("ba_audit_events"));}finally{db.execute("ALTER TABLE bda_audit_change DROP CONSTRAINT reject_rich_test");}}
     @Test void readonlyDocumentAndWrongFieldRevisionCannotOverwriteValues(){texts.save("author",document,request(entry("mvp.purpose.full","유지 문안")));var stale=entry("mvp.purpose.full","다른 문안");stale.put("reason","정정");error("FIELD_REVISION_CONFLICT",()->texts.save("author",document,request(stale)));var body=request(entry("mvp.purpose.partial","다른 문안"));/* since V51 APPROVED needs an approval record; REVIEW is equally not DRAFT */db.update("UPDATE bda_study_document SET status='REVIEW' WHERE document_id=?",document);error("DOCUMENT_READ_ONLY",()->texts.save("author",document,body));assertEquals("유지 문안",stored("mvp.purpose.full").get("resolved_text"));}

@@ -30,7 +30,9 @@ public final class TemplateV071WordRenderer {
     }
 
     public Rendered render(byte[] compiled, Map<String, Object> manifest, Map<String, Object> input, Map<String, Object> model) {
-        if (!TemplateV071SdtCompiler.VERSION.equals(manifest.get("compilerVersion"))) throw new IllegalArgumentException("TEMPLATE_COMPILE_VERSION_MISMATCH");
+        String version = str(manifest.get("compilerVersion"));
+        if (!Set.of(TemplateV071SdtCompiler.VERSION, TemplateV071SdtCompiler.LEGACY_VERSION,
+                TemplateV071SdtCompiler.FOLLOWUP_PREVIEW_VERSION).contains(version)) throw new IllegalArgumentException("TEMPLATE_COMPILE_VERSION_MISMATCH");
         var parts = WordProgramXml.parts(compiled);
         var doms = new TreeMap<String, Document>();
         var controls = new HashMap<String, Element>();
@@ -42,8 +44,12 @@ public final class TemplateV071WordRenderer {
         }
         var values = new FrozenWordValues(input, model);
         var cells = new ArrayList<Cell>();
+        if(!TemplateV071SdtCompiler.LEGACY_VERSION.equals(version)&&!TemplateConditionSyntax.VERSION.equals(manifest.get("conditionGrammarVersion")))throw new IllegalArgumentException("TEMPLATE_CONDITION_VERSION_MISMATCH");
+        var conditions=TemplateConditionalProgram.apply(doms.values(),rows(manifest,"bindings"),values);cells.addAll(conditions.cells());
         var repeats = new LinkedHashMap<String, List<Map<String, Object>>>();
         for (var binding : rows(manifest, "bindings")) {
+            if(TemplateConditionSyntax.kind(str(binding.get("directiveKind"))))continue;
+            if(conditions.skippedTags().contains(str(binding.get("sdtTag")))){cells.add(new Cell(str(binding.get("occurrenceId")),str(binding.get("fieldKey")),str(binding.get("readAdapterId")),"SKIPPED","","선택하지 않은 조건 분기"));continue;}
             String collection = str(binding.get("collectionKey"));
             if (!collection.isBlank()) {
                 repeats.computeIfAbsent(collection, ignored -> new ArrayList<>()).add(binding);
@@ -69,15 +75,27 @@ public final class TemplateV071WordRenderer {
         String key = str(binding.get("fieldKey"));
         String adapter = str(binding.get("readAdapterId"));
         try {
+            if(adapter.equals("PROJECT_TEMPERATURE_LABEL")){
+                var value=values.stabilityTemperature();
+                return checked(new Cell(id,key,adapter,value.state(),value.text(),value.state().equals("VALUE")?"":"과제 공통정보에서 안정성 보관온도를 선택하고 새 입력 기준을 생성하세요."));
+            }
+            if(adapter.equals("COLLECTION_ITEM")){
+                var value=values.collectionColumn(key,map(binding.get("selector")));
+                return checked(new Cell(id,key,adapter,value.state(),value.text(),value.state().equals("UNSET")?"출력할 행이 없거나 이 열에 미입력 값이 있습니다.":"문서에 포함한 행의 현재 출력값입니다."));
+            }
             String text = switch (adapter) {
-                case "ANALYSIS_CODE_OUTPUT" -> values.englishCode(key);
                 case "STUDY_FIELD_DECIMAL" -> values.decimalPart(key, "DECIMAL_NUMBER");
                 case "STUDY_FIELD_UNIT" -> values.decimalPart(str(map(binding.get("selector")).get("field_key")), "UNIT_SYMBOL");
                 default -> key.equals("phase1.calibration_display") ? values.calibrationRange() : null;
             };
             if (text != null && text.isBlank()) return new Cell(id, key, adapter, "UNSET", "", "입력값 없음");
             if (text != null) return checked(new Cell(id, key, adapter, "VALUE", text, ""));
-            var value = values.resolve(key);
+            var value = switch (adapter) {
+                case TemplateSourcePicker.ASSIGNED_OUTPUT, TemplateSourcePicker.REVISION_OUTPUT, TemplateConditionSyntax.ADAPTER ->
+                        values.codeOutput(key, adapter, str(map(binding.get("selector")).get("output")));
+                case "STUDY_COLUMN" -> values.studyColumn(key);
+                default -> values.resolve(key);
+            };
             if (value.state().equals("UNSET")) return new Cell(id, key, adapter, "UNSET", "", "입력값 없음");
             String printed = value.text();
             if (value.state().equals("VALUE") && adapter.equals("DATE_YYYY_MM_DD")) printed = dateOnly(printed);
@@ -87,7 +105,7 @@ public final class TemplateV071WordRenderer {
         }
     }
 
-    /** Snapshot dates may arrive as an ISO timestamp at UTC midnight; the adapter prints the calendar date. */
+    /** New DATE inputs are ISO calendar text; retain prefix handling for historical timestamp-shaped snapshots. */
     static String dateOnly(String text) {
         if (text.matches("\\d{4}-\\d{2}-\\d{2}.*")) return text.substring(0, 10);
         return text;

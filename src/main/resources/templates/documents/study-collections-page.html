@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('분석재료·기기·농도 입력')}"></head><body th:attr="data-embedded-document=${embedded==true}">
+<aside th:replace="~{fragments/layout :: sidebar}"></aside><main class="main"><header th:replace="~{fragments/layout :: header('분석재료·기기·농도 입력')}"></header>
+<div class="page-content document-page code-catalog">
+<section th:replace="~{fragments/document-resources :: workspaceHeader(${collection.document}, ${collection.role})}"></section>
+<section th:replace="~{documents/study-collections :: editor}"></section>
+</div></main><link rel="stylesheet" th:href="@{/css/project-resource-embed.css(v='20261217-1')}"><script defer th:src="@{/js/study-collections.js(v='20261217-2')}"></script></body></html>

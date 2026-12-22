@@ -1,0 +1,16 @@
+{
+  "recorded_at_utc" : "2026-12-17T02:13:03.918757800Z",
+  "catalog_unit" : {
+    "unit_code" : "uL",
+    "symbol" : "μL",
+    "dimension_code" : "VOLUME",
+    "base_factor" : 0.000001000000,
+    "is_active" : true,
+    "item_state" : "ACTIVE",
+    "group_state" : "ACTIVE"
+  },
+  "units_added" : 1,
+  "business_inputs_assigned" : false,
+  "ddl_changed" : false,
+  "application_started" : false
+}

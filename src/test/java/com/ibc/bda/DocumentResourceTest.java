@@ -1,6 +1,7 @@
 package com.ibc.bda;
 import com.ibc.bda.document.*;import java.util.*;import java.time.*;import java.util.concurrent.*;import org.flywaydb.core.Flyway;import org.junit.jupiter.api.*;import org.springframework.beans.factory.annotation.Autowired;import org.springframework.boot.test.context.SpringBootTest;import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;import org.springframework.jdbc.core.JdbcTemplate;import org.springframework.test.context.ActiveProfiles;import org.springframework.test.web.servlet.MockMvc;import org.springframework.web.server.ResponseStatusException;
 import static org.junit.jupiter.api.Assertions.*;import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.*;
+import static org.hamcrest.Matchers.containsString;
 
 @SpringBootTest(properties={"spring.datasource.url=jdbc:h2:mem:phase1_resource_test;MODE=MariaDB;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1","spring.datasource.username=sa","spring.datasource.password=phase1-test","spring.datasource.hikari.connection-init-sql=SET TIME ZONE 'UTC'"})
 @ActiveProfiles("test") @AutoConfigureMockMvc
@@ -10,8 +11,48 @@ class DocumentResourceTest {
  String template,study,document;
  @BeforeEach void setup(){var flyway=Flyway.configure().dataSource(URL,"sa","phase1-test").cleanDisabled(false).load();flyway.clean();flyway.migrate();for(String user:List.of("admin","author","viewer","other"))db.update("INSERT INTO users(user_id,password,user_name,email,must_change_password) VALUES(?,'unused',?,?,FALSE)",user,user,user+"@example.test");db.update("INSERT INTO user_system_roles VALUES('admin','SYSTEM_ADMIN')");for(String user:List.of("author","viewer","other")){db.update("INSERT INTO user_system_roles VALUES(?,'USER')",user);db.update("INSERT INTO user_menu_action_permissions VALUES(?,'studies','VIEW')",user);}for(String user:List.of("author","other"))db.update("INSERT INTO user_menu_action_permissions VALUES(?,'studies','WRITE')",user);db.update("INSERT INTO user_menu_action_permissions VALUES('viewer','document-resources','VIEW')");template=templates.register("admin","METHOD_VALIDATION_PROTOCOL","BPF/ANA/D/023_05",LocalDate.of(2026,4,30),1,"resources.docx",DocumentAutomationTest.docx("023_05",false,"_TocResources"));study=docs.saveStudy("author",Map.of("studyNo","RESOURCE-001","title","실제 입력 시험"));document=docs.saveDocument("author",study,Map.of("documentType","METHOD_VALIDATION_PROTOCOL","templateId",template,"protocolNo","RESOURCE-001-P","versionNo","1","analyte","선택 전 직접 입력"));}
  long draft(){return db.queryForObject("SELECT draft_revision FROM bda_study_document WHERE document_id=?",Long.class,document);}
- String master(String key,String kind){var f=new HashMap<String,String>(Map.of("key",key,"kind",kind,"name_ko","시험 "+key,"name_en","Test "+key,"display_name",key,"cas_no","12-34-5","molecular_weight","100.1"));f.putAll(Map.of("equipment_type","LC","model","Model-A","unit_no","2","manufacturer","Maker","country","Korea"));return catalog.save("admin",f);}
+ String master(String key,String kind){var f=new HashMap<String,String>(Map.of("key",key,"kind",kind,"name_ko","시험 "+key,"name_en","Test "+key,"display_name",key,"cas_no","12-34-5","molecular_weight","100.1"));f.putAll(Map.of("equipment_type","LC","model","Model-A","unit_no","2","manufacturer","Maker","country","Korea"));if(kind.equals("STANDARD"))f.putAll(Map.of("standard_type","ANALYTE_STANDARD","lot_label","LOT","quality_label","PURITY"));return catalog.save("admin",f);}
  String lot(String id){return catalog.saveLot("admin",id,Map.ofEntries(Map.entry("key","L001"),Map.entry("lot_label","LOT"),Map.entry("lot_number","BATCH-001"),Map.entry("quality_label","PURITY"),Map.entry("quality_percent","99.9"),Map.entry("water_percent","0.1"),Map.entry("specification","99.9 %"),Map.entry("manufacturer","Lot Maker"),Map.entry("storage_temperature","FREEZER"),Map.entry("protected_light","YES"),Map.entry("desiccated","NO"),Map.entry("expiry_mode","AT_USE"),Map.entry("expiry_text","Check at use")));}
+ @Test void standardTypeAndLabelDefaultsAreRequiredAndVisibleOnTheMaster()throws Exception{
+  var input=new HashMap<String,String>(Map.of("kind","STANDARD","key","NEW-STD","name_ko","시험표준품","name_en","QA Standard"));
+  for(String key:List.of("standard_type","lot_label","quality_label")){assertThrows(ResponseStatusException.class,()->catalog.save("admin",input));input.put(key,key.equals("standard_type")?"INTERNAL_STANDARD":key.equals("lot_label")?"BATCH":"ASSAY");}
+  String id=catalog.save("admin",input);var data=(Map<?,?>)catalog.resource("admin",id).get("data");assertEquals("INTERNAL_STANDARD",data.get("standard_type"));
+  String form=mvc.perform(get("/admin/document-resources/edit").param("id",id).with(user("admin"))).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+  for(String key:List.of("standard_type","lot_label","quality_label"))assertTrue(form.contains("name=\""+key+"\""));
+  String list=mvc.perform(get("/admin/document-resources").with(user("viewer"))).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();assertTrue(list.contains("내부표준물질"));assertTrue(list.contains("Batch No."));assertTrue(list.contains("Assay"));
+  for(String kind:List.of("REAGENT","EQUIPMENT")){var fields=(List<Map<String,Object>>)catalog.editor("admin","",kind).get("fields");assertFalse(fields.stream().anyMatch(f->"standard_type".equals(f.get("key"))));}
+ }
+ @Test void standardRolesFilterOptionsAndRejectWrongRoleRequests(){
+  String m=master("ROLE-STD","STANDARD"),l=lot(m);long rev=draft();
+  assertTrue(((List<?>)resources.editor("author",document,"INTERNAL_STANDARD","","").get("options")).isEmpty());
+  assertEquals(400,assertThrows(ResponseStatusException.class,()->select("INTERNAL_STANDARD",m,l)).getStatusCode().value());assertEquals(rev,draft());
+  assertEquals(0,db.queryForObject("SELECT COUNT(*) FROM bda_document_resource",Integer.class));
+  select("ANALYTE_STANDARD",m,l);
+ }
+ @Test void lotDefaultsAreInheritedAndExplicitOverridesRemainLotSpecific(){
+  String m=master("LABEL-STD","STANDARD");var fields=(List<Map<String,Object>>)catalog.lotEditor("admin",m,"").get("fields");
+  assertEquals("LOT",fields.stream().filter(f->"lot_label".equals(f.get("key"))).findFirst().orElseThrow().get("value"));
+  String a=catalog.saveLot("admin",m,Map.of("key","DEFAULT","lot_number","LOT-1","quality_percent","99.90"));select("ANALYTE_STANDARD",m,a);
+  var first=((List<Map<String,Object>>)resources.page("author",document,"ANALYTE_STANDARD",1).get("rows")).get(0);var data=(Map<?,?>)first.get("data");assertEquals("Lot No.",data.get("lot_label"));assertEquals("Purity",data.get("quality_label"));
+  String snapshot=docs.snapshot("author",document,draft(),""),old=docs.snapshotJson("author",document,snapshot);
+  String b=catalog.saveLot("admin",m,Map.of("key","OVERRIDE","lot_number","BATCH-2","lot_label","BATCH","quality_label","ASSAY","quality_percent","98.50"));
+  resources.save("author",document,"ANALYTE_STANDARD",Map.of("selectionId",first.get("selection_id").toString(),"choice",m+":"+b,"revision",Long.toString(draft()),"reason","성적서 기준 Lot 변경"));
+  var row=((List<Map<String,Object>>)resources.page("author",document,"ANALYTE_STANDARD",1).get("rows")).get(0);var changed=(Map<?,?>)row.get("data");assertEquals("Batch No.",changed.get("lot_label"));assertEquals("Assay",changed.get("quality_label"));assertEquals("98.50 %",changed.get("quality_display"));
+  assertEquals(old,docs.snapshotJson("author",document,snapshot));assertEquals("LOT",((Map<?,?>)catalog.resource("admin",m).get("data")).get("lot_label"));
+ }
+ @Test void reclassificationDoesNotRewriteExistingSelectionsAndRefreshRequiresMatchingRole(){
+  String m=master("RECLASS","STANDARD"),l=lot(m),s=select("ANALYTE_STANDARD",m,l);String snapshot=docs.snapshot("author",document,draft(),""),old=docs.snapshotJson("author",document,snapshot);
+  catalog.save("admin",Map.of("id",m,"key","RECLASS","kind","STANDARD","revision","1","name_ko","시험","name_en","QA","standard_type","INTERNAL_STANDARD","reason","분류 정정"));
+  resources.save("author",document,"ANALYTE_STANDARD",Map.of("selectionId",s,"choice",m+":"+l,"revision",Long.toString(draft()),"reason","기존 선택 유지"));
+  assertEquals(400,assertThrows(ResponseStatusException.class,()->resources.save("author",document,"ANALYTE_STANDARD",Map.of("selectionId",s,"choice",m+":"+l,"refresh","true","revision",Long.toString(draft()),"reason","잘못된 탭 갱신"))).getStatusCode().value());
+  assertEquals(old,docs.snapshotJson("author",document,snapshot));assertTrue(((List<?>)resources.editor("author",document,"INTERNAL_STANDARD","","").get("options")).size()>0);
+ }
+ @Test void legacyUnclassifiedStandardsAreExplainedInsteadOfGuessed()throws Exception{
+  String m=master("LEGACY-STD","STANDARD");var current=db.queryForMap("SELECT current_revision_id FROM bda_resource WHERE resource_id=?",m);var data=new TreeMap<>((Map<String,Object>)catalog.resource("admin",m).get("data"));data.remove("standard_type");String raw=ResourceData.json(data);
+  db.update("UPDATE bda_resource_revision SET content_json=?,content_hash=? WHERE resource_revision_id=?",raw,AnalysisCodeIntegrity.hash(raw),current.get("current_revision_id"));
+  var editor=resources.editor("author",document,"ANALYTE_STANDARD","","");assertTrue(((List<?>)editor.get("options")).isEmpty());assertEquals(1,((List<?>)editor.get("unclassifiedStandards")).size());
+  String html=mvc.perform(get("/studies/documents/"+document+"/resources/edit").param("role","ANALYTE_STANDARD").with(user("admin"))).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();assertTrue(html.contains("표준물질 구분 설정 필요"));assertTrue(html.contains("LEGACY-STD"));
+ }
  String select(String role,String master,String lot){return resources.save("author",document,role,Map.of("choice",master+":"+lot,"sortOrder","1","revision",Long.toString(draft())));}
  @Test void revisionsAndExplicitRefreshPreservePastSnapshots(){String m=master("ANALYTE","STANDARD"),l=lot(m),s=select("ANALYTE_STANDARD",m,l);String snapshot=docs.snapshot("author",document,draft(),""),before=docs.snapshotJson("author",document,snapshot);var edit=new HashMap<String,String>(Map.of("id",m,"key","ANALYTE","kind","STANDARD","revision","1","name_ko","수정 물질","name_en","Changed material","reason","마스터 개정"));catalog.save("admin",edit);var row=(Map<String,Object>)((List<?>)resources.page("author",document,"ANALYTE_STANDARD",1).get("rows")).get(0);assertEquals(true,row.get("masterChanged"));assertTrue(before.contains("Test ANALYTE"));resources.save("author",document,"ANALYTE_STANDARD",Map.of("selectionId",s,"choice",m+":"+l,"revision",Long.toString(draft()),"reason","기존 선택 유지"));assertTrue(docs.snapshotJson("author",document,docs.snapshot("author",document,draft(),"")).contains("Test ANALYTE"));resources.save("author",document,"ANALYTE_STANDARD",Map.of("selectionId",s,"choice",m+":"+l,"refresh","true","revision",Long.toString(draft()),"reason","현재 마스터 적용"));assertTrue(docs.snapshotJson("author",document,docs.snapshot("author",document,draft(),"")).contains("Changed material"));assertEquals(before,docs.snapshotJson("author",document,snapshot));assertEquals(2,db.queryForObject("SELECT COUNT(*) FROM bda_resource_revision WHERE resource_id=?",Integer.class,m));assertEquals("선택 전 직접 입력",docs.payload("author",document).get("analyteDisplayName"));}
  @Test void usedResourcesRemainProtectedAfterSelectionRemoval(){String m=master("REAGENT","REAGENT"),l=lot(m),s=select("REAGENT",m,l);resources.remove("author",document,s,Map.of("revision",Long.toString(draft()),"reason","선택 삭제"));assertEquals(2,db.queryForObject("SELECT COUNT(*) FROM bda_document_resource_history",Integer.class));assertEquals(409,assertThrows(ResponseStatusException.class,()->catalog.state("admin",m,l,Map.of("revision","1","state","DELETED","reason","사용 Lot 삭제 시험"))).getStatusCode().value());catalog.state("admin",m,l,Map.of("revision","1","state","INACTIVE","reason","사용 중지"));assertThrows(ResponseStatusException.class,()->select("REAGENT",m,l));}
@@ -22,4 +63,64 @@ class DocumentResourceTest {
  @Test void concurrentSelectionsUseDocumentRevision()throws Exception{String m=master("CONCURRENT","EQUIPMENT");long rev=draft();var pool=Executors.newFixedThreadPool(2);var ready=new CountDownLatch(1);try{Callable<Integer> task=()->{ready.await();try{resources.save("author",document,"EQUIPMENT",Map.of("choice",m+":","sortOrder","1","revision",Long.toString(rev)));return 200;}catch(ResponseStatusException e){return e.getStatusCode().value();}};var a=pool.submit(task);var b=pool.submit(task);ready.countDown();assertEquals(Set.of(200,409),new HashSet<>(List.of(a.get(20,TimeUnit.SECONDS),b.get(20,TimeUnit.SECONDS))));}finally{pool.shutdownNow();}}
  @Test void masterAndLotListsArePaged(){for(int i=0;i<27;i++)master("M"+i,"STANDARD");assertEquals(25,((List<?>)catalog.list("admin","STANDARD","",1).get("rows")).size());assertEquals(2,((List<?>)catalog.list("admin","STANDARD","",2).get("rows")).size());assertEquals(0,((List<?>)catalog.list("admin","STANDARD","%",1).get("rows")).size());}
  @Test void concentrationLevelsUseActiveUnitsAndProtectHistoricalUsage(){units.save("admin",Map.of("unitCode","ng_ml","labelKo","나노그램/밀리리터","labelEn","ng/mL","dimension","CONCENTRATION","symbol","ng/mL","baseFactor","1","active","true"));String id=resources.saveLevel("author",document,Map.of("kind","CALIBRATION","levelKey","S1","sortOrder","1","concentration","0.1","unitCode","ng_ml","revision",Long.toString(draft())));resources.saveLevel("author",document,Map.of("kind","QC","levelKey","QL","sortOrder","1","concentration","0.3","unitCode","ng_ml","revision",Long.toString(draft())));String snapshot=docs.snapshot("author",document,draft(),"");String body=docs.snapshotJson("author",document,snapshot);assertTrue(body.contains("0.1 ng/mL"));assertTrue(body.contains("QL: 0.3 ng/mL"));assertEquals(4,db.queryForObject("SELECT payload_schema_version FROM bda_document_snapshot WHERE snapshot_id=?",Integer.class,snapshot));resources.removeLevel("author",document,id,Map.of("revision",Long.toString(draft()),"reason","레벨 삭제"));assertEquals(body,docs.snapshotJson("author",document,snapshot));String item=db.queryForObject("SELECT r.item_id FROM bda_unit u JOIN bda_analysis_code_item_revision r ON r.item_revision_id=u.analysis_item_revision_id WHERE u.unit_code='ng_ml'",String.class);assertEquals(1L,new AnalysisCodeUsage(db).studies(item));assertEquals(409,assertThrows(ResponseStatusException.class,()->codes.itemState("admin",item,Map.of("action","delete","reason","사용 단위 삭제","revision",db.queryForObject("SELECT row_revision FROM bda_analysis_code_item WHERE item_id=?",Long.class,item).toString()))).getStatusCode().value());assertThrows(ResponseStatusException.class,()->resources.saveLevel("author",document,Map.of("kind","QC","levelKey","QM","sortOrder","2","concentration","-1","unitCode","ng_ml","revision",Long.toString(draft()))));}
+ @Test void standardsWithoutLotsAreVisibleWithActionableRegistrationAndPermissions()throws Exception{
+  String m=master("MISSING_LOT","STANDARD");var editor=resources.editor("author",document,"ANALYTE_STANDARD","","");
+  var options=(List<Map<String,Object>>)editor.get("options");assertEquals(1,options.size());assertEquals(true,options.get(0).get("disabled"));assertTrue(options.get(0).get("label").toString().contains("Test MISSING_LOT"));assertEquals(false,editor.get("hasSelectableOptions"));
+  var missing=(List<Map<String,Object>>)editor.get("missingLots");assertEquals(m,missing.get(0).get("resourceId"));
+  String path="/studies/documents/"+document+"/resources/edit";
+  String authorPage=mvc.perform(get(path).with(user("author")).param("role","ANALYTE_STANDARD")).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+  assertTrue(authorPage.contains("선택 가능한 Lot 없음"));assertTrue(authorPage.contains("Lot 등록이 필요한 항목"));assertFalse(authorPage.contains("/resources/lots/edit"));
+  String adminPage=mvc.perform(get(path).with(user("admin")).param("role","ANALYTE_STANDARD")).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();assertTrue(adminPage.contains("/resources/lots/edit"));assertTrue(adminPage.contains("resourceId="+m));
+  assertEquals(400,assertThrows(ResponseStatusException.class,()->select("ANALYTE_STANDARD",m,"")).getStatusCode().value());
+  assertTrue(((List<?>)resources.editor("author",document,"ANALYTE_STANDARD","","%nomatch%").get("options")).isEmpty());
+  assertEquals(0,db.queryForObject("SELECT COUNT(*) FROM bda_resource_lot",Integer.class));
+ }
+ @Test void lotRegistrationReturnsToPickerWithoutSavingOrChangingDocument()throws Exception{
+  String m=master("RETURN_LOT","STANDARD"),base="/studies/documents/"+document+"/resources";long revision=draft();
+  mvc.perform(get(base+"/lots/edit").with(user("author")).param("role","ANALYTE_STANDARD").param("resourceId",m)).andExpect(status().isForbidden());
+  mvc.perform(get(base+"/lots/edit").with(user("other")).param("role","ANALYTE_STANDARD").param("resourceId",m)).andExpect(status().isForbidden());
+  mvc.perform(get(base+"/lots/edit").with(user("admin")).header("Sec-Fetch-Dest","iframe").param("role","ANALYTE_STANDARD").param("resourceId",m).param("q","RETURN_LOT")).andExpect(status().isOk()).andExpect(header().string("X-Frame-Options","SAMEORIGIN")).andExpect(content().string(containsString("취소·선택 화면으로")));
+  mvc.perform(post(base+"/lots/save").with(user("admin")).param("role","ANALYTE_STANDARD").param("resourceId",m).param("key","LOT-RETURN")).andExpect(status().isForbidden());
+  String location=mvc.perform(post(base+"/lots/save").with(user("admin")).with(csrf()).param("role","ANALYTE_STANDARD").param("resourceId",m).param("key","LOT-RETURN").param("lot_number","BATCH-RETURN").param("lot_label","LOT").param("q","RETURN_LOT")).andExpect(status().is3xxRedirection()).andReturn().getResponse().getRedirectedUrl();
+  String l=db.queryForObject("SELECT lot_id FROM bda_resource_lot WHERE resource_id=?",String.class,m);assertNotNull(location);assertTrue(location.startsWith(base+"/edit?role=ANALYTE_STANDARD"));assertTrue(location.contains("lotAdded"));
+  assertEquals(revision,draft());assertEquals(0,db.queryForObject("SELECT COUNT(*) FROM bda_document_resource",Integer.class));assertEquals(1,db.queryForObject("SELECT COUNT(*) FROM ba_audit_events WHERE action='RESOURCE_LOT_SAVE'",Integer.class));
+  mvc.perform(get(location).with(user("admin"))).andExpect(status().isOk()).andExpect(content().string(containsString("Lot을 등록했습니다."))).andExpect(content().string(containsString("BATCH-RETURN")));
+  assertEquals(m+":"+l,resources.editor("author",document,"ANALYTE_STANDARD","","",m+":"+l).get("selectedChoice"));
+  select("ANALYTE_STANDARD",m,l);assertEquals(1,db.queryForObject("SELECT COUNT(*) FROM bda_document_resource WHERE lot_id=?",Integer.class,l));
+ }
+ @Test void lotRegistrationCannotModifyExistingLotOrUseInactiveMaster(){
+  String m=master("LOT_GUARD","STANDARD"),l=lot(m);long count=db.queryForObject("SELECT COUNT(*) FROM bda_resource_lot_revision",Long.class);
+  assertEquals(400,assertThrows(ResponseStatusException.class,()->resources.addLot("admin",document,"ANALYTE_STANDARD",m,Map.of("id",l,"key","L001"))).getStatusCode().value());
+  catalog.state("admin",m,"",Map.of("revision","1","state","INACTIVE","reason","신규 선택 중지"));
+  assertEquals(400,assertThrows(ResponseStatusException.class,()->resources.lotEditor("admin",document,"ANALYTE_STANDARD",m,"","")).getStatusCode().value());
+  assertEquals(count,db.queryForObject("SELECT COUNT(*) FROM bda_resource_lot_revision",Long.class));
+ }
+ @Test void retainedInactiveLotSelectionRemainsAvailableAndCannotBeReplacedByInvalidPreference(){
+  String m=master("KEEP_LOT","STANDARD"),l=lot(m),selection=select("ANALYTE_STANDARD",m,l);catalog.state("admin",m,l,Map.of("revision","1","state","INACTIVE","reason","다음 문서에서 사용 중지"));
+  var editor=resources.editor("author",document,"ANALYTE_STANDARD",selection,"",m+":");assertEquals(m+":"+l,editor.get("selectedChoice"));assertEquals(true,editor.get("hasSelectableOptions"));
+  resources.save("author",document,"ANALYTE_STANDARD",Map.of("selectionId",selection,"choice",m+":"+l,"revision",Long.toString(draft()),"reason","보존 값 유지"));
+  assertEquals(l,db.queryForObject("SELECT lot_id FROM bda_document_resource WHERE selection_id=?",String.class,selection));
+ }
+ @Test void concentrationHasDedicatedTabAndSaveRemoveCancelReturnToIt()throws Exception{
+  String base="/studies/documents/"+document+"/resources";
+  String levels=mvc.perform(get(base).with(user("author")).param("role","LEVELS")).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+  assertTrue(levels.contains("id=\"levels\""));assertTrue(levels.contains("role=LEVELS\" aria-current=\"page\""));assertFalse(levels.contains("분석물질 표준품 선택 목록"));assertTrue(levels.contains("문서 작성으로"));
+  String standards=mvc.perform(get(base).with(user("author")).param("role","ANALYTE_STANDARD")).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();assertFalse(standards.contains("id=\"levels\""));assertTrue(standards.contains("분석물질 표준품 선택 목록"));
+  mvc.perform(get(base+"/levels/edit").with(user("author"))).andExpect(status().isOk()).andExpect(content().string(containsString("role=LEVELS")));
+  units.save("admin",Map.of("unitCode","ng_ml","labelKo","나노그램/밀리리터","labelEn","ng/mL","dimension","CONCENTRATION","symbol","ng/mL","baseFactor","1","active","true"));
+  mvc.perform(post(base+"/levels/save").with(user("author")).with(csrf()).param("kind","CALIBRATION").param("levelKey","S1").param("sortOrder","1").param("concentration","0.1").param("unitCode","ng_ml").param("revision",Long.toString(draft()))).andExpect(redirectedUrl(base+"?role=LEVELS&saved"));
+  String level=db.queryForObject("SELECT level_id FROM bda_document_concentration WHERE document_id=?",String.class,document);
+  mvc.perform(post(base+"/levels/"+level+"/remove").with(user("author")).with(csrf()).param("revision",Long.toString(draft())).param("reason","농도 수정" )).andExpect(redirectedUrl(base+"?role=LEVELS&saved"));
+  assertFalse(DocumentResources.ROLES.contains("LEVELS"));mvc.perform(get(base).with(user("other")).param("role","LEVELS")).andExpect(status().isForbidden());
+ }
+ @Test void embeddedResourceNavigationKeepsInputReturnAndOmitsOuterNavigation()throws Exception{
+  String base="/studies/documents/"+document+"/resources";
+  for(String role:List.of("ANALYTE_STANDARD","INTERNAL_STANDARD","LEVELS")){
+   String page=mvc.perform(get(base).with(user("author")).header("Sec-Fetch-Dest","iframe").param("role",role)).andExpect(status().isOk()).andExpect(header().string("X-Frame-Options","SAMEORIGIN")).andReturn().getResponse().getContentAsString();assertFalse(page.contains("← 과제·문서 목록"));assertTrue(page.contains("role=LEVELS"));assertTrue(page.contains("data-embedded-document=\"true\""));
+   var capture=java.nio.file.Path.of("build/resource-workspace-verification");java.nio.file.Files.createDirectories(capture);java.nio.file.Files.writeString(capture.resolve(role+"-workspace.html"),page);
+   assertTrue(page.contains("data-resource-workspace-header"));assertTrue(java.util.regex.Pattern.compile("(?s)<a\\b(?=[^>]*href=\"[^\"]*resources\\?role="+role+"\")(?=[^>]*aria-current=\"page\")[^>]*>").matcher(page).find(),"Selected resource tab: "+role);assertFalse(page.contains("data-collection-done"));assertEquals("LEVELS".equals(role),page.contains("id=\"levels\""));
+   for(String tab:List.of("ANALYTE_STANDARD","INTERNAL_STANDARD","REAGENT","EQUIPMENT","LEVELS"))assertTrue(page.contains("resources?role="+tab));
+  }
+  String edit=mvc.perform(get(base+"/edit").with(user("author")).header("Sec-Fetch-Dest","iframe").param("role","INTERNAL_STANDARD")).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();assertTrue(edit.contains("← 입력 목록"));assertFalse(edit.contains("← 과제·문서 목록"));
+ }
 }

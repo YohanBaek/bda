@@ -1,0 +1,11 @@
+{
+  "recorded_at_utc" : "2026-12-17T00:22:54.086004100Z",
+  "transaction" : "START TRANSACTION READ ONLY; ROLLBACK",
+  "active_standard_masters" : 2,
+  "active_standard_lots" : 0,
+  "active_standards_without_selectable_lots" : 2,
+  "document_exists" : true,
+  "database_changed" : false,
+  "original_values_recorded" : false,
+  "application_started" : false
+}

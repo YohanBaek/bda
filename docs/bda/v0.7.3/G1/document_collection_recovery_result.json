@@ -1,0 +1,17 @@
+{
+  "businessApprovalPerformed" : false,
+  "apply" : true,
+  "applicationStarted" : false,
+  "results" : [ {
+    "documentId" : "eb256308-95f0-4889-9974-1a5e9571df18",
+    "sourceRowsPreserved" : true,
+    "unchanged" : 2,
+    "recovered" : 0
+  } ],
+  "candidates" : [ {
+    "document_id" : "eb256308-95f0-4889-9974-1a5e9571df18",
+    "study_id" : "6130e637-c5b9-44dc-a9bd-4cb36065bbc2",
+    "legacy_rows" : 2
+  } ],
+  "ddlExecuted" : false
+}

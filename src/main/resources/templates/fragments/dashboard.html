@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><body>
+<div th:fragment="kpis(items)" class="dash-kpis"><th:block th:each="k:${items}">
+<a th:if="${k.count!=null and !k.href.isBlank()}" class="dash-kpi" th:href="@{${k.href}}"><span th:text="${k.label}"></span><div><strong th:text="${k.count}"></strong><small th:text="${k.unit}"></small></div><small th:text="${k.detail}"></small></a>
+<div th:unless="${k.count!=null and !k.href.isBlank()}" class="dash-kpi dash-kpi-neutral"><span th:text="${k.label}"></span><div><strong th:if="${k.count!=null}" th:text="${k.count}"></strong><strong class="dash-text-value" th:if="${k.count==null}" th:text="${k.key=='masters'?'등록 즉시 사용':k.key=='generation'?'미연계':k.key=='mapping'?'구조 조사 필요':'조회 전용'}"></strong></div><small th:text="${k.detail}"></small><a th:if="${k.count==null and !k.href.isBlank()}" th:href="@{${k.href}}">상태 확인 →</a></div>
+</th:block></div>
+<nav th:fragment="pager(data)" class="dash-pager" th:if="${data.total!=null and data.pages>1}" aria-label="목록 페이지"><a th:if="${!data.previous.isBlank()}" class="secondary" th:href="@{${data.previous}}">이전</a><span th:text="${data.page+' / '+data.pages}"></span><a th:if="${!data.next.isBlank()}" class="secondary" th:href="@{${data.next}}">다음</a></nav>
+<p th:fragment="failure(data)" th:if="${data.state=='ERROR' or data.state=='DENIED'}" class="dash-empty dash-error" role="status" th:text="${data.message}"></p>
+</body></html>

@@ -1,0 +1,26 @@
+{
+  "latestCatalog" : {
+    "revision_no" : 7,
+    "definition_count" : 207,
+    "sha256" : "4bb7356d13d4c025171aaa9ab3a41fbb0b9ec3a5a8a5f5ff8a59d4d574c06a66"
+  },
+  "aliasContractCount" : 26,
+  "analysisDivisionField" : {
+    "field_key" : "project.validation_type",
+    "field_definition_id" : "1fa20fcd-d55a-58b3-a651-7543769ef981",
+    "physical_source_path" : "bda_study.validation_type_code_revision_id",
+    "read_adapter_id" : "PROJECT_CODE_REVISION_OUTPUT",
+    "selector_json" : "{\"output\":\"output_en\"}"
+  },
+  "systemAdminTemporaryChoices" : 2,
+  "ordinaryRoleApprovedChoices" : 0,
+  "version" : 55,
+  "recordedUtc" : "2026-12-15T05:42:27.212287700Z",
+  "migrationsApplied" : 1,
+  "originalBusinessValuesUnchanged" : true,
+  "historicalCatalogsUnchanged" : true,
+  "protectedTables" : [ "ba_audit_events", "bda_audit_change", "bda_document_approval", "bda_document_review_event", "bda_document_snapshot", "bda_document_template", "bda_project", "bda_project_revision", "bda_resource", "bda_resource_lot", "bda_storage_object", "bda_study", "bda_study_document", "bda_template_binding_group", "bda_template_mapping_issue", "bda_template_marker_occurrence", "bda_word_program_compile", "system_menus", "user_menu_action_permissions", "user_system_roles", "users" ],
+  "applicationStarted" : false,
+  "dataDeleted" : false,
+  "templatesRegisteredOrReplaced" : false
+}

@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><body>
+<nav th:fragment="navigation(document, backRole)" class="resource-page-navigation" aria-label="화면 이동" th:if="${embedded != true or backRole != null}">
+  <a th:if="${backRole != null}" class="secondary" th:href="@{/studies/documents/{id}/resources(id=${document.document_id},role=${backRole})}">← 입력 목록</a>
+  <th:block th:unless="${embedded == true}">
+    <a class="secondary" th:href="@{/studies}">← 과제·문서 목록</a>
+    <a class="secondary" th:href="@{/studies/documents/{id}(id=${document.document_id})}">문서 작성으로</a>
+  </th:block>
+</nav>
+<nav th:fragment="tabs(document, activeRole)" class="code-tabs" aria-label="분석재료 입력 종류">
+  <a th:each="role:${ {'ANALYTE_STANDARD','INTERNAL_STANDARD','REAGENT','EQUIPMENT'} }"
+     th:href="@{/studies/documents/{id}/resources(id=${document.document_id},role=${role})}"
+     th:attr="aria-current=${activeRole == role ? 'page' : null}"
+     th:text="${@documentUi.resourceRole(role)}"></a>
+  <a data-resource-levels-tab th:href="@{/studies/documents/{id}/resources(id=${document.document_id},role='LEVELS')}"
+     th:attr="aria-current=${activeRole == 'LEVELS' ? 'page' : null}">검량·QC 농도</a>
+</nav>
+<section th:fragment="workspaceHeader(document, activeRole)" data-resource-workspace-header>
+  <nav th:replace="~{fragments/document-resources :: navigation(${document}, ${null})}"></nav>
+  <div class="management-heading"><h1>분석재료·기기·농도 입력</h1></div>
+  <div th:replace="~{fragments/layout :: feedback}"></div>
+  <p th:text="${document.protocol_no+' · 초안 개정 '+document.draft_revision}"></p>
+  <p>문서에 사용할 표준물질·시약·기기와 검량·QC 농도를 등록하세요.</p>
+  <p><a th:href="@{/help/documents#phase1-resources}">이 화면 사용 매뉴얼</a></p>
+  <nav th:replace="~{fragments/document-resources :: tabs(${document}, ${activeRole})}"></nav>
+</section>
+<th:block th:fragment="dialogContext"><input th:if="${collectionDialog == true}" type="hidden" name="view" value="dialog"></th:block>
+</body></html>

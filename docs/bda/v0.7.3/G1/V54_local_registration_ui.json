@@ -1,0 +1,9 @@
+{
+  "existingAuditValuesChanged" : false,
+  "version" : 54,
+  "dataDeleted" : false,
+  "originalBusinessValuesUnchanged" : true,
+  "applicationStarted" : false,
+  "migrationsApplied" : 1,
+  "analysisDivisionCodesCreated" : 2
+}

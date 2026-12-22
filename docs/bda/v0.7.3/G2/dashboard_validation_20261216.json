@@ -1,0 +1,69 @@
+{
+  "recorded_at_kst": "2026-12-16T09:54:06.4822224+09:00",
+  "decision": "One common analysis/operations director layout; no dashboard role switch",
+  "full_regression": {
+    "finished_at_kst": "2026-12-16T09:48:14+09:00",
+    "unique_tests": 22,
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "command": "./gradlew.bat test --tests com.ibc.bda.DashboardTest --tests com.ibc.bda.DocumentApprovalTest --tests com.ibc.bda.ScaffoldApplicationTest.publishedNoticesPinPopupViewsAndDeletion --tests com.ibc.bda.ScaffoldApplicationTest.sidebarHasOneNoticeEntryAndAccountActionsAreGrouped --tests com.ibc.bda.ScaffoldApplicationTest.pinnedCheckboxControlsOrderNotDashboardVisibility --offline --console=plain",
+    "test_cases": {
+      "DashboardTest": [
+        "scopeIsUnionWithoutAdministratorBypassOrAssignmentGrants",
+        "currentApprovalStageAndSelfApprovalFollowExistingPolicy",
+        "expiredAssignmentStaleSubmissionAndOperationsRoleDoNotCreateApprovalTasks",
+        "rejectResubmitAndWithdrawRefreshTheExistingRevision",
+        "taskKpiLinksKeepTheirUnitsAndFilters",
+        "scheduleDatesAreCalendarDatesAndOverdueExcludesDoneAndNotApplicable",
+        "revocationIsImmediateAndReadOnlyUsersReceiveNoActionCounts",
+        "progressAndLayoutUseProjectAccessRatherThanADashboardRole",
+        "pagingSearchAndClosedScopeNeverExpandAccess",
+        "administratorHasManagementMetadataButNoImplicitBusinessScope",
+        "unsupportedQaWorkflowAndInactiveReportsAreExplicit",
+        "integrityAndDatabaseFailuresAreErrorsNotEmptySuccess",
+        "failedScheduleQueryReturns503WithoutSqlOrFalseZero",
+        "administratorCountsPositionsAndUnscannedTemplatesRemainUnknown",
+        "homeRendersRoleWidgetsNoticeAndAccountWithoutDashboardMutations",
+        "apiRejectsForgedFiltersAndNeverOffersApprovalWrites"
+      ],
+      "DocumentApprovalTest": [
+        "reviewRejectApproveFreezesTheRecordAndGuardsIt",
+        "selfApprovalLastSaverAndMissingDirectorAreRefused",
+        "statusCannotBeSetWithoutTheReviewFlow"
+      ],
+      "ScaffoldApplicationTest": [
+        "publishedNoticesPinPopupViewsAndDeletion",
+        "sidebarHasOneNoticeEntryAndAccountActionsAreGrouped",
+        "pinnedCheckboxControlsOrderNotDashboardVisibility"
+      ]
+    }
+  },
+  "strengthened_mapping_retest": {
+    "tests": 1,
+    "failed": 0,
+    "input": "Synthetic DOCX with two occurrences of one marker",
+    "expected_pending_positions": 2,
+    "command": "./gradlew.bat test --tests com.ibc.bda.DashboardTest.administratorCountsPositionsAndUnscannedTemplatesRemainUnknown --offline --console=plain"
+  },
+  "javascript_syntax": "node --check: PASS",
+  "runtime_sync": {
+    "task": "syncEclipseOutput",
+    "result": "BUILD SUCCESSFUL",
+    "java_class_major": 61,
+    "build_ide_class_identical": true,
+    "resources_identical": true,
+    "dashboard_class_sha256": "57ed86921c3d5db99869c0bee7d2271e03f6b680c060982fc5a7491e030f0a14",
+    "app_started": false,
+    "app_restarted": false
+  },
+  "local_database_evidence": "dashboard_local_readonly_20261216.json",
+  "database_modified": false,
+  "ddl_changed": false,
+  "schema_version": "56",
+  "original_docx_sha256": "2bf86ba602a8ed84440932a51cf28a127d2f2766854efb0c6dfc82774a32fc13",
+  "browser_uat": "NOT_RUN",
+  "load_sla": "NOT_VERIFIED",
+  "qa_approval": "NOT_PERFORMED",
+  "legacy_global_admin_direct_access": "REMAINS_OUTSIDE_DASHBOARD_SCOPE"
+}

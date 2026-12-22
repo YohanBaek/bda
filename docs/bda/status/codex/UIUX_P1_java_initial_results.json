@@ -1,0 +1,54 @@
+{
+  "environment": "ISOLATED_H2_SYNTHETIC_FIXTURES",
+  "results": [
+    {
+      "name": "com.ibc.bda.DocumentApprovalTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-14T04:10:12.417Z"
+    },
+    {
+      "name": "com.ibc.bda.DocumentInlineTest",
+      "tests": "16",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-14T04:11:41.815Z"
+    },
+    {
+      "name": "com.ibc.bda.MvWorkspaceTest",
+      "tests": "13",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-14T04:12:06.357Z"
+    },
+    {
+      "name": "com.ibc.bda.ProjectRegistryTest",
+      "tests": "41",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-14T04:12:21.655Z"
+    },
+    {
+      "name": "com.ibc.bda.ProjectStartFlowTest",
+      "tests": "6",
+      "failures": "1",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-14T04:13:02.536Z"
+    },
+    {
+      "name": "com.ibc.bda.TemplateG3RenderTest",
+      "tests": "2",
+      "failures": "1",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-14T04:13:10.667Z"
+    }
+  ],
+  "known_initial_failures": "invalid synthetic private Study fixture; obsolete new-tab UI assertion; both corrected before retry"
+}

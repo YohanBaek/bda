@@ -98,7 +98,7 @@ public class DocumentAutomationService {
         active();
         foundation.require(actor,"studies","WRITE");var d=documents.document(actor,document);String template=(String)d.get("template_id");
         db.queryForList("SELECT study_id FROM bda_study WHERE study_id=? FOR UPDATE",d.get("study_id"));db.queryForList("SELECT template_id FROM bda_document_template WHERE template_id=? FOR UPDATE",template);
-        d=documents.document(actor,document);if(!"DRAFT".equals(d.get("status")))bad("초안 문서에서만 입력할 수 있습니다.");if(((Number)d.get("draft_revision")).longValue()!=DocumentService.revision(form))conflict();
+        d=documents.document(actor,document);if(!DocumentApprovalPolicy.editableDraft(d))bad("편집 가능한 작업본에서 입력하세요.");if(((Number)d.get("draft_revision")).longValue()!=DocumentService.revision(form))conflict();
         var b=block(template,block);p1.require(document,b.get("section_id").toString());String key=DocumentService.required(form,"fieldKey",100);var def=definition(key);
         if(db.queryForObject("SELECT COUNT(*) FROM bda_template_section_field WHERE block_id=? AND field_key=?",Integer.class,block,key)!=1)bad("선택한 블록에 연결된 필드가 아닙니다.");
         if(analysisCodes.field(document,key).isPresent())bad("이 문서는 적용한 분석 조건을 사용합니다. 과제의 분석 조건에서 선택한 후 문서에 명시적으로 적용하세요.");
@@ -129,10 +129,10 @@ public class DocumentAutomationService {
         String template=(String)d.get("template_id");
         db.queryForList("SELECT study_id FROM bda_study WHERE study_id=? FOR UPDATE",d.get("study_id"));
         d=documents.document(actor,document);
-        if(!"DRAFT".equals(d.get("status")))bad("초안 문서에서만 입력할 수 있습니다.");
+        if(!DocumentApprovalPolicy.editableDraft(d))bad("편집 가능한 작업본에서 입력하세요.");
         long revision=DocumentService.revision(form);
         if(((Number)d.get("draft_revision")).longValue()!=revision)conflict();
-        int bound=db.queryForObject("SELECT COUNT(*) FROM bda_template_marker_occurrence o JOIN bda_template_binding_group g ON g.binding_group_id=o.binding_group_id WHERE o.template_id=? AND o.status='CONFIRMED' AND g.field_key=? AND g.read_adapter_id NOT IN ('ANALYSIS_CODE_OUTPUT','COLLECTION_ITEM')",Integer.class,template,key);
+        int bound=db.queryForObject("SELECT COUNT(*) FROM bda_template_marker_occurrence o JOIN bda_template_binding_group g ON g.binding_group_id=o.binding_group_id WHERE o.template_id=? AND o.status='CONFIRMED' AND g.field_key=? AND g.read_adapter_id NOT IN ('ANALYSIS_CODE_OUTPUT','COLLECTION_ITEM','STUDY_FIELD_UNIT')",Integer.class,template,key);
         if(bound==0)bad("이 양식에서 직접 입력하는 위치의 항목이 아닙니다. 분석 조건 또는 물질·시약·기기 화면에서 입력하세요.");
         var def=definition(key);
         if(!"STUDY_FIELD".equals(def.get("authority_type"))||!Boolean.TRUE.equals(def.get("editable")))bad("원천 화면에서 관리하는 공통 값 또는 파생 필드는 여기서 수정할 수 없습니다.");
@@ -140,19 +140,24 @@ public class DocumentAutomationService {
         if(analysisCodes.field(document,key).isPresent())bad("이 문서는 적용한 분석 조건을 사용합니다. 과제의 분석 조건에서 선택한 후 문서에 명시적으로 적용하세요.");
         var before=value(actor,document,def);
         var after=parseValue(def,form);
-        if(before.equals(after))return Map.of("saved",false,"revision",revision);
+        if(before.equals(after))return locationResult(key,revision,false,!firstFieldSave(document,def,before),after);
         String saveReason=FoundationService.registrationReason(firstFieldSave(document,def,before),form.get("reason"));
         int count=db.update("UPDATE bda_study_field SET value_state=?,value_text=?,value_decimal=?,value_date=?,unit_code=?,na_reason=?,entered_by=?,row_revision=row_revision+1 WHERE document_id=? AND field_key=?",after.get("state"),blankNull(after.get("text")),blankNull(after.get("decimal")),blankNull(after.get("date")),blankNull(after.get("unitCode")),after.get("naReason"),actor,document,key);
         if(count==0)db.update("INSERT INTO bda_study_field(document_id,field_key,value_state,value_text,value_decimal,value_date,unit_code,na_reason,entered_by) VALUES(?,?,?,?,?,?,?,?,?)",document,key,after.get("state"),blankNull(after.get("text")),blankNull(after.get("decimal")),blankNull(after.get("date")),blankNull(after.get("unitCode")),after.get("naReason"),actor);
         changed(db.update("UPDATE bda_study_document SET draft_revision=draft_revision+1 WHERE document_id=? AND draft_revision=?",document,revision));
         audit.record(actor,"LOCATION_FIELD_CHANGE",template,document,key,sectionKey,"",before,after,saveReason,List.of());
-        return Map.of("saved",true,"revision",revision+1);
+        return locationResult(key,revision+1,true,true,after);
+    }
+    private Map<String,Object> locationResult(String key,long revision,boolean saved,boolean reasonRequired,Map<String,Object> value){
+        var result=new LinkedHashMap<String,Object>();result.put("saved",saved);result.put("revision",revision);result.put("fieldKey",key);result.put("reasonRequired",reasonRequired);result.put("valueState",value.get("state"));
+        result.put("value",!string(value.get("decimal")).isBlank()?value.get("decimal"):!string(value.get("date")).isBlank()?value.get("date"):value.get("text"));result.put("unitCode",value.get("unitCode"));result.put("naReason",value.get("naReason"));
+        String symbol=string(value.get("unitCode")).isBlank()?"":units().stream().filter(u->u.get("unit_code").equals(value.get("unitCode"))).map(u->string(u.get("symbol"))).findFirst().orElse("");result.put("unitSymbol",symbol);return result;
     }
     @Transactional public void confirmSection(String actor,String document,String section,Map<String,String> form){
         active();
         foundation.require(actor,"studies","WRITE");var d=documents.document(actor,document);String template=(String)d.get("template_id");
         db.queryForList("SELECT study_id FROM bda_study WHERE study_id=? FOR UPDATE",d.get("study_id"));db.queryForList("SELECT template_id FROM bda_document_template WHERE template_id=? FOR UPDATE",template);d=documents.document(actor,document);
-        if(!"DRAFT".equals(d.get("status"))||((Number)d.get("draft_revision")).longValue()!=DocumentService.revision(form))conflict();var s=section(template,section);p1.require(document,section);
+        if(!DocumentApprovalPolicy.editableDraft(d)||((Number)d.get("draft_revision")).longValue()!=DocumentService.revision(form))conflict();var s=section(template,section);p1.require(document,section);
         var errors=sectionErrors(actor,document,section);if(!errors.isEmpty())bad("입력 검증을 먼저 해결하세요: "+errors.get(0));
         var states=db.queryForList("SELECT * FROM bda_section_data_state WHERE document_id=? AND section_id=?",document,section);Object old=states.isEmpty()?Map.of("state","IN_PROGRESS"):Map.of("state",states.get(0).get("state"));
         if(states.isEmpty())db.update("INSERT INTO bda_section_data_state(document_id,section_id,state,confirmed_by,confirmed_at) VALUES(?,?,'CONFIRMED',?,CURRENT_TIMESTAMP)",document,section,actor);
@@ -191,7 +196,7 @@ public class DocumentAutomationService {
         else if(state.equals("VALUE")){String type=(String)field.get("value_type"),text=DocumentService.required(form,"value",4000);
             if(type.equals("DECIMAL")){
                 BigDecimal decimal;try{decimal=new BigDecimal(text);if(decimal.signum()<0||decimal.precision()>24||decimal.precision()-decimal.scale()>16||Math.max(decimal.scale(),0)>8)throw new NumberFormatException();}catch(Exception e){throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"숫자는 0 이상이며 정수부 16자리·소수부 8자리 이내로 입력하세요.");}
-                String unit=DocumentService.required(form,"unitCode",20);var units=units().stream().filter(u->unit.equals(u.get("unit_code"))&&field.get("dimension_code").equals(u.get("dimension_code"))).toList();if(units.isEmpty())bad("이 항목에 사용할 수 있는 활성 단위를 선택하세요.");
+                String unit=DocumentService.optional(form,"unitCode",20);if(unit.isBlank())bad("단위를 선택하세요. 목록이 비어 있으면 분석 조건 코드 관리에서 해당 차원의 단위를 등록하세요.");var units=units().stream().filter(u->unit.equals(u.get("unit_code"))&&field.get("dimension_code").equals(u.get("dimension_code"))).toList();if(units.isEmpty())bad("이 항목에 사용할 수 있는 활성 단위를 선택하세요.");
                 result.put("decimal",decimal.stripTrailingZeros().toPlainString());result.put("unitCode",unit);
             }else if(type.equals("DATE")){try{result.put("date",LocalDate.parse(text).toString());}catch(Exception e){bad("날짜 형식을 확인하세요.");}}
             else {int max=field.get("field_key").equals("method.analyte_display_name")?150:4000;if(text.length()>max)bad("필드의 최대 길이를 초과했습니다.");result.put("text",text);}

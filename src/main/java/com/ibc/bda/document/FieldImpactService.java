@@ -23,10 +23,10 @@ public class FieldImpactService {
     }
     public void studyChange(String actor,String study,String field,Object before,Object after,String reason){
         if(Objects.equals(normal(before),normal(after)))return;var impacts=new ArrayList<Map<String,Object>>();
-        for(var doc:db.queryForList("SELECT document_id,template_id FROM bda_study_document WHERE study_id=? AND status='DRAFT' ORDER BY template_id,document_id",study)){
+        for(var doc:db.queryForList("SELECT document_id,template_id FROM bda_study_document WHERE study_id=? AND "+DocumentApprovalPolicy.EDITABLE_DRAFT+" ORDER BY template_id,document_id",study)){
             String template=(String)doc.get("template_id");db.queryForList("SELECT template_id FROM bda_document_template WHERE template_id=? FOR UPDATE",template);
             var changed=invalidate((String)doc.get("document_id"),template,reachable(template,field));impacts.addAll(changed);
-            if(!changed.isEmpty())db.update("UPDATE bda_study_document SET draft_revision=draft_revision+1 WHERE document_id=? AND status='DRAFT'",doc.get("document_id"));
+            if(!changed.isEmpty())db.update("UPDATE bda_study_document SET draft_revision=draft_revision+1 WHERE document_id=? AND "+DocumentApprovalPolicy.EDITABLE_DRAFT,doc.get("document_id"));
         }
         audit.record(actor,"SHARED_FIELD_CHANGE",null,null,study,field,"","",Map.of("value",normal(before)),Map.of("value",normal(after)),reason,impacts);
     }
@@ -40,11 +40,11 @@ public class FieldImpactService {
     }
     public List<Map<String,Object>> invalidateUnit(String code){
         var impacts=new ArrayList<Map<String,Object>>();var changedDocuments=new HashSet<String>();
-        for(var row:db.queryForList("SELECT f.document_id,d.study_id,d.template_id,f.field_key FROM bda_study_field f JOIN bda_study_document d ON d.document_id=f.document_id JOIN bda_unit u ON u.unit_code=f.unit_code WHERE u.unit_code=? AND d.status='DRAFT' ORDER BY d.study_id,d.template_id,d.document_id",code)){
+        for(var row:db.queryForList("SELECT f.document_id,d.study_id,d.template_id,f.field_key FROM bda_study_field f JOIN bda_study_document d ON d.document_id=f.document_id JOIN bda_unit u ON u.unit_code=f.unit_code WHERE u.unit_code=? AND "+DocumentApprovalPolicy.editableDraftCondition("d.")+" ORDER BY d.study_id,d.template_id,d.document_id",code)){
             db.queryForList("SELECT study_id FROM bda_study WHERE study_id=? FOR UPDATE",row.get("study_id"));db.queryForList("SELECT template_id FROM bda_document_template WHERE template_id=? FOR UPDATE",row.get("template_id"));
             var changed=invalidate((String)row.get("document_id"),(String)row.get("template_id"),reachable((String)row.get("template_id"),(String)row.get("field_key")));impacts.addAll(changed);if(!changed.isEmpty())changedDocuments.add((String)row.get("document_id"));
         }
-        for(String document:changedDocuments)db.update("UPDATE bda_study_document SET draft_revision=draft_revision+1 WHERE document_id=? AND status='DRAFT'",document);
+        for(String document:changedDocuments)db.update("UPDATE bda_study_document SET draft_revision=draft_revision+1 WHERE document_id=? AND "+DocumentApprovalPolicy.EDITABLE_DRAFT,document);
         return impacts;
     }
     private Object normal(Object value){return value==null?"":value.toString();}

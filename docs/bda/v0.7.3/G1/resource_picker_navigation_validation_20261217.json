@@ -1,0 +1,54 @@
+{
+  "recorded_at_utc": "2026-12-17T00:34:17.6948820Z",
+  "date_asia_seoul": "2026-12-17",
+  "java_suites": [
+    {
+      "suite": "com.ibc.bda.DocumentResourceTest",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.ibc.bda.StudyCollectionTest",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "java_tests_passed": 30,
+  "javascript_tests_passed": 5,
+  "javascript_suites": [
+    "src/test/js/document-resources.test.cjs",
+    "src/test/js/project-page.test.cjs"
+  ],
+  "local_database_evidence": "resource_picker_readonly_20261217.json",
+  "local_database_changed": false,
+  "ddl_changed": false,
+  "credentials_recorded": false,
+  "business_values_recorded": false,
+  "word_template_changed": false,
+  "frozen_template_sha256": "2bf86ba602a8ed84440932a51cf28a127d2f2766854efb0c6dfc82774a32fc13",
+  "eclipse_sync_passed": true,
+  "eclipse_resource_hashes_verified": 8,
+  "eclipse_classes": [
+    {
+      "path": "com/ibc/bda/document/DocumentResources.class",
+      "sha256": "8ae995ab3eba874562895db749e5f3baa0b8d80274b33ca48665afee2607deb7",
+      "major_version": 61
+    },
+    {
+      "path": "com/ibc/bda/common/controller/DocumentResourceController.class",
+      "sha256": "d821529153d533eb0fe307429c7f822e55c25bd5543f4c9f84b1dfe5df58b932",
+      "major_version": 61
+    },
+    {
+      "path": "com/ibc/bda/config/SecurityConfig.class",
+      "sha256": "7f8ffb20b0c41b1092a4dec7250c8e0323c8a049527bdc9b323bc77649aa4604",
+      "major_version": 61
+    }
+  ],
+  "application_server_restarted": false,
+  "live_browser_validation": "NOT_RUN; MockMvc rendered pages and tested permissions, navigation, Lot registration return, and concentration redirects"
+}

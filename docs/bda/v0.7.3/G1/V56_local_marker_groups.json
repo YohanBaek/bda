@@ -1,0 +1,50 @@
+{
+  "before" : {
+    "positions" : 105,
+    "distinct_markers" : 64,
+    "confirmed" : 26
+  },
+  "temperatureApplied" : {
+    "confirmed" : 4,
+    "unchanged" : 0,
+    "saved" : true,
+    "technicalOnly" : true,
+    "total" : 4
+  },
+  "after" : {
+    "positions" : 105,
+    "distinct_markers" : 64,
+    "confirmed" : 30
+  },
+  "duplicateRetryChangedNothing" : true,
+  "existingNonTemperatureMappingsUnchanged" : true,
+  "oldBindingRecordsUnchanged" : true,
+  "logicalMappingGroups" : 64,
+  "automaticPreview" : {
+    "total" : 102,
+    "writesPerformed" : false,
+    "ready" : 102
+  },
+  "latestCatalog" : {
+    "revision_no" : 8,
+    "definition_count" : 208,
+    "sha256" : "f4e8323a27e5d5cfc6402f693510c2327cc558d7a6ffdeb890ba31ea365803fd"
+  },
+  "temperatureField" : {
+    "field_key" : "project.stability_temperature",
+    "field_definition_id" : "04369363-a8c1-54f9-8bcd-8c2a34d9c183",
+    "physical_source_path" : "bda_project.stability_temperature",
+    "read_adapter_id" : "PROJECT_TEMPERATURE_LABEL",
+    "selector_json" : "{\"output\":\"ko_label\"}"
+  },
+  "version" : 56,
+  "migrationsApplied" : 1,
+  "recordedUtc" : "2026-12-15T07:13:02.074771600Z",
+  "protectedTables" : [ "bda_document_approval", "bda_document_review_event", "bda_document_snapshot", "bda_project", "bda_project_revision", "bda_resource", "bda_resource_lot", "bda_storage_object", "bda_study", "bda_study_document", "bda_template_mapping_issue", "bda_word_program_compile", "system_menus", "user_menu_action_permissions", "user_system_roles", "users" ],
+  "originalBusinessValuesUnchanged" : true,
+  "historicalCatalogsUnchanged" : true,
+  "applicationStarted" : false,
+  "dataDeleted" : false,
+  "originalWordModified" : false,
+  "businessApprovalPerformed" : false
+}

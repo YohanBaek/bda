@@ -15,14 +15,15 @@ public class SecurityConfig {
     }
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http, AccountSecurity accounts, FoundationService service, AccessRecording recorder) throws Exception {
-        // Only the mapping dialog is embeddable, and only by this application's own origin.
+        // Only mapping dialogs and document resource forms may be embedded by this application's own origin.
         http.headers(headers -> headers.frameOptions(frame -> frame.disable()).addHeaderWriter((request,response) -> {
             String path=request.getRequestURI().substring(request.getContextPath().length());
             boolean editor=path.matches("/admin/document-templates/[0-9a-fA-F-]{36}/word-program/(map|map-saved)")
                 && (path.endsWith("/map-saved") || "true".equals(request.getParameter("preview")));
-            response.setHeader("X-Frame-Options",editor?"SAMEORIGIN":"DENY");
+            boolean resources="GET".equals(request.getMethod())&&path.matches("/studies/documents/[0-9a-fA-F-]{36}/(?:resources(?:/(?:edit|levels/edit|lots/edit))?|collections/(?:REAGENT|EQUIPMENT))");
+            response.setHeader("X-Frame-Options",editor||resources?"SAMEORIGIN":"DENY");
         }));
-        return http.authorizeHttpRequests(requests -> requests                 .requestMatchers("/login", "/activate", "/password-reset", "/reset-password", "/favicon.svg", "/branding/**", "/css/**", "/js/**", "/error").permitAll()                 .requestMatchers("/help/documents", "/", "/notices", "/notices/**", "/account/**", "/admin/**", "/studies", "/studies/**", "/analysis-workbench/**", "/api/bda/projects", "/api/bda/projects/**").authenticated()                 .anyRequest().denyAll())                 .formLogin(f -> f.loginPage("/login")                     .successHandler((req,res,auth) -> {
+        return http.authorizeHttpRequests(requests -> requests                 .requestMatchers("/login", "/activate", "/password-reset", "/reset-password", "/favicon.svg", "/branding/**", "/css/**", "/js/**", "/error").permitAll()                 .requestMatchers("/help/documents", "/", "/notices", "/notices/**", "/account/**", "/admin/**", "/studies", "/studies/**", "/analysis-workbench/**", "/api/bda/projects", "/api/bda/projects/**", "/api/dashboard/**").authenticated()                 .anyRequest().denyAll())                 .formLogin(f -> f.loginPage("/login")                     .successHandler((req,res,auth) -> {
             accounts.loginResult(auth.getName(),true); recorder.record(auth.getName(),"LOGIN_SUCCESS",req,302); res.sendRedirect(req.getContextPath()+"/");
         }
         )                     .failureHandler((req,res,ex) -> {

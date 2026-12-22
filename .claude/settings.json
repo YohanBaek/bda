@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./**/.env)",
+      "Read(./**/.env.*)",
+      "Read(./**/application*.properties)",
+      "Read(./**/application*.yml)",
+      "Read(./**/application*.yaml)",
+      "Read(./data/**)",
+      "Read(./outputs/**)",
+      "Read(./backups/**)",
+      "Bash(git push:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean:*)",
+      "Bash(rm:*)",
+      "Bash(del:*)",
+      "Bash(rmdir:*)",
+      "Bash(rd:*)",
+      "Bash(Remove-Item:*)",
+      "Bash(./gradlew:*)",
+      "Bash(gradlew:*)",
+      "Bash(gradle:*)",
+      "Bash(mysql:*)",
+      "Bash(mariadb:*)",
+      "Bash(mysqldump:*)"
+    ]
+  }
+}

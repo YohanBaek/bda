@@ -1,0 +1,49 @@
+{
+  "baselineSha256": "9c8e9ed78b9b8ef4493a83f27197971c52049921bed4b5df549413c18f51441d",
+  "acCount": 246,
+  "acUnique": 246,
+  "retire": 5,
+  "executable": 241,
+  "gates": {
+    "G1": 73,
+    "G3": 48,
+    "G2": 47,
+    "G4": 27,
+    "W00": 21,
+    "G5": 13,
+    "G0": 12
+  },
+  "changedPriorAcIds": [
+    "CORE03-AC-05",
+    "CORE03-AC-06",
+    "DOC03-AC-04",
+    "CSV03-AC-05",
+    "TBL032-AC-24",
+    "V04-AC-22",
+    "V04-AC-32",
+    "V04-AC-36",
+    "V04-AC-37",
+    "V07-08",
+    "V071-01",
+    "V071-02",
+    "V071-03",
+    "V071-08",
+    "V072-04"
+  ],
+  "liveFieldCount": 206,
+  "historicalExtraFields": 88,
+  "unresolvedExtraFields": 87,
+  "ruleCount": 41,
+  "tableCount": 144,
+  "columns": 1320,
+  "mappingConfirmed": [
+    {
+      "total": 95,
+      "technically_confirmed": 95
+    }
+  ],
+  "brokenTableBlankLines": 0,
+  "repeated13L": 0,
+  "migrationCount": 52,
+  "outputSha256": "865e7273e32683c6523cc39478cb87676cdd1d71e60f130b84195fb329b2c587"
+}

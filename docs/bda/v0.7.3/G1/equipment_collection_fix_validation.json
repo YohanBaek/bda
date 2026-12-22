@@ -1,0 +1,26 @@
+{
+  "fullRegression": {
+    "DocumentResourceTest": 9,
+    "StudyCollectionTest": 14,
+    "TemplateG3RenderTest": 3,
+    "total": 26,
+    "failures": 0
+  },
+  "finalFocusedTests": [
+    {
+      "name": "com.ibc.bda.TemplateG3RenderTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "time": "21.616"
+    }
+  ],
+  "recovered": 2,
+  "repeatedRecoveryNewRows": 0,
+  "repeatUnchanged": 2,
+  "resourceMismatches": [],
+  "invalidEclipseClasses": [],
+  "applicationRestarted": false,
+  "browserOperated": false,
+  "ddlExecuted": false
+}

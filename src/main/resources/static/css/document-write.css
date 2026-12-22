@@ -3,6 +3,9 @@
 .write-tabs a.active { background: #efeafc; font-weight: 600; }
 .write-summary { margin: 0 0 .25rem; }
 .write-status { min-height: 1.4em; margin: 0 0 .75rem; }
+.write-save-controls { display:flex;align-items:center;flex-wrap:wrap;gap:.75rem;margin:0 0 1rem; }
+.write-field>button { align-self:end;justify-self:start; }
+.write-field[data-save-state="pending"] { border-left:3px solid #c19333;padding-left:.75rem; }
 .write-layout { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 1.25rem; align-items: start; }
 .write-toc { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; border: 1px solid #e3e3ea; border-radius: 8px; padding: .75rem; background: #fff; }
 .write-toc h2 { font-size: 1rem; margin: 0 0 .5rem; }
@@ -31,6 +34,10 @@
 /* G4-a review and approval bar */
 .write-review { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; margin: 0 0 .75rem; padding: .6rem .8rem; border: 1px solid #e3e3ea; border-radius: 8px; background: #fff; }
 .write-review form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 0; }
+.write-review [hidden] { display: none; }
+.write-review-note { flex-basis: 100%; margin: 0; }
+.write-review-history { flex-basis: 100%; min-width: 0; }
+.write-review-history td a { display: block; }
 .write-review button.primary { width: auto; padding: 8px 14px; font-size: 14px; }
 .write-review label { display: flex; gap: .4rem; align-items: center; font-size: .9rem; }
 .write-review label input { width: 18rem; }

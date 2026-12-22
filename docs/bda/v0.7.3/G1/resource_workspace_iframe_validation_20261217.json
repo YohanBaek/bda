@@ -1,0 +1,92 @@
+{
+  "recorded_at_utc": "2026-12-17T01:49:04.8784888Z",
+  "date_asia_seoul": "2026-12-17",
+  "java_suites": [
+    {
+      "name": "com.ibc.bda.DocumentResourceTest",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.ibc.bda.StudyCollectionTest",
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "javascript_suites": [
+    {
+      "name": "study-collections.test.cjs",
+      "tests": 7
+    },
+    {
+      "name": "document-resources.test.cjs",
+      "tests": 3
+    },
+    {
+      "name": "project-page.test.cjs",
+      "tests": 2
+    }
+  ],
+  "total_tests_passed": 45,
+  "rendered_workspace_checks": [
+    {
+      "role": "ANALYTE_STANDARD",
+      "common_header": true,
+      "all_five_tabs": true,
+      "correct_active_tab": true,
+      "dialog_close_button": false,
+      "synthetic_data_only": true
+    },
+    {
+      "role": "INTERNAL_STANDARD",
+      "common_header": true,
+      "all_five_tabs": true,
+      "correct_active_tab": true,
+      "dialog_close_button": false,
+      "synthetic_data_only": true
+    },
+    {
+      "role": "REAGENT",
+      "common_header": true,
+      "all_five_tabs": true,
+      "correct_active_tab": true,
+      "dialog_close_button": false,
+      "synthetic_data_only": true
+    },
+    {
+      "role": "EQUIPMENT",
+      "common_header": true,
+      "all_five_tabs": true,
+      "correct_active_tab": true,
+      "dialog_close_button": false,
+      "synthetic_data_only": true
+    },
+    {
+      "role": "LEVELS",
+      "common_header": true,
+      "all_five_tabs": true,
+      "correct_active_tab": true,
+      "dialog_close_button": false,
+      "synthetic_data_only": true
+    }
+  ],
+  "explicit_dialog_requires_iframe": true,
+  "dialog_search_and_mutation_context_tested": true,
+  "trusted_dialog_close_and_unsaved_input_preservation_tested": true,
+  "iframe_and_standalone_workspace_paths_tested": true,
+  "eclipse_sync_passed": true,
+  "eclipse_resource_hashes_verified": 6,
+  "class_major_version": 61,
+  "eclipse_class_sha256": "dc73f2d8780217cf8379d3f77e1071dc405f773048cd4ec92591ed6382f98f3c",
+  "local_database_accessed": false,
+  "local_database_changed": false,
+  "ddl_changed": false,
+  "word_template_changed": false,
+  "frozen_template_sha256": "2bf86ba602a8ed84440932a51cf28a127d2f2766854efb0c6dfc82774a32fc13",
+  "application_server_started_or_restarted": false,
+  "browser_visual_validation": "NOT_RUN; rendered MockMvc pages and JavaScript event tests verified"
+}

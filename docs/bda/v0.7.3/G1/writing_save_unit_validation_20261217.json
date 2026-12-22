@@ -1,0 +1,90 @@
+{
+  "recorded_at_utc": "2026-12-17T02:21:46.7803653Z",
+  "date_asia_seoul": "2026-12-17",
+  "java_suites": [
+    {
+      "suite": "com.ibc.bda.WritingInputTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.ibc.bda.AnalysisConditionTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.ibc.bda.document.MvpAuthoredTemplateTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "javascript_suite": "src/test/js/document-write.test.cjs",
+  "javascript_tests_passed": 9,
+  "total_tests_passed": 33,
+  "auto_save_delay_ms": 2500,
+  "manual_save_controls": [
+    "이 항목 저장",
+    "변경 항목 저장"
+  ],
+  "initial_reason_optional_and_subsequent_reason_required_verified": true,
+  "partial_unit_input_deferred_without_request_verified": true,
+  "input_state_auto_value_verified": true,
+  "shared_decimal_and_unit_output_verified": true,
+  "derived_unit_write_rejected": true,
+  "operational_detection_code_registration_selection_and_english_render_verified": true,
+  "audit_rollback_and_revision_conflict_verified": true,
+  "microliter_local_setup_record": "microliter_unit_local_20261217.json",
+  "active_volume_units_before": 0,
+  "active_volume_units_after": 1,
+  "existing_field_storage_states_unchanged": true,
+  "business_values_recorded": false,
+  "business_inputs_assigned": false,
+  "ddl_changed": false,
+  "frozen_word_sha256": "2bf86ba602a8ed84440932a51cf28a127d2f2766854efb0c6dfc82774a32fc13",
+  "eclipse_resources_verified": 3,
+  "eclipse_classes": [
+    {
+      "path": "com/ibc/bda/document/DocumentWritingService.class",
+      "sha256": "b22ea9acc46d5cd03dc7c652be69a2cb86b1964ec033f6b13fe38e8274730c66",
+      "major_version": 61
+    },
+    {
+      "path": "com/ibc/bda/document/DocumentWritingService$Location.class",
+      "sha256": "61d7b08bb3c255c72f38192e1d20143c435c339bf9bbbec5230a9fe71ae854fc",
+      "major_version": 61
+    },
+    {
+      "path": "com/ibc/bda/document/DocumentAutomationService.class",
+      "sha256": "327be37dca1f1b009702311be86eec73445a9120d5a3b07cee455aa8db2e0833",
+      "major_version": 61
+    },
+    {
+      "path": "com/ibc/bda/document/FrozenWordValues.class",
+      "sha256": "70a37b4dc3cf59cb55c53ce156a2b169955f3c2892fed63a1985cd9d85ae4d32",
+      "major_version": 61
+    },
+    {
+      "path": "com/ibc/bda/document/AnalysisUnitService.class",
+      "sha256": "8bfdcf8d2e9e0ec5e4a7b5b83ff9b55c40cc209a67e92b84831f97df5b43571b",
+      "major_version": 61
+    },
+    {
+      "path": "com/ibc/bda/document/AnalysisCodeManagementService.class",
+      "sha256": "2ad4f34e2ee81a5f6e87defa26bd0a3d1134fb1431bc7b01fc962f2316ae0b3a",
+      "major_version": 61
+    },
+    {
+      "path": "com/ibc/bda/database/MicroliterUnitSetupMain.class",
+      "sha256": "3084c6af81bb562fb825ac8f7572813605121c636436621ef3bc3530eeb2e071",
+      "major_version": 61
+    }
+  ],
+  "application_server_restarted": false,
+  "live_browser_visual_validation": "NOT_RUN; rendered MockMvc pages and JavaScript event tests verified"
+}

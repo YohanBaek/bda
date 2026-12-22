@@ -39,7 +39,7 @@ public class DocxInspector {
         if(!parts.keySet().containsAll(Set.of("[Content_Types].xml","_rels/.rels","word/document.xml")))throw new IllegalArgumentException("Word DOCX 필수 부품이 없습니다.");
         var paragraphs=new ArrayList<Map<String,Object>>();var assets=new ArrayList<Map<String,Object>>();
         int bodyTables=0,allTables=0,sections=0,headers=0,footers=0,tokens=0,sdt=0,bookmarks=0,externalHyperlinks=0,unsafeHyperlinks=0;
-        var fieldCodes=new TreeSet<String>();var metadata=new StringBuilder();
+        var fieldCodes=new TreeSet<String>();var metadata=new StringBuilder();var footerMetadata=new StringBuilder();
         for(var part:parts.entrySet()) {
             String name=part.getKey();
             if(name.endsWith(".xml")||name.endsWith(".rels")) {
@@ -76,7 +76,7 @@ public class DocxInspector {
                     NodeList ps=dom.getElementsByTagNameNS(W,"p");
                     for(int i=0;i<ps.getLength();i++) {
                         String text=text((Element)ps.item(i));if(text.isBlank())continue;
-                        metadata.append(text).append('\n');var matcher=TOKEN.matcher(text);var found=new ArrayList<String>();while(matcher.find()){tokens++;if(found.size()<8)found.add(matcher.group());}
+                        metadata.append(text).append('\n');if(name.startsWith("word/footer"))footerMetadata.append(text).append('\n');var matcher=TOKEN.matcher(text);var found=new ArrayList<String>();while(matcher.find()){tokens++;if(found.size()<8)found.add(matcher.group());}
                         if(paragraphs.size()<240)paragraphs.add(Map.of("part",name,"paragraph",i,"text",text.substring(0,Math.min(500,text.length())),"tokens",found));
                     }
                 }
@@ -87,9 +87,20 @@ public class DocxInspector {
         summary.put("headers",headers);summary.put("footers",footers);summary.put("sdtCount",sdt);summary.put("bookmarkCount",bookmarks);summary.put("candidateTokenOccurrences",tokens);
         summary.put("fieldCodes",fieldCodes);summary.put("images",assets.size());summary.put("expandedBytes",expanded);summary.put("externalHyperlinks",externalHyperlinks);summary.put("unsafeHyperlinks",unsafeHyperlinks);
         var forms=new TreeSet<String>();var formMatcher=Pattern.compile("BPF/ANA/D/[0-9]{3}_[0-9]{2}").matcher(metadata);while(formMatcher.find())forms.add(formMatcher.group());
-        summary.put("formNumbers",forms);summary.put("effectiveDateObserved",metadata.toString().contains("2026/04/30"));
+        var dates=effectiveDates(footerMetadata.toString());if(dates.isEmpty())dates=effectiveDates(metadata.toString());
+        summary.put("formNumbers",forms);summary.put("effectiveDates",dates);summary.put("effectiveDateObserved",!dates.isEmpty());
         summary.put("paragraphsTruncated",paragraphs.size()>=240);
         return new Inspection(summary,paragraphs,assets);
+    }
+    /** Labeled effective dates or a form/date metadata line; ordinary study/analysis dates are not metadata. */
+    private static SortedSet<String> effectiveDates(String text){
+        String date="(?<![0-9])([0-9]{4})\\s*(?:[/.-]|년)\\s*([0-9]{1,2})\\s*(?:[/.-]|월)\\s*([0-9]{1,2})(?:\\s*일)?(?![0-9])";
+        var result=new TreeSet<String>();
+        for(String prefix:List.of("(?:Effective\\s*Date|발효일|시행일)\\s*[:：]?\\s*","BPF/ANA/D/[0-9]{3}_[0-9]{2}[ \\t]+")){
+            var matcher=Pattern.compile(prefix+date,Pattern.CASE_INSENSITIVE).matcher(text);
+            while(matcher.find())try{int year=Integer.parseInt(matcher.group(1));if(year>0)result.add(java.time.LocalDate.of(year,Integer.parseInt(matcher.group(2)),Integer.parseInt(matcher.group(3))).toString());}catch(java.time.DateTimeException ignored){}
+        }
+        return result;
     }
     Document parse(byte[] bytes) {
         try {

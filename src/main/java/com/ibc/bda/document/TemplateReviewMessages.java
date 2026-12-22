@@ -6,6 +6,9 @@ import java.util.Map;
 public final class TemplateReviewMessages {
     private TemplateReviewMessages() { }
     private static final Map<String,String> TEXT = Map.ofEntries(
+        Map.entry("TEMPLATE_GROUP_MAPPING_CONFLICT", "동일 표식에 다른 연결이 이미 확정되어 있습니다. 매핑 수정에서 변경 사유를 입력해 주세요."),
+        Map.entry("TEMPLATE_MAPPING_VERSION_CONFLICT", "다른 사용자가 연결 또는 발생 위치를 수정했습니다. 입력을 유지한 채 최신 상태를 확인해 주세요."),
+        Map.entry("TEMPLATE_GROUP_SOURCE_MISMATCH", "발생 위치마다 원천 또는 역할이 달라 함께 확정할 수 없습니다. 위치별 연결을 검토해 주세요."),
         Map.entry("TEMPLATE_MAPPING_REVIEW_REQUIRED", "아직 연결을 확정하지 않은 입력 표식이 있습니다. 매핑 항목에서 확인해 주세요."),
         Map.entry("TEMPLATE_APPROVAL_READ_ONLY", "검토가 잠겼거나 승인된 템플릿입니다. 초안 개정에서 작업해 주세요."),
         Map.entry("FEATURE_MISSING", "선택한 항목의 검증된 원천 연결 기능이 아직 준비되지 않았습니다. 확인 필요로 유지해 주세요."),
@@ -27,6 +30,7 @@ public final class TemplateReviewMessages {
         Map.entry("SCHEDULE_SELECTOR_INVALID", "일정 구분 및 계획일·실제일을 확인해 주세요."),
         Map.entry("SOURCE_COLUMN_MISMATCH", "원본 표식과 선택한 항목의 원천이 다릅니다."),
         Map.entry("DISPLAY_COLUMN_MISMATCH", "선택한 표시 항목이 원본 표식의 참조 대상과 다릅니다."),
+        Map.entry("CODE_OUTPUT_COLUMN_INVALID", "이 표식에 사용할 수 있는 코드명 또는 출력 문구를 선택하세요."),
         Map.entry("SOURCE_COLUMN_NOT_FOUND", "선택한 원천 항목을 현재 데이터 구조에서 확인할 수 없습니다."),
         Map.entry("SOURCE_RELATION_NOT_FOUND", "원천 간 연결 관계를 확인할 수 없습니다. 관리자 검토가 필요합니다."),
         Map.entry("INVALID_INPUT", "입력 항목과 검토 사유를 확인해 주세요."),

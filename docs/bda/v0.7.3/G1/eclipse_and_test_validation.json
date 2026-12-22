@@ -1,0 +1,9 @@
+{
+  "resourcesChecked": 167,
+  "resourceMismatches": [],
+  "invalidJava17Classes": [],
+  "criticalClassesMissing": [],
+  "javaUniqueCases": 59,
+  "javaFailures": 0,
+  "applicationRestarted": false
+}

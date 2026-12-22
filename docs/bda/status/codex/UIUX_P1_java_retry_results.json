@@ -1,0 +1,21 @@
+{
+  "environment": "ISOLATED_H2_SYNTHETIC_FIXTURES",
+  "results": [
+    {
+      "name": "com.ibc.bda.ProjectStartFlowTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-14T04:16:50.828Z"
+    },
+    {
+      "name": "com.ibc.bda.TemplateG3RenderTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-14T04:16:59.380Z"
+    }
+  ]
+}

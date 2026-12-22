@@ -1,0 +1,131 @@
+{
+  "date_kst": "2026-12-14",
+  "phase": "UIUX_P1",
+  "base_commit": "4a370dc0b1185bf4f4044aa108e6f82e18ab7a66",
+  "java_initial": [
+    {
+      "name": "com.ibc.bda.DocumentApprovalTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-14T04:10:12.417Z"
+    },
+    {
+      "name": "com.ibc.bda.DocumentInlineTest",
+      "tests": "16",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-14T04:11:41.815Z"
+    },
+    {
+      "name": "com.ibc.bda.MvWorkspaceTest",
+      "tests": "13",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-14T04:12:06.357Z"
+    },
+    {
+      "name": "com.ibc.bda.ProjectRegistryTest",
+      "tests": "41",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-14T04:12:21.655Z"
+    },
+    {
+      "name": "com.ibc.bda.ProjectStartFlowTest",
+      "tests": "6",
+      "failures": "1",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-14T04:13:02.536Z"
+    },
+    {
+      "name": "com.ibc.bda.TemplateG3RenderTest",
+      "tests": "2",
+      "failures": "1",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-14T04:13:10.667Z"
+    }
+  ],
+  "java_retry": [
+    {
+      "name": "com.ibc.bda.ProjectStartFlowTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-14T04:16:50.828Z"
+    },
+    {
+      "name": "com.ibc.bda.TemplateG3RenderTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-14T04:16:59.380Z"
+    }
+  ],
+  "eligibility_final_retry": [
+    {
+      "name": "com.ibc.bda.ProjectStartFlowTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-14T04:18:37.513Z"
+    }
+  ],
+  "java_unique_cases_verified": 81,
+  "node_tests_passed": 22,
+  "javascript_syntax_checks": 6,
+  "live_mariadb_writes": false,
+  "ddl_changed": false,
+  "application_restarted": false,
+  "browser_uat_performed": false,
+  "source_files_sha256": {
+    "src/main/java/com/ibc/bda/common/controller/DocumentController.java": "9e96dd3fb3914f63ec56acc3bcd00460d2a195e4b3ffbb9325bf7e12442b3932",
+    "src/main/java/com/ibc/bda/common/controller/DocumentWorkspaceController.java": "01e767e4e29cb013d89e3a943f5e0cec137b8370a786cf33035747b53611ac3b",
+    "src/main/java/com/ibc/bda/common/controller/DocumentWritingController.java": "a122891c46b2c7327fe98bf06a6b96709f4c6b38397dd78924cf70a2401f6185",
+    "src/main/java/com/ibc/bda/common/controller/MvWorkspaceController.java": "981e36813449a71471026dec7530b9d8dacf00ee8554317c5fbf038686b2dbf4",
+    "src/main/java/com/ibc/bda/common/controller/ProjectRegistryController.java": "9323241868aa772ec7c2813a71050b8d14d6f9c0ee651dc5df7032ab42c55e06",
+    "src/main/java/com/ibc/bda/document/DocumentWorkspaceService.java": "0d7dc1157602845e40381bcdfb303dd314310b8414dbf42d700aa6ebc62ff524",
+    "src/main/java/com/ibc/bda/document/DocumentWritingService.java": "d5c6f5f876957c3835b7321cad4b4b0017e4d8a84a4d7a73ed8ce2d37e606783",
+    "src/main/java/com/ibc/bda/document/ProjectStartService.java": "ccf6e55918445bd224947d66c32365149aee744038e566363bb4334270363b51",
+    "src/main/resources/static/css/document-workspace.css": "485ba473fef8ebc203cf06bc51f20c6b11f1f34460699f2611ff67d18a62d8eb",
+    "src/main/resources/static/js/common-errors.js": "ca285d73b4c73731ef978084645a34caee4fdf719001a9730fcf4c555e96941a",
+    "src/main/resources/static/js/document-inline.js": "0d9df0593ee492fc9a29e45bb738d090ba808c53e0e1989224aee256b1e5be4c",
+    "src/main/resources/static/js/document-workspace.js": "239c572700b43a19355162c813d7ba191aadbec056bf29c58b7bd2ee8714bc46",
+    "src/main/resources/static/js/document-write.js": "e4595ce31f1147f12b84e705b0551b20da65c35e2c2180c9ebc29aa0312cb247",
+    "src/main/resources/static/js/project-operations.js": "05fe2012d719f17794543cc2e4c741d4be3e251a30efd47b49b27fa36655a492",
+    "src/main/resources/static/js/project-registry.js": "58212ef83822dc157ab80d75187f1584dcc6913950cf274fc93029586e786639",
+    "src/main/resources/templates/documents/project-editor.html": "22b953e4fff55cc0526e2e050b8924e9b7546c142b37bfa3681dc5edaefab943",
+    "src/main/resources/templates/documents/project17.html": "029af82e6269e29c1e78dab52c490364b8940660c196f5c1ab620aa995414cdf",
+    "src/main/resources/templates/documents/studies.html": "4bd8c6df9ca507fe5402058c749d33b21239594a4cc0af72f4ed52d8190cf2df",
+    "src/main/resources/templates/documents/write.html": "a210e3c744d6f59e8696ffb07e74b9848196acd3e12eb32c0ea67b1ed9eccf67",
+    "src/main/resources/templates/fragments/layout.html": "2c6a4ba2d0f44b12c2d0a71ade9c7f39488fac6448011d52e4a48f67d51411dc",
+    "src/test/java/com/ibc/bda/MvWorkspaceTest.java": "36d091b200813c619c4863a3c6c661b15242bf957f7fb1f0dbfe5c337e91d210",
+    "src/test/java/com/ibc/bda/ProjectRegistryTest.java": "dd3ac6216bc6ba563afc940ac46da9b707b566095316c004df475edef1fcc33e",
+    "src/test/java/com/ibc/bda/ProjectStartFlowTest.java": "5539b6eed58f95d6156a923a173f4137b3094f1f476e9512886d4c361fb1510d",
+    "src/test/java/com/ibc/bda/TemplateG3RenderTest.java": "561550d5e1c685dafa3a48f16139d4d3095cb78ca594351205bbad1978192307",
+    "src/test/js/document-inline.test.cjs": "00c5c1aed0b3206e4ed7840f63ac70ca1caf300ac382c90a10bc47e93fcfd19c"
+  },
+  "development_report_sha256": "fed7d962e15dbb6cb8856d9f1f93d7ab67fa25c3a55bd6f5e9c3feac425472c6",
+  "eclipse_sync": "PASS_WITH_JDT_AUTOBUILD",
+  "eclipse_resource_files_compared": 167,
+  "eclipse_resource_mismatches": 0,
+  "eclipse_new_classes_verified": [
+    "com/ibc/bda/common/controller/DocumentWorkspaceController.class",
+    "com/ibc/bda/document/DocumentWorkspaceService.class",
+    "com/ibc/bda/document/ProjectStartService.class",
+    "com/ibc/bda/common/controller/DocumentWritingController.class"
+  ],
+  "eclipse_java_major": 61,
+  "eclipse_parameter_metadata_present": true,
+  "eclipse_unresolved_compilation_error_classes": [],
+  "eclipse_class_hash_note": "JDT automatic compilation produces different bytes from Gradle javac; not compared as equality. Gradle ReportWorkbookReader$1 not referenced by JDT class."
+}

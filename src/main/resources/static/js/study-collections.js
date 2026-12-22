@@ -1,6 +1,9 @@
 (() => {
   'use strict';
   document.querySelectorAll('[data-open-collection]').forEach(button => button.addEventListener('click', () => {
+    const target = new URL(button.dataset.openCollection, location.href);
+    if (target.origin !== location.origin) return;
+    target.searchParams.set('view', 'dialog');
     let dialog = document.querySelector('[data-collection-dialog]');
     if (!dialog) {
       dialog = document.createElement('dialog'); dialog.dataset.collectionDialog = '';
@@ -10,12 +13,16 @@
       const frame = document.createElement('iframe'); frame.title = '과제 시약·기기 사용 목록';
       dialog.append(close, frame); document.body.append(dialog);
     }
-    dialog.querySelector('iframe').src = button.dataset.openCollection; dialog.showModal();
+    dialog.querySelector('iframe').src = target.toString(); dialog.showModal();
   }));
-  document.querySelector('[data-collection-done]')?.addEventListener('click', () => {
-    if (window.parent !== window) window.parent.postMessage({type: 'bda-collection-close'}, location.origin);
-    else history.back();
-  });
+  const done = document.querySelector('[data-collection-done]');
+  if (done) {
+    const dialog = document.querySelector('[data-collection-view="dialog"]');
+    if (dialog && window.parent !== window) done.addEventListener('click', () => {
+      window.parent.postMessage({type: 'bda-collection-close'}, location.origin);
+    });
+    else done.hidden = true;
+  }
   const editor = document.querySelector('.collection-workspace');
   if (editor && new URL(location.href).searchParams.has('saved') && window.parent !== window) {
     window.parent.postMessage({type: 'bda-collection-saved', documentId: editor.dataset.document}, location.origin);

@@ -128,41 +128,103 @@ public class DocumentService {
         // Serialize all document writes/snapshots in this study; revision CAS remains mandatory.
         db.queryForList("SELECT study_id FROM bda_study WHERE study_id=? FOR UPDATE",study);
         String id=f.getOrDefault("documentId",""),type=f.getOrDefault("documentType",ORDER.get(0));String saveReason=FoundationService.registrationReason(id.isBlank(),f.get("reason"));
-        if(s.get("project17_id")!=null){String expected="METHOD_VALIDATION".equals(s.get("analysis_kind"))?ORDER.get(0):ORDER.get(2);if(!expected.equals(type))throw new ResponseStatusException(HttpStatus.CONFLICT,"PROJECT_DOCUMENT_TYPE_MISMATCH: 이 과제 유형의 계획서만 등록할 수 있습니다.");}
+        boolean report=type.endsWith("REPORT");String sourceApproval=null;
+        if(s.get("project17_id")!=null){String expected="METHOD_VALIDATION".equals(s.get("analysis_kind"))?ORDER.get(0):ORDER.get(2);if(!Set.of(expected,expected.replace("PROTOCOL","REPORT")).contains(type))throw new ResponseStatusException(HttpStatus.CONFLICT,"PROJECT_DOCUMENT_TYPE_MISMATCH: 과제 유형의 계획서 또는 보고서를 선택하세요.");if(report)sourceApproval=ReportDocumentPolicy.require(db,study,type,id,f);}
         else if(!ORDER.get(0).equals(type))bad("현재 작성 단계는 MVP입니다. MVR → BAP → BAR는 선행 문서 승인 및 유형별 출력 개발 후 열립니다.");
-        String protocol=required(f,"protocolNo",100);int version=positive(f,"versionNo");String templateId=required(f,"templateId",36);
-        if(id.isBlank())ensureDocumentNumberAvailable(study,type,protocol,version);
+        String protocol=required(f,"protocolNo",100);String versionLabel=DocumentVersions.validate(f.get("versionNo"));int version=Integer.parseInt(versionLabel);String templateId=required(f,"templateId",36);
+        if(id.isBlank()){ensureDocumentNumberAvailable(study,type,protocol,version);if(s.get("project17_id")!=null){preparePlanVersion(actor,study,type,protocol,version,f);if(db.queryForObject("SELECT COUNT(*) FROM bda_study_document WHERE study_id=? AND document_type=? AND deleted_at IS NULL",Integer.class,study,type)>0)saveReason=FoundationService.registrationReason(false,f.get("reason"));}}
         var template=row("SELECT * FROM bda_document_template WHERE template_id=?",templateId);
         if(!type.equals(template.get("document_type"))||"RETIRED".equals(template.get("status")))bad("문서 유형과 템플릿을 확인하세요.");
         if(!"CLEARED".equals(template.get("inspection_status")))bad("격리된 원본은 문서 작성에 사용할 수 없습니다. 검증된 새 작업 사본 버전을 등록하세요.");
+        if(report&&id.isBlank()&&!ReportDocumentPolicy.templateReady(template))throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY,"사용 승인된 보고서 양식을 선택하세요.");
         catalog.original(templateId); // Corrupt storage cannot become a new draft reference.
-        var data=new TreeMap<String,Object>();if(s.get("project17_id")==null)data.put("analyteDisplayName",optional(f,"analyte",150));else if(!optional(f,"analyte",255).isBlank()&&!Objects.equals(optional(f,"analyte",255),ProjectRegistry.view(db,s.get("project17_id").toString()).get("analyte_name")))bad("분석물질은 최초 과제 등록 정보에서만 수정합니다.");data.put("purpose",optional(f,"purpose",4000));data.put("validationScope",optional(f,"validationScope",4000));
-        String payload=json.writeValueAsString(data);bounded(payload);
         Map<String,Object> previousData=id.isBlank()?Map.of():payload(actor,id);
-        if(id.isBlank()){id=FoundationService.id();try{db.update("INSERT INTO bda_study_document(document_id,study_id,document_type,template_id,template_sha256,protocol_no,version_no,payload_json,created_by) VALUES(?,?,?,?,?,?,?,?,?)",id,study,type,templateId,template.get("sha256"),protocol,version,payload,actor);}catch(org.springframework.dao.DuplicateKeyException e){throw documentNumberConflict(study,type,protocol,version);}}
-        else {var old=document(actor,id);if(!study.equals(old.get("study_id")))bad("문서의 과제가 일치하지 않습니다.");if(!old.get("template_id").equals(templateId)||!old.get("document_type").equals(type)||!old.get("protocol_no").equals(protocol)||((Number)old.get("version_no")).intValue()!=version)bad("기존 문서의 유형·템플릿·번호·버전은 고정됩니다. 새 버전으로 등록하세요.");changed(db.update("UPDATE bda_study_document SET payload_json=?,draft_revision=draft_revision+1 WHERE document_id=? AND draft_revision=? AND status='DRAFT'",payload,id,revision(f)));}
+        var data=new TreeMap<String,Object>();if(s.get("project17_id")==null)data.put("analyteDisplayName",optional(f,"analyte",150));else if(!optional(f,"analyte",255).isBlank()&&!Objects.equals(optional(f,"analyte",255),ProjectRegistry.view(db,s.get("project17_id").toString()).get("analyte_name")))bad("분석물질은 최초 과제 등록 정보에서만 수정합니다.");data.put("purpose",f.containsKey("purpose")?optional(f,"purpose",4000):Objects.toString(previousData.get("purpose"),""));data.put("validationScope",f.containsKey("validationScope")?optional(f,"validationScope",4000):Objects.toString(previousData.get("validationScope"),""));
+        if(previousData.containsKey("templateUseMode"))data.put("templateUseMode",previousData.get("templateUseMode"));
+        else if(id.isBlank()&&TemplateDraftUsePolicy.MODE.equals(f.get("templateUseMode"))){if(!foundation.roles(actor).contains("SYSTEM_ADMIN"))throw new ResponseStatusException(HttpStatus.FORBIDDEN,"관리자 임시 사용 권한이 없습니다.");data.put("templateUseMode",TemplateDraftUsePolicy.MODE);}
+        String payload=json.writeValueAsString(data);bounded(payload);
+        boolean newTemporary=id.isBlank()&&TemplateDraftUsePolicy.MODE.equals(data.get("templateUseMode"));
+        if(id.isBlank()){id=FoundationService.id();try{db.update("INSERT INTO bda_study_document(document_id,study_id,document_type,template_id,template_sha256,protocol_no,version_no,version_label,previous_document_id,payload_json,created_by) VALUES(?,?,?,?,?,?,?,?,?,?,?)",id,study,type,templateId,template.get("sha256"),protocol,version,versionLabel,previousVersion(study,type,version),payload,actor);}catch(org.springframework.dao.DuplicateKeyException e){throw documentNumberConflict(study,type,protocol,version);}}
+        else {var old=document(actor,id);if(!study.equals(old.get("study_id")))bad("문서의 과제가 일치하지 않습니다.");if(!old.get("template_id").equals(templateId)||!old.get("document_type").equals(type)||!old.get("protocol_no").equals(protocol)||((Number)old.get("version_no")).intValue()!=version||!DocumentVersions.label(old).equals(versionLabel))bad("기존 문서의 유형·템플릿·번호·버전은 고정됩니다. 새 버전으로 등록하세요.");changed(db.update("UPDATE bda_study_document SET payload_json=?,draft_revision=draft_revision+1 WHERE document_id=? AND draft_revision=? AND "+DocumentApprovalPolicy.EDITABLE_DRAFT,payload,id,revision(f)));}
+        if(report&&f.getOrDefault("documentId","").isBlank())db.update("INSERT INTO bda_report_plan_reference(document_id,plan_approval_id,created_by) VALUES(?,?,?)",id,sourceApproval,actor);
         for(var field:Map.of("analyteDisplayName","method.analyte_display_name","purpose","document.purpose","validationScope","document.validation_scope").entrySet())impact.payloadChange(actor,id,templateId,field.getValue(),previousData.get(field.getKey()),data.get(field.getKey()),saveReason);
-        foundation.audit(actor,"DOCUMENT_DRAFT_SAVE","STUDY_DOCUMENT",id,"MVP 초안 저장; 템플릿/업무 승인과 구별",saveReason);return id;
+        foundation.audit(actor,"DOCUMENT_DRAFT_SAVE","STUDY_DOCUMENT",id,"MVP 초안 저장; 템플릿/업무 승인과 구별",saveReason);
+        if(newTemporary)foundation.audit(actor,"TEMPLATE_ADMIN_DRAFT_USE","STUDY_DOCUMENT",id,"시스템 관리자 미승인 양식 임시 사용; template="+templateId+"; 승인 상태 변경 없음","사용자 선택: 초안 작성·시험 출력용 임시 사용");
+        return id;
+    }
+    private Object previousVersion(String study,String type,int version){
+        return db.queryForList("SELECT document_id FROM bda_study_document WHERE study_id=? AND document_type=? AND deleted_at IS NULL AND version_no<? ORDER BY version_no DESC,created_at DESC,document_id DESC LIMIT 1",String.class,study,type,version).stream().findFirst().orElse(null);
+    }
+    private void preparePlanVersion(String actor,String study,String type,String protocol,int version,Map<String,String> form){
+        // Same lock order for registration and corrections, including different studies claiming a number.
+        db.queryForList("SELECT code FROM bda_document_type WHERE code=? FOR UPDATE",type);
+        var identities=db.queryForList("SELECT * FROM bda_plan_identity WHERE study_id=? AND document_type=?",study,type);
+        if(!identities.isEmpty()&&!protocol.equals(identities.get(0).get("protocol_no")))
+            throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY,"같은 과제의 계획서는 기존 문서번호에 버전을 추가합니다. 번호 정정은 ‘문서번호 정정’에서 처리하세요.");
+        if(db.queryForObject("SELECT COUNT(*) FROM bda_plan_identity i WHERE document_type=? AND protocol_no=? AND study_id<>? AND EXISTS(SELECT 1 FROM bda_study_document d WHERE d.study_id=i.study_id AND d.document_type=i.document_type AND d.deleted_at IS NULL)",Integer.class,type,protocol,study)>0||db.queryForObject("SELECT COUNT(*) FROM bda_study_document WHERE document_type=? AND active_protocol_no=? AND study_id<>?",Integer.class,type,protocol,study)>0)
+            throw new ResponseStatusException(HttpStatus.CONFLICT,"다른 과제에서 사용하는 계획서 문서번호입니다.");
+        int highest=db.queryForObject("SELECT COALESCE(MAX(version_no),0) FROM bda_study_document WHERE study_id=? AND document_type=? AND deleted_at IS NULL",Integer.class,study,type);
+        if(highest>0){
+            if(version<=highest)throw new ResponseStatusException(HttpStatus.CONFLICT,"이미 등록된 버전 이후의 번호를 입력하세요. 기존 버전은 이력에서 열 수 있습니다.");
+            FoundationService.registrationReason(false,form.get("reason"));
+        }
+        if(identities.isEmpty())db.update("INSERT INTO bda_plan_identity(study_id,document_type,protocol_no,updated_by) VALUES(?,?,?,?)",study,type,protocol,actor);
     }
     private void ensureDocumentNumberAvailable(String study,String type,String protocol,int version){if(db.queryForObject("SELECT COUNT(*) FROM bda_study_document WHERE document_type=? AND active_protocol_no=? AND version_no=?",Integer.class,type,protocol,version)>0)throw documentNumberConflict(study,type,protocol,version);}
     private DocumentNumberConflict documentNumberConflict(String study,String type,String protocol,int version){var rows=db.queryForList("SELECT document_id FROM bda_study_document WHERE study_id=? AND document_type=? AND active_protocol_no=? AND version_no=?",String.class,study,type,protocol,version);return new DocumentNumberConflict(protocol,version,rows.isEmpty()?null:rows.get(0));}
     @Transactional(isolation=org.springframework.transaction.annotation.Isolation.READ_COMMITTED) public String snapshot(String actor,String id,long revision,String reason){
-        reason=FoundationService.registrationReason(true,reason);
+        return captureSnapshot(actor,id,revision,reason,false);
+    }
+    /** Explicit administrator repair creates a new baseline; frozen input and business dates are never rewritten. */
+    @Transactional(isolation=org.springframework.transaction.annotation.Isolation.READ_COMMITTED) public String refreshPreviewBaseline(String actor,String id,long revision,String reason){
+        if(!foundation.roles(actor).contains("SYSTEM_ADMIN"))throw new ResponseStatusException(HttpStatus.FORBIDDEN,"미리보기 입력 기준 보완은 시스템 관리자만 수행할 수 있습니다.");
+        return captureSnapshot(actor,id,revision,FoundationService.text(reason,300,"입력 기준 보완 사유"),true);
+    }
+    private String captureSnapshot(String actor,String id,long revision,String reason,boolean refresh){
+        reason=refresh?FoundationService.text(reason,300,"입력 기준 보완 사유"):FoundationService.registrationReason(true,reason);
         foundation.require(actor,"studies","WRITE");var d=document(actor,id);db.queryForList("SELECT study_id FROM bda_study WHERE study_id=? FOR UPDATE",d.get("study_id"));
-        d=document(actor,id);if(((Number)d.get("draft_revision")).longValue()!=revision||!"DRAFT".equals(d.get("status")))throw new ResponseStatusException(HttpStatus.CONFLICT,"최신 초안에서 입력 스냅샷을 생성하세요.");
+        d=document(actor,id);
+        boolean editable=refresh?"DRAFT".equals(d.get("status")):DocumentApprovalPolicy.editableDraft(d);
+        if(((Number)d.get("draft_revision")).longValue()!=revision||!editable)throw new ResponseStatusException(HttpStatus.CONFLICT,"최신 작업본에서 입력 기준 기록을 생성하세요.");
         String study=(String)d.get("study_id"),template=(String)d.get("template_id");db.queryForList("SELECT template_id FROM bda_document_template WHERE template_id=? FOR UPDATE",template);catalog.original(template);
         var content=input(actor,id,d,true);int schema=((Number)content.get("schemaVersion")).intValue();boolean rich=content.containsKey("richTextParserVersion");
         String body=json.writeValueAsString(content);if(rich){if(body.getBytes(StandardCharsets.UTF_8).length>4_000_000)bad("문안 포함 입력 기준은 UTF-8 4,000,000바이트 이하입니다.");}else bounded(body);String hash=DocxInspector.hash(body.getBytes(StandardCharsets.UTF_8));
         // Snapshots also include shared study/master/binding inputs: same draft number alone is not enough.
-        var existing=db.queryForList("SELECT snapshot_id,sha256 FROM bda_document_snapshot WHERE document_id=? AND draft_revision=?",id,revision);
-        if(!existing.isEmpty()){if(hash.equals(existing.get(0).get("sha256")))return (String)existing.get(0).get("snapshot_id");bad("이 초안 번호의 입력 기준이 이미 고정되어 있습니다. 문서 초안을 저장해 개정을 올린 후 새 스냅샷을 만드세요.");}
+        var existing=db.queryForList("SELECT snapshot_id,content_json,sha256 FROM bda_document_snapshot WHERE document_id=? AND draft_revision=?",id,revision);
+        if(!existing.isEmpty()){
+            var old=existing.get(0);String oldBody=old.get("content_json").toString();
+            if(!DocxInspector.hash(oldBody.getBytes(StandardCharsets.UTF_8)).equals(old.get("sha256")))throw new IllegalStateException("스냅샷 무결성 검증 실패");
+            // Map iteration order can change after a JVM restart. Equal JSON input is still the same frozen baseline.
+            if(hash.equals(old.get("sha256"))||sameDraftInputs(oldBody,body))return (String)old.get("snapshot_id");
+            if(!refresh)bad("이 초안 번호의 입력 기준이 이미 고정되어 있습니다. 문서 초안을 저장해 개정을 올린 후 새 스냅샷을 만드세요.");
+            changed(db.update("UPDATE bda_study_document SET draft_revision=draft_revision+1 WHERE document_id=? AND draft_revision=? AND status='DRAFT'",id,revision));
+            foundation.audit(actor,"DOCUMENT_PREVIEW_BASELINE_REFRESH","STUDY_DOCUMENT",id,"날짜 전송 형식 보완; 이전 입력 기준="+old.get("snapshot_id")+"; 초안 개정="+revision+"→"+(revision+1),reason);
+            revision++;d=document(actor,id);content=input(actor,id,d,true);body=json.writeValueAsString(content);
+            if(rich){if(body.getBytes(StandardCharsets.UTF_8).length>4_000_000)bad("문안 포함 입력 기준은 UTF-8 4,000,000바이트 이하입니다.");}else bounded(body);
+            hash=DocxInspector.hash(body.getBytes(StandardCharsets.UTF_8));
+        }
         String sid=FoundationService.id();db.update("INSERT INTO bda_document_snapshot(snapshot_id,document_id,draft_revision,payload_schema_version,content_json,sha256,created_by) VALUES(?,?,?,?,?,?,?)",sid,id,revision,schema,body,hash,actor);
         foundation.audit(actor,"DOCUMENT_SNAPSHOT","STUDY_DOCUMENT",id,"초안 입력 스냅샷; sha256="+hash,reason);return sid;
+    }
+
+    private boolean sameDraftInputs(String oldBody,String newBody) {
+        var before=json.readTree(oldBody);
+        var after=json.readTree(newBody);
+        if(before.equals(after))return true;
+        // Submitting changes the lifecycle state without changing the working revision or its inputs.
+        if(before.path("document") instanceof tools.jackson.databind.node.ObjectNode old
+                && after.path("document") instanceof tools.jackson.databind.node.ObjectNode current
+                && "DRAFT".equals(old.path("status").asString(""))
+                && "REVIEW".equals(current.path("status").asString(""))) {
+            current.put("status","DRAFT");
+            return before.equals(after);
+        }
+        return false;
     }
     /** Draft input as the snapshot would freeze it. freeze=false reads it for display without persisting a mapping snapshot. */
     private TreeMap<String,Object> input(String actor,String id,Map<String,Object> d,boolean freeze){
         String study=(String)d.get("study_id"),template=(String)d.get("template_id");
-        var content=new TreeMap<String,Object>();var documentRecord=snapshotRow(d);if(d.get("analysis_assignment_set_id")==null)documentRecord.remove("analysis_assignment_set_id");
+        var content=new TreeMap<String,Object>();var documentRecord=snapshotRow(d);if(d.get("version_label")==null)documentRecord.remove("version_label");if(d.get("analysis_assignment_set_id")==null)documentRecord.remove("analysis_assignment_set_id");
         var analysisCodes=new AnalysisCodeReadModel(db).document(id);int schema=analysisCodes.isEmpty()?2:3;
         content.put("schemaVersion",schema);content.put("purpose","DRAFT_INPUT_BASELINE");content.put("study",snapshotRow(study(actor,study)));content.put("document",documentRecord);
         if(!analysisCodes.isEmpty())content.put("analysisCodes",analysisCodes);

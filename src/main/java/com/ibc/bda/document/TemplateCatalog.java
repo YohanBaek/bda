@@ -16,12 +16,18 @@ public class TemplateCatalog {
     private final JsonMapper json=JsonMapper.builder().build();
     public TemplateCatalog(JdbcTemplate db,DocxInspector inspector,PlatformTransactionManager tm){this.db=db;this.inspector=inspector;tx=new TransactionTemplate(tm);}
     public String register(String actor,String type,String formNo,LocalDate effective,int revision,String filename,byte[] content) {
-        if(!FORMS.containsKey(type)||!FORMS.get(type).equals(formNo)||!LocalDate.of(2026,4,30).equals(effective)||revision<1)throw new IllegalArgumentException("문서 유형의 양식번호·시행일·버전을 확인하세요.");
-        if(filename==null||filename.length()>200||filename.contains("/")||filename.contains("\\")||!filename.toLowerCase(Locale.ROOT).endsWith(".docx"))throw new IllegalArgumentException("DOCX 파일명을 확인하세요.");
-        var report=inspector.inspect(content);
-        boolean literalMetadata=((Collection<?>)report.summary().get("formNumbers")).contains(formNo)&&Boolean.TRUE.equals(report.summary().get("effectiveDateObserved"));
+        if(type==null||!FORMS.containsKey(type)||!FORMS.get(type).equals(formNo))throw TemplateRegistrationError.invalid("TEMPLATE_FORM_INVALID","문서 유형에 맞는 양식번호를 확인하세요.");
+        if(effective==null||effective.getYear()<1||effective.getYear()>9999)throw TemplateRegistrationError.invalid("TEMPLATE_EFFECTIVE_DATE_REQUIRED","발효일을 입력하세요.");
+        if(revision<1||revision>9999)throw TemplateRegistrationError.invalid("TEMPLATE_REVISION_INVALID","새 버전 번호는 1~9999로 입력하세요.");
+        if(filename==null||filename.length()>200||filename.contains("/")||filename.contains("\\")||!filename.toLowerCase(Locale.ROOT).endsWith(".docx"))throw TemplateRegistrationError.invalid("TEMPLATE_FILENAME_INVALID","DOCX 파일명을 확인하세요.");
+        if(content==null)throw TemplateRegistrationError.invalid("TEMPLATE_DOCX_INVALID","등록할 DOCX 파일을 선택하세요.");
+        DocxInspector.Inspection report;
+        try{report=inspector.inspect(content);}catch(IllegalArgumentException e){throw TemplateRegistrationError.invalid("TEMPLATE_DOCX_INVALID",e.getMessage());}
+        var observedDates=(Collection<?>)report.summary().get("effectiveDates");
+        if(!observedDates.isEmpty()&&!observedDates.contains(effective.toString()))throw TemplateRegistrationError.invalid("TEMPLATE_EFFECTIVE_DATE_MISMATCH","입력한 발효일("+effective+")이 원본 발효일("+String.join(", ",observedDates.stream().map(Object::toString).toList())+")과 다릅니다. 원본의 발효일과 일치하도록 입력하세요.");
+        boolean literalMetadata=((Collection<?>)report.summary().get("formNumbers")).contains(formNo)&&observedDates.contains(effective.toString());
         boolean mappedMetadata=metadataPlaceholders(content,filename,formNo);
-        if(!literalMetadata&&!mappedMetadata)throw new IllegalArgumentException("원본에서 양식번호/시행일 또는 해당 메타데이터 출력 표식을 확인하지 못했습니다.");
+        if(!literalMetadata&&!mappedMetadata)throw TemplateRegistrationError.invalid("TEMPLATE_METADATA_MISSING","원본에서 양식번호·발효일 또는 해당 메타데이터 출력 표식을 확인하지 못했습니다. 원본의 꼬리말을 확인하세요.");
         String hash=DocxInspector.hash(content);
         // Persist only the bounded inspection summary; detailed paragraphs can be re-inspected on demand.
         var evidence=new TreeMap<String,Object>(report.summary());
@@ -30,7 +36,7 @@ public class TemplateCatalog {
         String inspection=json.writeValueAsString(evidence);
         return tx.execute(status->{
             var existing=db.queryForList("SELECT template_id,sha256 FROM bda_document_template WHERE document_type=? AND form_no=? AND effective_date=? AND template_revision=?",type,formNo,effective,revision);
-            if(!existing.isEmpty()){if(hash.equals(existing.get(0).get("sha256")))return (String)existing.get(0).get("template_id");throw new IllegalArgumentException("같은 버전의 원본을 교체할 수 없습니다. 새 템플릿 버전을 등록하세요.");}
+            if(!existing.isEmpty()){if(hash.equals(existing.get(0).get("sha256")))return (String)existing.get(0).get("template_id");throw new TemplateRegistrationError(org.springframework.http.HttpStatus.CONFLICT,"TEMPLATE_VERSION_EXISTS","같은 버전의 원본을 교체할 수 없습니다. 새 템플릿 버전을 등록하세요.");}
             String id=UUID.randomUUID().toString(),object=UUID.randomUUID().toString();
             db.update("INSERT INTO bda_storage_object(object_id,content,sha256,byte_size) VALUES(?,?,?,?)",object,content,hash,content.length);
             String inspectionStatus=((Number)report.summary().get("unsafeHyperlinks")).intValue()>0?"QUARANTINED":"CLEARED";

@@ -2,7 +2,12 @@ package com.ibc.bda.common.controller;
 
 import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.util.function.Consumer;
+import java.util.function.Function;
+import com.ibc.bda.document.TemplateMappingProgress;
+import com.ibc.bda.document.TemplateMappingProgress.Action;
 import com.ibc.bda.document.TemplateMappingReviewService;
+import com.ibc.bda.document.TemplateReviewAccess;
 import com.ibc.bda.document.TemplateV071Service;
 import org.springframework.http.*;
 import org.springframework.security.core.Authentication;
@@ -16,7 +21,9 @@ import org.springframework.web.util.UriComponentsBuilder;
 public class TemplateMappingReviewController {
     private final TemplateMappingReviewService service;
     private final TemplateV071Service inventory;
-    public TemplateMappingReviewController(TemplateMappingReviewService service,TemplateV071Service inventory) { this.service=service; this.inventory=inventory; }
+    private final TemplateMappingProgress progress;
+    private final TemplateReviewAccess access;
+    public TemplateMappingReviewController(TemplateMappingReviewService service,TemplateV071Service inventory,TemplateMappingProgress progress,TemplateReviewAccess access) { this.service=service; this.inventory=inventory;this.progress=progress;this.access=access; }
 
     @GetMapping("/findings/{findingId}/location") @ResponseBody
     public ResponseEntity<Map<String,Object>> location(Authentication actor,@PathVariable String id,@PathVariable String findingId) {
@@ -25,8 +32,21 @@ public class TemplateMappingReviewController {
 
     @PostMapping("/confirm")
     public String confirm(Authentication actor,@PathVariable String id,@RequestParam Map<String,String> form) {
-        service.confirm(actor.getName(),id,form);
+        service.confirmGroup(actor.getName(),id,form);
         return redirect(id,"mapping",form);
+    }
+    @PostMapping("/auto-confirm")
+    public String automatic(Authentication actor,@PathVariable String id,@RequestParam long revision,@RequestParam Map<String,String> form,org.springframework.web.servlet.mvc.support.RedirectAttributes flash) {
+        String reason = form.getOrDefault("reason", "사용자 요청 자동 기술 매핑 확정");
+        var result = track(actor.getName(), id, Action.AUTO_CONFIRM, form.get("progressToken"),
+                changes -> service.confirmAutomatic(actor.getName(), id, revision, reason, changes));
+        flash.addFlashAttribute("automaticMappingResult", result);
+        return redirect(id, "mapping", form);
+    }
+    @GetMapping("/auto-confirm/progress/{token}") @ResponseBody
+    public ResponseEntity<TemplateMappingProgress.View> automaticProgress(Authentication actor,@PathVariable String id,@PathVariable String token){
+        access.requireRead(actor.getName());
+        return progressResponse(actor.getName(), id, Action.AUTO_CONFIRM, token);
     }
     @PostMapping("/findings")
     public String finding(Authentication actor,@PathVariable String id,@RequestParam Map<String,String> form) {
@@ -35,8 +55,39 @@ public class TemplateMappingReviewController {
     }
     @PostMapping("/compile")
     public String compile(Authentication actor,@PathVariable String id,@RequestParam long revision,@RequestParam Map<String,String> form) {
-        service.compile(actor.getName(),id,revision,form.get("reason"));
-        return redirect(id,"versions",form);
+        boolean includeFollowup = "true".equals(form.get("includeFollowup"));
+        track(actor.getName(), id, Action.COMPILE, form.get("progressToken"),
+                changes -> service.compile(actor.getName(), id, revision, form.get("reason"), includeFollowup, changes));
+        return redirect(id, "versions", form);
+    }
+
+    @GetMapping("/compile/progress/{token}") @ResponseBody
+    public ResponseEntity<TemplateMappingProgress.View> compileProgress(Authentication actor,@PathVariable String id,@PathVariable String token) {
+        access.requireWrite(actor.getName());
+        return progressResponse(actor.getName(), id, Action.COMPILE, token);
+    }
+
+    private ResponseEntity<TemplateMappingProgress.View> progressResponse(String actor, String template, Action action, String token) {
+        var request = new TemplateMappingProgress.Request(actor, template, action, token);
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(progress.read(request));
+    }
+
+    private Map<String,Object> track(String actor, String template, Action action, String token,
+            Function<Consumer<TemplateMappingProgress.Tick>, Map<String,Object>> work) {
+        access.requireWrite(actor);
+        if (token == null || token.isBlank()) return work.apply(tick -> {});
+
+        var request = new TemplateMappingProgress.Request(actor, template, action, token);
+        progress.start(request);
+        try {
+            var result = work.apply(tick -> progress.update(request, tick));
+            // A return from the proxied service means its transaction has committed.
+            progress.complete(request);
+            return result;
+        } catch (RuntimeException e) {
+            progress.fail(request);
+            throw e;
+        }
     }
     @GetMapping("/compiles/{compileId}/{kind}")
     public ResponseEntity<byte[]> download(Authentication actor,@PathVariable String id,@PathVariable String compileId,@PathVariable String kind) {

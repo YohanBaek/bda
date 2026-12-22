@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org">
-<head th:fragment="head(title)"><meta charset="UTF-8"><meta name="bda-context-path" th:content="@{/}"><meta th:if="${_csrf!=null}" name="_csrf" th:content="${_csrf.token}"><meta th:if="${_csrf!=null}" name="_csrf_header" th:content="${_csrf.headerName}"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="${title + ' · bda.'}">bda.</title><link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg(v='brand2')}"><link rel="stylesheet" th:href="@{/css/app.css(v='20261202-errors')}"><link rel="stylesheet" th:href="@{/css/admin.css(v='20261120-crm1')}"><link rel="stylesheet" th:href="@{/css/shell.css(v='20261120-crm1')}"><link rel="stylesheet" th:href="@{/css/documents.css(v='20261204-word-preview')}"><script defer th:src="@{/js/common-errors.js(v='20261202-1')}"></script><script defer th:src="@{/js/common.js(v='20261120-crm1')}"></script></head>
+<head th:fragment="head(title)"><meta charset="UTF-8"><meta name="bda-context-path" th:content="@{/}"><meta th:if="${_csrf!=null}" name="_csrf" th:content="${_csrf.token}"><meta th:if="${_csrf!=null}" name="_csrf_header" th:content="${_csrf.headerName}"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="${title + ' · bda.'}">bda.</title><link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg(v='brand2')}"><link rel="stylesheet" th:href="@{/css/app.css(v='20261202-errors')}"><link rel="stylesheet" th:href="@{/css/admin.css(v='20261120-crm1')}"><link rel="stylesheet" th:href="@{/css/shell.css(v='20261120-crm1')}"><link rel="stylesheet" th:href="@{/css/documents.css(v='20261204-word-preview')}"><script defer th:src="@{/js/common-errors.js(v='inline-status-1')}"></script><script defer th:src="@{/js/common.js(v='20261120-crm1')}"></script></head>
 <a th:fragment="brand" class="brand" th:href="@{/}" aria-label="bda. 홈"><span th:replace="~{fragments/brand :: lockup}"></span></a>
 <div th:fragment="sidebar" class="workspace-shell">
   <button type="button" id="sidebar-backdrop" class="sidebar-backdrop" aria-label="메뉴 닫기" tabindex="-1" hidden></button>
@@ -8,12 +8,12 @@
     <nav class="workspace-nav" aria-label="주 메뉴">
       <div class="nav-label">워크스페이스</div>
       <a class="nav-item" th:href="@{/}"><svg th:replace="~{fragments/icons :: icon('home')}"></svg><span>대시보드</span></a>
-      <a class="nav-item" th:each="menu:${workMenus}" th:href="@{${menu.menu_url}}"><svg th:replace="~{fragments/icons :: icon(${menu.icon_name})}"></svg><span th:text="${menu.menu_name}"></span></a>
+      <a class="nav-item" th:each="menu:${workMenus}" th:href="@{${menu.menu_url}}"><svg th:replace="~{fragments/icons :: icon(${menu.icon_name})}"></svg><span th:text="${menu.menu_id=='studies'?'과제·문서':menu.menu_name}"></span></a>
       <a class="nav-item" th:href="@{/notices}" data-notice-nav><svg th:replace="~{fragments/icons :: icon('notice')}"></svg><span>공지사항</span></a>
       <div class="nav-label" th:if="${!#lists.isEmpty(automationMenus)}">문서 자동화 관리</div>
-      <a class="nav-item" th:each="menu:${automationMenus}" th:href="@{${menu.menu_url}}"><svg th:replace="~{fragments/icons :: icon(${menu.icon_name})}"></svg><span th:text="${menu.menu_name}"></span></a>
+      <a class="nav-item" th:each="menu:${automationMenus}" th:href="@{${menu.menu_url}}"><svg th:replace="~{fragments/icons :: icon(${menu.icon_name})}"></svg><span th:text="${menu.menu_id=='studies'?'과제·문서':menu.menu_name}"></span></a>
       <div class="nav-label" th:if="${!#lists.isEmpty(primaryMenus)}">시스템 관리</div>
-      <a class="nav-item" th:each="menu:${primaryMenus}" th:href="@{${menu.menu_url}}"><svg th:replace="~{fragments/icons :: icon(${menu.icon_name})}"></svg><span th:text="${menu.menu_name}"></span></a>
+      <a class="nav-item" th:each="menu:${primaryMenus}" th:href="@{${menu.menu_url}}"><svg th:replace="~{fragments/icons :: icon(${menu.icon_name})}"></svg><span th:text="${menu.menu_id=='studies'?'과제·문서':menu.menu_name}"></span></a>
     </nav>
     <div class="profile sidebar-account">
       <details id="account-menu" class="account-menu">

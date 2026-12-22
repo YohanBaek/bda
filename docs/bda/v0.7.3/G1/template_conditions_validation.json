@@ -1,0 +1,660 @@
+{
+  "dateKst": "2026-12-15",
+  "javaUniqueTests": 129,
+  "passed": 129,
+  "failed": 0,
+  "skipped": 0,
+  "latestTargetedRerun": 42,
+  "javascriptTests": 6,
+  "javascriptFailed": 0,
+  "databaseVersion": 55,
+  "applicationStarted": false,
+  "browserTestPerformed": false,
+  "checks": [
+    {
+      "class": "com.ibc.bda.database.TemplateV071MigrationTest",
+      "test": "additiveMigrationPreservesBackupEvidenceAndAllowsExplicitNoBackup()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.RichWordProgramTest",
+      "test": "fourOpaqueSlotsAreDeterministicPinnedAndPackagedAsCustomXml()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.RichWordProgramTest",
+      "test": "bookmarksOutsideBlockControlsResolveAndTheirParagraphPropertiesSurvive()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.RichWordProgramTest",
+      "test": "literalMarkersInResolvedValuesAreNotEvaluatedOrReportedAsUnresolvedSlots()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.RichWordProgramTest",
+      "test": "unresolvedOriginalMarkerOutsideARenderedSlotIsStillReported()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.RichWordProgramTest",
+      "test": "changedBindingRevisionOrResolvedFieldRefBlocksOutputRatherThanReevaluating()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.RichWordProgramTest",
+      "test": "twentyThousandCharactersAreSupportedAndInconsistentResolvedTextIsRejected()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.RichWordProgramTest",
+      "test": "inheritedFullPartialConditionsRemainAndUnselectedFieldsAreNotRequired()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.RichWordProgramTest",
+      "test": "emitsStoredFormattingAndKeepsFontParagraphAndTableProperties()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.RichWordProgramTest",
+      "test": "malformedRichAuthoringSyntaxAndBiologicalSampleScopeCannotBeBound()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.RichWordProgramTest",
+      "test": "rejectsMissingSlotIdentityMismatchAndWrongBookmarkMeaning()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.TemplateConditionsTest",
+      "test": "missingCodeDoesNotDefaultToFullAndInactiveMissingInputsAreSkipped()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.TemplateConditionsTest",
+      "test": "comparisonsUseThePinnedCodeKeyInsteadOfTheDisplayLabel()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.TemplateConditionsTest",
+      "test": "requestedSmartQuoteChainSelectsOneBranchAndPrintsReferenceLabels()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.TemplateConditionsTest",
+      "test": "nestedConditionsDoNotRequireSourcesFromAnInactiveBranch()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.TemplateConditionsTest",
+      "test": "multipleParagraphBranchesRemoveOnlyTheInactiveParagraphs()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.TemplateConditionsTest",
+      "test": "conditionCannotCrossATableBoundary()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.TemplateConditionsTest",
+      "test": "legacyScalarsKeepTheLegacyCompileVersion()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.TemplateConditionsTest",
+      "test": "malformedUnbalancedDuplicateAndExecutableExpressionsAreRefused()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.TemplateG12SourceContractTest",
+      "test": "actualSource95LocationsCompileIntoSeparateManifestWithoutChangingOriginal()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.WordProgramEngineTest",
+      "test": "compilerIsDeterministicKeepsOriginalAndRejectsHashTampering()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.WordProgramEngineTest",
+      "test": "laterScopeCannotBeNormalizedAndInvalidFormatCannotRun()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.WordProgramEngineTest",
+      "test": "classifiedCommentsAreRemovedOnlyFromWorkingCopy()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.WordProgramEngineTest",
+      "test": "sameLabelOccurrencesCanUseDifferentRoles()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.WordProgramEngineTest",
+      "test": "conditionsInExcludedParentsDoNotRequireUnusedInputs()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.WordProgramEngineTest",
+      "test": "fullAndPartialUseOneFrozenChoiceAcrossSingleAndMultipleParagraphs()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.WordProgramEngineTest",
+      "test": "unsetConditionIsNotTreatedAsFalseAndCannotEmitEvenPartial()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.document.WordProgramEngineTest",
+      "test": "commentCrossingLaterChaptersCannotBeRemoved()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.DocumentApprovalTest",
+      "test": "reviewRejectApproveFreezesTheRecordAndGuardsIt()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.DocumentApprovalTest",
+      "test": "selfApprovalLastSaverAndMissingDirectorAreRefused()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.DocumentApprovalTest",
+      "test": "statusCannotBeSetWithoutTheReviewFlow()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "retirementRevokesAnAlreadyAuthenticatedSession()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "auditFailureRollsBackBothProjectAndStudy()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "handledFormValidationHasErrorStatusForEnhancedRequestsWithoutReplacingInput()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "projectDocumentDetailUsesProjectAnalyteWhenLegacyPayloadKeyIsAbsentOrStale()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "resignedPersonIsRetainedButCannotBeNewlyAssigned()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "employmentCodesAndRetirementInvalidatePrincipalAndRecovery()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "allFourEmploymentStatesUseActiveAndNotResigned()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "duplicateDocumentReturnsStructuredMessageAndAuthorizedExistingLink()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "personnelAllowsManyAnalystsAndPreservesReleasedAssignmentHistory()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "mvAndSaWithSameNumberStayIndependent()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "sponsorAndManufacturerAreSeparateRolesEvenForSameMaster()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "saWorkspaceHasNoMvCardOrRelationship()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "employmentValidationAndReinstatementAreAtomic()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "firstSaveCreatesCanonicalProjectAndExactlyOneDetail()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "casAndEditReasonProtectInputsAndPinnedRevision()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "inactiveMastersAreExcludedButRetainedSelectionRemainsReproducible()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "commonLayerIsIncludedAcrossLoginAdminAccountAndDocumentScreens()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "mappingUsesOneCanonicalGroupForExplicitSemanticsAndNeverGuessesPagination()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "failedRegistrationRetainsSelectedIdsAndTheirDisplayNames()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "successfulEnhancedSaveReturnsNavigationWithoutASecondDestinationGet()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "forgedOrganizationRolesAndCodeGroupsRollBack()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "freshInvitationEpochRemainsUsableAfterEmploymentSave()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "templateAndProjectTypesMustAgreeAndSnapshotUsesProjectOnly()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "permissionAndCsrfApplyToAllNewRoutes()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "stabilityTemperatureIsSavedAndDrivesTheSharedConditions()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "documentFromAnotherStudyDoesNotLeakItsLink()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "scheduleStatusAndDifferenceNeedReasons()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "ambiguousSameTextRemainsSeparateAndDeferralIsExplicit()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "deletingLegacyDraftReleasesNumberAndPreservesSnapshotEvidence()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "positionCannotReferenceGradeCode()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "personnelAndScheduleApisAndEmploymentFormAreRoutable()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "singletonRoleAndDuplicatePeriodAreRejectedWithFullRollback()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "drugFlagsAreSavedAuditedAndUnsetByDefault()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "saRequiresSponsorAndExplicitNonApplicableReasons()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "fourCanonicalSchedulesSeparateActualAndFreezeDates()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "concurrentDuplicateRegistrationCommitsOnlyOneGraph()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "pageBindingPinsStableFieldAndCatalogAndRejectsStaleOrMismatchedSelection()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "sameWordBytesInAnotherVersionHaveIndependentOccurrences()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "fieldCatalogNeverExposesArbitraryDatabaseOrCredentialsAndPageWorkspaceRenders()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "commonValidationErrorsAreJsonWhenRequested()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "test": "auditFailureRollsBackPersonnelAndScheduleTogether()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectStartFlowTest",
+      "test": "aRejectedDocumentRollsBackTheProjectToo()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectStartFlowTest",
+      "test": "numberCorrectionIsAuditedAndDoesNotRewriteSnapshots()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectStartFlowTest",
+      "test": "missingOrUnapprovedTemplateCannotLeaveAnEmptyProject()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectStartFlowTest",
+      "test": "resourceShortcutRemainsAReadOnlyEntryWithoutWritePermission()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectStartFlowTest",
+      "test": "registrationPinsAnalysisConditionsWithoutASeparateApplyAction()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectStartFlowTest",
+      "test": "registrationPageOffersEligiblePlanTemplates()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectStartFlowTest",
+      "test": "registrationWithTemplateCreatesEverythingAndOpensTheDocument()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectStartFlowTest",
+      "test": "oldIntegerVersionsKeepTheSnapshotShapeAndCanBeReused()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectStartFlowTest",
+      "test": "numericVersionLabelsArePreservedInHistoryAndFrozenInputs()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectStartFlowTest",
+      "test": "initialDocumentBasicsAndCodeBasedDivisionAreStoredTogether()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectStartFlowTest",
+      "test": "mvDisabledFieldsIgnoreForgedValuesAndSaStillRequiresThem()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectStartFlowTest",
+      "test": "registrationAndCommonInfoShowOneOrderedBasicsSection()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectStartFlowTest",
+      "test": "projectPanelReusesValidatedEditorAndPreservesScopeAndRevision()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectStartFlowTest",
+      "test": "adminTemporaryUseStillRefusesQuarantinedInactiveAndExpiredFiles()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectStartFlowTest",
+      "test": "unifiedListFiltersScopeAndSeparatesLatestPlanFromReport()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.ProjectStartFlowTest",
+      "test": "systemAdminCanUsePendingTemplateOnlyAsAnAuditedDraft()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.StableFieldCatalogTest",
+      "test": "retiredAliasKeepsPermanentOwnershipAndOldRevisionStillResolves()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.StableFieldCatalogTest",
+      "test": "sharedPhysicalAliasesAreRejectedWithoutCollapsingRoles()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.StableFieldCatalogTest",
+      "test": "writeAndReadPermissionsRemainSeparateForTheExistingMenu()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.StableFieldCatalogTest",
+      "test": "registeredKoreanAliasesResolveToStableFieldsAndCannotChangeOwners()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.StableFieldCatalogTest",
+      "test": "logicalAndPhysicalRenameRetainAllocatedIdAndOldAliasOwnership()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.StableFieldCatalogTest",
+      "test": "frozenCatalogAndEntriesAreAppendOnlyAndHistoricalResolutionUsesOldDefinition()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.StableFieldCatalogTest",
+      "test": "newMappingSnapshotsPinCatalogAndOldMappingIsNeverRehydrated()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.StableFieldCatalogTest",
+      "test": "failedAuditRollsBackAliasAndAnyRevisionPublication()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.StableFieldCatalogTest",
+      "test": "candidateIdsAreAdoptedForExistingDefinitionsWithoutRegisteringProposedFields()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.StableFieldCatalogTest",
+      "test": "catalogRoutesKeepCsrfPermissionsAndPopupCodes()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.StableFieldCatalogTest",
+      "test": "aliasStateConstraintRejectsUnknownStateAcrossConnections()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.StableFieldCatalogTest",
+      "test": "identityAndAllocationAreImmutableWhileDisplayAndSourceMetadataCanChange()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.StableFieldCatalogTest",
+      "test": "upgradePreservesOriginalFilesValuesAndAllHistoricalSnapshotBytes()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.StableFieldCatalogTest",
+      "test": "noChangeDoesNotCreateDuplicateCatalogAndFreezeRequiresTransaction()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.TemplateAutomaticMappingTest",
+      "test": "staleMutableDefinitionRollsBackEveryMappingAndAudit()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.TemplateAutomaticMappingTest",
+      "test": "confirmedMappingsRestoreTheSavedFieldForAll95LocationsIncludingAmbiguousOrganizationNames()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.TemplateAutomaticMappingTest",
+      "test": "all95AreVerifiedAndConfirmedWithoutBusinessApprovalAndAreIdempotent()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.TemplateG3RenderTest",
+      "test": "writingScreenShowsTheTocAndAutosavesStudyFields()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.TemplateG3RenderTest",
+      "test": "legacyEquipmentSelectionIsRecoveredIntoTheSameRowsUsedByWritingAndWord()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.TemplateG3RenderTest",
+      "test": "v08AliasesAndConditionalPurposeUseFrozenProjectCodeRevisions()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.TemplateG3RenderTest",
+      "test": "confirmedBaselineIsFilledFromOneSyntheticSnapshot()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.TemplateMappingReviewServiceTest",
+      "test": "auditFailureRollsBackMappingAndCompileArtifacts()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.TemplateMappingReviewServiceTest",
+      "test": "confirmedBindingCompilesImmutableSelfContainedManifestAndReusesSameDefinition()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.TemplateMappingReviewServiceTest",
+      "test": "wrongSourceAndStaleCatalogNeverConfirm()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.TemplateMappingReviewServiceTest",
+      "test": "canonicalTabsRenderAndMappingOnlyReadDoesNotGrantDownloadsOrWrites()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.TemplateMappingReviewServiceTest",
+      "test": "permissionsScopeRevisionAndMissingMappingsAreEnforced()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.TemplateMappingReviewServiceTest",
+      "test": "findingsRequireEvidenceReasonRevisionAndNeverBusinessApprove()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.TemplateMappingReviewServiceTest",
+      "test": "tabsLoadOnlyTheirDataAndCachedInspectionStillChecksOriginalHash()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.TemplateVersionCompareTest",
+      "test": "newVersionReportsDocumentOnlyAndDroppedMarkers()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.WordProgramTest",
+      "test": "mappingModesCannotMixAndRuleChangesAttachNewInputField()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.WordProgramTest",
+      "test": "unselectedModeBlocksEmissionAndManualInputRejectsOtherValues()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.WordProgramTest",
+      "test": "conditionOutputPageRendersFrozenDecisions()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.WordProgramTest",
+      "test": "mixedLegacyBindingsRequireSeparateTemplateAndTamperedManifestIsRejected()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.WordProgramTest",
+      "test": "codePredicatesRetainUsageReferencesAndCannotDeleteTheirCode()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.WordProgramTest",
+      "test": "auditFailureRollsBackMapsFieldsAndCompileObjects()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.WordProgramTest",
+      "test": "approvedTemplateAndUnsupportedRulesAndOutOfScopeAreRejected()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.WordProgramTest",
+      "test": "cachedOriginalKeepsFieldChoicesPermissionsAndSavedMappingsLive()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.WordProgramTest",
+      "test": "explicitMappingsCompileAndFrozenOutputIgnoresLaterConfigChanges()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.WordProgramTest",
+      "test": "newPagesEnforcePermissionsCsrfAndDoNotCompileOnGet()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.WordProgramTest",
+      "test": "configurationVersionsRejectConcurrentWrites()",
+      "status": "passed"
+    },
+    {
+      "class": "com.ibc.bda.WordProgramTest",
+      "test": "authoredMetadataMarkersAreRegisteredWithoutChangingOriginalBytes()",
+      "status": "passed"
+    }
+  ]
+}

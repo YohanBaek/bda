@@ -234,4 +234,13 @@ class StableFieldCatalogTest {
         assertEquals(original,catalog.resolve("admin","phase1.weighting","").get("field_definition_id"));
         assertEquals(original,catalog.resolve("admin","phase1.weighting_v2","").get("field_definition_id"));
     }
+    @Test void registeredKoreanAliasesResolveToStableFieldsAndCannotChangeOwners() {
+        flyway(null).migrate();
+        assertEquals(id("project.species"),catalog.resolve("admin","종","").get("field_definition_id"));
+        assertEquals(id("project.validation_type"),catalog.resolve("admin","분석구분","").get("field_definition_id"));
+        String revision=catalog.browse("admin","").get("catalogRevisionId").toString();
+        assertThrows(ResponseStatusException.class,()->catalog.addAlias("admin",id("project.matrix"),"종","별칭 재사용 금지"));
+        assertEquals(revision,catalog.browse("admin","").get("catalogRevisionId"));
+        new TransactionTemplate(transactionManager).execute(status->{assertEquals(revision,catalog.freeze().get("catalogRevisionId"),"V55 publishes a complete catalog including the new semantic alias");return null;});
+    }
 }

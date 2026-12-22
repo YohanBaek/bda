@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-17",
+  "task": "Template signature page start",
+  "patch": {
+    "source": "D:\\00. DCT-DTx\\0-0. BDA 시스템\\BDA_MVP_Template_v1.0_한글별칭.docx",
+    "source_sha256": "4e626d113fb848c2824ad15b2ec7f2dac15a01934b139bf3c38c510607a10854",
+    "output": "D:\\WORKSPACE\\bda\\output\\documents\\BDA_MVP_Template_v1.0_한글별칭_서명페이지수정.docx",
+    "output_sha256": "644765dffc01d5a587be61333a8d79c20a2f2c62606fd16861954baaedcde947",
+    "changed_package_parts": [
+      "word/document.xml"
+    ],
+    "edits": [
+      {
+        "paragraph_id": "67836E01",
+        "properties_added": [
+          "keepNext",
+          "keepLines",
+          "pageBreakBefore"
+        ]
+      },
+      {
+        "paragraph_id": "419BC7DE",
+        "properties_added": [
+          "keepNext"
+        ]
+      }
+    ],
+    "all_text_and_placeholders_preserved": true,
+    "sdt_and_bookmark_identities_preserved": true,
+    "sections_styles_numbering_headers_footers_preserved": true,
+    "original_unchanged": true
+  },
+  "full_document_render": {
+    "original": {
+      "pages": 35,
+      "signature_heading_pages": [
+        2
+      ]
+    },
+    "fixed": {
+      "pages": 35,
+      "signature_heading_pages": [
+        2
+      ]
+    },
+    "visually_changed_pages": [],
+    "text_changed_pages": [],
+    "renderer": "Microsoft Word native PDF via existing BDA renderer; Python PDFium raster at 96 DPI"
+  },
+  "compiler_and_filler": {
+    "original": {
+      "mapped_fixture_positions": 22,
+      "source_page_break_before": false,
+      "output_keep_next": false,
+      "output_page_break_before": false,
+      "source_keep_next": false,
+      "compiler": "BDA_V071_SDT_COMPILER_1"
+    },
+    "fixed": {
+      "mapped_fixture_positions": 22,
+      "source_page_break_before": true,
+      "output_keep_next": true,
+      "output_page_break_before": true,
+      "source_keep_next": true,
+      "compiler": "BDA_V071_SDT_COMPILER_1"
+    },
+    "synthetic_data_only": true,
+    "database_accessed": false,
+    "purpose": "Cover/signature layout reproduction only; internal TEST_ONLY fixture"
+  },
+  "short_value_render": {
+    "original": {
+      "pages": 2,
+      "signature_heading_pages": [
+        2
+      ]
+    },
+    "fixed": {
+      "pages": 2,
+      "signature_heading_pages": [
+        2
+      ]
+    }
+  },
+  "compact_cover_boundary_render": {
+    "original": {
+      "pages": 2,
+      "signature_heading_pages": [
+        2
+      ]
+    },
+    "fixed": {
+      "pages": 2,
+      "signature_heading_pages": [
+        2
+      ]
+    },
+    "fixture_only": true,
+    "cover_reduced_by": "two empty paragraphs removed from internal synthetic QA fixture"
+  },
+  "manual_visual_review": {
+    "scale": "96 DPI / 100%",
+    "pages_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ],
+    "signature_page": 2,
+    "last_two_pages_reviewed_together": true,
+    "new_layout_defects_found": false
+  },
+  "downloaded_docx_provided": false,
+  "database_changed": false,
+  "production_code_changed": false,
+  "applied_to_existing_templates": false
+}

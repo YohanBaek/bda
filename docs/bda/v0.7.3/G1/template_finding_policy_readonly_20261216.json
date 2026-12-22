@@ -1,0 +1,14 @@
+{
+  "recorded_at_utc" : "2026-12-16T08:36:03.059623300Z",
+  "transaction" : "START TRANSACTION READ ONLY; ROLLBACK",
+  "sources_hash_verified" : 3,
+  "persisted_marker_identities_checked" : 305,
+  "persisted_marker_identities_preserved" : true,
+  "active_formal_findings" : 0,
+  "ordinary_findings_retained_but_excluded" : 1078,
+  "finding_policy" : "DEFINED_MARKERS_ONLY_1",
+  "database_changed" : false,
+  "source_files_changed" : false,
+  "original_values_recorded" : false,
+  "application_started" : false
+}

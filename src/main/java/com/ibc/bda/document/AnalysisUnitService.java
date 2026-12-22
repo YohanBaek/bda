@@ -9,6 +9,16 @@ public class AnalysisUnitService {
     private final JdbcTemplate db;private final FoundationService foundation;private final FieldImpactService impact;private final JsonMapper json=JsonMapper.builder().build();
     public AnalysisUnitService(JdbcTemplate db,FoundationService foundation,FieldImpactService impact){this.db=db;this.foundation=foundation;this.impact=impact;}
     public List<Map<String,Object>> units(String actor){foundation.require(actor,"analysis-codes","VIEW");var rows=db.queryForList("SELECT u.*,i.item_id,i.sort_order,i.status item_status,CASE WHEN g.state='ACTIVE' THEN i.state ELSE g.state END definition_state,r.label_ko,r.label_en,r.revision_no,r.content_hash FROM bda_unit u JOIN bda_analysis_code_item_revision r ON r.item_revision_id=u.analysis_item_revision_id JOIN bda_analysis_code_item i ON i.item_id=r.item_id JOIN bda_analysis_code_group g ON g.group_id=i.group_id WHERE g.group_key='UNIT' AND i.state<>'DELETED' ORDER BY i.sort_order,u.unit_code");for(var row:rows){var usage=new AnalysisCodeUsage(db);row.put("usage_count",usage.item(row.get("item_id").toString()).size());row.put("affected_studies",usage.studies(row.get("item_id").toString()));}return rows;}
+    /** Explicit setup only. A page read never creates catalog data or changes document inputs. */
+    @Transactional(isolation=org.springframework.transaction.annotation.Isolation.READ_COMMITTED)
+    public String ensureMicroliter(String actor){
+        foundation.require(actor,"analysis-codes","WRITE");
+        var found=db.queryForList("SELECT u.* FROM bda_unit u JOIN bda_analysis_code_item_revision r ON r.item_revision_id=u.analysis_item_revision_id JOIN bda_analysis_code_item i ON i.item_id=r.item_id JOIN bda_analysis_code_group g ON g.group_id=i.group_id WHERE u.dimension_code='VOLUME' AND u.symbol IN('μL','µL') AND u.is_active=TRUE AND i.state='ACTIVE' AND g.state='ACTIVE' ORDER BY u.unit_code");
+        if(!found.isEmpty())return found.get(0).get("unit_code").toString();
+        if(db.queryForObject("SELECT COUNT(*) FROM bda_unit WHERE unit_code='uL'",Integer.class)>0)throw new ResponseStatusException(HttpStatus.CONFLICT,"기존 uL 단위의 차원·사용 상태를 확인하세요. 기존 정의는 자동으로 변경하지 않습니다.");
+        save(actor,Map.ofEntries(Map.entry("unitCode","uL"),Map.entry("labelKo","마이크로리터"),Map.entry("labelEn","microliter"),Map.entry("dimension","VOLUME"),Map.entry("symbol","μL"),Map.entry("baseFactor","0.000001"),Map.entry("active","true"),Map.entry("reason","검체 사용량 입력을 위한 마이크로리터 단위 등록")));
+        return "uL";
+    }
     @Transactional(isolation=org.springframework.transaction.annotation.Isolation.READ_COMMITTED) public void save(String actor,Map<String,String> form){
         foundation.require(actor,"analysis-codes","WRITE");String item=form.getOrDefault("itemId",""),code=DocumentService.required(form,"unitCode",20);if(!code.matches("[A-Za-z0-9μµ°/%*·^()_.-]{1,20}"))bad("단위 코드는 영문·숫자·단위 기호 20자 이내로 입력하세요.");
         var group=db.queryForMap("SELECT group_id,status,state FROM bda_analysis_code_group WHERE group_key='UNIT' FOR UPDATE");if("DELETED".equals(group.get("state")))bad("사용 종료된 단위 그룹입니다.");boolean creating=item.isBlank();Map<String,Object> before=creating?Map.of():row(item);if(!creating&&!code.equals(before.get("unit_code")))bad("등록된 단위 코드는 변경할 수 없습니다.");

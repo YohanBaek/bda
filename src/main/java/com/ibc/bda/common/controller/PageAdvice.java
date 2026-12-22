@@ -61,6 +61,10 @@ public class PageAdvice {
         String code=duplicate?"DOCUMENT_NUMBER_DUPLICATE":e instanceof com.ibc.bda.document.FieldCatalogError catalog?catalog.code():"REQUEST_REJECTED";
         return failure(request,response,model,e.getStatusCode().value(),code,e.getReason(),duplicate?((com.ibc.bda.document.DocumentNumberConflict)e).existingUrl():"");
     }
+    @ExceptionHandler(com.ibc.bda.document.TemplateRegistrationError.class)
+    public String templateRegistrationError(com.ibc.bda.document.TemplateRegistrationError e,Model model,HttpServletResponse response,HttpServletRequest request)throws java.io.IOException {
+        return failure(request,response,model,e.status().value(),e.code(),e.getMessage(),"");
+    }
     @ExceptionHandler(DataAccessException.class) public String databaseError(DataAccessException e,Model model,HttpServletResponse response,HttpServletRequest request)throws java.io.IOException {
         var error=com.ibc.bda.common.RequestErrorMessages.database(e);return failure(request,response,model,error.status(),error.code(),error.message(),"");
     }

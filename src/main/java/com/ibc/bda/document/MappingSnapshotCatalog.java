@@ -18,7 +18,7 @@ public class MappingSnapshotCatalog {
         var metadata=db.queryForMap("SELECT template_id,document_type,sha256,template_revision,form_no,effective_date,outline_revision FROM bda_document_template WHERE template_id=? FOR UPDATE",template);
         metadata.replaceAll((k,v)->v instanceof java.sql.Date?v.toString():v);
         var model=new TreeMap<String,Object>();model.put("schemaVersion",2);model.put("status","DRAFT_MODEL");model.put("template",metadata);
-        var catalog=new StableFieldCatalog(db,null,null).freeze();model.put("fieldCatalog",catalog);
+        var catalog=new StableFieldCatalog(db,null,null).freeze();model.put("fieldCatalog",new TreeMap<>(catalog));
         model.put("sections",db.queryForList("SELECT * FROM bda_template_section WHERE template_id=? ORDER BY sort_order,section_id",template));
         model.put("blocks",db.queryForList("SELECT b.block_id,b.section_id,b.block_key,b.block_type,b.parent_block_id,b.sort_order,b.label,b.source_locator,b.source_hash,b.anchor_kind,b.anchor_id,b.repeat_source,b.row_revision,b.content_policy FROM bda_template_block b JOIN bda_template_section s ON s.section_id=b.section_id WHERE s.template_id=? ORDER BY b.sort_order,b.block_id",template));
         var fields=new ArrayList<Map<String,Object>>();
@@ -38,6 +38,15 @@ public class MappingSnapshotCatalog {
         if(db.queryForObject("SELECT COUNT(*) FROM bda_template_marker_occurrence WHERE template_id=?",Integer.class,template)>0){model.put("word18Groups",db.queryForList("SELECT * FROM bda_template_binding_group WHERE template_id=? ORDER BY binding_group_key",template));model.put("word18Occurrences",db.queryForList("SELECT * FROM bda_template_marker_occurrence WHERE template_id=? ORDER BY occurrence_id",template));model.put("word18State","PREPARATION_NOT_COMPILED");}
         byte[] bytes=json.writeValueAsString(model).getBytes(StandardCharsets.UTF_8);if(bytes.length>16*1024*1024)throw new IllegalArgumentException("매핑 정의 스냅샷 한도를 초과했습니다.");String hash=DocxInspector.hash(bytes);
         var existing=db.queryForList("SELECT mapping_snapshot_id FROM bda_mapping_snapshot WHERE template_id=? AND outline_revision=? AND definition_hash=?",template,metadata.get("outline_revision"),hash);String id;
+        // Historical maps used Map.of() for the catalog reference. Its key order differs between JVMs.
+        // Reuse verified, semantically identical bytes; never rewrite a historical mapping definition.
+        if(existing.isEmpty()){
+            var current=json.readTree(new String(bytes,StandardCharsets.UTF_8));
+            for(var candidate:db.queryForList("SELECT mapping_snapshot_id,definition_hash FROM bda_mapping_snapshot WHERE template_id=? AND outline_revision=? ORDER BY created_at DESC,mapping_snapshot_id DESC LIMIT 20",template,metadata.get("outline_revision"))){
+                String previous=candidate.get("mapping_snapshot_id").toString();
+                if(current.equals(json.readTree(content(previous))))return Map.of("mappingSnapshotId",previous,"sha256",candidate.get("definition_hash"),"outlineRevision",metadata.get("outline_revision"));
+            }
+        }
         if(existing.isEmpty()){id=FoundationService.id();String object=FoundationService.id();db.update("INSERT INTO bda_storage_object(object_id,content,sha256,byte_size) VALUES(?,?,?,?)",object,bytes,hash,bytes.length);db.update("INSERT INTO bda_mapping_snapshot(mapping_snapshot_id,template_id,outline_revision,definition_hash,storage_object_id,created_by) VALUES(?,?,?,?,?,?)",id,template,metadata.get("outline_revision"),hash,object,actor);}
         else id=(String)existing.get(0).get("mapping_snapshot_id");
         return Map.of("mappingSnapshotId",id,"sha256",hash,"outlineRevision",metadata.get("outline_revision"));

@@ -1,0 +1,25 @@
+{
+  "tests": [
+    {
+      "name": "com.ibc.bda.DocumentResourceTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "time": "12.758"
+    },
+    {
+      "name": "com.ibc.bda.ProjectStartFlowTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "time": "19.911"
+    }
+  ],
+  "testCount": 9,
+  "failures": 0,
+  "resourcesChecked": 167,
+  "resourceMismatches": [],
+  "localMariaDbModified": false,
+  "applicationRestarted": false,
+  "browserOperated": false
+}

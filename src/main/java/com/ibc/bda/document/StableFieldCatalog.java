@@ -126,7 +126,7 @@ public class StableFieldCatalog {
     @SuppressWarnings("unchecked") private static List<Map<String,Object>> rows(Map<String,Object> m,String key){return m.get(key) instanceof List<?> list?(List<Map<String,Object>>)list:List.of();}
     private void lock(){requireTransaction();db.queryForObject("SELECT lock_id FROM management_lock WHERE lock_id=1 FOR UPDATE",Integer.class);}
     private static void requireTransaction(){if(!TransactionSynchronizationManager.isActualTransactionActive())throw new IllegalStateException("카탈로그 변경은 업무 트랜잭션과 함께 저장해야 합니다.");}
-    private static void validAlias(String alias){if(alias==null||alias.length()>150||!alias.matches("[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+"))bad("INVALID_FIELD_ALIAS","영문 소문자·숫자·밑줄과 점으로 된 항목 경로를 입력하세요.");}
+    private static void validAlias(String alias){if(alias==null||alias.length()>150||!(alias.matches("[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+")||alias.matches("[A-Za-z\\p{IsHangul}][A-Za-z0-9_\\p{IsHangul}]*")))bad("INVALID_FIELD_ALIAS","한글·영문·숫자·밑줄로 된 별칭 또는 등록된 항목 경로를 입력하세요.");}
     private static void conflict(){throw new FieldCatalogError(HttpStatus.CONFLICT,"FIELD_ALIAS_OWNERSHIP_CONFLICT","기존 별칭을 다른 항목에 재사용할 수 없습니다.");}
     private static void bad(String code,String message){throw new FieldCatalogError(HttpStatus.UNPROCESSABLE_ENTITY,code,message);}
 }

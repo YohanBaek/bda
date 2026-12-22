@@ -19,6 +19,8 @@ public final class TemplateMarkerSyntax {
 
     public static Marker parse(String raw) {
         if (raw == null || raw.length() > 2000) return invalid("INVALID_FIELD_MARKER");
+        var condition=TemplateConditionSyntax.parse(raw);
+        if(condition.isPresent())return new Marker(condition.get().kind(),"분석구분","ALIAS","","",true,"");
         String kind, value;
         if (raw.startsWith("$$") && raw.endsWith("$$") && raw.length() >= 5) {
             kind = "SCALAR"; value = raw.substring(2, raw.length() - 2);

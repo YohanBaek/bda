@@ -1,0 +1,63 @@
+{
+  "suites": [
+    {
+      "tests": 6,
+      "errors": 0,
+      "skipped": 0,
+      "timestampUtc": "2026-12-15T08:54:51.773Z",
+      "suite": "com.ibc.bda.TemplateG3RenderTest",
+      "failures": 0
+    },
+    {
+      "tests": 41,
+      "errors": 0,
+      "skipped": 0,
+      "timestampUtc": "2026-12-15T08:56:18.802Z",
+      "suite": "com.ibc.bda.ProjectRegistryTest",
+      "failures": 0
+    },
+    {
+      "tests": 3,
+      "errors": 0,
+      "skipped": 0,
+      "timestampUtc": "2026-12-15T08:56:02.683Z",
+      "suite": "com.ibc.bda.DocumentApprovalTest",
+      "failures": 0
+    }
+  ],
+  "newRegressionCases": 2,
+  "calendarTimezones": [
+    "Asia/Seoul",
+    "America/Los_Angeles"
+  ],
+  "dateKst": "2026-12-15",
+  "applicationStarted": false,
+  "originalDeliveredWordSha256": "2bf86ba602a8ed84440932a51cf28a127d2f2766854efb0c6dfc82774a32fc13",
+  "finalMappingAndOutputRun": [
+    {
+      "suite": "com.ibc.bda.TemplateG3RenderTest",
+      "tests": 6,
+      "errors": 0,
+      "timestampUtc": "2026-12-15T09:04:59.246Z",
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.ibc.bda.ProjectRegistryTest",
+      "tests": 1,
+      "errors": 0,
+      "timestampUtc": "2026-12-15T09:04:42.265Z",
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.ibc.bda.SnapshotWordTest",
+      "tests": 9,
+      "errors": 0,
+      "timestampUtc": "2026-12-15T09:04:48.835Z",
+      "failures": 0,
+      "skipped": 0
+    }
+  ],
+  "distinctTestsPassed": 60
+}

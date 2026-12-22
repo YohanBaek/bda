@@ -1,0 +1,522 @@
+{
+  "html_sha256": "44cf4da57a893d9a64fe191ad4f818f8c345ad469418cdb61ddf0b8b96dcc2a4",
+  "template_sha256": "a8e50b4596a1a42543e555a9b97c232e19d0ece273c060e7df0734b663a27473",
+  "html_ids": [
+    "nav-projects",
+    "nav-templates",
+    "nav-masters",
+    "crumb",
+    "help",
+    "role",
+    "app",
+    "layer",
+    "flash"
+  ],
+  "html_headings": [],
+  "html_buttons": [
+    "▣  과제·문서",
+    "▤  문서 템플릿",
+    "◇  기본 데이터 관리",
+    "?"
+  ],
+  "docx_structure": {
+    "word/document.xml:paragraphs": 1110,
+    "word/document.xml:tables": 30,
+    "word/document.xml:sdts": 46,
+    "word/document.xml:comments": 0,
+    "word/document.xml:comment_refs": 0,
+    "word/document.xml:tracked_insertions": 0,
+    "word/document.xml:tracked_deletions": 0,
+    "word/header1.xml:paragraphs": 2,
+    "word/header1.xml:tables": 0,
+    "word/header1.xml:sdts": 1,
+    "word/header1.xml:comments": 0,
+    "word/header1.xml:comment_refs": 0,
+    "word/header1.xml:tracked_insertions": 0,
+    "word/header1.xml:tracked_deletions": 0,
+    "word/footer1.xml:paragraphs": 3,
+    "word/footer1.xml:tables": 0,
+    "word/footer1.xml:sdts": 1,
+    "word/footer1.xml:comments": 0,
+    "word/footer1.xml:comment_refs": 0,
+    "word/footer1.xml:tracked_insertions": 0,
+    "word/footer1.xml:tracked_deletions": 0
+  },
+  "markers": [
+    {
+      "part": "word/document.xml",
+      "paragraph": 2,
+      "marker": "$$bda_study_document.status$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 4,
+      "marker": "$$bda_project.species_code_revision_id$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 4,
+      "marker": "$$bda_project.matrix_code_revision_id$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 4,
+      "marker": "$$bda_project.analyte_name$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 6,
+      "marker": "$$bda_project.study_no$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 7,
+      "marker": "$$bda_study_document.protocol_no$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 7,
+      "marker": "$$bda_study_document.version_no$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 11,
+      "marker": "$$bda_organization.name_ko$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 15,
+      "marker": "$$bda_organization.name_en$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 15,
+      "marker": "$$bda_organization.address_en$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 16,
+      "marker": "$$bda_organization.phone$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 16,
+      "marker": "$$bda_organization.website$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 21,
+      "marker": "$$bda_organization.name_ko$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 21,
+      "marker": "$$bda_organization.address$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 26,
+      "marker": "$$bda_organization.name_ko$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 28,
+      "marker": "$$분석책임자$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 36,
+      "marker": "$$bda_organization.name_ko$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 38,
+      "marker": "$$운영책임자$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 44,
+      "marker": "$$bda_project.species_code_revision_id$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 44,
+      "marker": "$$bda_project.matrix_code_revision_id$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 44,
+      "marker": "$$bda_project.analyte_name$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 47,
+      "marker": "$$bda_organization.name_ko$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 47,
+      "marker": "$$bda_project.species_code_revision_id$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 47,
+      "marker": "$$bda_project.matrix_code_revision_id$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 47,
+      "marker": "$$bda_project.analyte_name$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 49,
+      "marker": "$$bda_organization.name_ko$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 49,
+      "marker": "$$bda_project.species_code_revision_id$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 49,
+      "marker": "$$bda_project.matrix_code_revision_id$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 49,
+      "marker": "$$bda_project.analyte_name$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 53,
+      "marker": "$$분석책임자$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 55,
+      "marker": "$$분석담당자$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 59,
+      "marker": "$$분석개시일$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 61,
+      "marker": "$$실험개시_예정일$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 63,
+      "marker": "$$실험종료_예정일$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 65,
+      "marker": "$$분석종료_예정일$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 118,
+      "marker": "$$bda_project.species_code_revision_id$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 118,
+      "marker": "$$bda_project.matrix_code_revision_id$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 118,
+      "marker": "$$bda_project.analyte_name$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 118,
+      "marker": "$$bda_organization.name_ko$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 119,
+      "marker": "$$bda_project.matrix_code_revision_id$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 119,
+      "marker": "$$bda_project.analyte_name$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 122,
+      "marker": "$$bda_project.species_code_revision_id$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 122,
+      "marker": "$$bda_project.matrix_code_revision_id$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 122,
+      "marker": "$$bda_project.analyte_name$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 122,
+      "marker": "$$bda_organization.name_ko$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 123,
+      "marker": "$$bda_project.matrix_code_revision_id$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 123,
+      "marker": "$$bda_project.analyte_name$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 127,
+      "marker": "$$bda_project.analyte_name$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 129,
+      "marker": "$$내부표준물질$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 131,
+      "marker": "$$bda_project.species_code_revision_id$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 131,
+      "marker": "$$bda_project.matrix_code_revision_id$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 133,
+      "marker": "$$bda_analysis_code_item_revision.output_en$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 135,
+      "marker": "$$안정화제$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 137,
+      "marker": "$$bda_analysis_code_item_revision.output_en$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 139,
+      "marker": "$$분석방법$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 140,
+      "marker": "$$bda_project.matrix_code_revision_id$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 141,
+      "marker": "$$생체매질량$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 141,
+      "marker": "$$생체매질량_단위$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 144,
+      "marker": "$$회귀선및가중치$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 146,
+      "marker": "$$정량$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 148,
+      "marker": "$$bda_unit.symbol$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 150,
+      "marker": "$$검량범위$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 152,
+      "marker": "$$품질관리시료$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 158,
+      "marker": "$$표준품_물질명$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 160,
+      "marker": "$$표준품_CASNO$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 162,
+      "marker": "$$표준품_Lot번호$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 164,
+      "marker": "$$표준품_순도및수분$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 166,
+      "marker": "$$표준품_구조및분자식$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 168,
+      "marker": "$$표준품_분자량$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 170,
+      "marker": "$$표준품_보관조건$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 172,
+      "marker": "$$표준품_제조사$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 174,
+      "marker": "$$표준품_CoA발급처$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 176,
+      "marker": "$$표준품_유효기간$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 179,
+      "marker": "$$내부표준품_물질명$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 181,
+      "marker": "$$내부표준품_CASNO$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 183,
+      "marker": "$$내부표준품_Lot번호$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 185,
+      "marker": "$$내부표준품_순도및수분$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 187,
+      "marker": "$$내부표준품_구조및분자식$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 189,
+      "marker": "$$내부표준품_분자량$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 191,
+      "marker": "$$내부표준품_보관조건$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 193,
+      "marker": "$$내부표준품_제조사$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 195,
+      "marker": "$$내부표준품_CoA발급처$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 197,
+      "marker": "$$내부표준품_유효기간$$"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 203,
+      "marker": "{%repeat=시약명%}"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 204,
+      "marker": "{%repeat=시약_CASNO%}"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 205,
+      "marker": "{%repeat=시약_사양%}"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 206,
+      "marker": "{%repeat=시약_제조사%}"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 226,
+      "marker": "{%repeat=기기명%}"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 227,
+      "marker": "{%repeat=기기_모델명%}"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 228,
+      "marker": "{%repeat=기기_제조사%}"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph": 229,
+      "marker": "{%repeat=기기_제조국가%}"
+    },
+    {
+      "part": "word/header1.xml",
+      "paragraph": 1,
+      "marker": "$$bda_study_document.protocol_no$$"
+    },
+    {
+      "part": "word/header1.xml",
+      "paragraph": 1,
+      "marker": "$$bda_study_document.version_no$$"
+    },
+    {
+      "part": "word/header1.xml",
+      "paragraph": 2,
+      "marker": "$$bda_project.analyte_name$$"
+    },
+    {
+      "part": "word/footer1.xml",
+      "paragraph": 2,
+      "marker": "$$bda_organization.name_en$$"
+    }
+  ]
+}

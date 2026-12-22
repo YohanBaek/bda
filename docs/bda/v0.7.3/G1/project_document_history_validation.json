@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-15",
+  "regression": [
+    {
+      "class": "com.ibc.bda.document.WordProgramEngineTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.ibc.bda.DocumentApprovalTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.ibc.bda.DocumentResourceTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.ibc.bda.ProjectRegistryTest",
+      "tests": 41,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.ibc.bda.ProjectStartFlowTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.ibc.bda.StudyCollectionTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.ibc.bda.TemplateG3RenderTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "compatibility": [
+    {
+      "class": "com.ibc.bda.ProjectStartFlowTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "finalNumberScopeCheck": [
+    {
+      "class": "com.ibc.bda.ProjectStartFlowTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "javaUniqueCasesPassed": 90,
+  "javascriptCasesPassed": 8,
+  "resourceCount": 169,
+  "resourceMismatches": [],
+  "eclipseClasses": [
+    {
+      "class": "document/DocumentService",
+      "javaMajor": 61,
+      "unresolvedCompilationProblem": false
+    },
+    {
+      "class": "document/PlanDocumentHistory",
+      "javaMajor": 61,
+      "unresolvedCompilationProblem": false
+    },
+    {
+      "class": "document/DocumentVersions",
+      "javaMajor": 61,
+      "unresolvedCompilationProblem": false
+    },
+    {
+      "class": "document/DocumentVersionSqlGuard",
+      "javaMajor": 61,
+      "unresolvedCompilationProblem": false
+    },
+    {
+      "class": "document/ProjectRegistry",
+      "javaMajor": 61,
+      "unresolvedCompilationProblem": false
+    },
+    {
+      "class": "common/controller/ProjectDocumentPage",
+      "javaMajor": 61,
+      "unresolvedCompilationProblem": false
+    },
+    {
+      "class": "database/PlanHistorySetupMain",
+      "javaMajor": 61,
+      "unresolvedCompilationProblem": false
+    },
+    {
+      "class": "db/migration/V53__plan_number_history",
+      "javaMajor": 61,
+      "unresolvedCompilationProblem": false
+    }
+  ],
+  "localDatabaseEvidence": "V53_local_plan_history.json",
+  "applicationRestarted": false,
+  "browserOperationPerformed": false,
+  "versionComparisonUi": "PLANNED; predecessor ids, frozen versions and correction audit retained"
+}

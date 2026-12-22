@@ -1,0 +1,148 @@
+{
+  "document": "D:\\WORKSPACE\\bda\\docs\\bda\\status\\codex\\BDA_최종_통합정의서_20261214.md",
+  "sha256": "3f9830e49962c06d48a94bbbb39b12d9801c58a2cfdd846d0cd9943933395d06",
+  "uiux_document": "D:\\WORKSPACE\\bda\\docs\\bda\\status\\codex\\uiux_gap_analysis.md",
+  "uiux_sha256": "868db780ce3f5bb77c550e752b99428fc24b1982b2060a88b0dcd67f95ea9fe3",
+  "app_tables": 142,
+  "management_tables": 1,
+  "views": 1,
+  "columns": 1320,
+  "constraints": 683,
+  "fk_constraints": 389,
+  "index_column_rows": 741,
+  "trigger_names": 75,
+  "fields": 206,
+  "seed_fields": 118,
+  "rules": 40,
+  "api_static_rows": 231,
+  "ac_rows": 230,
+  "retired_ac": 5,
+  "executable_ac": 225,
+  "preserved_files": 414,
+  "source_changed": [],
+  "unknown_column_tokens": [],
+  "sql_history_checksums": [
+    {
+      "version": "6",
+      "matches": true
+    },
+    {
+      "version": "7",
+      "matches": true
+    },
+    {
+      "version": "8",
+      "matches": true
+    },
+    {
+      "version": "9",
+      "matches": true
+    },
+    {
+      "version": "10",
+      "matches": true
+    },
+    {
+      "version": "11",
+      "matches": true
+    },
+    {
+      "version": "12",
+      "matches": true
+    },
+    {
+      "version": "13",
+      "matches": true
+    },
+    {
+      "version": "14",
+      "matches": true
+    },
+    {
+      "version": "16",
+      "matches": true
+    },
+    {
+      "version": "17",
+      "matches": true
+    },
+    {
+      "version": "18",
+      "matches": true
+    },
+    {
+      "version": "19",
+      "matches": true
+    },
+    {
+      "version": "21",
+      "matches": true
+    },
+    {
+      "version": "22",
+      "matches": true
+    },
+    {
+      "version": "23",
+      "matches": true
+    },
+    {
+      "version": "25",
+      "matches": true
+    },
+    {
+      "version": "27",
+      "matches": true
+    },
+    {
+      "version": "29",
+      "matches": true
+    },
+    {
+      "version": "31",
+      "matches": true
+    },
+    {
+      "version": "33",
+      "matches": true
+    },
+    {
+      "version": "34",
+      "matches": true
+    },
+    {
+      "version": "43",
+      "matches": true
+    },
+    {
+      "version": "45",
+      "matches": true
+    },
+    {
+      "version": "49",
+      "matches": true
+    },
+    {
+      "version": "50",
+      "matches": true
+    }
+  ],
+  "sql_history_checksum_matches": 26,
+  "real_mariadb_accessed": true,
+  "database_inspection_read_only": true,
+  "business_row_values_included": false,
+  "application_started": false,
+  "all_1320_column_rows_validated": true,
+  "all_206_field_entries_validated": true,
+  "all_40_rule_entries_validated": true,
+  "all_75_trigger_sql_bodies_validated": true,
+  "all_230_ac_ids_validated": true,
+  "internal_anchors_validated": true,
+  "markdown_fences_balanced": true,
+  "sql_build_resources_match_source": true,
+  "replacement_character_count": 0,
+  "final_source_preservation_check": "414/414 SHA-256 unchanged",
+  "document_sha256_at_original_review": "3f9830e49962c06d48a94bbbb39b12d9801c58a2cfdd846d0cd9943933395d06",
+  "post_review_annotation_sha256": "b5af7794a4c63b9055d25af8edd51fcd8d60f4da14bbd45fe634cac2431e7002",
+  "evidence_scope_note": "Original schema review before UIUX P1 source changes. Current implementation evidence is recorded separately in UIUX_P1_development_validation.json."
+}

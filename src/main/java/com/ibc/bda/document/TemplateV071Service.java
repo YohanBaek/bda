@@ -152,8 +152,8 @@ public class TemplateV071Service {
         var result = new LinkedHashMap<>(page(actor, id, query, tab.equals("mapping") ? kind : "", page,
                 tab.equals("findings") ? "findings" : "occurrences"));
         result.put("adminTab", tab);
-        var occurrences = db.queryForList("SELECT * FROM bda_template_marker_occurrence WHERE template_id=? AND detector_version=? ORDER BY story_part,xml_anchor,occurrence_id", id, TemplateV071Inventory.VERSION);
-        var issues = db.queryForList("SELECT * FROM bda_template_mapping_issue WHERE template_id=? AND detector_version=? ORDER BY story_part,xml_anchor,issue_id", id, TemplateV071Inventory.VERSION);
+        var occurrences = db.queryForList("SELECT * FROM bda_template_marker_occurrence WHERE template_id=? AND detector_version=?"+TemplateV071Inventory.OCCURRENCE_FILTER+" ORDER BY story_part,xml_anchor,occurrence_id", id, TemplateV071Inventory.VERSION);
+        var issues = db.queryForList("SELECT * FROM bda_template_mapping_issue WHERE template_id=? AND detector_version=?"+TemplateV071Inventory.FINDING_FILTER+" ORDER BY story_part,xml_anchor,issue_id", id, TemplateV071Inventory.VERSION);
         Map<String, Object> occurrence = select(occurrences, "occurrence_id", occurrenceId);
         Map<String, Object> issue = select(issues, "issue_id", issueId);
         if (occurrence.isEmpty() && tab.equals("mapping")) occurrence = first((List<Map<String, Object>>) result.get("rows"));
@@ -209,8 +209,8 @@ public class TemplateV071Service {
             var summary = new LinkedHashMap<String, Object>(report.summary());
             summary.put("sourceHash", report.sourceHash()); summary.put("detectorVersion", report.detectorVersion());
             String encoded = json.writeValueAsString(summary);
-            int actual = db.queryForObject("SELECT COUNT(*) FROM bda_template_marker_occurrence WHERE template_id=? AND detector_version=?", Integer.class, templateId, report.detectorVersion());
-            int storedFindings = db.queryForObject("SELECT COUNT(*) FROM bda_template_mapping_issue WHERE template_id=? AND detector_version=? AND occurrence_id IS NULL", Integer.class, templateId, report.detectorVersion());
+            int actual = db.queryForObject("SELECT COUNT(*) FROM bda_template_marker_occurrence WHERE template_id=? AND detector_version=?"+TemplateV071Inventory.OCCURRENCE_FILTER, Integer.class, templateId, report.detectorVersion());
+            int storedFindings = db.queryForObject("SELECT COUNT(*) FROM bda_template_mapping_issue WHERE template_id=? AND detector_version=? AND occurrence_id IS NULL"+TemplateV071Inventory.FINDING_FILTER, Integer.class, templateId, report.detectorVersion());
             String previousSummary = Objects.toString(t.get("scan_summary_json"), "");
             boolean sameSummary = !previousSummary.isBlank() && json.readTree(encoded).equals(json.readTree(previousSummary));
             if (sameSummary && actual == report.occurrences().size() && storedFindings == report.findings().size()) return summary;
@@ -239,7 +239,7 @@ public class TemplateV071Service {
         String issueId = UUID.nameUUIDFromBytes((template + ":" + report.detectorVersion() + ":" + fingerprint + ":" + normalizedType).getBytes(StandardCharsets.UTF_8)).toString();
         if (db.queryForObject("SELECT COUNT(*) FROM bda_template_mapping_issue WHERE issue_id=?", Integer.class, issueId) != 0) return;
         db.update("INSERT INTO bda_template_mapping_issue(issue_id,template_id,occurrence_id,issue_type,state,resolution,fingerprint,source_hash,detector_version,finding_classification,reason_code,owner_role,story_part,xml_anchor,context_hash,scope,masked_preview) VALUES(?,?,?,?,'REVIEW_REQUIRED','',?,?,?,'REVIEW_REQUIRED',?,?,?,?,?,?,?)",
-                issueId, template, occurrenceId, normalizedType, fingerprint, report.sourceHash(), report.detectorVersion(), reason, owner, part, anchor, contextHash, scope, "원본의 해당 위치를 확인해 고정 문구·입력·매핑·작성 메모 여부를 검토하세요. 자동 승인되지 않았습니다.");
+                issueId, template, occurrenceId, normalizedType, fingerprint, report.sourceHash(), report.detectorVersion(), reason, owner, part, anchor, contextHash, scope, "지정한 표식의 문법·원천·출력 위치를 확인하세요. 자동 승인되지 않았습니다.");
     }
 
     private void registerOutline(String templateId, byte[] original) {
@@ -260,16 +260,16 @@ public class TemplateV071Service {
         var template = template(actor, id);
         String q = Normalizer.normalize(Objects.toString(query, "").strip(), Normalizer.Form.NFC).toLowerCase(Locale.ROOT);
         if (q.length() > 200) fail("TEMPLATE_SEARCH_TOO_LONG");
-        if (!Set.of("", "SCALAR", "REPEAT_CELL", "COMPOUND", "INVALID").contains(kind)) fail("TEMPLATE_FILTER_INVALID");
+        if (!Set.of("", "SCALAR", "REPEAT_CELL", "COMPOUND", "INVALID", "CONDITION_IF", "CONDITION_ELSEIF", "CONDITION_END").contains(kind)) fail("TEMPLATE_FILTER_INVALID");
         if (!Set.of("occurrences", "findings").contains(tab)) fail("TEMPLATE_TAB_INVALID");
-        Map<String, Object> summary = template.get("scan_summary_json") == null ? Map.of() : json.readValue(template.get("scan_summary_json").toString(), Map.class);
+        Map<String, Object> summary = new LinkedHashMap<>(template.get("scan_summary_json") == null ? Map.of() : json.readValue(template.get("scan_summary_json").toString(), Map.class)); summary.put("nonmarkerCandidates",0); summary.put("findingPolicy",TemplateV071Inventory.FINDING_POLICY); summary.put("formalReviewFindings",db.queryForObject("SELECT COUNT(*) FROM bda_template_mapping_issue WHERE template_id=? AND detector_version=?"+TemplateV071Inventory.FINDING_FILTER,Integer.class,id,TemplateV071Inventory.VERSION));
         var result = new LinkedHashMap<String, Object>();
         result.put("template", template); result.put("summary", summary); result.put("tab", tab);
         result.put("q", query); result.put("kind", kind);
         result.put("outline", db.queryForList("SELECT s.section_key,s.title,s.display_number,s.outline_level,s.scope,(SELECT COUNT(*) FROM bda_template_marker_occurrence o WHERE o.template_id=s.template_id AND o.section_key=s.section_key AND o.detector_version=?) marker_count FROM bda_template_section s WHERE s.template_id=? ORDER BY s.sort_order", TemplateV071Inventory.VERSION, id));
         var rows = db.queryForList(tab.equals("findings")
-                ? "SELECT * FROM bda_template_mapping_issue WHERE template_id=? AND detector_version=? ORDER BY story_part,xml_anchor,issue_id"
-                : "SELECT * FROM bda_template_marker_occurrence WHERE template_id=? AND detector_version=? ORDER BY story_part,xml_anchor,occurrence_id", id, TemplateV071Inventory.VERSION);
+                ? "SELECT * FROM bda_template_mapping_issue WHERE template_id=? AND detector_version=?"+TemplateV071Inventory.FINDING_FILTER+" ORDER BY story_part,xml_anchor,issue_id"
+                : "SELECT * FROM bda_template_marker_occurrence WHERE template_id=? AND detector_version=?"+TemplateV071Inventory.OCCURRENCE_FILTER+" ORDER BY story_part,xml_anchor,occurrence_id", id, TemplateV071Inventory.VERSION);
         var filtered = rows.stream().filter(row -> (kind.isEmpty() || kind.equals(row.get("syntax_kind"))))
                 .filter(row -> q.isEmpty() || String.join(" ", row.values().stream().map(v -> Objects.toString(v, "")).toList()).toLowerCase(Locale.ROOT).contains(q)).toList();
         int pages = Math.max(1, (filtered.size() + 49) / 50), selected = Math.max(0, Math.min(page, pages - 1));

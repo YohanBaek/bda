@@ -10,21 +10,13 @@ import org.w3c.dom.*;
 @Component
 public class TemplateV071Inventory {
     public static final String VERSION = "BDA_V071_INVENTORY_1";
+    public static final String FINDING_POLICY = "DEFINED_MARKERS_ONLY_1";
+    /** Preserve old classifications as history, while excluding ordinary text from the active review queue. */
+    public static final String OCCURRENCE_FILTER = " AND LEFT(raw_marker,2) IN ('$$','{%','{$')";
+    public static final String FINDING_FILTER = " AND (occurrence_id IN (SELECT occurrence_id FROM bda_template_marker_occurrence WHERE LEFT(raw_marker,2) IN ('$$','{%','{$')) OR issue_type IN ('FORMAL_UNSUPPORTED_STORY','FORMAL_UNSUPPORTED_DRAWING'))";
     private static final String W = WordProgramXml.W;
-    private static final Pattern MARKERS = Pattern.compile("\\$\\$[^\\r\\n]*?\\$\\$|\\{%[^\\r\\n]*?%}|\\{\\$[^\\r\\n]*?\\$}|\\{\\{[^\\r\\n]*?}}|##[^\\r\\n]*?##");
-    private static final Pattern OPENERS = Pattern.compile("\\$\\$|\\{%|\\{\\$|\\{\\{|##");
-    private static final Map<String, Pattern> CANDIDATES = new LinkedHashMap<>();
-    static {
-        CANDIDATES.put("BRACKET", Pattern.compile("\\[[^]\\r\\n]{1,300}]"));
-        // Multiple stars are authoring wildcards. A single footnote star (Expected value*) is preserved.
-        CANDIDATES.put("ASTERISK", Pattern.compile("\\*{2,}"));
-        CANDIDATES.put("DATE_EXAMPLE", Pattern.compile("yyyy[./-]mm[./-]dd", Pattern.CASE_INSENSITIVE));
-        CANDIDATES.put("DATE_LITERAL", Pattern.compile("\\b[12][0-9]{3}[./-][01][0-9][./-][0-3][0-9]\\b"));
-        CANDIDATES.put("OR_CHOICE", Pattern.compile("\\bor\\b", Pattern.CASE_INSENSITIVE));
-        CANDIDATES.put("SLASH_CONTEXT", Pattern.compile("/"));
-        CANDIDATES.put("ORGANIZATION_LITERAL", Pattern.compile("㈜|주식회사|\\(주\\)"));
-        CANDIDATES.put("AUTHOR_NOTE", Pattern.compile("!{3,}|\\bTBD\\b", Pattern.CASE_INSENSITIVE));
-    }
+    private static final Pattern MARKERS = Pattern.compile("\\$\\$[^\\r\\n]*?\\$\\$|\\{%[^\\r\\n]*?%}|\\{\\$[^\\r\\n]*?\\$}");
+    private static final Pattern OPENERS = Pattern.compile("\\$\\$|\\{%|\\{\\$");
     private final DocxInspector inspector;
     private final DocxOutlineExtractor outlines;
     public TemplateV071Inventory(DocxInspector inspector, DocxOutlineExtractor outlines) {
@@ -42,6 +34,19 @@ public class TemplateV071Inventory {
     public record Report(String sourceHash, String detectorVersion, Map<String, Object> summary,
                          List<Occurrence> occurrences, List<Finding> findings) { }
 
+    static boolean followupPreview(Occurrence occurrence) {
+        return occurrence.grammarValid() && followupPreview(occurrence.part(), occurrence.scope(), occurrence.kind(), occurrence.safetyCode());
+    }
+
+    static boolean followupPreview(Map<String,Object> position) {
+        return Boolean.TRUE.equals(position.get("grammarValid"))
+                && followupPreview(position.get("part"), position.get("scope"), position.get("kind"), position.get("safetyCode"));
+    }
+
+    private static boolean followupPreview(Object part, Object scope, Object kind, Object safety) {
+        return "word/document.xml".equals(part) && "FOLLOWUP_TOC_ONLY".equals(scope) && "SCALAR".equals(kind) && "".equals(safety);
+    }
+
     public Report inspect(byte[] original) {
         inspector.inspect(original);
         String sourceHash = DocxInspector.hash(original);
@@ -56,8 +61,10 @@ public class TemplateV071Inventory {
         for (var part : parts.entrySet()) {
             String name = part.getKey();
             if (!name.matches("word/(document|header[0-9]*|footer[0-9]*|footnotes|endnotes|comments)\\.xml")) {
-                if (name.matches("word/(charts|diagrams|glossary)/.*\\.xml"))
-                    findings.add(finding(name, "unsupported-story", 0, name.length(), name, "UNVERIFIABLE", "UNSUPPORTED_OUTPUT_STORY", sourceHash));
+                if (name.matches("word/(charts|diagrams|glossary)/.*\\.xml")) {
+                    var unsupported=inspector.parse(part.getValue());
+                    addUnsupportedMarkers(findings,name,"unsupported-story",unsupported.getDocumentElement().getTextContent(),"FORMAL_UNSUPPORTED_STORY",sourceHash);
+                }
                 continue;
             }
             Document dom = inspector.parse(part.getValue());
@@ -88,33 +95,12 @@ public class TemplateV071Inventory {
                     Occurrence o = occurrence(sourceHash, name, paragraph, index, orphan.start(), orphan.end(), orphan.group(), sectionKey, scope);
                     occurrences.add(o); spans.add(new int[] { orphan.start(), orphan.end() });
                 }
-                if (name.equals("word/comments.xml") && !text.isBlank()) {
-                    comments++;
-                    findings.add(finding(name, path, 0, text.length(), text, scope, "COMMENT", sourceHash));
-                } else {
-                    var dedup = new LinkedHashMap<String, Finding>();
-                    for (var rule : CANDIDATES.entrySet()) {
-                        Matcher candidate = rule.getValue().matcher(text);
-                        while (candidate.find()) if (!overlap(spans, candidate.start(), candidate.end())) {
-                            String key = candidate.start() + ":" + candidate.end();
-                            Finding item = finding(name, path, candidate.start(), candidate.end(), text, scope, rule.getKey(), sourceHash);
-                            if (dedup.containsKey(key)) {
-                                Finding old = dedup.get(key);
-                                item = new Finding(old.id(), old.fingerprint(), old.type() + "+" + item.type(), old.part(), old.anchor(), old.contextHash(), old.scope(), old.classification(), old.reasonCode(), old.ownerRole(), old.maskedPreview());
-                            }
-                            dedup.put(key, item);
-                            if (findings.size() + dedup.size() > 10000) throw new IllegalArgumentException("TEMPLATE_INVENTORY_LIMIT_EXCEEDED");
-                        }
-                    }
-                    findings.addAll(dedup.values());
-                }
-                if (ancestor(paragraph, "txbxContent") != null && !text.isBlank())
-                    findings.add(finding(name, path, 0, text.length(), text, "UNVERIFIABLE", "UNSUPPORTED_TEXTBOX", sourceHash));
+                if (name.equals("word/comments.xml") && !text.isBlank()) comments++;
             }
             // DrawingML text is outside the renderer's verified source contract. Do not silently skip it.
             NodeList drawingText = dom.getElementsByTagNameNS("http://schemas.openxmlformats.org/drawingml/2006/main", "t");
-            for (int n = 0; n < drawingText.getLength(); n++) if (!drawingText.item(n).getTextContent().isBlank())
-                findings.add(finding(name, "drawing-text/" + n, 0, drawingText.item(n).getTextContent().length(), drawingText.item(n).getTextContent(), "UNVERIFIABLE", "UNSUPPORTED_DRAWING_TEXT", sourceHash));
+            for (int n = 0; n < drawingText.getLength(); n++)
+                addUnsupportedMarkers(findings,name,"drawing-text/"+n,drawingText.item(n).getTextContent(),"FORMAL_UNSUPPORTED_DRAWING",sourceHash);
             stories.add(Map.of("part", name, "paragraphCount", paragraphs.size(), "formalCount", occurrences.size() - markerBefore,
                     "findingCount", findings.size() - findingBefore, "rendererSupported", name.matches("word/(document|header[0-9]*|footer[0-9]*)\\.xml")));
         }
@@ -133,7 +119,7 @@ public class TemplateV071Inventory {
         summary.put("aliasMismatches", occurrences.stream().filter(o -> o.existingSdt() && !o.aliasMatches()).count());
         summary.put("repeatCells", occurrences.stream().filter(o -> o.kind().equals("REPEAT_CELL")).count());
         summary.put("compoundOccurrences", occurrences.stream().filter(o -> o.kind().equals("COMPOUND")).count());
-        summary.put("nonmarkerCandidates", findings.size()); summary.put("comments", comments);
+        summary.put("nonmarkerCandidates", 0); summary.put("formalReviewFindings", findings.size()+occurrences.stream().filter(o->!o.safetyCode().isEmpty()).count());summary.put("findingPolicy",FINDING_POLICY);summary.put("comments", comments);
         var findingTypes = new TreeMap<String, Integer>(); var findingScopes = new TreeMap<String, Integer>();
         for (var f : findings) { findingTypes.merge(f.type(), 1, Integer::sum); findingScopes.merge(f.scope(), 1, Integer::sum); }
         var formalParts = new TreeMap<String, Integer>();
@@ -145,6 +131,13 @@ public class TemplateV071Inventory {
         summary.put("notVerifiedByXmlScan", List.of("INHERITED_GRAY_STYLE_APPEARANCE", "BITMAP_TEXT", "PAGINATION"));
         summary.put("offsetUnit", "UTF16_TEXT_NODE_OFFSETS");
         return new Report(sourceHash, VERSION, Collections.unmodifiableMap(summary), List.copyOf(occurrences), List.copyOf(findings));
+    }
+
+    private static void addUnsupportedMarkers(List<Finding> findings,String part,String path,String text,String type,String hash){
+        var spans=new ArrayList<int[]>();var markers=MARKERS.matcher(text);
+        while(markers.find()){findings.add(finding(part,path,markers.start(),markers.end(),text,"UNVERIFIABLE",type,hash));spans.add(new int[]{markers.start(),markers.end()});}
+        var openers=OPENERS.matcher(text);while(openers.find())if(!overlap(spans,openers.start(),openers.end()))findings.add(finding(part,path,openers.start(),openers.end(),text,"UNVERIFIABLE",type,hash));
+        if(findings.size()>10000)throw new IllegalArgumentException("TEMPLATE_INVENTORY_LIMIT_EXCEEDED");
     }
 
     private Occurrence occurrence(String hash, String part, Element p, int index, int start, int end, String raw, String section, String scope) {

@@ -1,0 +1,46 @@
+{
+  "recorded_at_kst": "2026-12-16T10:44:10.4120023+09:00",
+  "reported_input_date": "2026-07-21",
+  "observed_source_date": "2026-04-30",
+  "source_sha256": "03caf9d04ef58ca7d3d179cb5955a0a79a868491df5cf3a066dcdc6695993991",
+  "fixed_baseline_date_restriction_removed": true,
+  "mismatch_response": {
+    "status": 400,
+    "code": "TEMPLATE_EFFECTIVE_DATE_MISMATCH",
+    "input_preserved": true,
+    "file_preserved": true
+  },
+  "java_tests": {
+    "registration": 7,
+    "existing_inventory": 3,
+    "safe_error_messages": 3,
+    "original_and_docx_security": 5,
+    "version_comparison": 1,
+    "baseline_sdt_contract": 1,
+    "total": 20,
+    "failed": 0,
+    "skipped": 0
+  },
+  "javascript_tests": {
+    "command": "node --test scripts/common-errors.test.cjs",
+    "passed": 14,
+    "failed": 0
+  },
+  "real_source_test_environment": "isolated H2 only",
+  "real_source_upload_wrong_date_rejected": true,
+  "real_source_upload_correct_date_registered_and_scanned": true,
+  "real_source_bytes_unchanged": true,
+  "official_approval_performed": false,
+  "real_database_connected": false,
+  "real_database_data_changed": false,
+  "ddl_changed": false,
+  "application_started": false,
+  "application_restarted": false,
+  "runtime_sync_task": "syncEclipseOutput",
+  "browser_uat": "NOT_RUN",
+  "runtime_classes_java17_identical": {
+    "TemplateCatalog": "7af218c89bf1ba7a7af6f4869cd2d2ed51d10fc3332fc8f7391366606cba18f5",
+    "DocxInspector": "00dfee45d9bb7b1dc361079f3e5dc4d609de7f2fc48e2eb7cfede662fed09b5f",
+    "TemplateRegistrationError": "0e3d8685d9bbe2474b3a9d4d860d965692fac9dff0f0dc178df9e120bc62ef6b"
+  }
+}

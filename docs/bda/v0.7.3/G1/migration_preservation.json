@@ -1,0 +1,5 @@
+{
+  "existingMigrationsChecked": 51,
+  "changed": [],
+  "newMigration": "V52__mapping_physical_sources.java"
+}

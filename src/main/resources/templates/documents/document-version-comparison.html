@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('버전별 변경 대비표')}"></head>
+<body>
+<aside th:replace="~{fragments/layout :: sidebar}"></aside>
+<main class="main">
+    <header th:replace="~{fragments/layout :: header('버전별 변경 대비표')}"></header>
+    <div class="page-content document-page version-comparison" th:with="c=${comparison}">
+        <div class="management-heading">
+            <div>
+                <h1 th:text="${c.submissions ? '검토 제출본 비교' : '버전별 변경 대비표'}">버전별 변경 대비표</h1>
+                <p class="muted" th:text="${c.studyNo+' · '+c.title}"></p>
+            </div>
+            <a class="secondary" th:if="${c.submissions}"
+               th:href="@{/studies/documents/{id}/write(id=${c.backDocument})} + '#review-actions'">검토·승인으로</a>
+            <a class="secondary" th:if="${!c.submissions and c.projectWorkspace and !#strings.isEmpty(c.backDocument)}"
+               th:href="@{/studies/documents/{id}(id=${c.backDocument},tab=${c.tab})} + ${'#'+c.tab+'-version-history'}">버전 이력으로</a>
+            <a class="secondary" th:unless="${c.projectWorkspace and !#strings.isEmpty(c.backDocument)}"
+               th:href="@{/studies/{id}(id=${c.studyId})} + ${c.projectWorkspace ? '' : '#legacy-version-history'}">과제로 돌아가기</a>
+        </div>
+
+        <section class="panel" th:unless="${c.submissions}">
+            <form method="get" class="filter-grid" th:if="${#lists.size(c.versions) >= 2}"
+                  th:action="@{/studies/{id}/document-versions/compare(id=${c.studyId})}">
+                <input type="hidden" name="type" th:value="${c.documentType}">
+                <label>기준 버전
+                    <select name="before" required>
+                        <option value="">선택하세요</option>
+                        <option th:each="v:${c.versions}" th:value="${v.document_id}" th:selected="${v.document_id == c.beforeId}"
+                                th:text="${'버전 '+v.version_display+' · '+v.protocol_no+' · '+@documentUi.label(v.status)}"></option>
+                    </select>
+                </label>
+                <label>비교 버전
+                    <select name="after" required>
+                        <option value="">선택하세요</option>
+                        <option th:each="v:${c.versions}" th:value="${v.document_id}" th:selected="${v.document_id == c.afterId}"
+                                th:text="${'버전 '+v.version_display+' · '+v.protocol_no+' · '+@documentUi.label(v.status)}"></option>
+                    </select>
+                </label>
+                <button class="primary" type="submit">비교</button>
+            </form>
+            <p th:if="${!#strings.isEmpty(c.message)}" class="form-errors" role="status" th:text="${c.message}"></p>
+        </section>
+
+        <section class="panel" th:if="${c.beforeSnapshot != null and c.afterSnapshot != null}">
+            <h2>비교에 사용한 기록</h2>
+            <div class="field-grid">
+                <div th:replace="~{:: baseline(${c.submissions ? '이전 제출본' : '기준 버전'},${c.beforeId},${c.beforeSnapshot},${c.tab})}"></div>
+                <div th:replace="~{:: baseline(${c.submissions ? '선택한 제출본' : '비교 버전'},${c.afterId},${c.afterSnapshot},${c.tab})}"></div>
+            </div>
+        </section>
+
+        <section class="panel" th:if="${c.comparable()}">
+            <h2>저장된 입력 변경 <span class="badge" th:text="${#lists.size(c.changes)+'건'}"></span></h2>
+            <p th:if="${#lists.isEmpty(c.changes)}">두 입력 기준에서 달라진 항목이 없습니다.</p>
+            <div class="table-scroll" th:unless="${#lists.isEmpty(c.changes)}">
+                <table class="version-changes">
+                    <thead><tr><th scope="col">항목</th><th scope="col">변경 전</th><th scope="col">변경 후</th><th scope="col">저장 이력</th></tr></thead>
+                    <tbody>
+                        <tr th:each="change:${c.changes}">
+                            <th scope="row"><small th:text="${change.group}"></small><span th:text="${change.label}"></span><small th:text="${change.kind}"></small></th>
+                            <td class="prewrap" th:text="${#strings.isEmpty(change.before) ? '—' : change.before}"></td>
+                            <td class="prewrap" th:text="${#strings.isEmpty(change.after) ? '—' : change.after}"></td>
+                            <td th:if="${change.evidence == null}">—</td>
+                            <td th:if="${change.evidence != null}" th:insert="~{:: evidence(${change.evidence})}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel" th:if="${!c.submissions and c.beforeSnapshot != null}">
+            <h2>문서번호 정정 이력</h2>
+            <p th:if="${#lists.isEmpty(c.corrections)}">비교와 관련된 문서번호 정정 기록이 없습니다.</p>
+            <div class="table-scroll" th:unless="${#lists.isEmpty(c.corrections)}">
+                <table class="version-corrections">
+                    <thead><tr><th scope="col">정정 처리 버전</th><th scope="col">이전 번호</th><th scope="col">정정 번호</th><th scope="col">정정 이력</th></tr></thead>
+                    <tbody><tr th:each="change:${c.corrections}">
+                        <th scope="row" th:text="${change.version}"></th>
+                        <td th:text="${change.before}"></td>
+                        <td th:text="${change.after}"></td>
+                        <td th:insert="~{:: evidence(${change.evidence})}"></td>
+                    </tr></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</main>
+
+<th:block th:remove="all">
+    <div th:fragment="baseline(title,id,snapshot,tab)" class="version-baseline">
+        <h3 th:text="${title}"></h3>
+        <p th:if="${!#strings.isEmpty(snapshot.unavailable)}" class="form-errors" th:text="${snapshot.unavailable}"></p>
+        <th:block th:if="${#strings.isEmpty(snapshot.unavailable)}">
+            <div th:text="${snapshot.protocolNo}"></div>
+            <small th:text="${snapshot.template}"></small>
+            <small th:text="${snapshot.kind+' · 초안 개정 '+snapshot.revision}"></small>
+            <small th:text="${snapshot.capturedAt}"></small>
+            <p class="badge" th:if="${snapshot.newerDraft}">이 기록 이후 초안이 수정되었습니다.</p>
+            <p class="muted" th:unless="${snapshot.hasMapping}">이전 기록에는 고정된 매핑 정의가 없습니다.</p>
+        </th:block>
+        <a th:if="${snapshot.newerDraft or !#strings.isEmpty(snapshot.unavailable)}"
+           th:href="@{/studies/documents/{id}(id=${id},tab=${tab})} + ${'#'+tab+'-input-baselines'}">이 버전의 입력 기준 기록 열기</a>
+    </div>
+    <th:block th:fragment="evidence(e)">
+        <strong th:text="${e.actor}"></strong>
+        <small th:text="${e.at}"></small>
+        <span class="prewrap" th:text="${e.reason}"></span>
+    </th:block>
+</th:block>
+</body>
+</html>

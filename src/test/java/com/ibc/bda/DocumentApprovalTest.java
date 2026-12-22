@@ -8,6 +8,9 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
+import static org.hamcrest.Matchers.containsString;
 
 import com.ibc.bda.document.*;
 import java.nio.charset.StandardCharsets;
@@ -58,6 +61,9 @@ class DocumentApprovalTest {
     @Autowired TemplateMappingReviewService reviews;
     @Autowired TemplateV071Inventory inventory;
     @Autowired DocumentApprovalService approvals;
+    @Autowired PlanDocumentHistory history;
+    @Autowired TemplateCatalog catalog;
+    @Autowired DashboardService dashboard;
 
     @BeforeEach
     void fixture() throws Exception {
@@ -89,9 +95,12 @@ class DocumentApprovalTest {
         assertEquals("DRAFT", state(document), "a refused request leaves the draft as it was");
 
         acceptIncomplete = true;
-        approvals.submit("author", document, revision);
+        String firstRequest = approvals.submit("author", document, revision);
         assertEquals("REVIEW", state(document));
-        assertEquals(409, code(() -> docs.snapshot("author", document, revision, "")), "a draft under review cannot change");
+        assertTrue(dashboard.tasks("lead",DashboardFilter.from(Map.of("task","APPROVAL"))).rows().stream().anyMatch(t->t.id().equals(document)),"dashboard uses the live approval stage");
+        String firstSubmission = submissionSnapshot(firstRequest);
+        assertEquals(firstSubmission, docs.snapshot("author", document, revision, ""), "review state alone adds no input revision");
+        refused(() -> db.update("UPDATE bda_document_snapshot SET content_json='{}' WHERE snapshot_id=?", firstSubmission));
         assertTrue(reason(() -> approvals.approve("author", document)).contains("APPROVER_ROLE_REQUIRED"));
         assertTrue(reason(() -> approvals.approve("other", document)).contains("APPROVER_ROLE_REQUIRED"));
         assertEquals(400, code(() -> approvals.reject("lead", document, "  ")));
@@ -99,6 +108,7 @@ class DocumentApprovalTest {
         approvals.reject("lead", document, "보완 필요");
         assertEquals("DRAFT", state(document));
         assertEquals(revision + 1, revision(document), "rejection starts a new draft revision");
+        assertTrue(dashboard.tasks("author",DashboardFilter.from(Map.of("task","CORRECTION"))).rows().stream().anyMatch(t->t.id().equals(document)));
         approvals.submit("author", document, revision + 1);
         String approval = approvals.approve("lead", document);
         assertEquals("APPROVED", state(document));
@@ -108,11 +118,57 @@ class DocumentApprovalTest {
         assertEquals(submitted, record.get("snapshot_id"), "the snapshot taken at the review request is the approved one");
         assertEquals(template, record.get("template_id"));
         assertEquals(db.queryForObject("SELECT sha256 FROM bda_document_template WHERE template_id=?", String.class, template), record.get("template_sha256"));
-        assertEquals(db.queryForObject("SELECT assignment_id FROM bda_project_user_assignment WHERE user_id='lead'", String.class), record.get("approver_assignment_id"));
+        assertEquals(db.queryForObject("SELECT assignment_id FROM bda_project_user_assignment WHERE project_id=? AND user_id='lead'",
+                String.class, record.get("project_id")), record.get("approver_assignment_id"));
         assertTrue(record.get("output_docx_sha256").toString().matches("[0-9a-f]{64}"));
         assertTrue(record.get("approved_at_utc").toString().matches("\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z"));
         assertEquals(DocumentApprovalPolicy.policyJson(), record.get("policy_json"));
         assertEquals(Boolean.TRUE, approvals.status("lead", document).approval().get("hashVerified"));
+        var approvedDashboard=dashboard.studies("author",DashboardFilter.from(Map.of())).rows().stream().filter(s->s.id().equals(study)).findFirst().orElseThrow();
+        assertEquals(document,approvedDashboard.approvedPlan().id(),"batch dashboard hash is identical to the existing approval verifier");
+        String reportTemplate=catalog.register("admin","METHOD_VALIDATION_REPORT","BPF/ANA/D/024_06",java.time.LocalDate.of(2026,4,30),1,"synthetic-report.docx",DocumentAutomationTest.docx("024_06",false,"_TocReport"));
+        db.update("UPDATE bda_document_template SET status='APPROVED',mapping_approval_state='APPROVED',lifecycle_state='ACTIVE',official_release_allowed=TRUE WHERE template_id=?",reportTemplate);
+        assertEquals("보고서 등록 가능",dashboard.studies("author",DashboardFilter.from(Map.of())).rows().stream().filter(s->s.id().equals(study)).findFirst().orElseThrow().reportMessage());
+        var reportForm=new HashMap<>(Map.of("documentType","METHOD_VALIDATION_REPORT","templateId",reportTemplate,"protocolNo","G4A-REPORT","versionNo","01","planApprovalId",approval,"purpose","보고서 목적"));
+        db.update("UPDATE bda_document_template SET valid_to=? WHERE template_id=?",java.time.LocalDate.now(java.time.ZoneId.of("Asia/Seoul")).minusDays(1),reportTemplate);
+        assertEquals(422,code(()->docs.saveDocument("author",study,reportForm)));
+        db.update("UPDATE bda_document_template SET valid_to=NULL WHERE template_id=?",reportTemplate);
+        String reportOne=docs.saveDocument("author",study,reportForm);assertEquals("01",docs.document("author",reportOne).get("version_label"));
+        reportForm.put("versionNo","02");reportForm.put("reason","보고서 별도 개정");reportForm.put("purpose","보고서 개정 목적");String reportTwo=docs.saveDocument("author",study,reportForm);
+        assertEquals(reportOne,docs.document("author",reportTwo).get("previous_document_id"));
+        assertEquals(2,db.queryForObject("SELECT COUNT(*) FROM bda_report_plan_reference WHERE plan_approval_id=?",Integer.class,approval));
+        assertThrows(DataAccessException.class,()->db.update("DELETE FROM bda_report_plan_reference WHERE document_id=?",reportOne));
+        var badReport=new HashMap<>(reportForm);badReport.put("versionNo","03");badReport.put("planApprovalId",UUID.randomUUID().toString());assertEquals(422,code(()->docs.saveDocument("author",study,badReport)));
+        var planHistory=history.model("author",study,"METHOD_VALIDATION_PROTOCOL");var reportHistory=history.model("author",study,"METHOD_VALIDATION_REPORT");assertEquals(2,((List<?>)reportHistory.get("versions")).size());assertNotEquals(planHistory.get("identity"),reportHistory.get("identity"));
+        String reportPage=mvc.perform(get("/studies/documents/"+reportTwo).with(user("author"))).andExpect(status().isOk()).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);assertTrue(reportPage.contains("보고서 새 버전 추가")&&reportPage.contains("계획서 새 버전 추가"));
+        assertTrue(reportPage.contains("type=METHOD_VALIDATION_REPORT") && reportPage.contains(reportTwo + "/snapshots"));
+        for (String report : List.of(reportOne, reportTwo)) {
+            mvc.perform(post("/studies/documents/" + report + "/snapshots").with(user("author")).with(csrf())
+                    .param("revision", Long.toString(revision(report)))).andExpect(status().is3xxRedirection());
+        }
+        String compareUrl = "/studies/" + study + "/document-versions/compare";
+        String reportComparison = mvc.perform(get(compareUrl).param("type", DocumentService.ORDER.get(1)).with(user("author")))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        assertTrue(reportComparison.contains("보고서 목적") && reportComparison.contains("보고서 개정 목적")
+                && reportComparison.contains("보고서 별도 개정") && reportComparison.contains("tab=report"));
+        assertFalse(reportComparison.contains("G4A-CORRECTED-P"));
+
+        String originalNo=docs.document("author",document).get("protocol_no").toString();
+        String identityRevision=db.queryForObject("SELECT row_revision FROM bda_plan_identity WHERE study_id=? AND document_type='METHOD_VALIDATION_PROTOCOL'",String.class,study);
+        history.correct("author",document,Map.of("revision",Long.toString(revision(document)),"identityRevision",identityRevision,"protocolNo","G4A-CORRECTED-P","reason","승인 후 다음 버전 문서번호 정정"));
+        assertEquals(originalNo,docs.document("author",document).get("protocol_no"),"the approved number remains frozen");
+        assertEquals(record,db.queryForMap("SELECT * FROM bda_document_approval WHERE approval_id=?",approval));
+        assertEquals(Boolean.TRUE,approvals.status("lead",document).approval().get("hashVerified"),"number correction must not invalidate an approval hash");
+        String nextDraft=document(study,"G4A-CORRECTED-P","author");
+        docs.snapshot("author", nextDraft, revision(nextDraft), "");
+        String planComparison = mvc.perform(get(compareUrl).param("type", DocumentService.ORDER.get(0))
+                        .param("before", document).param("after", nextDraft).with(user("author")))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        assertTrue(planComparison.contains("승인 시 고정한 입력 기준") && planComparison.contains(originalNo)
+                && planComparison.contains("승인 후 다음 버전 문서번호 정정"));
+        var revisionDashboard=dashboard.studies("author",DashboardFilter.from(Map.of())).rows().stream().filter(s->s.id().equals(study)).findFirst().orElseThrow();
+        assertEquals(document,revisionDashboard.approvedPlan().id());assertEquals(nextDraft,revisionDashboard.plan().id());assertNotEquals(revisionDashboard.plan().id(),revisionDashboard.approvedPlan().id());assertEquals(reportTwo,revisionDashboard.report().id());
+
         assertEquals(List.of("SUBMIT", "REJECT", "SUBMIT", "APPROVE"),
                 db.queryForList("SELECT action FROM bda_document_review_event WHERE document_id=? ORDER BY created_at_utc,draft_revision,CASE action WHEN 'SUBMIT' THEN 0 WHEN 'REJECT' THEN 1 ELSE 2 END", String.class, document));
         assertEquals(1, db.queryForObject("SELECT COUNT(*) FROM ba_audit_events WHERE action='DOCUMENT_APPROVE' AND target_id=?", Integer.class, document));
@@ -137,6 +193,107 @@ class DocumentApprovalTest {
         String html = mvc.perform(get("/studies/documents/" + document + "/write").with(user("lead"))).andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
         assertTrue(html.contains("승인됨") && html.contains(record.get("approval_sha256").toString()) && html.contains("검증됨"));
+    }
+
+    @Test
+    void reviewEditsRequireResubmissionAndArchiveTheSelectedFile() throws Exception {
+        var keys = db.queryForMap("SELECT species_code_revision_id,matrix_code_revision_id FROM bda_project WHERE study_no='G4A-SYN-001'");
+        String studyId = project("G4A-SYN-003", "lead", keys.get("species_code_revision_id").toString(),
+                keys.get("matrix_code_revision_id").toString());
+        String document = document(studyId, "G4A-ARCHIVE-P", "author");
+        String route = "/studies/documents/" + document;
+        acceptIncomplete = true;
+        String firstRequest = approvals.submit("author", document, revision(document));
+        String firstSnapshot = submissionSnapshot(firstRequest);
+        String before = docs.snapshotJson("author", document, firstSnapshot);
+        assertEquals(403, code(() -> approvals.withdraw("lead", document, firstRequest, "담당자 확인")));
+        mvc.perform(get(route + "/review/approved.docx").with(user("lead"))).andExpect(status().isNotFound());
+        mvc.perform(get(route + "/project-panel").with(user("author"))).andExpect(status().isOk());
+
+        var current = docs.document("author", document);
+        docs.saveDocument("author", studyId, Map.of("documentId", document, "templateId", template,
+                "protocolNo", current.get("protocol_no").toString(), "versionNo", DocumentVersions.label(current),
+                "revision", Long.toString(revision(document)), "purpose", "재제출 분석 목적", "reason", "검토 중 입력 보완"));
+        String projectId = docs.study("author", studyId).get("project17_id").toString();
+        @SuppressWarnings("unchecked")
+        var shared = new HashMap<>((Map<String, String>) projects.editor("author", projectId, Map.of()).get("form"));
+        shared.put("analyteName", "승인 반영 분석물질");
+        shared.put("reason", "공통 분석물질 보완");
+        projects.save("author", projectId, shared);
+        assertTrue(approvals.status("author", document).stale());
+        assertTrue(dashboard.tasks("author", DashboardFilter.from(Map.of("task", "CORRECTION"))).rows()
+                .stream().anyMatch(task -> task.id().equals(document)));
+        assertEquals("REVIEW", state(document));
+        assertEquals(before, docs.snapshotJson("author", document, firstSnapshot));
+
+        mvc.perform(post(route + "/review/approve").with(user("lead")).with(csrf()).param("submissionId", firstRequest))
+                .andExpect(status().isConflict()).andExpect(content().string(containsString("REVIEW_BASELINE_STALE")));
+        String resubmitReason = "변경된 작업본 재제출 " + "가".repeat(350);
+        mvc.perform(post(route + "/review/resubmit").with(user("author")).with(csrf()).param("submissionId", firstRequest)
+                        .param("revision", Long.toString(revision(document))).param("reason", resubmitReason))
+                .andExpect(status().is3xxRedirection());
+        String secondRequest = approvals.status("author", document).submissionId();
+        assertNotEquals(firstRequest, secondRequest);
+        assertEquals(firstRequest, db.queryForObject("SELECT related_submit_event_id FROM bda_document_review_event WHERE event_id=?",
+                String.class, secondRequest));
+        assertEquals(resubmitReason, db.queryForObject("SELECT reason FROM bda_document_review_event WHERE event_id=?",
+                String.class, secondRequest));
+        String submitted = submissionSnapshot(secondRequest);
+        assertNotEquals(firstSnapshot, submitted);
+        mvc.perform(get(route + "/review/submissions/" + secondRequest + "/compare").with(user("lead")))
+                .andExpect(status().isOk()).andExpect(content().string(containsString("승인 반영 분석물질")))
+                .andExpect(content().string(containsString("재제출 분석 목적")));
+        mvc.perform(post(route + "/review/approve").with(user("lead")).with(csrf()).param("submissionId", firstRequest))
+                .andExpect(status().isConflict()).andExpect(content().string(containsString("REVIEW_BASELINE_STALE")));
+
+        int objects = db.queryForObject("SELECT COUNT(*) FROM bda_storage_object", Integer.class);
+        db.execute("ALTER TABLE bda_document_approval ADD CONSTRAINT test_archive_rollback CHECK(document_id<>'"
+                + UUID.fromString(document) + "' OR output_storage_object_id IS NULL)");
+        try {
+            refused(() -> approvals.approve("lead", document, secondRequest));
+        } finally {
+            db.execute("ALTER TABLE bda_document_approval DROP CONSTRAINT test_archive_rollback");
+        }
+        assertEquals(objects, db.queryForObject("SELECT COUNT(*) FROM bda_storage_object", Integer.class));
+        assertEquals("REVIEW", state(document));
+
+        mvc.perform(post(route + "/review/approve").with(user("lead")).with(csrf()).param("submissionId", secondRequest))
+                .andExpect(status().is3xxRedirection());
+        var approval = approvals.status("lead", document).approval();
+        assertEquals("APPROVED", state(document));
+        assertEquals(submitted, approval.get("snapshot_id"));
+        assertEquals(secondRequest, approval.get("review_event_id"));
+        assertEquals(Boolean.TRUE, approval.get("hashVerified"));
+        String objectId = approval.get("output_storage_object_id").toString();
+        byte[] archived = db.queryForObject("SELECT content FROM bda_storage_object WHERE object_id=?", byte[].class, objectId);
+        assertEquals(approval.get("output_docx_sha256"), DocxInspector.hash(archived));
+        var parts = AnalysisConditionTest.unzip(archived);
+        assertTrue(new String(parts.get("word/document.xml"), StandardCharsets.UTF_8).contains("승인 반영 분석물질"));
+        refused(() -> db.update("UPDATE bda_storage_object SET byte_size=0 WHERE object_id=?", objectId));
+        refused(() -> db.update("DELETE FROM bda_storage_object WHERE object_id=?", objectId));
+        mvc.perform(get(route + "/review/approved.docx").with(user("viewer"))).andExpect(status().isForbidden());
+        db.update("INSERT INTO bda_study_members VALUES(?,'viewer','READER')", studyId);
+        byte[] downloaded = mvc.perform(get(route + "/review/approved.docx").with(user("viewer")))
+                .andExpect(status().isOk()).andExpect(header().string("Cache-Control", "no-store"))
+                .andExpect(header().string("Content-Disposition", containsString("_APPROVED.docx")))
+                .andReturn().getResponse().getContentAsByteArray();
+        assertArrayEquals(archived, downloaded);
+        assertEquals(1, db.queryForObject("SELECT COUNT(*) FROM ba_audit_events WHERE action='APPROVED_DOCX_DOWNLOAD' AND target_id=? AND actor_id='viewer'",
+                Integer.class, document));
+        mvc.perform(get(route + "/write").with(user("viewer"))).andExpect(status().isOk())
+                .andExpect(content().string(containsString("보관된 승인 DOCX 다운로드")));
+
+        String next = document(studyId, "G4A-ARCHIVE-P", "author");
+        String nextRequest = approvals.submit("author", next, revision(next));
+        approvals.withdraw("author", next, nextRequest, "초안으로 회수");
+        assertEquals("DRAFT", state(next));
+        assertEquals(nextRequest, db.queryForObject("""
+                SELECT related_submit_event_id FROM bda_document_review_event WHERE document_id=? AND action='WITHDRAW'
+                """, String.class, next));
+        approvals.submit("author", next, revision(next));
+        approvals.approve("lead", next, approvals.status("lead", next).submissionId());
+        assertEquals("SUPERSEDED", state(document));
+        assertArrayEquals(archived, approvals.download("author", document).content());
     }
 
     @Test
@@ -185,8 +342,14 @@ class DocumentApprovalTest {
 
     private long revision(String document) { return db.queryForObject("SELECT draft_revision FROM bda_study_document WHERE document_id=?", Long.class, document); }
 
+    private String submissionSnapshot(String submissionId) {
+        return db.queryForObject("SELECT snapshot_id FROM bda_document_review_event WHERE event_id=?", String.class, submissionId);
+    }
+
     private String document(String studyId, String number, String author) {
-        return docs.saveDocument(author, studyId, Map.of("templateId", template, "protocolNo", number, "versionNo", "1"));
+        var identity=db.queryForList("SELECT protocol_no FROM bda_plan_identity WHERE study_id=? AND document_type='METHOD_VALIDATION_PROTOCOL'",String.class,studyId);
+        int version=db.queryForObject("SELECT COALESCE(MAX(version_no),0)+1 FROM bda_study_document WHERE study_id=?",Integer.class,studyId);
+        return docs.saveDocument(author, studyId, Map.of("templateId",template,"protocolNo",identity.isEmpty()?number:identity.get(0),"versionNo",String.format(Locale.ROOT,"%02d",version),"reason","합성 승인 사례의 새 버전"));
     }
 
     private void users() {

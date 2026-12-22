@@ -1,8 +1,10 @@
 package com.ibc.bda;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
@@ -10,6 +12,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 
 import com.ibc.bda.document.*;
 import java.nio.charset.StandardCharsets;
@@ -47,12 +50,93 @@ class TemplateG3RenderTest {
     @Autowired StudyCollections collections;
     @Autowired ResourceCatalog masters;
     @Autowired DocumentResources resources;
+    @Autowired DocumentCollectionRecovery recovery;
     @Autowired AnalysisUnitService units;
     @Autowired TemplateMappingReviewService reviews;
     @Autowired TemplateV071OutputService outputs;
+    @Autowired TemplateV071Service templateContract;
     @Autowired TemplateV071Inventory inventory;
+    @Autowired MappingSnapshotCatalog mappingSnapshots;
+    @Autowired org.springframework.transaction.support.TransactionTemplate transaction;
 
     String document;
+
+    private Map<String,String> scheduleFixture(String project){
+        var form=new HashMap<>((Map<String,String>)projects.editor("author",project,Map.of()).get("form"));
+        var dates=Map.of("ANALYSIS_START","2026-12-01","EXPERIMENT_START","2026-12-02","EXPERIMENT_END","2026-12-14","ANALYSIS_END","2026-12-15");
+        dates.forEach((code,date)->{form.put("schedule_"+code+"_plannedDate",date);form.put("schedule_"+code+"_plannedStatus","VALUE");});
+        form.putAll(Map.of("schedule_ANALYSIS_START_actualDate","2026-12-03","schedule_ANALYSIS_START_actualStatus","VALUE","schedule_ANALYSIS_START_actualReason","합성 실제일 차이","reason","일정 검증"));projects.save("author",project,form);return dates;
+    }
+    private void datesMatch(Map<String,Object> input,Map<String,String> expected){
+        var project=(Map<?,?>)input.get("project");var operations=(Map<?,?>)project.get("operations");
+        for(var raw:(List<?>)operations.get("schedule")){var row=(Map<?,?>)raw;assertEquals(expected.get(row.get("schedule_code")),row.get("planned_date"));}
+    }
+    @Test void koreaScheduleCalendarDatesMatchTheWritingScreenAndDownloadedDocxAcrossJson()throws Exception{
+        String path=System.getenv("BDA_TEST_TEMPLATE");assumeTrue(path!=null&&!path.isBlank());var prior=TimeZone.getDefault();
+        try{
+            TimeZone.setDefault(TimeZone.getTimeZone("Asia/Seoul"));
+            var flyway=Flyway.configure().dataSource(URL,"sa","g3-render-test").cleanDisabled(false).load();flyway.clean();flyway.migrate();users();byte[] original=Files.readAllBytes(Path.of(path));
+            String template=upload(original);confirmAndCompile(template,original);String study=project(),project=db.queryForObject("SELECT project17_id FROM bda_study WHERE study_id=?",String.class,study);var expected=scheduleFixture(project);
+            document=docs.saveDocument("author",study,Map.of("templateId",template,"protocolNo","SYN-CALENDAR-P","versionNo","01"));
+            datesMatch(docs.liveInput("author",document),expected);
+            String section=db.queryForObject("SELECT MIN(o.section_key) FROM bda_template_marker_occurrence o JOIN bda_template_binding_group g ON g.binding_group_id=o.binding_group_id WHERE o.template_id=? AND g.field_key='schedule.ANALYSIS_START.planned'",String.class,template);
+            String screen=mvc.perform(get("/studies/documents/"+document+"/write").param("section",section).with(user("author"))).andExpect(status().isOk()).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+            for(String date:expected.values())assertTrue(screen.contains(date),date);
+            var downloaded=mvc.perform(post("/studies/documents/"+document+"/write/preview.docx").with(user("author")).with(csrf())).andExpect(status().isOk()).andReturn().getResponse();
+            String body=text(downloaded.getContentAsByteArray());for(String date:expected.values())assertTrue(body.contains(date),date);assertFalse(body.contains("2026-11-30"));
+            String snapshot=db.queryForObject("SELECT snapshot_id FROM bda_document_snapshot WHERE document_id=?",String.class,document);var json=tools.jackson.databind.json.JsonMapper.builder().build();datesMatch(json.readValue(docs.snapshotJson("author",document,snapshot),Map.class),expected);
+            TimeZone.setDefault(TimeZone.getTimeZone("America/Los_Angeles"));var roundtrip=json.readValue(json.writeValueAsString(ProjectRegistry.current(db,project)),Map.class);datesMatch(Map.of("project",roundtrip),expected);
+        }finally{TimeZone.setDefault(prior);}
+    }
+    @Test void oldIncorrectDateBaselineIsPreservedAndAdminRepairIsAtomicAndIdempotent()throws Exception{
+        String path=System.getenv("BDA_TEST_TEMPLATE");assumeTrue(path!=null&&!path.isBlank());var prior=TimeZone.getDefault();
+        try{
+            TimeZone.setDefault(TimeZone.getTimeZone("Asia/Seoul"));var flyway=Flyway.configure().dataSource(URL,"sa","g3-render-test").cleanDisabled(false).load();flyway.clean();flyway.migrate();users();byte[] original=Files.readAllBytes(Path.of(path));String template=upload(original),compile=confirmAndCompile(template,original),study=project(),project=db.queryForObject("SELECT project17_id FROM bda_study WHERE study_id=?",String.class,study);var expected=scheduleFixture(project);
+            document=docs.saveDocument("author",study,Map.of("templateId",template,"protocolNo","SYN-LEGACY-CALENDAR","versionNo","01"));var json=tools.jackson.databind.json.JsonMapper.builder().build();
+            var old=new TreeMap<>(docs.liveInput("author",document));old.put("mappingModel",transaction.execute(s->mappingSnapshots.freeze("admin",template)));var operations=(Map<?,?>)((Map<?,?>)old.get("project")).get("operations");
+            for(var raw:(List<?>)operations.get("schedule")){var row=(Map<String,Object>)raw;for(String key:List.of("planned_date","actual_date"))if(row.get(key)!=null)row.put(key,java.time.LocalDate.parse(row.get(key).toString()).minusDays(1).toString());}
+            String oldBody=json.writeValueAsString(old),oldId=UUID.randomUUID().toString(),oldHash=DocxInspector.hash(oldBody.getBytes(StandardCharsets.UTF_8));db.update("INSERT INTO bda_document_snapshot(snapshot_id,document_id,draft_revision,payload_schema_version,content_json,sha256,created_by) VALUES(?,?,0,7,?,?,'admin')",oldId,document,oldBody,oldHash);
+            assertThrows(org.springframework.web.server.ResponseStatusException.class,()->docs.snapshot("author",document,0,""));assertEquals(403,assertThrows(org.springframework.web.server.ResponseStatusException.class,()->docs.refreshPreviewBaseline("author",document,0,"달력 날짜 보완")).getStatusCode().value());
+            db.execute("ALTER TABLE ba_audit_events ADD CONSTRAINT reject_calendar_refresh CHECK(action<>'DOCUMENT_PREVIEW_BASELINE_REFRESH')");
+            try{assertThrows(Exception.class,()->docs.refreshPreviewBaseline("admin",document,0,"달력 날짜 보완"));assertEquals(0,db.queryForObject("SELECT draft_revision FROM bda_study_document WHERE document_id=?",Integer.class,document));assertEquals(1,db.queryForObject("SELECT COUNT(*) FROM bda_document_snapshot WHERE document_id=?",Integer.class,document));}
+            finally{db.execute("ALTER TABLE ba_audit_events DROP CONSTRAINT reject_calendar_refresh");}
+            String fixed=docs.refreshPreviewBaseline("admin",document,0,"날짜 시간대 전송 오류 보완");assertEquals(oldBody,docs.snapshotJson("author",document,oldId));assertEquals(1,db.queryForObject("SELECT draft_revision FROM bda_study_document WHERE document_id=?",Integer.class,document));datesMatch(json.readValue(docs.snapshotJson("author",document,fixed),Map.class),expected);
+            int audit=db.queryForObject("SELECT COUNT(*) FROM ba_audit_events",Integer.class);assertEquals(fixed,docs.refreshPreviewBaseline("admin",document,1,"중복 보완 요청"));assertEquals(audit,db.queryForObject("SELECT COUNT(*) FROM ba_audit_events",Integer.class));
+            String oldWord=text(outputs.renderTestOnly("admin",template,compile,document,oldId).content());assertTrue(oldWord.contains("2026-11-30"));String corrected=text(outputs.previewCurrentDraft("author",document).content());for(String date:expected.values())assertTrue(corrected.contains(date));assertFalse(corrected.contains("2026-11-30"));
+            assertEquals(1,db.queryForObject("SELECT COUNT(*) FROM ba_audit_events WHERE action='DOCUMENT_PREVIEW_BASELINE_REFRESH'",Integer.class));
+        }finally{TimeZone.setDefault(prior);}
+    }
+
+    @Test void legacyEquipmentSelectionIsRecoveredIntoTheSameRowsUsedByWritingAndWord()throws Exception{
+        String path=System.getenv("BDA_TEST_TEMPLATE");assumeTrue(path!=null&&!path.isBlank());byte[] original=Files.readAllBytes(Path.of(path));
+        var flyway=Flyway.configure().dataSource(URL,"sa","g3-render-test").cleanDisabled(false).load();flyway.clean();flyway.migrate();users();
+        String template=upload(original),compile=confirmAndCompile(template,original),study=project();
+        document=docs.saveDocument("author",study,Map.of("templateId",template,"protocolNo","RECOVER-EQUIPMENT-P","versionNo","1"));
+        int order=1;for(String name:List.of("LC","MS/MS")){
+            String resource=master("RECOVER-E"+order,"EQUIPMENT",name,"","Synthetic Maker",order==1?"LC-40":"TQ5500+(2)",order==1?"Japan":"USA");
+            var row=db.queryForMap("SELECT m.current_revision_id,r.content_json,r.content_hash FROM bda_resource m JOIN bda_resource_revision r ON r.resource_revision_id=m.current_revision_id WHERE m.resource_id=?",resource);var data=ResourceData.verified(row.get("content_json"),row.get("content_hash"));String raw=ResourceData.json(ResourceData.project(data,Map.of()));String id=UUID.randomUUID().toString();
+            db.update("INSERT INTO bda_document_resource(selection_id,document_id,role_code,slot_key,sort_order,resource_id,resource_revision_id,content_json,content_hash) VALUES(?,?,'EQUIPMENT',?,?,?,?,?,?)",id,document,"EQUIPMENT."+id,order++,resource,row.get("current_revision_id"),raw,DocxInspector.hash(raw.getBytes(StandardCharsets.UTF_8)));
+        }
+        long before=db.queryForObject("SELECT draft_revision FROM bda_study_document WHERE document_id=?",Long.class,document);
+        String oldSnapshot=docs.snapshot("author",document,before,"");String oldBody=docs.snapshotJson("author",document,oldSnapshot);
+        db.execute("ALTER TABLE ba_audit_events ADD CONSTRAINT reject_collection_recovery CHECK(action<>'DOCUMENT_COLLECTION_RECOVERY')");
+        try{assertThrows(Exception.class,()->recovery.recover("admin",document,"복구 원자성 검증"));assertEquals(0,db.queryForObject("SELECT COUNT(*) FROM bda_study_resource_use",Integer.class));assertEquals(before,db.queryForObject("SELECT draft_revision FROM bda_study_document WHERE document_id=?",Long.class,document));}
+        finally{db.execute("ALTER TABLE ba_audit_events DROP CONSTRAINT reject_collection_recovery");}
+        assertEquals(2,recovery.recover("admin",document,"기존 선택 보존 복구").get("recovered"));
+        int audits=db.queryForObject("SELECT COUNT(*) FROM ba_audit_events",Integer.class);assertEquals(2,recovery.recover("admin",document,"중복 복구 방지").get("unchanged"));assertEquals(audits,db.queryForObject("SELECT COUNT(*) FROM ba_audit_events",Integer.class));
+        assertEquals(2,db.queryForObject("SELECT COUNT(*) FROM bda_document_resource WHERE document_id=?",Integer.class,document));assertEquals(oldBody,docs.snapshotJson("author",document,oldSnapshot));
+        mvc.perform(get("/studies/documents/"+document+"/resources").param("role","EQUIPMENT").with(user("author")))
+            .andExpect(status().is3xxRedirection()).andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl("/studies/documents/"+document+"/collections/EQUIPMENT"));
+        mvc.perform(get("/studies/documents/"+document+"/collections/EQUIPMENT").with(user("author")))
+            .andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("분석재료·기기·농도 입력")))
+            .andExpect(content().string(org.hamcrest.Matchers.containsString("문서 포함")));
+        String section=db.queryForObject("SELECT MIN(o.section_key) FROM bda_template_marker_occurrence o JOIN bda_template_binding_group g ON g.binding_group_id=o.binding_group_id WHERE o.template_id=? AND g.field_key='collection.equipment.name'",String.class,template);
+        String screen=mvc.perform(get("/studies/documents/"+document+"/write").param("section",section).with(user("author"))).andExpect(status().isOk()).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        assertTrue(screen.contains("1. LC")&&screen.contains("2. MS/MS"));assertTrue(screen.contains("resources?role=EQUIPMENT"));
+        long revision=db.queryForObject("SELECT draft_revision FROM bda_study_document WHERE document_id=?",Long.class,document);String snapshot=docs.snapshot("author",document,revision,"");
+        var rendered=outputs.renderTestOnly("admin",template,compile,document,snapshot);String body=text(rendered.content());
+        assertTrue(body.contains("LC-40")&&body.contains("TQ5500+(2)")&&body.contains("MS/MS"));assertEquals(2,rowsFor(rendered,"EQUIPMENT"));
+    }
 
     @Test
     void confirmedBaselineIsFilledFromOneSyntheticSnapshot() throws Exception {
@@ -66,7 +150,7 @@ class TemplateG3RenderTest {
         String template = upload(original);
         String compileId = confirmAndCompile(template, original);
         String study = project();
-        document = docs.saveDocument("author", study, Map.of("templateId", template, "protocolNo", "G3-SYN-P001", "versionNo", "1"));
+        document = docs.saveDocument("author", study, Map.of("templateId", template, "protocolNo", "G3-SYN-P001", "versionNo", "0012"));
         reagentsAndEquipment();
         standards();
         writeOnScreen("phase1.stabilizer", Map.of("value", "합성 안정화제 없음"));
@@ -82,6 +166,7 @@ class TemplateG3RenderTest {
         Files.write(out.resolve("G3_render_TEST_ONLY.docx"), rendered.content());
         Files.writeString(out.resolve("g3-cells.txt"), report(rendered), StandardCharsets.UTF_8);
         String body = text(rendered.content());
+        assertTrue(body.contains("0012"), "Word preserves the exact numeric version label");
         assertEquals(0, count(body, "$$"), "no scalar marker remains");
         assertEquals(0, count(body, "{%"), "no repeat marker remains");
         assertTrue(body.contains("G3-SYN-001"), "study number is filled");
@@ -92,6 +177,7 @@ class TemplateG3RenderTest {
         assertTrue(body.contains("합성 안정화제 없음"), "value typed on the writing screen is filled");
         assertTrue(body.contains("합성 정량 방식"), "second typed value is filled");
         assertTrue(body.contains("SYN-STD-LOT"), "analyte standard lot is filled");
+        assertStandardLabels(original,rendered);
         assertTrue(body.contains("합성 시약 A") && body.contains("합성 시약 B") && body.contains("합성 LC"), "reagent and equipment rows are filled");
         assertTrue(body.contains("1 ~ 1000 ng/mL"), "calibration range prints lowest ~ highest with the unit");
         assertTrue(body.contains("Method Validation Protocol DRAFT"), "cover status keeps the DRAFT code");
@@ -101,6 +187,94 @@ class TemplateG3RenderTest {
         assertEquals(2, rowsFor(rendered, "REAGENT"));
         assertEquals(1, rowsFor(rendered, "EQUIPMENT"));
         for (var table : rendered.tables()) assertEquals(table.snapshotRows(), table.renderedRows(), table.role());
+    }
+
+    private void assertStandardLabels(byte[] original,TemplateV071WordRenderer.Rendered rendered)throws Exception {
+        if(new String(AnalysisConditionTest.unzip(original).get("word/document.xml"),StandardCharsets.UTF_8).contains("표준품_Lot라벨")){
+            var factory=javax.xml.parsers.DocumentBuilderFactory.newInstance();factory.setNamespaceAware(true);factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl",true);
+            factory.setAttribute(javax.xml.XMLConstants.ACCESS_EXTERNAL_DTD,"");factory.setAttribute(javax.xml.XMLConstants.ACCESS_EXTERNAL_SCHEMA,"");
+            var xml=factory.newDocumentBuilder().parse(new java.io.ByteArrayInputStream(AnalysisConditionTest.unzip(rendered.content()).get("word/document.xml")));
+            var tables=xml.getElementsByTagNameNS("http://schemas.openxmlformats.org/wordprocessingml/2006/main","tbl");int checked=0;
+            for(int i=0;i<tables.getLength();i++){var table=(org.w3c.dom.Element)tables.item(i);String t=table.getTextContent();if(!t.contains("SYN-STD-LOT")&&!t.contains("SYN-ISTD-LOT"))continue;boolean internal=t.contains("SYN-ISTD-LOT");var rows=table.getElementsByTagNameNS("http://schemas.openxmlformats.org/wordprocessingml/2006/main","tr");
+                assertEquals(internal?"Batch No.":"Lot No.",((org.w3c.dom.Element)rows.item(2)).getElementsByTagNameNS("http://schemas.openxmlformats.org/wordprocessingml/2006/main","tc").item(0).getTextContent());
+                assertEquals(internal?"Assay":"Purity",((org.w3c.dom.Element)rows.item(3)).getElementsByTagNameNS("http://schemas.openxmlformats.org/wordprocessingml/2006/main","tc").item(0).getTextContent());checked++;
+            }assertEquals(2,checked,"both standard tables print independently selected labels");
+            assertTrue(xml.getElementsByTagNameNS("http://schemas.openxmlformats.org/wordprocessingml/2006/main","pageBreakBefore").getLength()>0,"signature page break retained");
+        }
+    }
+
+    @Test void latestTemplatePrintsStandardMaterialLabelsAndFollowupTemperatureFromFrozenSelections()throws Exception {
+        String path=System.getenv("BDA_TEST_STANDARD_TEMPLATE");assumeTrue(path!=null&&!path.isBlank(),"BDA_TEST_STANDARD_TEMPLATE is not set");
+        var flyway=Flyway.configure().dataSource(URL,"sa","g3-render-test").cleanDisabled(false).load();flyway.clean();flyway.migrate();users();
+        byte[] baseline=Files.readAllBytes(Path.of(System.getenv("BDA_TEST_TEMPLATE"))),original=Files.readAllBytes(Path.of(path));upload(baseline);
+        String template=templateContract.registerOriginal("admin","METHOD_VALIDATION_PROTOCOL","BPF/ANA/D/023_05",java.time.LocalDate.of(2026,4,30),2,"standard-labels.docx",original);
+        var plan=reviews.automaticPlan("admin",template);assertEquals(((Number)plan.get("total")).longValue(),plan.get("ready"),plan.toString());
+        reviews.confirmAutomatic("admin",template,db.queryForObject("SELECT row_revision FROM bda_document_template WHERE template_id=?",Long.class,template),"합성 표준품 라벨 기술 검증");
+        long templateRevision=db.queryForObject("SELECT row_revision FROM bda_document_template WHERE template_id=?",Long.class,template);
+        String baselineCompile=reviews.compile("admin",template,templateRevision,"합성 표준품 라벨 작업본").get("compile_id").toString();
+        mvc.perform(get("/admin/document-templates").with(user("admin")).param("templateId",template).param("tab","versions"))
+                .andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("후속 목차 표식 3곳 중 3곳 확정")));
+        mvc.perform(post("/admin/document-templates/"+template+"/review/compile").with(user("admin")).with(csrf())
+                .param("revision",Long.toString(templateRevision)).param("reason","합성 후속 목차 출력 검증").param("includeFollowup","true"))
+                .andExpect(status().is3xxRedirection());
+        String compile=db.queryForObject("SELECT compile_id FROM bda_word_program_compile WHERE template_id=? ORDER BY compile_no DESC LIMIT 1",String.class,template);
+        var manifest=reviews.compiled("admin",template,compile).manifest();
+        assertEquals(TemplateV071SdtCompiler.FOLLOWUP_PREVIEW_VERSION,manifest.get("compilerVersion"));
+        assertEquals(3,manifest.get("followupPreviewBindingCount"));
+        assertEquals(Boolean.FALSE,manifest.get("officialReleaseAllowed"));
+        String study=project(),project=db.queryForObject("SELECT project17_id FROM bda_study WHERE study_id=?",String.class,study);
+        String group=codes.saveGroup("admin",Map.of("groupKey","validation_type","nameKo","분석 구분","fieldKey","method.validation_type"));
+        String full=codes.saveItem("admin",Map.of("groupId",group,"itemKey","full","labelKo","Full","labelEn","Full","outputKo","Full","outputEn","Full"));
+        var form=new HashMap<>((Map<String,String>)projects.editor("author",project,Map.of()).get("form"));form.put("analysisDivisionRevision",full);form.put("stabilityTemperature","REFRIGERATED");form.put("reason","합성 Full 및 냉장 선택");projects.save("author",project,form);
+        document=docs.saveDocument("author",study,Map.of("templateId",template,"protocolNo","SYN-STD-LABEL-P01","versionNo","01"));standards();
+        long revision=db.queryForObject("SELECT draft_revision FROM bda_study_document WHERE document_id=?",Long.class,document);String snapshot=docs.snapshot("author",document,revision,"");
+        var rendered=outputs.renderTestOnly("admin",template,compile,document,snapshot);assertStandardLabels(original,rendered);
+        assertFalse(text(rendered.content()).contains("$$표준품_Lot라벨$$"));
+        for(String key:List.of("material.analyte.lot_label","material.analyte.quality_label","material.istd.lot_label","material.istd.quality_label"))assertTrue(rendered.cells().stream().anyMatch(c->c.fieldKey().equals(key)&&c.state().equals("VALUE")),key);
+        var temperatures=rendered.cells().stream().filter(c->c.fieldKey().equals("project.stability_temperature")).toList();
+        assertEquals(4,temperatures.size());
+        assertTrue(temperatures.stream().allMatch(c->"VALUE".equals(c.state())&&"냉장".equals(c.text())));
+        var baselineRendered=outputs.renderTestOnly("admin",template,baselineCompile,document,snapshot);
+        assertEquals(3,count(text(baselineRendered.content()),"$$보관온도$$"));
+        assertFalse(text(rendered.content()).contains("$$보관온도$$"));
+        mvc.perform(get("/studies/documents/"+document+"/write").with(user("author")).param("section","MVP.SEC.STABILITY"))
+                .andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("후속 표식을 포함한 시험 작업본")));
+        var authorPreview=mvc.perform(post("/studies/documents/"+document+"/write/preview.docx").with(user("author")).with(csrf()))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsByteArray();
+        assertArrayEquals(rendered.content(),authorPreview);
+        Path out=Path.of("build/standard-material");Files.createDirectories(out);Files.write(out.resolve("labels-filled-TEST_ONLY.docx"),authorPreview);Files.writeString(out.resolve("label-cells.txt"),report(rendered),StandardCharsets.UTF_8);
+    }
+
+    @Test void v08AliasesAndConditionalPurposeUseFrozenProjectCodeRevisions()throws Exception {
+        String path=System.getenv("BDA_TEST_TEMPLATE_V08");assumeTrue(path!=null&&!path.isBlank(),"BDA_TEST_TEMPLATE_V08 is not set");
+        var flyway=Flyway.configure().dataSource(URL,"sa","g3-render-test").cleanDisabled(false).load();flyway.clean();flyway.migrate();users();
+        byte[] baseline=Files.readAllBytes(Path.of(System.getenv("BDA_TEST_TEMPLATE"))),original=Files.readAllBytes(Path.of(path));String old=upload(baseline);String legacyCompile=confirmAndCompile(old,baseline);
+        String template=templateContract.registerOriginal("admin","METHOD_VALIDATION_PROTOCOL","BPF/ANA/D/023_05",java.time.LocalDate.of(2026,4,30),2,"BDA_MVP_Template_v0.8_한글별칭.docx",original);
+        var plan=reviews.automaticPlan("admin",template);assertEquals(((Number)plan.get("total")).longValue(),plan.get("ready"),plan.toString());
+        assertTrue(new TemplateDocumentInputs(db).fields(template).isEmpty(),"v08 purpose is a conditional template paragraph, not an extra free-text payload input");
+        reviews.confirmAutomatic("admin",template,db.queryForObject("SELECT row_revision FROM bda_document_template WHERE template_id=?",Long.class,template),"합성 v08 별칭 기술 검증");
+        String compile=reviews.compile("admin",template,db.queryForObject("SELECT row_revision FROM bda_document_template WHERE template_id=?",Long.class,template),"합성 조건부 작업본").get("compile_id").toString();
+        String study=project(),project=db.queryForObject("SELECT project17_id FROM bda_study WHERE study_id=?",String.class,study);
+        String group=codes.saveGroup("admin",Map.of("groupKey","validation_type","nameKo","분석 구분","fieldKey","method.validation_type"));
+        String full=codes.saveItem("admin",Map.of("groupId",group,"itemKey","full","labelKo","Full","labelEn","Full","outputKo","Full","outputEn","Full"));
+        String partial=codes.saveItem("admin",Map.of("groupId",group,"itemKey","partial","labelKo","Partial","labelEn","Partial","outputKo","Partial","outputEn","Partial"));
+        var form=new HashMap<>((Map<String,String>)projects.editor("author",project,Map.of()).get("form"));form.put("analysisDivisionRevision",full);form.put("reason","합성 Full 선택");projects.save("author",project,form);
+        document=docs.saveDocument("author",study,Map.of("templateId",template,"protocolNo","SYN-V08-P01","versionNo","01"));
+        String fullSnapshot=docs.snapshot("author",document,0,"");var fullWord=outputs.renderTestOnly("admin",template,compile,document,fullSnapshot);String fullText=text(fullWord.content());
+        Path out=Path.of("build/template-v08");Files.createDirectories(out);Files.write(out.resolve("FULL_TEST_ONLY.docx"),fullWord.content());Files.writeString(out.resolve("full-cells.txt"),report(fullWord),StandardCharsets.UTF_8);
+        assertTrue(fullText.contains("개발한 분석법"),"Full purpose is selected");
+        assertFalse(fullText.contains("부분 밸리데이션 하는데 있다"),"Partial purpose is removed");
+        assertTrue(fullText.contains("랫드")&&fullText.contains("혈장")&&fullText.contains("합성 분석물질"),"frozen species, matrix and analyte are displayed");
+        assertFalse(fullText.contains("{%if")||fullText.contains("{%elseif")||fullText.contains("{%endif"),"condition directives are removed");
+        form=new HashMap<>((Map<String,String>)projects.editor("author",project,Map.of()).get("form"));form.put("analysisDivisionRevision",partial);form.put("reason","합성 Partial 선택");projects.save("author",project,form);
+        long revision=db.queryForObject("SELECT draft_revision FROM bda_study_document WHERE document_id=?",Long.class,document);String partialSnapshot=docs.snapshot("author",document,revision,"");
+        var partialWord=outputs.renderTestOnly("admin",template,compile,document,partialSnapshot);String partialText=text(partialWord.content());assertTrue(partialText.contains("부분 밸리데이션 하는데 있다"));assertFalse(partialText.contains("개발한 분석법"));
+        org.junit.jupiter.api.Assertions.assertArrayEquals(fullWord.content(),outputs.renderTestOnly("admin",template,compile,document,fullSnapshot).content(),"reprinting an old Full snapshot ignores the later Partial choice");
+        assertEquals(TemplateV071SdtCompiler.LEGACY_VERSION,reviews.compiled("admin",old,legacyCompile).manifest().get("compilerVersion"));
+        assertEquals(1,((List<?>)reviews.model("admin",old,"versions","","",0,"").get("compiles")).size(),"the old working copy remains visible in version history");
+        assertEquals(1,((Number)reviews.model("admin",template,"mapping","","CONDITION_IF",0,"").get("total")).intValue(),"the condition filter shows the opening directive");
+        var summary=new LinkedHashMap<String,Object>();var inventory=new TemplateV071Inventory(new DocxInspector(),new DocxOutlineExtractor(new DocxInspector())).inspect(original);summary.put("sourceHash",inventory.sourceHash());summary.put("inventory",inventory.summary());summary.put("firstPhaseOccurrences",inventory.occurrences().stream().filter(o->o.scope().equals("P1")).count());summary.put("conditionDirectives",inventory.occurrences().stream().filter(o->TemplateConditionSyntax.kind(o.kind())).count());summary.put("compilerVersion",reviews.compiled("admin",template,compile).manifest().get("compilerVersion"));summary.put("fullAndPartialBranchesVerified",true);summary.put("previousFullSnapshotBytesUnchanged",true);summary.put("legacyCompilerStillAvailable",true);Files.writeString(out.resolve("condition_validation.json"),tools.jackson.databind.json.JsonMapper.builder().build().writerWithDefaultPrettyPrinter().writeValueAsString(summary));
+        Files.write(out.resolve("PARTIAL_TEST_ONLY.docx"),partialWord.content());
     }
 
     private static int rowsFor(TemplateV071WordRenderer.Rendered rendered, String role) {
@@ -132,9 +306,10 @@ class TemplateG3RenderTest {
             String prefix = role.equals("ANALYTE_STANDARD") ? "STD" : "ISTD";
             var master = new HashMap<String, String>(Map.of("key", "SYN-" + prefix, "kind", "STANDARD", "name_ko", "합성 " + prefix, "name_en", "Synthetic " + prefix,
                     "display_name", "SYN-" + prefix, "cas_no", "000-00-1", "molecular_weight", "100.1", "manufacturer", "합성표준품사"));
+            master.putAll(Map.of("standard_type",role,"lot_label",role.equals("ANALYTE_STANDARD")?"LOT":"BATCH","quality_label",role.equals("ANALYTE_STANDARD")?"PURITY":"ASSAY"));
             String id = masters.save("admin", master);
-            String lot = masters.saveLot("admin", id, Map.ofEntries(Map.entry("key", "L001"), Map.entry("lot_label", "LOT"), Map.entry("lot_number", "SYN-" + prefix + "-LOT"),
-                    Map.entry("quality_label", "PURITY"), Map.entry("quality_percent", "99.9"), Map.entry("water_percent", "0.1"), Map.entry("specification", "99.9 %"),
+            String lot = masters.saveLot("admin", id, Map.ofEntries(Map.entry("key", "L001"), Map.entry("lot_label", role.equals("ANALYTE_STANDARD")?"LOT":"BATCH"), Map.entry("lot_number", "SYN-" + prefix + "-LOT"),
+                    Map.entry("quality_label", role.equals("ANALYTE_STANDARD")?"PURITY":"ASSAY"), Map.entry("quality_percent", "99.9"), Map.entry("water_percent", "0.1"), Map.entry("specification", "99.9 %"),
                     Map.entry("manufacturer", "합성표준품사"), Map.entry("storage_temperature", "FREEZER"), Map.entry("protected_light", "YES"), Map.entry("desiccated", "NO"),
                     Map.entry("expiry_mode", "AT_USE"), Map.entry("expiry_text", "Check at use")));
             long revision = db.queryForObject("SELECT draft_revision FROM bda_study_document WHERE document_id=?", Long.class, document);
@@ -194,13 +369,15 @@ class TemplateG3RenderTest {
         String after = mvc.perform(get("/studies/documents/" + document + "/write").param("section", section).with(user("author")))
                 .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
         assertTrue(after.contains("합성 입력값"), "saved value is shown again");
-        assertTrue(after.contains("분석 조건 선택·적용"), "analysis codes open in the existing inline panel");
-        assertTrue(after.contains("담당자·일정 (과제 화면, 새 탭)"), "personnel and schedule stay on the project screen");
+        assertFalse(after.contains(">분석 조건 선택·적용</a>"), "there is no separate apply popup");
+        assertTrue(after.contains("과제 공통정보·분석 조건·담당자·일정"), "project information opens inside the writing screen");
+        assertTrue(after.contains("/studies/documents/"+document+"/project-panel"));
+        assertFalse(after.contains("target=\"_blank\""), "writing does not open a new browser tab");
         assertTrue(after.contains("data-document-inline"), "inline dialog is on the page");
         String codeSection = db.queryForObject("SELECT MIN(o.section_key) FROM bda_template_marker_occurrence o JOIN bda_template_binding_group g ON g.binding_group_id=o.binding_group_id WHERE o.template_id=? AND g.field_key='method.anticoagulant'", String.class, template);
         String before = mvc.perform(get("/studies/documents/" + document + "/write").param("section", codeSection).with(user("author")))
                 .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
-        assertTrue(before.contains("분석 조건 선택·적용"), "an unapplied code location offers the panel");
+        assertTrue(before.contains("과제 공통정보·분석 조건·담당자·일정"), "conditions are managed with project registration");
         assertFalse(before.contains("Synthetic EDTA"), "no code output before applying");
         mvc.perform(get("/studies/documents/" + document + "/inline-panel").param("kind", "CODE").with(user("author"))).andExpect(status().isOk());
         String group = codes.saveGroup("admin", Map.of("groupKey", "g2_anticoagulant", "nameKo", "항응고제", "fieldKey", "method.anticoagulant"));

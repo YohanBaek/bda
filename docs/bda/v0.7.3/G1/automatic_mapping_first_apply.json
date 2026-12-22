@@ -1,0 +1,691 @@
+{
+  "sourceHash" : "a8e50b4596a1a42543e555a9b97c232e19d0ece273c060e7df0734b663a27473",
+  "rows" : [ {
+    "occurrenceId" : "000f737cffb1cfbb14a0c796c4913559aa300702c9ae7d838b4e61a2e2939375",
+    "marker" : "$$bda_study_document.status$$",
+    "fieldId" : "ab0b6b55-ff87-5d09-899a-7b4223a1f3c9",
+    "fieldKey" : "document.status",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "567ef102b162b4f999f1218cbeb3291f24683ac357ab1dec5a10240dce293a74",
+    "marker" : "$$bda_project.species_code_revision_id$$",
+    "fieldId" : "51b9d6c4-ac36-5504-aa15-5dfe0d026044",
+    "fieldKey" : "project.species",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "8a20eb0d57bff7c9b33a114e9a51d153090b6a001550d585bb78a005024226cf",
+    "marker" : "$$bda_project.matrix_code_revision_id$$",
+    "fieldId" : "fd0f7fd2-0e33-5289-bb22-7a2bce0ea55e",
+    "fieldKey" : "project.matrix",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "a5b68140fc666c3c9ce81a0640fc786ccbeef1bea07c5f3755325fcfe1726060",
+    "marker" : "$$bda_project.analyte_name$$",
+    "fieldId" : "725162b1-69f4-52ac-aaa2-a7dc496186da",
+    "fieldKey" : "project.analyte_name",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "30d2729a4441e24f3909887b56ef1e9977555c6fa75dd57b5bffd2d0526f3fef",
+    "marker" : "$$bda_project.study_no$$",
+    "fieldId" : "f374a9a6-bf5a-57a9-9c48-294b26b7fa06",
+    "fieldKey" : "project.study_no",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "aa4814f8b6cbc967dde85ee204320d5a63b697463d1159182a598c5fbdb94936",
+    "marker" : "$$bda_study_document.protocol_no$$",
+    "fieldId" : "8fb73aa5-7d45-59cc-b7b9-8441d16db0c1",
+    "fieldKey" : "document.protocol_no",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "3d7bbd030801df2264b12cdd60c72c8ecff458e0c0b60615c65e5c50e5a96871",
+    "marker" : "$$bda_study_document.version_no$$",
+    "fieldId" : "934f3741-c603-5ed1-8185-6070b945aeae",
+    "fieldKey" : "document.version_no",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "dadf4a8d51cb51685d715893968e57ba5c57a380471bb977ad5d0f8fc49d1d77",
+    "marker" : "$$bda_organization.name_ko$$",
+    "fieldId" : "fbdaa494-8d2e-5b08-87dd-335a629fded5",
+    "fieldKey" : "organization.test_facility.name_ko",
+    "ready" : true,
+    "candidateCount" : 3
+  }, {
+    "occurrenceId" : "b20a8a3c9840a2ec58964a3592ee3a8044aea69f849ab9ef2ce214bce50cd63c",
+    "marker" : "$$bda_organization.name_en$$",
+    "fieldId" : "cc2485eb-c6e4-51f1-be00-cba99341e3b0",
+    "fieldKey" : "organization.test_facility.name_en",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "5ce71c9d3d73c77e531013389388e8c38ceb53318928450d7eee1e66b6968755",
+    "marker" : "$$bda_organization.address_en$$",
+    "fieldId" : "c4c3cf32-1f60-5dd4-9439-296334619ffa",
+    "fieldKey" : "facility.address_en",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "cdf04ab04e27d2b265a5f39f7c9716e53e329258304f9d58b056a120bc1ff9d6",
+    "marker" : "$$bda_organization.phone$$",
+    "fieldId" : "dec3b0ef-7221-50c6-8228-5b2e6b90c6a1",
+    "fieldKey" : "facility.phone",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "58a2cfdf8da15deba8979926a0b377f7b9796a0c051742ac18bca2590d752ff2",
+    "marker" : "$$bda_organization.website$$",
+    "fieldId" : "d770d0dd-b08d-518d-bb5f-6a4d3c1b7744",
+    "fieldKey" : "facility.website",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "5bd3404304399e36c511d85416325d57c49286e310a16cba526aba7e38249e94",
+    "marker" : "$$bda_organization.name_ko$$",
+    "fieldId" : "fbdaa494-8d2e-5b08-87dd-335a629fded5",
+    "fieldKey" : "organization.test_facility.name_ko",
+    "ready" : true,
+    "candidateCount" : 3
+  }, {
+    "occurrenceId" : "e3b47afe57af39a866d7d3d2eb4793ac4a4c92f9e13697eb35f8284b074a7b44",
+    "marker" : "$$bda_organization.address$$",
+    "fieldId" : "3931fe5b-dbd6-5611-9cca-55d76574a99d",
+    "fieldKey" : "facility.address",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "1f73ba2d421f0ff3d7b4914e720d96a486db1248f9d347f0fa2a017cea494742",
+    "marker" : "$$bda_organization.name_ko$$",
+    "fieldId" : "fbdaa494-8d2e-5b08-87dd-335a629fded5",
+    "fieldKey" : "organization.test_facility.name_ko",
+    "ready" : true,
+    "candidateCount" : 3
+  }, {
+    "occurrenceId" : "5498b10b5fa475ab98209b6c41789066fe795629b0654ef119ecde380a6cb548",
+    "marker" : "$$분석책임자$$",
+    "fieldId" : "53ebf1ca-4129-5f66-906f-2bb1f4346b7e",
+    "fieldKey" : "person.analysis_lead",
+    "ready" : true,
+    "candidateCount" : 2
+  }, {
+    "occurrenceId" : "d45e011d7cb05e10cda76b02efa4d65139a19913eaf11ab6d9c5fba3e3543f13",
+    "marker" : "$$bda_organization.name_ko$$",
+    "fieldId" : "fbdaa494-8d2e-5b08-87dd-335a629fded5",
+    "fieldKey" : "organization.test_facility.name_ko",
+    "ready" : true,
+    "candidateCount" : 3
+  }, {
+    "occurrenceId" : "e8b783b63e3b9d345cd5758f3c9f856a3dd0ab2716fea99f2714030ba57ef373",
+    "marker" : "$$운영책임자$$",
+    "fieldId" : "6cc5b781-fa46-57e6-abb6-01504226dbb8",
+    "fieldKey" : "person.operations_lead",
+    "ready" : true,
+    "candidateCount" : 2
+  }, {
+    "occurrenceId" : "659dddd625bd77a2366d8d96de62cc79b13fd5a8c94fa81207da5918c6f35079",
+    "marker" : "$$bda_project.species_code_revision_id$$",
+    "fieldId" : "51b9d6c4-ac36-5504-aa15-5dfe0d026044",
+    "fieldKey" : "project.species",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "c8e2d2c0107338b6ddc014c252eb321139bc8770f057ca4d8cf5cae9479cd16f",
+    "marker" : "$$bda_project.matrix_code_revision_id$$",
+    "fieldId" : "fd0f7fd2-0e33-5289-bb22-7a2bce0ea55e",
+    "fieldKey" : "project.matrix",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "0cd088af03ebe11a1c30a2e5529ef954b249eec28d28a2330390e425c1543455",
+    "marker" : "$$bda_project.analyte_name$$",
+    "fieldId" : "725162b1-69f4-52ac-aaa2-a7dc496186da",
+    "fieldKey" : "project.analyte_name",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "1833a9d6c1ed2506a2c016c9c606e9971521b4bedf1de7ad3b2f07d0086f9bc4",
+    "marker" : "$$bda_organization.name_ko$$",
+    "fieldId" : "fbdaa494-8d2e-5b08-87dd-335a629fded5",
+    "fieldKey" : "organization.test_facility.name_ko",
+    "ready" : true,
+    "candidateCount" : 3
+  }, {
+    "occurrenceId" : "ac69e5b501d11e3a33364f1ba35b92a1d72112bceff0eefbefc859842a693bc7",
+    "marker" : "$$bda_project.species_code_revision_id$$",
+    "fieldId" : "51b9d6c4-ac36-5504-aa15-5dfe0d026044",
+    "fieldKey" : "project.species",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "7bc90186537fb4a4cea26db236b8e5f8a463679945fe6f7ae84969927c2e5f0c",
+    "marker" : "$$bda_project.matrix_code_revision_id$$",
+    "fieldId" : "fd0f7fd2-0e33-5289-bb22-7a2bce0ea55e",
+    "fieldKey" : "project.matrix",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "dc6e150235159646c7616fa411999a8d5ad034390fba5b24edd75110bf8e5697",
+    "marker" : "$$bda_project.analyte_name$$",
+    "fieldId" : "725162b1-69f4-52ac-aaa2-a7dc496186da",
+    "fieldKey" : "project.analyte_name",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "20745cdae533a7fdc3fa7464ff0f41449b1e69192f8b4ec0a3bcbac96a0ceb84",
+    "marker" : "$$bda_organization.name_ko$$",
+    "fieldId" : "fbdaa494-8d2e-5b08-87dd-335a629fded5",
+    "fieldKey" : "organization.test_facility.name_ko",
+    "ready" : true,
+    "candidateCount" : 3
+  }, {
+    "occurrenceId" : "a76b05263864b6f2f5289c2a96952c38dff4e78f1db87f04830b4795f40b2d4b",
+    "marker" : "$$bda_project.species_code_revision_id$$",
+    "fieldId" : "51b9d6c4-ac36-5504-aa15-5dfe0d026044",
+    "fieldKey" : "project.species",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "69241c4e86848761da92bdcf964a34f2d70802ff9e49620d3ec4bd276d5c343a",
+    "marker" : "$$bda_project.matrix_code_revision_id$$",
+    "fieldId" : "fd0f7fd2-0e33-5289-bb22-7a2bce0ea55e",
+    "fieldKey" : "project.matrix",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "55a1197d108c00b74f2f0371d9d5692e630e09cb47f22d96156647ad615844f7",
+    "marker" : "$$bda_project.analyte_name$$",
+    "fieldId" : "725162b1-69f4-52ac-aaa2-a7dc496186da",
+    "fieldKey" : "project.analyte_name",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "d8d41b1e175fd5a10902fab9f099f71e792f7b636cae6fee9a71f8bfb4b4a51d",
+    "marker" : "$$분석책임자$$",
+    "fieldId" : "53ebf1ca-4129-5f66-906f-2bb1f4346b7e",
+    "fieldKey" : "person.analysis_lead",
+    "ready" : true,
+    "candidateCount" : 2
+  }, {
+    "occurrenceId" : "f6996357ec1a1402e4ea63fc62b6f0bcabc34e2f7b25cc137a0bffaf8e7aaacb",
+    "marker" : "$$분석담당자$$",
+    "fieldId" : "8f8aae7b-d052-500d-8ccc-3c49a904ce7d",
+    "fieldKey" : "person.analyst",
+    "ready" : true,
+    "candidateCount" : 2
+  }, {
+    "occurrenceId" : "7137345fa7f4bc67021c35f6baafe2017bfbf6e6e5d9e784ef94e63cf7225512",
+    "marker" : "$$분석개시일$$",
+    "fieldId" : "e894df79-b1c6-5bcc-8dbd-6ba17dc6dc57",
+    "fieldKey" : "schedule.ANALYSIS_START.planned",
+    "ready" : true,
+    "candidateCount" : 2
+  }, {
+    "occurrenceId" : "427434da0b19cda95f5609e520ad4c95cb8c3bcc1e7798515efc459fa656657b",
+    "marker" : "$$실험개시_예정일$$",
+    "fieldId" : "4210998d-eb3e-5780-a28d-b03c19e6056d",
+    "fieldKey" : "schedule.EXPERIMENT_START.planned",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "0219eb30f4f4981b4699f1f9d786ba56d6aa57d9b5281616cfa56c93e5a20648",
+    "marker" : "$$실험종료_예정일$$",
+    "fieldId" : "84585942-6da6-54bb-9154-cbb35b94352d",
+    "fieldKey" : "schedule.EXPERIMENT_END.planned",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "fde277e067948f2c78c924c894995e662a2eacb010cc7473e1133f8280d87bc7",
+    "marker" : "$$분석종료_예정일$$",
+    "fieldId" : "0dc6f5fa-e9ce-5eb2-8fce-4a0c853aea07",
+    "fieldKey" : "schedule.ANALYSIS_END.planned",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "29169fc09bd61baf421c50bc3648b260ece14bfa5aa01b18626ecf5e5e1b7e3d",
+    "marker" : "$$bda_project.species_code_revision_id$$",
+    "fieldId" : "51b9d6c4-ac36-5504-aa15-5dfe0d026044",
+    "fieldKey" : "project.species",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "04745156003fbc55f38c77b44c720a4b0fe7b72ac2a4af93b91cbbba32b2370d",
+    "marker" : "$$bda_project.matrix_code_revision_id$$",
+    "fieldId" : "fd0f7fd2-0e33-5289-bb22-7a2bce0ea55e",
+    "fieldKey" : "project.matrix",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "1ed9f6caea0066b02deb6f1b25ed8f74d64b6f3d0ea6cbd190845af20188f461",
+    "marker" : "$$bda_project.analyte_name$$",
+    "fieldId" : "725162b1-69f4-52ac-aaa2-a7dc496186da",
+    "fieldKey" : "project.analyte_name",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "8b053557cf5023fe17882645fbf29adab00fc953f92e08ccba9375fa62a34dae",
+    "marker" : "$$bda_organization.name_ko$$",
+    "fieldId" : "fbdaa494-8d2e-5b08-87dd-335a629fded5",
+    "fieldKey" : "organization.test_facility.name_ko",
+    "ready" : true,
+    "candidateCount" : 3
+  }, {
+    "occurrenceId" : "a84522d536bd96c3938a33b8cb8d0759d5afe4f682367439a349f2698876b722",
+    "marker" : "$$bda_project.matrix_code_revision_id$$",
+    "fieldId" : "fd0f7fd2-0e33-5289-bb22-7a2bce0ea55e",
+    "fieldKey" : "project.matrix",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "6b6e9458f7a27b70e5a133a1cf894b2187a7f89bb4709bd37f8c076dede6823b",
+    "marker" : "$$bda_project.analyte_name$$",
+    "fieldId" : "725162b1-69f4-52ac-aaa2-a7dc496186da",
+    "fieldKey" : "project.analyte_name",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "9f9da8909a9f2d5e862e6c886f7472e9ad3610d68b4d4cfd4a35e037413624d5",
+    "marker" : "$$bda_project.species_code_revision_id$$",
+    "fieldId" : "51b9d6c4-ac36-5504-aa15-5dfe0d026044",
+    "fieldKey" : "project.species",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "2a64c4290b8625e07eff60103038fe09582c3bf6d2ae9ebefe0341c0a5c983bd",
+    "marker" : "$$bda_project.matrix_code_revision_id$$",
+    "fieldId" : "fd0f7fd2-0e33-5289-bb22-7a2bce0ea55e",
+    "fieldKey" : "project.matrix",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "c97e2deadbdf29b279521c9ec534d8ebda7aba170285729645fdb9c7aaa6f0cf",
+    "marker" : "$$bda_project.analyte_name$$",
+    "fieldId" : "725162b1-69f4-52ac-aaa2-a7dc496186da",
+    "fieldKey" : "project.analyte_name",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "0c49e6e36319700be71d8d6c884d3d58c2f9af050679f583d9baac349a3e67a8",
+    "marker" : "$$bda_organization.name_ko$$",
+    "fieldId" : "fbdaa494-8d2e-5b08-87dd-335a629fded5",
+    "fieldKey" : "organization.test_facility.name_ko",
+    "ready" : true,
+    "candidateCount" : 3
+  }, {
+    "occurrenceId" : "860fa79ba16c144073b280c66608a6a3f226c06ce2d755916d57c9d5b3ba635d",
+    "marker" : "$$bda_project.matrix_code_revision_id$$",
+    "fieldId" : "fd0f7fd2-0e33-5289-bb22-7a2bce0ea55e",
+    "fieldKey" : "project.matrix",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "9a9790cf739d7d5535089b99f79e90bc77a7dc600a9d336dc1598738c781c675",
+    "marker" : "$$bda_project.analyte_name$$",
+    "fieldId" : "725162b1-69f4-52ac-aaa2-a7dc496186da",
+    "fieldKey" : "project.analyte_name",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "470a1b70a14436c5b0408f8e07907d1e467d0eacd237ea1897cec5f453a8997b",
+    "marker" : "$$bda_project.analyte_name$$",
+    "fieldId" : "725162b1-69f4-52ac-aaa2-a7dc496186da",
+    "fieldKey" : "project.analyte_name",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "9353c17271419960e0e5a76a5853c6e699eca9c851a6a8198e41744e0607842f",
+    "marker" : "$$내부표준물질$$",
+    "fieldId" : "8802b0cc-b9f2-5f51-b9b4-bb2dcae36fc1",
+    "fieldKey" : "material.istd.display_name",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "2a56f3dd76a4594e51ae190d6f25e15b513a8ce554f7a2df0c0c8b98051f1dae",
+    "marker" : "$$bda_project.species_code_revision_id$$",
+    "fieldId" : "51b9d6c4-ac36-5504-aa15-5dfe0d026044",
+    "fieldKey" : "project.species",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "86ae79b8de860f19d8659c502b27d6718830b83db64fdfc264c8a84ee66eaf10",
+    "marker" : "$$bda_project.matrix_code_revision_id$$",
+    "fieldId" : "fd0f7fd2-0e33-5289-bb22-7a2bce0ea55e",
+    "fieldKey" : "project.matrix",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "0e70218637beb3d04975ea47b9d47bf60624a41f715cd0ae85be5a2b13f97b88",
+    "marker" : "$$bda_analysis_code_item_revision.output_en$$",
+    "fieldId" : "1048a0d5-89ba-5e8e-ae38-9073718ef64b",
+    "fieldKey" : "method.anticoagulant",
+    "ready" : true,
+    "candidateCount" : 2
+  }, {
+    "occurrenceId" : "e51fe52eac97ec3838cd1e9695d91dc3def7a865153d1ad5250cf4714d94903a",
+    "marker" : "$$안정화제$$",
+    "fieldId" : "e1fef397-72f2-53c3-a70e-230eaba3c0fa",
+    "fieldKey" : "phase1.stabilizer",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "d0ab39f3593861cd902b9e8c20db2e36a1b2026665cc4f9562104a42c5fdd2e6",
+    "marker" : "$$bda_analysis_code_item_revision.output_en$$",
+    "fieldId" : "9ee8ba38-83e0-5c6e-bd65-6e038a247c4d",
+    "fieldKey" : "method.preparation_method",
+    "ready" : true,
+    "candidateCount" : 2
+  }, {
+    "occurrenceId" : "5c981fbb901fd9e093a608f194e7fd3efc118dc3274c1c20c462505dc5a1c17c",
+    "marker" : "$$분석방법$$",
+    "fieldId" : "b1b156c6-1559-5952-8a46-cafcedfc02ad",
+    "fieldKey" : "method.detection",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "89870fbddba6fef6b80955207c535cc701dcb21655a471d69b0cf0becb70b7f2",
+    "marker" : "$$bda_project.matrix_code_revision_id$$",
+    "fieldId" : "fd0f7fd2-0e33-5289-bb22-7a2bce0ea55e",
+    "fieldKey" : "project.matrix",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "ce70794e9f26b032998e9ee5913bdcea51552e8391ac8a647f7585b6e0142e90",
+    "marker" : "$$생체매질량$$",
+    "fieldId" : "96aff5b1-81f8-5681-a668-15bdb5f3b052",
+    "fieldKey" : "phase1.assay_volume",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "ce8d0321500cc8f3928fa6967ad40e44bfee9ca043fa570f1b83bd6f91c24ddc",
+    "marker" : "$$생체매질량_단위$$",
+    "fieldId" : "1548de1e-9a5e-59b4-8f0f-aca67a486185",
+    "fieldKey" : "phase1.assay_volume_unit",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "5aa940ad732d30bf99351adbdf0ba72f9e6324b30a98d73c290cd2eda54cc176",
+    "marker" : "$$회귀선및가중치$$",
+    "fieldId" : "7e4eccf2-fc18-519c-b60f-0f5d62d0e192",
+    "fieldKey" : "phase1.regression",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "13f20963d4c70406d2c32160324dc7b368bba2a749ed5debc934e3e583509799",
+    "marker" : "$$정량$$",
+    "fieldId" : "63be361b-e5c6-56e5-8f9d-1ad1019f2a34",
+    "fieldKey" : "phase1.quantification",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "29ed093a107d0be2afe934b26299cdf27d2e434703aa3b616ebb09d03f9769b8",
+    "marker" : "$$bda_unit.symbol$$",
+    "fieldId" : "92fba47c-0f49-5309-8d01-383e246f80e1",
+    "fieldKey" : "phase1.concentration_unit",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "eab6381a845f0356f8763b14efd1cd415e80f4a59efb3b054ec1d4d66a553625",
+    "marker" : "$$검량범위$$",
+    "fieldId" : "2396e62e-bf96-5fdd-b4b1-95d3aefff45f",
+    "fieldKey" : "phase1.calibration_display",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "c778054b7bd91e759dccc3797dcec048386daeb0663f409d701065a393dc85f2",
+    "marker" : "$$품질관리시료$$",
+    "fieldId" : "caede73e-a378-5bf5-9691-94187ffc7c63",
+    "fieldKey" : "phase1.qc_display",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "9c7f42e2e6e11296d10aabef50b6a8d0038dcc8db7612053668c866f529736b9",
+    "marker" : "$$표준품_물질명$$",
+    "fieldId" : "12de1742-9960-5172-86fa-014e14ff9393",
+    "fieldKey" : "material.analyte.name_en",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "42b4de135d15228aafc266dea7dec1bac48db47200f4abc1517bbe0275cba38b",
+    "marker" : "$$표준품_CASNO$$",
+    "fieldId" : "eea4daa0-d020-57fc-ba10-007044e6441e",
+    "fieldKey" : "material.analyte.cas_no",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "0d8c141e33b397c988042e4736b16dd3ce037d16290ca8abb3d42ac433b70afb",
+    "marker" : "$$표준품_Lot번호$$",
+    "fieldId" : "e212c3f3-1705-5c15-bc07-fdea0d1bf39a",
+    "fieldKey" : "material.analyte.lot_number",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "deb31b5ed9ca8728440de36c5e97ec6c14af5fef7d187ac41d0b4ab577893170",
+    "marker" : "$$표준품_순도및수분$$",
+    "fieldId" : "37cfd89d-740b-5af1-b7d9-ff334454eb28",
+    "fieldKey" : "material.analyte.quality_display",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "f7f5cdca33f1fbe6002b337f41af3eab2446da39e7820b2bc081eae0b462b65f",
+    "marker" : "$$표준품_구조및분자식$$",
+    "fieldId" : "28778c70-9659-5969-b070-f248482c9cd3",
+    "fieldKey" : "material.analyte.formula",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "25ca60a5572f99e520b17fa2c68064cbc69b951c5a5f25e6b9d164971c8c073b",
+    "marker" : "$$표준품_분자량$$",
+    "fieldId" : "1af94d2f-bb31-5157-9509-36a4cb9a3d56",
+    "fieldKey" : "material.analyte.molecular_weight_display",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "234b2f08b54c3cf48734cff9298df6bf323a7c7e6488cf67383d84c1e60f522b",
+    "marker" : "$$표준품_보관조건$$",
+    "fieldId" : "93d8fb10-969f-5a17-9275-e8fc682e6a7d",
+    "fieldKey" : "material.analyte.storage_display",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "48ea87cb38f0bb11ace78a9b4fed549413711b09d6ffcdd607c084cf2b19da44",
+    "marker" : "$$표준품_제조사$$",
+    "fieldId" : "88de6398-122f-5c28-987a-dd3c523cb290",
+    "fieldKey" : "material.analyte.manufacturer",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "fa75d384ad3e95251a812f1b84981d61768c0397625bdce05a69a6d394e5f6ef",
+    "marker" : "$$표준품_CoA발급처$$",
+    "fieldId" : "44451b12-4201-5aa4-b157-434c767cd5c0",
+    "fieldKey" : "material.analyte.coa_issuer",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "34f5cee918db997217bd9a8ad8b1b1dcb885b572c23c8eab543da9ec28cd6fa0",
+    "marker" : "$$표준품_유효기간$$",
+    "fieldId" : "100f2255-926a-5557-9a27-0d0096d0d326",
+    "fieldKey" : "material.analyte.expiry_display",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "42c3f6c64eb0120cd16af6cc4120614a5003046f358882036ce59154d154ed57",
+    "marker" : "$$내부표준품_물질명$$",
+    "fieldId" : "9ade3485-0e5f-5156-a9dd-24ea1742b011",
+    "fieldKey" : "material.istd.name_en",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "32f84c9e27c0c9b6e80896ca7bbb94f556291ea62d7cd818c8f4ba5b20b8df10",
+    "marker" : "$$내부표준품_CASNO$$",
+    "fieldId" : "797e8e34-563a-5568-b420-4f404e0040d5",
+    "fieldKey" : "material.istd.cas_no",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "8cc8d6d0606b951176f03db7f64b68bf66ef1c4f6fc98e0e61c9d54e2658cced",
+    "marker" : "$$내부표준품_Lot번호$$",
+    "fieldId" : "64514d20-cc49-59d2-8961-449037589155",
+    "fieldKey" : "material.istd.lot_number",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "cddb2d9cf2a7912733634969e0d2bd441333a4a9dc1a73df76ffa44980b613ef",
+    "marker" : "$$내부표준품_순도및수분$$",
+    "fieldId" : "4dcb509a-70b1-5d51-ade9-ae585362df44",
+    "fieldKey" : "material.istd.quality_display",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "d2f65f0ef87c1ee25d8ebd48c54d4a4ba4577e6ba3f13b6b030777b132ebcd1f",
+    "marker" : "$$내부표준품_구조및분자식$$",
+    "fieldId" : "118f27db-3877-548b-b95b-6608d0bc017a",
+    "fieldKey" : "material.istd.formula",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "08ec435bb64315094a23d1ffc94c75fcebafc0165c764c377b9ee746ff680db0",
+    "marker" : "$$내부표준품_분자량$$",
+    "fieldId" : "22e31652-5714-528b-80e2-67853d220456",
+    "fieldKey" : "material.istd.molecular_weight_display",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "fcef00215e8ab3d579b4753ebd9c8a40a0329601f8eda631a36dbea07d01dfa7",
+    "marker" : "$$내부표준품_보관조건$$",
+    "fieldId" : "4aa0f7b4-e92a-5a3e-8b12-045f546eb681",
+    "fieldKey" : "material.istd.storage_display",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "dfafc7e4b53d525bc1572ba0e22f0168d08e5bac9c0ed08e083b76b4e1f464fc",
+    "marker" : "$$내부표준품_제조사$$",
+    "fieldId" : "141dcdb3-d194-5e7c-9235-d65103e8be20",
+    "fieldKey" : "material.istd.manufacturer",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "1b3da0e911f89d186c54b41d111ea8370c5f93b25d27f5dd7eaa8a7833f80c80",
+    "marker" : "$$내부표준품_CoA발급처$$",
+    "fieldId" : "3da2dd2a-c4fb-5331-bc3d-b135bf4f94cb",
+    "fieldKey" : "material.istd.coa_issuer",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "2cad3f3084981d44ba0b38a713a1d170c6a45b65545ca59d8fb510fc561aac77",
+    "marker" : "$$내부표준품_유효기간$$",
+    "fieldId" : "40a9df08-bca0-5720-b2e4-1237a2293235",
+    "fieldKey" : "material.istd.expiry_display",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "76208ef30c1a00a4cb2339b6e048e1994ab5bfb44d614f6ad2313a1c15f438e3",
+    "marker" : "{%repeat=시약명%}",
+    "fieldId" : "f0bdf8dd-7489-549e-b0be-91fd8cec356c",
+    "fieldKey" : "collection.reagent.name",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "23e4ac5600618cd096b04ea2e384f0f1be4eda85063486b37cddc1d028e33238",
+    "marker" : "{%repeat=시약_CASNO%}",
+    "fieldId" : "d6fe1fe8-4d1e-5b61-a53c-0411156d84b9",
+    "fieldKey" : "collection.reagent.cas_no",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "9eff45a1aea812d9e1e80dcdf0c5254e1e9ad4756504f43fc85ba4465acacb58",
+    "marker" : "{%repeat=시약_사양%}",
+    "fieldId" : "290aeb9b-8f29-5396-8e61-7edb2615c300",
+    "fieldKey" : "collection.reagent.specification",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "9fc6bddc1c8783a70d6e8f2bd5051c3f181298688c51be5cfa539913fa6604a3",
+    "marker" : "{%repeat=시약_제조사%}",
+    "fieldId" : "f30a99a3-a508-5a76-bc10-dc71b50999fa",
+    "fieldKey" : "collection.reagent.manufacturer",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "b26fe419a77f45e1ec10bf2fa3480c9dccb8c2831234da6b8f4b734eb467155a",
+    "marker" : "{%repeat=기기명%}",
+    "fieldId" : "15f0a722-76dd-507c-a264-cbd04bb577f6",
+    "fieldKey" : "collection.equipment.name",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "dffc0f52546c00526afb2c2a73c55640d13e2b782a6d0d19e7c838d6ad6bdc0d",
+    "marker" : "{%repeat=기기_모델명%}",
+    "fieldId" : "0056739c-4061-5495-86b7-51eca1e5af8f",
+    "fieldKey" : "collection.equipment.model",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "56a250ac2c3d71ce39145b127a56a7f181656f8392efba3e0e5786a406c8662d",
+    "marker" : "{%repeat=기기_제조사%}",
+    "fieldId" : "ea36f525-8dd0-5ef5-8d06-a26f8e13dc70",
+    "fieldKey" : "collection.equipment.manufacturer",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "83c99c1d4f7c427c26c3e2b5b63e2d17e95636bcc5fecc4ff287f86a334c2af0",
+    "marker" : "{%repeat=기기_제조국가%}",
+    "fieldId" : "8d8ac841-c313-5219-96d9-334204f959b1",
+    "fieldKey" : "collection.equipment.country",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "32bc3c204c3e079c4103e3685b22e020f49e092b1ea90387b7215075f65572b6",
+    "marker" : "$$bda_organization.name_en$$",
+    "fieldId" : "cc2485eb-c6e4-51f1-be00-cba99341e3b0",
+    "fieldKey" : "organization.test_facility.name_en",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "d7ae7ccb90bed23224f2c388854bab3a140f33c2706b207b95687489abd47e2e",
+    "marker" : "$$bda_study_document.protocol_no$$",
+    "fieldId" : "8fb73aa5-7d45-59cc-b7b9-8441d16db0c1",
+    "fieldKey" : "document.protocol_no",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "9e69b08e0f7ff2c81898239d1cd89d8fda5ca16b300bad5623c2ad1d1b66721c",
+    "marker" : "$$bda_study_document.version_no$$",
+    "fieldId" : "934f3741-c603-5ed1-8185-6070b945aeae",
+    "fieldKey" : "document.version_no",
+    "ready" : true,
+    "candidateCount" : 1
+  }, {
+    "occurrenceId" : "e69ee869a6efa0a47ac4e7700378c82657d227cb61a964c8c749fdebe50a9815",
+    "marker" : "$$bda_project.analyte_name$$",
+    "fieldId" : "725162b1-69f4-52ac-aaa2-a7dc496186da",
+    "fieldKey" : "project.analyte_name",
+    "ready" : true,
+    "candidateCount" : 1
+  } ],
+  "revision" : 1,
+  "technicalOnly" : true,
+  "catalogRevisionId" : "c039da47-3ab1-4fa3-b534-7ae8f2aa8ee9",
+  "ready" : 95,
+  "total" : 95,
+  "templateId" : "86cb7db4-8fc0-43c8-a94b-eeb4e2acd6df",
+  "verificationMilliseconds" : 66837.854,
+  "applied" : {
+    "confirmed" : 95,
+    "total" : 95,
+    "technicalOnly" : true,
+    "saved" : true,
+    "unchanged" : 0
+  },
+  "stateAfter" : {
+    "status" : "DRAFT",
+    "mapping_approval_state" : "DRAFT",
+    "official_release_allowed" : false
+  },
+  "recordedUtc" : "2026-12-14T06:43:09.457957Z",
+  "businessApprovalPerformed" : false,
+  "applicationStarted" : false
+}

@@ -47,6 +47,23 @@ class DocumentFoundationTest {
             assertEquals(payload,db.queryForObject("SELECT payload_json FROM bda_study_document WHERE document_id=?",String.class,id));
         }
     }
+
+    @Test void legacyStudyOffersComparisonForItsSavedPlanVersions() throws Exception {
+        String studyId = docs.saveStudy("editor", study());
+        var form = document(template());
+        String first = docs.saveDocument("editor", studyId, form);
+        docs.snapshot("editor", first, 0, "");
+        form.put("versionNo", "2");
+        form.put("purpose", "수정된 옛 문서 분석 목적");
+        String second = docs.saveDocument("editor", studyId, form);
+        docs.snapshot("editor", second, 0, "");
+        mvc.perform(get("/studies/" + studyId).with(user("editor"))).andExpect(status().isOk())
+                .andExpect(content().string(containsString("/document-versions/compare?type=METHOD_VALIDATION_PROTOCOL")));
+        mvc.perform(get("/studies/" + studyId + "/document-versions/compare").param("type", DocumentService.ORDER.get(0))
+                        .with(user("editor"))).andExpect(status().isOk())
+                .andExpect(content().string(containsString("수정된 옛 문서 분석 목적")))
+                .andExpect(content().string(containsString("#legacy-version-history")));
+    }
     @Test void fourTypesAndWorkflowAreExplicitWithoutBreakingLegacyCodes(){
         assertEquals(DocumentService.ORDER,docs.types().stream().map(x->x.get("code")).toList());assertEquals(List.of("MVP","MVR","BAP","BAR"),docs.types().stream().map(x->x.get("legacy_code")).toList());
         assertEquals(4,db.queryForObject("SELECT COUNT(*) FROM system_codes WHERE group_code='BA_DOCUMENT_TYPE'",Integer.class));

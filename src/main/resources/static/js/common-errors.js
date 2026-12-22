@@ -112,7 +112,8 @@
     }
     win.fetch = async (input, init) => {
       const url = typeof input === 'string' || input instanceof win.URL ? String(input) : input.url;
-      if (!internal(url, win.location.href)) return rawFetch(input, init);
+      // Status polling handles transient failures in its own panel.
+      if (init?.bdaInlineError || !internal(url, win.location.href)) return rawFetch(input, init);
       const absolute = new URL(url, win.location.href).href;
       const headers = new win.Headers(init?.headers || (typeof input === 'object' ? input.headers : undefined)); headers.set('X-BDA-Error-Popup', '1');
       try {
@@ -147,7 +148,7 @@
       },
       fetch: (url, options) => win.fetch(url, options),
       failed: response => faults.has(response) || !response.ok,
-      async success(response) {
+      async success(response, form) {
         const destination = response.headers.get('X-BDA-Redirect');
         if (destination && internal(destination, win.location.href)) { win.location.assign(new URL(destination, win.location.href).href); return; }
         if (response.headers.get('Content-Disposition')?.toLowerCase().includes('attachment')) {
@@ -161,7 +162,7 @@
         if ((response.headers.get('Content-Type') || '').includes('json')) {
           const data = await response.json();
           if (data.error || data.saved === false && !data.unchanged) { show({ status: 400, message: data.message || data.detail }); return; }
-          const url = data.url || data.redirectUrl; if (url && internal(url, win.location.href)) win.location.assign(url); else win.location.reload(); return;
+          const url = data.url || data.redirectUrl; doc.dispatchEvent(new win.CustomEvent('bda:form-saved',{detail:{form}})); if (url && internal(url, win.location.href)) win.location.assign(url); else win.location.reload(); return;
         }
         // Successful HTML form handlers normally use POST/redirect/GET. Preserve a rare inline success message.
         const html = new win.DOMParser().parseFromString(await response.text(), 'text/html'), banner = html.querySelector('.success-banner');

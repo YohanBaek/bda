@@ -89,6 +89,38 @@ class TemplateV071InventoryTest {
         assertThrows(IllegalArgumentException.class, () -> compiler.compile(collision, Map.of()));
     }
 
+    @Test void expandedPreviewCompilesOnlySuppliedSafeScalarLocationsAfterThePrimarySections() throws Exception {
+        byte[] original = docx(paragraph("$$과제번호$$") + heading("6. 기기") + heading("7. 분석방법")
+                + paragraph("$$보관온도$$") + paragraph("$$미확정값$$") + paragraph("{%repeat=시약명%}"), Map.of());
+        var report = inventory.inspect(original);
+        var selected = new LinkedHashMap<String,TemplateV071SdtCompiler.Binding>();
+        var binding = new TemplateV071SdtCompiler.Binding(UUID.randomUUID().toString(), UUID.randomUUID().toString(),
+                "선택 항목", "{}", "PROJECT_TEMPERATURE_LABEL", true);
+        for (var location : report.occurrences()) {
+            if ("P1".equals(location.scope()) || "$$보관온도$$".equals(location.raw())) selected.put(location.id(), binding);
+        }
+        var compiler = new TemplateV071SdtCompiler(inspector, inventory);
+        assertThrows(IllegalArgumentException.class, () -> compiler.compile(original, selected));
+        var expanded = compiler.compile(original, selected, true);
+        assertEquals(TemplateV071SdtCompiler.FOLLOWUP_PREVIEW_VERSION, expanded.manifest().get("compilerVersion"));
+        assertEquals(1, expanded.manifest().get("followupPreviewBindingCount"));
+        assertEquals(2, expanded.manifest().get("bindingCount"));
+        var dom = inspector.parse(WordProgramXml.parts(expanded.content()).get("word/document.xml"));
+        String body = WordProgramXml.text(dom.getDocumentElement());
+        assertFalse(body.contains("$$보관온도$$"));
+        assertTrue(body.contains("$$미확정값$$"));
+        assertTrue(body.contains("{%repeat=시약명%}"));
+
+        var repeat = report.occurrences().stream().filter(o -> o.kind().equals("REPEAT_CELL")).findFirst().orElseThrow();
+        selected.put(repeat.id(), binding);
+        assertThrows(IllegalArgumentException.class, () -> compiler.compile(original, selected, true));
+
+        byte[] withoutBoundary = docx(paragraph("$$과제번호$$") + heading("분석방법") + paragraph("$$보관온도$$"), Map.of());
+        var uncertain = new LinkedHashMap<String,TemplateV071SdtCompiler.Binding>();
+        for (var occurrence : inventory.inspect(withoutBoundary).occurrences()) uncertain.put(occurrence.id(), binding);
+        assertThrows(IllegalArgumentException.class, () -> compiler.compile(withoutBoundary, uncertain, true));
+    }
+
     @Test void repeatCellsShareRowIdentityAndOnlyTwoApprovedTableRolesAreCandidates() throws Exception {
         String headers = "<w:tr>" + List.of("Name", "CAS No.", "Specification", "Manufacturer").stream().map(s -> "<w:tc>" + paragraph(s) + "</w:tc>").reduce("", String::concat) + "</w:tr>";
         String cells = "<w:tr>" + List.of("시약명", "시약_CASNO", "시약_사양", "시약_제조사").stream().map(s -> "<w:tc>" + paragraph("{%repeat=" + s + "%}") + "</w:tc>").reduce("", String::concat) + "</w:tr>";
@@ -101,12 +133,21 @@ class TemplateV071InventoryTest {
         assertEquals("UNSUPPORTED_TEMPLATE_DIRECTIVE", rejected.occurrences().get(0).safetyCode());
     }
 
-    @Test void fullStoryFindingsRemainUnapprovedAndRawNonmarkerValuesAreNotExported() throws Exception {
+    @Test void ordinaryTextIsStaticWhileExplicitMarkersStillRequireSourceReview() throws Exception {
         var report = inventory.inspect(docx(paragraph("[입력] 20** Expected value* A or B LC/MS") + heading("기기"), Map.of(
                 "word/footnotes.xml", "<w:footnotes xmlns:w='" + W + "'><w:footnote w:id='1'>" + paragraph("$$각주항목$$ [확인]") + "</w:footnote></w:footnotes>")));
         assertEquals(1, report.occurrences().size()); assertEquals("UNSUPPORTED_OUTPUT_STORY", report.occurrences().get(0).safetyCode());
-        assertTrue(report.findings().size() >= 5);
-        assertTrue(report.findings().stream().allMatch(f -> f.classification().equals("REVIEW_REQUIRED") && !f.maskedPreview().contains("Expected value")));
+        assertTrue(report.findings().isEmpty());assertEquals(0,report.summary().get("nonmarkerCandidates"));assertEquals(TemplateV071Inventory.FINDING_POLICY,report.summary().get("findingPolicy"));
+        assertEquals(1L,report.summary().get("formalReviewFindings"));
         assertFalse((Boolean) report.summary().get("officialReleaseAllowed"));
+    }
+    @Test void datesBracketsNotesAndOrdinaryDrawingTextAreNotConfirmationCandidates()throws Exception{
+        var plain="[예시] *** yyyy/mm/dd 2026/04/30 Full or Partial LC/MS/MS 주식회사 (주) !!! TBD ##일반## {{설명}}";
+        var report=inventory.inspect(docx(paragraph(plain)+heading("기기"),Map.of("word/comments.xml","<w:comments xmlns:w='"+W+"'><w:comment w:id='0'>"+paragraph(plain)+"</w:comment></w:comments>","word/charts/chart1.xml","<a:root xmlns:a='http://schemas.openxmlformats.org/drawingml/2006/main'><a:t>"+plain+"</a:t></a:root>")));
+        assertTrue(report.occurrences().isEmpty());assertTrue(report.findings().isEmpty());
+    }
+    @Test void supportedScalarRepeatCompoundAndConditionalDelimitersAreRetained()throws Exception{
+        var report=inventory.inspect(docx(paragraph("$$종$$ {$문안$} {%if $$분석구분$$ == “FULL”%}본문{%elseif $$분석구분$$ == “PARTIAL”%}본문{%endif %} $$미완료")+heading("기기"),Map.of()));
+        assertEquals(6,report.occurrences().size());assertTrue(report.occurrences().stream().anyMatch(o->!o.grammarValid()));assertTrue(report.occurrences().stream().anyMatch(o->o.kind().equals("CONDITION_IF")));assertTrue(report.findings().isEmpty());
     }
 }

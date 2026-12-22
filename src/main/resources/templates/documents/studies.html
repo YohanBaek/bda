@@ -1,6 +1,31 @@
-<!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/layout :: head('과제·계획서')}"></head><body><aside th:replace="~{fragments/layout :: sidebar}"></aside><main class="main"><header th:replace="~{fragments/layout :: header('과제·계획서')}"></header><div class="page-content document-page">
-<div class="management-heading"><h1>과제·계획서</h1><a class="primary" th:if="${writeMenus.contains('studies')}" th:href="@{/studies/workspaces}">과제 작업공간</a></div><p class="muted">MV와 SA를 별도로 등록하며 과제 유형과 Study No.로 식별합니다. 삭제 처리한 과제는 표시하지 않습니다.</p>
-<nav th:replace="~{documents/help :: steps('studies')}"></nav>
-<section class="panel"><h2>개발 및 업무 진행 단계</h2><ol class="document-stage-list"><li th:each="t:${types}"><strong th:text="${t.legacy_code+' · '+t.display_name_ko}"></strong><small th:text="${t.legacy_code=='MVR' ? '작성 준비 병행 제공 / 승인 원천 승계·운영 발행은 후속 단계' : (t.legacy_code=='BAP' ? '독립 SA 과제의 분석계획서 기본 초안 / 전체 출력 검증은 후속 단계' : (t.legacy_code=='BAR' ? '동일 SA 과제의 승인 SAP 원천 필요 / 전체 성적서 작성은 후속 단계' : (t.enabled ? '공통 입력·초안 기준 기록 가능 / Word 출력 검증 전' : t.description)))}"></small></li></ol></section>
-<section class="panel"><div class="table-scroll"><table><thead><tr><th>유형 및 Study No.</th><th>과제명</th><th>검체 시험번호</th><th>상태</th></tr></thead><tbody><tr th:each="s:${studies}"><td><a th:href="@{/studies/{id}(id=${s.study_id})}" th:text="${s.analysis_kind=='UNCLASSIFIED'?s.study_no:(s.analysis_kind=='METHOD_VALIDATION'?'MV':'SA')+' / '+s.study_no}"></a></td><td th:text="${s.title}"></td><td th:text="${s.specimen_test_no}"></td><td th:text="${@documentUi.label(s.status)}"></td></tr><tr th:if="${#lists.isEmpty(studies)}"><td colspan="4">접근 가능한 과제가 없습니다.</td></tr></tbody></table></div></section>
-</div></main></body></html>
+<!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('과제·문서')}"></head>
+<body><aside th:replace="~{fragments/layout :: sidebar}"></aside><main class="main">
+<header th:replace="~{fragments/layout :: header('과제·문서')}"></header>
+<div class="page-content document-page workspace-page" data-workspace-page>
+  <div class="workspace-heading"><div><p class="workspace-eyebrow">문서 작성</p><h1>과제·문서</h1><p class="muted">과제를 찾고 계획서와 보고서를 이어서 작성하세요.</p></div><button type="button" class="primary" th:if="${canRegister}" data-open-registration>+ 과제 등록</button></div>
+  <div th:replace="~{fragments/layout :: feedback}"></div>
+  <section class="panel workspace-catalog">
+    <form method="get" th:action="@{/studies}" class="workspace-search" role="search">
+      <label>과제 검색<input type="search" name="q" maxlength="100" th:value="${catalog.q}" placeholder="과제번호 또는 과제명"></label>
+      <label>과제 유형<select name="type"><option value="">전체 유형</option><option value="MV" th:selected="${catalog.type=='MV'}">분석법밸리데이션 (MV)</option><option value="SA" th:selected="${catalog.type=='SA'}">검체분석 (SA)</option></select></label>
+      <button type="submit" class="primary">검색</button><a class="secondary" th:href="@{/studies}">초기화</a>
+    </form>
+    <div class="workspace-results"><strong th:text="${'과제 '+catalog.total+'건'}"></strong><span class="muted">계획서·보고서를 작성하거나 과제의 공통정보를 관리하세요.</span></div>
+    <div class="table-scroll"><table class="workspace-table"><thead><tr><th scope="col">유형 · 과제번호</th><th scope="col">분석 구분</th><th scope="col">과제명</th><th scope="col">계획서</th><th scope="col">보고서</th><th scope="col">과제 등록자</th><th scope="col">과제 등록일 (한국시간)</th></tr></thead><tbody>
+<tr th:each="r:${catalog.rows}"><td><span class="badge" th:text="${r.analysis_kind=='METHOD_VALIDATION'?'MV':r.analysis_kind=='SAMPLE_ANALYSIS'?'SA':'기존 과제'}"></span><strong class="workspace-study-no" th:text="${r.study_no}"></strong></td>
+<td th:text="${#strings.isEmpty(r.analysis_division)?'미입력':r.analysis_division}"></td><td><div class="workspace-project-title"><span th:text="${#strings.isEmpty(r.title)?'과제명 미입력':r.title}"></span><a class="secondary small" th:href="@{/studies/{id}(id=${r.study_id})}">공통정보</a></div></td>
+<td><th:block th:if="${!#strings.isEmpty(r.plan_url)}"><span th:text="${r.analysis_kind=='SAMPLE_ANALYSIS'?'분석계획서':'밸리데이션 계획서'}"></span><span class="badge workspace-document-status" th:text="${@documentUi.label(r.plan_status)}"></span><a class="secondary small" th:href="@{${r.plan_url}}">작성</a></th:block><span class="muted" th:if="${#strings.isEmpty(r.plan_url)}">미작성</span></td>
+<td><th:block th:if="${!#strings.isEmpty(r.report_url)}"><span class="badge workspace-document-status" th:text="${@documentUi.label(r.report_status)}"></span><a class="secondary small" th:href="@{${r.report_url}}">작성</a></th:block><span class="muted" th:if="${#strings.isEmpty(r.report_url)}">미작성</span></td>
+<td><span th:text="${r.project_creator_name?:r.project_created_by}"></span><small class="muted" th:text="${r.project_created_by}"></small></td><td th:text="${@documentUi.evidenceTime(r.project_created_at)}"></td></tr>
+<tr th:if="${#lists.isEmpty(catalog.rows)}"><td colspan="7" class="workspace-empty"><strong>조회된 과제가 없습니다.</strong><p>검색 조건을 변경하거나 새 과제를 등록하세요.</p></td></tr></tbody></table></div>
+    <nav class="workspace-pagination" aria-label="과제 목록 페이지"><a class="secondary" th:if="${catalog.page>1}" th:href="@{/studies(q=${catalog.q},type=${catalog.type},page=${catalog.page-1})}">이전</a><span th:text="${catalog.page+' / '+catalog.pages}"></span><a class="secondary" th:if="${catalog.page<catalog.pages}" th:href="@{/studies(q=${catalog.q},type=${catalog.type},page=${catalog.page+1})}">다음</a></nav>
+  </section>
+  <dialog th:if="${canRegister}" class="workspace-register-dialog" data-registration-dialog aria-labelledby="registration-title">
+    <header class="workspace-dialog-header"><div><p class="workspace-eyebrow">새 문서 시작</p><h2 id="registration-title">과제 등록</h2><p class="muted">유형과 양식을 선택한 뒤 기본정보를 입력하세요.</p></div><button type="button" class="secondary" data-close-registration aria-label="과제 등록 닫기">닫기</button></header>
+    <div th:replace="~{documents/project-editor :: body}"></div>
+  </dialog>
+</div></main>
+<link rel="stylesheet" th:href="@{/css/document-workspace.css(v='20261215-2')}">
+<script defer th:src="@{/js/project-operations.js(v='20261214-1')}"></script><script defer th:src="@{/js/project-registry.js(v='20261215-3')}"></script><script defer th:src="@{/js/document-workspace.js(v='20261214-1')}"></script>
+</body></html>

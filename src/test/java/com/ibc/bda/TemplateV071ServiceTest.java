@@ -65,7 +65,7 @@ class TemplateV071ServiceTest {
         int count = db.queryForObject("SELECT COUNT(*) FROM bda_template_marker_occurrence WHERE template_id=?", Integer.class, id);
         assertEquals(1, count);
         assertEquals("REVIEW_REQUIRED", db.queryForObject("SELECT status FROM bda_template_marker_occurrence WHERE template_id=?", String.class, id));
-        assertTrue(db.queryForObject("SELECT COUNT(*) FROM bda_template_mapping_issue WHERE template_id=?", Integer.class, id) >= 1);
+        assertEquals(0,db.queryForObject("SELECT COUNT(*) FROM bda_template_mapping_issue WHERE template_id=?", Integer.class, id),"ordinary bracket text does not create confirmation work");
         assertTrue(db.queryForObject("SELECT COUNT(*) FROM bda_template_section WHERE template_id=?", Integer.class, id) > 0);
         int events = db.queryForObject("SELECT COUNT(*) FROM ba_audit_events", Integer.class);
         var mapper = tools.jackson.databind.json.JsonMapper.builder().build();

@@ -1,0 +1,12 @@
+{
+  "currentPlanIdentities" : 1,
+  "preservedLegacyVersionLabels" : 2,
+  "historicalNumberSets" : 1,
+  "environment" : "LOCAL_BDA",
+  "version" : 53,
+  "migrationsApplied" : 1,
+  "originalValuesUnchanged" : true,
+  "protectedTables" : [ "ba_audit_events", "bda_audit_change", "bda_document_approval", "bda_document_review_event", "bda_document_snapshot", "bda_document_template", "bda_project", "bda_resource", "bda_resource_lot", "bda_storage_object", "bda_study", "bda_study_document", "system_menus", "user_menu_action_permissions", "user_system_roles", "users" ],
+  "applicationStarted" : false,
+  "dataDeleted" : false
+}

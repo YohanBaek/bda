@@ -13,6 +13,7 @@ import tools.jackson.databind.json.JsonMapper;
 /** v0.10 immediate-use master. Legacy approval records are retained as historical evidence. */
 @Service
 public class AnalysisCodeManagementService {
+    private static final String CODE_FIELD="value_type='TEXT' AND COALESCE(read_adapter_id,'')<>'STUDY_FIELD_UNIT' AND (authority_type='STUDY_FIELD' OR (authority_type='ANALYSIS_ASSIGNMENT' AND read_adapter_id='ANALYSIS_CODE_OUTPUT' AND physical_source_path='bda_analysis_code_item_revision.output_en'))";
     private final JdbcTemplate db;private final FoundationService foundation;private final AutomationAudit audit;private final FieldImpactService impact;
     private final JsonMapper json=JsonMapper.builder().build();
     public AnalysisCodeManagementService(JdbcTemplate db,FoundationService foundation,AutomationAudit audit,FieldImpactService impact){this.db=db;this.foundation=foundation;this.audit=audit;this.impact=impact;}
@@ -27,7 +28,7 @@ public class AnalysisCodeManagementService {
             @SuppressWarnings("unchecked") var items=(List<Map<String,Object>>)g.get("items");for(var i:items){var uses=usage().item(i.get("item_id").toString());i.put("similar_names",db.queryForObject("SELECT COUNT(*) FROM bda_analysis_code_item x JOIN bda_analysis_code_item_revision r ON r.item_revision_id=x.current_revision_id WHERE x.group_id=? AND x.item_id<>? AND x.state<>'DELETED' AND (r.label_ko=? OR LOWER(r.label_en)=LOWER(?))",Integer.class,g.get("group_id"),i.get("item_id"),i.get("label_ko"),i.get("label_en")));i.put("uses",uses);i.put("usage_count",uses.size());i.put("affected_studies",usage().studies(i.get("item_id").toString()));}g.put("in_use","UNIT".equals(g.get("group_key"))||usage().groupUsed(g.get("group_id").toString()));
         }return groups;
     }
-    public List<Map<String,Object>> fields(String actor){foundation.require(actor,"analysis-codes","VIEW");var rows=db.queryForList("SELECT * FROM bda_field_definition WHERE authority_type='STUDY_FIELD' AND value_type='TEXT' ORDER BY label,field_key");var ui=new DocumentUi();for(var row:rows)row.put("display_path",ui.fieldPath(row)+" · "+row.get("field_key"));return rows;}
+    public List<Map<String,Object>> fields(String actor){foundation.require(actor,"analysis-codes","VIEW");var rows=db.queryForList("SELECT * FROM bda_field_definition WHERE "+CODE_FIELD+" ORDER BY label,field_key");var ui=new DocumentUi();for(var row:rows)row.put("display_path",ui.fieldPath(row)+" · "+row.get("field_key"));return rows;}
     public boolean canApprove(String actor){return false;}
     public boolean systemAdministrator(String actor){return foundation.roles(actor).contains("SYSTEM_ADMIN");}
     @Transactional(isolation=org.springframework.transaction.annotation.Isolation.READ_COMMITTED) public String saveGroup(String actor,Map<String,String> form){
@@ -36,7 +37,7 @@ public class AnalysisCodeManagementService {
         String key=DocumentService.required(form,"groupKey",40);if(creating&&!key.matches("[a-z][a-z0-9_]{1,39}")||key.equalsIgnoreCase("UNIT"))bad("새 그룹 코드는 영문 소문자·숫자·밑줄을 사용하세요. UNIT는 전용 화면에서 관리합니다.");
         String field=DocumentService.required(form,"fieldKey",100),name=DocumentService.required(form,"nameKo",100);boolean na=DocumentService.checked(form,"allowNa");
         if(!creating&&(!key.equals(before.get("group_key"))||!field.equals(before.get("field_key"))))bad("등록된 그룹 코드와 연결 원천은 변경할 수 없습니다. 별도 그룹으로 등록하세요.");
-        if(db.queryForObject("SELECT COUNT(*) FROM bda_field_definition WHERE field_key=? AND authority_type='STUDY_FIELD' AND value_type='TEXT'",Integer.class,field)!=1)bad("기존 문자 입력 항목을 선택하세요.");
+        if(db.queryForObject("SELECT COUNT(*) FROM bda_field_definition WHERE field_key=? AND "+CODE_FIELD,Integer.class,field)!=1)bad("문자 입력 항목 또는 검증된 분석 조건 출력 항목을 선택하세요.");
         if(db.queryForObject("SELECT COUNT(*) FROM bda_analysis_code_group WHERE (group_key=? OR field_key=?) AND group_id<>?",Integer.class,key,field,id)>0)AnalysisCodeIntegrity.conflict("그룹 코드 또는 연결 항목이 이미 사용 중입니다.");
         String reason=FoundationService.registrationReason(creating,form.get("reason"));
         if(creating){id=FoundationService.id();db.update("INSERT INTO bda_analysis_code_group(group_id,group_key,name_ko,field_key,allow_not_applicable,source_hash,created_by,last_edited_by,test_only,state) VALUES(?,?,?,?,?,?,?,?,FALSE,'ACTIVE')",id,key,name,field,na,AnalysisCodeIntegrity.hash(key+":"+field),actor,actor);}

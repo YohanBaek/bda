@@ -1,0 +1,37 @@
+[
+  {
+    "name": "com.ibc.bda.ProjectRegistryTest",
+    "tests": "41",
+    "failures": "0",
+    "errors": "0",
+    "time": "47.604"
+  },
+  {
+    "name": "com.ibc.bda.ProjectStartFlowTest",
+    "tests": "7",
+    "failures": "0",
+    "errors": "0",
+    "time": "8.045"
+  },
+  {
+    "name": "com.ibc.bda.TemplateAutomaticMappingTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "time": "19.951"
+  },
+  {
+    "name": "com.ibc.bda.TemplateG3RenderTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "time": "30.049"
+  },
+  {
+    "name": "com.ibc.bda.TemplateMappingReviewServiceTest",
+    "tests": "7",
+    "failures": "0",
+    "errors": "0",
+    "time": "15.709"
+  }
+]

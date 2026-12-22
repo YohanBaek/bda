@@ -1,0 +1,16 @@
+{
+  "recorded_at_utc" : "2026-12-16T00:47:27.209084600Z",
+  "transaction" : "START TRANSACTION READ ONLY; ROLLBACK",
+  "database_vendor" : "MariaDB",
+  "schema_version" : "56",
+  "principals_checked" : 2,
+  "ready_business_views" : 2,
+  "denied_business_views" : 0,
+  "error_widgets" : 0,
+  "diagnostic_page_latency_ms" : [ 66, 702 ],
+  "load_sla_verified" : false,
+  "original_values_recorded" : false,
+  "schema_changed" : false,
+  "business_data_changed" : false,
+  "application_started" : false
+}

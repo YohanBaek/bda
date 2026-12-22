@@ -10,6 +10,61 @@ final class FrozenWordValues {
     private final JsonMapper json=JsonMapper.builder().enable(tools.jackson.databind.DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS).build();
     FrozenWordValues(Map<String,Object> input,Map<String,Object> model){this.input=input;this.model=model;}
     record Value(String state,String text,String source){}
+    Value stabilityTemperature(){
+        String code=str(map(input.get("project")).get("stability_temperature"));
+        if(code.isBlank()||code.equals("UNSET"))return new Value("UNSET","","PROJECT_SNAPSHOT");
+        String label=ProjectConditions.TEMPERATURES.get(code);
+        return label==null?new Value("BLOCKED","","PROJECT_SNAPSHOT"):new Value("VALUE",label,"PROJECT_SNAPSHOT");
+    }
+    Value analysisDivision(){
+        var division=map(map(input.get("project")).get("analysis_division"));
+        if(division.isEmpty()||str(division.get("item_revision_id")).isBlank())return new Value("UNSET","","PROJECT_CODE_REVISION");
+        String key=str(division.get("item_key")).trim().toUpperCase(Locale.ROOT);
+        if(key.isBlank())return new Value("BLOCKED","","PROJECT_CODE_REVISION");
+        return new Value("VALUE",key,"PROJECT_CODE_REVISION");
+    }
+
+    Value studyColumn(String key) {
+        var rule = TemplateOperationalSourceRules.rule(key).filter(r -> r.adapter().equals("STUDY_COLUMN"))
+                .orElseThrow(() -> new IllegalArgumentException("시험 원천 컬럼을 확인하세요."));
+        return textValue(map(input.get("study")).get(rule.physicalPath().substring("bda_study.".length())), "STUDY");
+    }
+
+    Value codeOutput(String key, String adapter, String column) {
+        boolean assigned = TemplateSourcePicker.ASSIGNED_OUTPUT.equals(adapter);
+        String defaultColumn = assigned || TemplateConditionSyntax.ADAPTER.equals(adapter) ? "output_en" : "output_ko";
+        if (column.isBlank() || column.equals(defaultColumn)) return assigned ? textValue(englishCode(key), "ANALYSIS_CODE") : resolve(key);
+        if (!TemplateSourcePicker.CODE_OUTPUTS.containsKey(column)) throw new IllegalArgumentException("코드 출력 컬럼을 확인하세요.");
+        if (assigned) {
+            var selections = rows(map(map(input.get("analysisCodes")).get("content")), "selections");
+            var selected = selections.stream().filter(s -> key.equals(s.get("fieldKey"))).findFirst().orElse(Map.of());
+            String state = str(selected.get("state"));
+            if (state.equals("NOT_APPLICABLE")) return na(selected.get("naReason"), Boolean.TRUE.equals(selected.get("allowNa")), "ANALYSIS_CODE");
+            return textValue(state.equals("VALUE") ? map(selected.get("output")).get(column) : null, "ANALYSIS_CODE");
+        }
+        String code = switch (key) {
+            case "project.species" -> "species";
+            case "project.matrix" -> "matrix";
+            case "project.validation_type" -> "analysis_division";
+            default -> throw new IllegalArgumentException("과제 코드 원천을 확인하세요.");
+        };
+        return textValue(map(map(input.get("project")).get(code)).get(column), "PROJECT_CODE_REVISION");
+    }
+
+    private static Value textValue(Object raw, String source) {
+        String text = str(raw);
+        return new Value(text.isBlank() ? "UNSET" : "VALUE", text, source);
+    }
+    Value collectionColumn(String key,Map<String,Object> selector){
+        String role=str(selector.get("role")),column=str(selector.get("output_key"));
+        if(!CollectionTableSpec.field(role,column).equals(key))throw new IllegalArgumentException("반복표의 역할과 출력 열을 확인하세요.");
+        var scope=map(map(input.get("phase1Resources")).get("studyCollections"));
+        var selected=rows(map(map(scope.get("roles")).get(role)),"rows").stream().filter(StudyCollections::included).toList();
+        if(selected.isEmpty())return new Value("UNSET","","COLLECTION_ITEM");
+        var lines=new ArrayList<String>();boolean complete=true;int order=1;
+        for(var row:selected){var cell=map(map(map(row.get("data")).get("cells")).get(column));String text=str(cell.get("text"));boolean filled="VALUE".equals(cell.get("value_state"))&&!text.isBlank();complete&=filled;lines.add((order++)+". "+(filled?text:"미입력"));}
+        return new Value(complete?"VALUE":"UNSET",String.join("\n",lines),"COLLECTION_ITEM");
+    }
     Value resolve(String key){
         var schedule=ProjectOperations.scheduleState(map(input.get("project")),key);if(!schedule.isEmpty()){String state=str(schedule.get("state"));if(state.equals("NOT_APPLICABLE"))return na(schedule.get("reason"),true,"PROJECT_SCHEDULE");return new Value(state,str(schedule.get("date")),"PROJECT_SCHEDULE");}Object owned=ProjectRegistry.resolve(map(input.get("project")),key);if(owned!=null)return owned.toString().isBlank()?new Value("UNSET","","PROJECT"):new Value("VALUE",owned.toString(),"PROJECT");
         var definition=rows(model,"fields").stream().filter(f->key.equals(f.get("field_key"))).findFirst().orElseThrow(()->new IllegalArgumentException("입력 항목 정의가 없습니다."));
@@ -19,7 +74,7 @@ final class FrozenWordValues {
         switch(authority){
             case "STUDY","CLINICAL"->raw=map(input.get("study")).get(path);
             case "PROJECT"->raw=map(input.get("project")).get(path);
-            case "DOCUMENT"->raw=map(input.get("document")).get(path);
+            case "DOCUMENT"->raw=path.equals("version_no")?DocumentVersions.label(map(input.get("document"))):map(input.get("document")).get(path);
             case "DOCUMENT_PAYLOAD"->{var payload=map(input.get("document")).get("payload_json");raw=payload==null?null:json.readValue(payload.toString(),Map.class).get(path);}
             case "TEMPLATE_META"->raw=map(input.get("template")).get(path);
             case "ORGANIZATION_SNAPSHOT","PERSON_SNAPSHOT"->{String[] parts=path.split("\\.",2);if(parts.length!=2)throw new IllegalArgumentException("원천 경로를 확인하세요.");for(var row:rows(input,authority.equals("ORGANIZATION_SNAPSHOT")?"organizations":"people"))if(parts[0].equals(row.get("role_code")))raw=json.readValue(str(row.get("snapshot_json")),Map.class).get(parts[1]);}
@@ -59,7 +114,7 @@ final class FrozenWordValues {
             String output=str(map(project.get(name)).get("output_en"));
             if(!output.isBlank())return output;
         }
-        var selected=rows(map(map(input.get("analysisCodes")).get("content")),"selections").stream().filter(s->Objects.equals(s.get("fieldKey"),key)&&"VALUE".equals(s.get("state"))).findFirst().orElseThrow(()->new IllegalArgumentException("영문 출력은 고정된 과제 코드 선택이 필요합니다."));
+        var selected=rows(map(map(input.get("analysisCodes")).get("content")),"selections").stream().filter(s->Objects.equals(s.get("fieldKey"),key)&&"VALUE".equals(s.get("state"))).findFirst().orElseThrow(()->new IllegalArgumentException("영문 출력에 사용할 분석 조건이 선택되지 않았습니다. 과제 공통정보의 ‘분석 조건’에서 코드를 선택하고 저장하세요."));
         String output=str(map(selected.get("output")).get("outputEn"));if(output.isBlank())throw new IllegalArgumentException("고정 코드의 영문 출력이 없습니다.");return output;
     }
     private Value na(Object reason,boolean allowed,String source){if(!allowed||str(reason).isBlank())throw new IllegalArgumentException("해당 없음 정책·사유를 확인하세요.");return new Value("NOT_APPLICABLE","해당 없음 ("+reason+")",source);}

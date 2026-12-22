@@ -6,8 +6,7 @@ import java.util.Objects;
 
 /**
  * Consultation items 5 and 6 (2026-12-11): what the frozen project snapshot says for the parts of the Word template
- * that depend on the project. The template is not revised yet, so nothing calls these from the renderer; they fix the
- * rule in one place for when the conditional blocks and the shared temperature marker are added.
+ * that depend on the project. The shared temperature alias prints the wording from this closed code list.
  */
 public final class ProjectConditions {
     /** Stored code → Korean wording used in Word 4. and 9.14. */
