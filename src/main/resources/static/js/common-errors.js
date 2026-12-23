@@ -180,8 +180,6 @@
       if (!label && input.labels?.length) { const clone = input.labels[0].cloneNode(true); clone.querySelectorAll('input,select,textarea,small').forEach(n => n.remove()); label = clone.textContent.replace(/\s+/g, ' ').trim().slice(0, 100); }
       show({ status: 400, message: validationMessage(input, label), focus: input }); win.setTimeout(() => { invalidPending = false; }, 0);
     }, true);
-    const ready = () => { const error = doc.querySelector('[data-bda-error-message]'); if (error) show({ message: error.textContent }); };
-    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', ready, { once: true }); else ready();
     const report = message => { if (!dialog?.open) show(message); };
     const layer = { show, report, close, submit: handler }; win.__bdaErrorLayer = layer; win.BdaErrors.show = show; win.BdaErrors.report = report; return layer;
   }
